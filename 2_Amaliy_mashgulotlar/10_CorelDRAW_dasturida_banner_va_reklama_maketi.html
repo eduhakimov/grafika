@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10-amaliy mashgʻulot. CorelDRAW dasturida banner va reklama maketi — Kompyuter grafikasi</title>
+<meta name="description" content="Koʻrgazmadagi roll-up banner va qoʻlda tarqatiladigan A5 flayer — bitta brend, ikki xil format. Bu mashgʻulotda reklama maketini zonalarga boʻlishni, bleed va xavfsiz hududni hisoblashni hamda maketni bosmaxona va ijtimoiy tarmoq uchun toʻgʻri tayyorlashni oʻrganasiz.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="cdr">
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "cdr", "title": "CorelDRAW dasturida banner va reklama maketi", "lead": "Koʻrgazmadagi roll-up banner va qoʻlda tarqatiladigan A5 flayer — bitta brend, ikki xil format. Bu mashgʻulotda reklama maketini zonalarga boʻlishni, bleed va xavfsiz hududni hisoblashni hamda maketni bosmaxona va ijtimoiy tarmoq uchun toʻgʻri tayyorlashni oʻrganasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["reklama maketining 6 ta tarkibiy qismini ajrata va koʻz harakati yoʻnalishiga mos joylashtira olasiz", "roll-up banner zonalarini (bleed, xavfsiz hudud, boʻsh zona, mexanizm maydoni) hisoblay olasiz", "keng formatli bosma uchun toʻgʻri ruxsat (ppi) va fayl hajmini aniqlay olasiz", "CorelDRAW’da gradient fon, PowerClip, QR-kod va Artistic Text bilan roll-up hamda A5 flayer maketini yarata olasiz", "maketni PDF/X-4 (bosma) va RGB JPEG/PNG (raqamli) formatlarida eksport qila olasiz"], "plan": ["Reklama maketining tarkibiy qismlari", "Roll-up banner maketining tuzilishi", "Namunaviy topshiriq: roll-up banner va flayer maketini yaratish", "Maketni bosma va raqamli formatga tayyorlash"], "equipment": "Shaxsiy kompyuter (Windows 10/11 yoki macOS), Adobe Creative Cloud paketidagi dasturlar (Photoshop, Illustrator, InDesign) yoki CorelDRAW Graphics Suite, sichqoncha yoki grafik planshet, mashgʻulot uchun berilgan rasm va shrift fayllari.", "file": "10_CorelDRAW_dasturida_banner_va_reklama_maketi.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Cd</span><span>Kompyuter grafikasi</span></a>
+  <span class="crumb">/ Amaliy mashgʻulot / 10-amaliy mashgʻulot</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong'i / yorug' rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O'zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Amaliy mashgʻulot · CorelDRAW</span>
+  <h1>CorelDRAW dasturida banner va reklama maketi</h1>
+  <p class="lead">Koʻrgazmadagi roll-up banner va qoʻlda tarqatiladigan A5 flayer — bitta brend, ikki xil format. Bu mashgʻulotda reklama maketini zonalarga boʻlishni, bleed va xavfsiz hududni hisoblashni hamda maketni bosmaxona va ijtimoiy tarmoq uchun toʻgʻri tayyorlashni oʻrganasiz.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>10-amaliy mashgʻulot</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">🛠 <b>CorelDRAW</b></span>
+    <span class="chip">🎓 60610100 – Axborot tizimlari va texnologiyalari</span>
+  </div>
+  <div class="num">10</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>reklama maketining 6 ta tarkibiy qismini ajrata va koʻz harakati yoʻnalishiga mos joylashtira olasiz</li><li>roll-up banner zonalarini (bleed, xavfsiz hudud, boʻsh zona, mexanizm maydoni) hisoblay olasiz</li><li>keng formatli bosma uchun toʻgʻri ruxsat (ppi) va fayl hajmini aniqlay olasiz</li><li>CorelDRAW’da gradient fon, PowerClip, QR-kod va Artistic Text bilan roll-up hamda A5 flayer maketini yarata olasiz</li><li>maketni PDF/X-4 (bosma) va RGB JPEG/PNG (raqamli) formatlarida eksport qila olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja</h4><ol class="plan"><li>Reklama maketining tarkibiy qismlari</li><li>Roll-up banner maketining tuzilishi</li><li>Namunaviy topshiriq: roll-up banner va flayer maketini yaratish</li><li>Maketni bosma va raqamli formatga tayyorlash</li></ol></div></div><div class="callout note"><span class="ct">Kerakli jihozlar va dasturlar</span><p>Shaxsiy kompyuter (Windows 10/11 yoki macOS), Adobe Creative Cloud paketidagi dasturlar (Photoshop, Illustrator, InDesign) yoki CorelDRAW Graphics Suite, sichqoncha yoki grafik planshet, mashgʻulot uchun berilgan rasm va shrift fayllari.</p></div></section>
+<style>
+  #a10-zone-stage svg,#a10-dist-stage svg{width:100%;height:auto;display:block}
+  #a10-zone .verdict,#a10-calc .verdict,#a10-dist .verdict{padding:10px 12px;border-radius:12px;font-size:.9rem;line-height:1.5;border:1px solid var(--line);background:var(--surface)}
+  #a10-zone .verdict.ok,#a10-calc .verdict.ok,#a10-dist .verdict.ok{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.10)}
+  #a10-zone .verdict.bad,#a10-calc .verdict.bad,#a10-dist .verdict.bad{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.10)}
+  #a10-zone .verdict.warn,#a10-calc .verdict.warn,#a10-dist .verdict.warn{border-color:rgba(255,193,69,.5);background:rgba(255,193,69,.10)}
+  .a10-chk{display:flex;flex-wrap:wrap;gap:6px}
+  .a10-chk label{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.84rem;cursor:pointer;color:var(--text-2)}
+  .a10-chk input{accent-color:var(--accent)}
+  .a10-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .a10-kv div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+  .a10-kv b{display:block;font:700 1.15rem var(--f-mono);color:var(--accent)}
+  .a10-kv span{font-size:.78rem;color:var(--muted)}
+  .a10-inrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .a10-inrow label{font-size:.8rem;color:var(--text-2);display:grid;gap:4px}
+  .a10-inrow input{width:100%}
+  .st-card .menu,.qa .menu,.callout .menu{white-space:normal}
+</style>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval mashgʻulotda tez-tez uchraydigan atamalarni takrorlab oling. Kartani bosing — orqasida ta’rif va amaliy izoh bor.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Roll-up","d":"Koʻchma, oʻraladigan mexanizmli vertikal reklama stendi. Banner kassetaga oʻralib saqlanadi va bir daqiqada tik oʻrnatiladi."},
+   {"t":"Flayer","d":"Bir varaqli, odatda A5 yoki A6 formatdagi tarqatma reklama materiali."},
+   {"t":"CTA (Call to Action)","d":"Tomoshabinni aniq harakatga undovchi element: «Roʻyxatdan oʻting», «QR-kodni skanerlang», «Hoziroq qoʻngʻiroq qiling»."},
+   {"t":"PowerClip","d":"Obyektni boshqa obyekt shakli ichiga joylashtirish (niqoblash) buyrugʻi: <span class=\"menu\">Object → PowerClip → Place Inside Frame</span>."},
+   {"t":"Bleed (vylet)","d":"Kesish chizigʻidan tashqariga chiqariladigan qoʻshimcha fon maydoni (roll-up uchun 5 mm, A5 flayer uchun 3 mm). Kesishdagi kichik siljishda oq chiziq qolmasligi uchun kerak."},
+   {"t":"Xavfsiz hudud (Safe zone)","d":"Kesish chizigʻidan ichkariga chekinilgan maydon (roll-up’da 40 mm). Muhim matn va logotip faqat shu chegaraning ichida boʻladi."},
+   {"t":"USP","d":"Unique Selling Proposition — noyob savdo taklifi: raqobatchilardan farqli asosiy va’da. Odatda sarlavhada beriladi."},
+   {"t":"ppi / dpi","d":"Pixels per inch — rastr tasvirning bir dyuymdagi piksellar soni. Keng formatli bosmada 100–150 ppi yetarli; ofset bosmada 300 ppi."},
+   {"t":"PDF/X-4","d":"Bosmaxona uchun moʻljallangan PDF standarti: shriftlar va ranglar profili ichiga joylanadi, shaffoflik saqlanadi."},
+   {"t":"Crop marks","d":"Kesish belgilari — bosmaxona qogʻozni qayerdan kesishni koʻrsatuvchi burchak chiziqchalari."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maketning tarkibiy qismlari" data-sub="10.1-mavzu">
+  <h2>Reklama maketining tarkibiy qismlari</h2>
+  <p>13-ma’ruzada <strong>AIDA modeli</strong> (Attention — e’tibor, Interest — qiziqish, Desire — istak, Action — harakat) va tashqi reklama formatlari oʻrganilgan edi. Endi shu nazariyani aniq maketga aylantiramiz. Har qanday reklama maketi — u 2 metrlik roll-up boʻladimi yoki kaft kattaligidagi flayermi — odatda bir xil «gʻisht»lardan quriladi. Ularning har biri tomoshabinning bitta savoliga javob beradi.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Logotip — «Kim?»</h4><p>Reklama beruvchi kim ekanini bildiradi. Brendni tanitadi va ishonch uygʻotadi. Vertikal formatda odatda yuqori markazda.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Sarlavha — «Nima taklif?»</h4><p>Asosiy taklif, ya’ni <strong>USP</strong>. Eng yirik matn — AIDA’dagi <em>Attention</em> bosqichi. Qisqa: 3–7 soʻz.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Asosiy obraz</h4><p>Fotosurat yoki illyustratsiya. Hissiyot uygʻotadi, taklifni koʻrsatadi (<em>Interest/Desire</em>).</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Qoʻshimcha matn</h4><p>Afzalliklar, shartlar, narx, muddat. Roʻyxat koʻrinishida — 3–4 band, belgilar (✓, •) bilan.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>CTA — «Nima qilay?»</h4><p>Harakatga chaqiriq: «Bepul sinov darsiga yoziling!». AIDA’ning <em>Action</em> bosqichi. Tugma yoki plashka shaklida ajratiladi.</p></div>
+    <div class="feature"><div class="ic">6</div><h4>Aloqa ma’lumotlari</h4><p>Telefon, sayt, manzil, <strong>QR-kod</strong>. Tomoshabin qiziqqanidan keyin sizni topa olishi kerak.</p></div>
+  </div>
+
+  <div class="callout def"><span class="ct">Qoida</span><p>Elementlar <strong>koʻzning harakat yoʻnalishiga</strong> mos tartibda joylashtiriladi. Vertikal formatda (roll-up, afisha, flayer) koʻz <strong>yuqoridan pastga</strong> harakat qiladi: logotip → sarlavha → obraz → afzalliklar → CTA → aloqa. Gorizontal formatda (bilbord, veb-banner) koʻz chapdan oʻngga va «Z» shaklida yuradi.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 420" role="img" aria-label="Vertikal va gorizontal formatda koʻz harakati">
+      <defs>
+        <linearGradient id="a10-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E7C5A"/><stop offset="1" stop-color="#0B3D5C"/></linearGradient>
+        <marker id="a10-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+      </defs>
+      <g transform="translate(70,20)">
+        <rect width="170" height="380" rx="10" fill="url(#a10-gv)"/>
+        <rect x="60" y="18" width="50" height="22" rx="5" fill="#fff" opacity=".9"/>
+        <rect x="18" y="58" width="134" height="16" rx="4" fill="#FFD166"/><rect x="34" y="80" width="102" height="16" rx="4" fill="#FFD166"/>
+        <circle cx="85" cy="160" r="46" fill="#fff" opacity=".18"/><circle cx="85" cy="160" r="38" fill="#9EE6C4" opacity=".7"/>
+        <g fill="#fff" opacity=".8"><rect x="22" y="222" width="110" height="7" rx="3"/><rect x="22" y="238" width="96" height="7" rx="3"/><rect x="22" y="254" width="104" height="7" rx="3"/></g>
+        <rect x="30" y="284" width="110" height="28" rx="14" fill="#FF6B5A"/>
+        <rect x="22" y="326" width="40" height="40" rx="3" fill="#fff"/><rect x="72" y="334" width="76" height="7" rx="3" fill="#fff" opacity=".7"/><rect x="72" y="350" width="60" height="7" rx="3" fill="#fff" opacity=".7"/>
+        <path d="M-22 30 V350" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#a10-ar)" fill="none"/>
+      </g>
+      <g font-size="15">
+        <text x="262" y="50" class="svg-text" font-weight="700">1 Logotip</text>
+        <text x="262" y="100" class="svg-text" font-weight="700">2 Sarlavha (USP)</text>
+        <text x="262" y="185" class="svg-text" font-weight="700">3 Asosiy obraz</text>
+        <text x="262" y="268" class="svg-text" font-weight="700">4 Afzalliklar</text>
+        <text x="262" y="325" class="svg-text" font-weight="700">5 CTA</text>
+        <text x="262" y="370" class="svg-text" font-weight="700">6 Aloqa, QR</text>
+      </g>
+      <text x="155" y="416" text-anchor="middle" class="svg-muted" font-size="14">Vertikal: yuqoridan pastga</text>
+      <g transform="translate(450,110)">
+        <rect width="320" height="160" rx="10" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <rect x="16" y="16" width="56" height="20" rx="4" style="fill:var(--accent)" opacity=".85"/>
+        <rect x="16" y="52" width="150" height="14" rx="4" class="svg-muted"/><rect x="16" y="72" width="120" height="14" rx="4" class="svg-muted"/>
+        <rect x="190" y="16" width="114" height="80" rx="8" fill="#9EE6C4" opacity=".7"/>
+        <rect x="16" y="118" width="110" height="26" rx="13" fill="#FF6B5A"/>
+        <rect x="262" y="110" width="40" height="40" rx="3" class="svg-text" opacity=".75"/>
+        <path d="M44 26 H240 L60 125 H280" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#a10-ar)"/>
+      </g>
+      <text x="610" y="306" text-anchor="middle" class="svg-muted" font-size="14">Gorizontal: «Z» yoʻnalish</text>
+    </svg>
+    <figcaption><b>Sxema.</b> Reklama elementlarining koʻz harakati yoʻnalishi boʻyicha joylashuvi</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">Elementlar va AIDA bosqichlari</div><table>
+    <thead><tr><th>Element</th><th>Savol</th><th>AIDA bosqichi</th><th>Roll-up’da tavsiya</th></tr></thead>
+    <tbody>
+      <tr><td>Logotip</td><td>Kim?</td><td>Attention / ishonch</td><td>Yuqori markaz, kenglikning 30–40 %</td></tr>
+      <tr><td>Sarlavha (USP)</td><td>Nima taklif?</td><td>Attention</td><td>Harf balandligi kamida 120 mm</td></tr>
+      <tr><td>Asosiy obraz</td><td>Qanday koʻrinadi?</td><td>Interest, Desire</td><td>Koʻz darajasi atrofida, PowerClip ramkada</td></tr>
+      <tr><td>Qoʻshimcha matn</td><td>Nega aynan shu?</td><td>Desire</td><td>3–4 band, belgilar bilan</td></tr>
+      <tr><td>CTA</td><td>Nima qilay?</td><td>Action</td><td>Kontrast rangli plashka</td></tr>
+      <tr><td>Aloqa, QR-kod</td><td>Qanday topaman?</td><td>Action</td><td>QR kamida 150×150 mm, boʻsh zonadan yuqorida</td></tr>
+    </tbody></table></div>
+
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>«3 soniya testi»: maketni 3 soniya koʻrsating va yoping. Agar tomoshabin <em>kim</em>, <em>nima taklif qilyapti</em> va <em>nima qilish kerak</em> degan savollarga javob bera olsa — iyerarxiya toʻgʻri qurilgan.</p></div>
+</section>
+
+<section class="sec" data-toc="Roll-up tuzilishi" data-sub="10.2-mavzu">
+  <h2>Roll-up banner maketining tuzilishi</h2>
+  <p><strong>Roll-up</strong> — koʻrgazma, konferensiya, universitet ochiq eshiklar kuni va boshqa tadbirlarda eng koʻp ishlatiladigan format. Uning odatiy oʻlchami <strong>850×2000 mm</strong>; shuningdek <strong>1000×2000</strong> va <strong>1200×2000 mm</strong> variantlari ham keng tarqalgan. Banner alyumin kassetaga oʻralib saqlanadi, tadbirda yuqoriga tortiladi va orqadagi ustun bilan tutib turiladi.</p>
+  <p>Roll-up maketini chizishda uning <strong>qanday koʻrilishini</strong> esdan chiqarmang: u tik turgan odamning <strong>koʻz darajasida</strong> (taxminan 1500–1700 mm balandlikda) oʻqiladi, pastki qismi esa koʻpincha stol yoki odamlar ortida qoladi (10.1-rasm). Shuning uchun eng muhim ma’lumot yuqori va oʻrta qismga, pastki 400 mm esa ikkinchi darajali fon uchun qoldiriladi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 520" role="img" aria-label="Roll-up banner zonalari va namunaviy maket">
+      <defs>
+        <linearGradient id="a10-rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11A36F"/><stop offset=".6" stop-color="#0D5E7A"/><stop offset="1" stop-color="#0A2E4D"/></linearGradient>
+        <pattern id="a10-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#FF6B7A" opacity=".35"/></pattern>
+      </defs>
+      <!-- pol -->
+      <line x1="30" y1="470" x2="770" y2="470" class="svg-stroke" stroke-width="2"/>
+      <!-- chap: zonalar sxemasi (masshtab 0.2 px/mm) -->
+      <g>
+        <rect x="89" y="69" width="172" height="402" fill="none" stroke="#FF6B7A" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <rect x="90" y="70" width="170" height="400" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <rect x="98" y="78" width="154" height="282" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+        <rect x="90" y="90" width="170" height="140" style="fill:var(--accent)" opacity=".16"/>
+        <rect x="90" y="360" width="170" height="80" fill="#FFC145" opacity=".22"/>
+        <rect x="90" y="440" width="170" height="30" fill="url(#a10-hatch)"/>
+        <rect x="80" y="466" width="190" height="12" rx="4" class="svg-text" opacity=".55"/>
+        <line x1="40" y1="150" x2="440" y2="150" stroke="#52B6FF" stroke-width="1.5" stroke-dasharray="3 4"/>
+      </g>
+      <g font-size="14">
+        <text x="175" y="190" text-anchor="middle" class="svg-text" font-weight="700">Oʻqish zonasi</text>
+        <text x="175" y="210" text-anchor="middle" class="svg-muted">logotip, sarlavha</text>
+        <text x="175" y="290" text-anchor="middle" class="svg-muted">obraz, afzalliklar,</text>
+        <text x="175" y="308" text-anchor="middle" class="svg-muted">CTA, QR</text>
+        <text x="198" y="384" text-anchor="middle" class="svg-text" font-weight="700">Boʻsh zona</text>
+        <text x="198" y="402" text-anchor="middle" class="svg-muted">400 mm</text>
+        <text x="198" y="460" text-anchor="middle" class="svg-text" font-weight="700" font-size="13">Mexanizm 150 mm</text>
+        <text x="362" y="128" class="svg-muted" font-size="13">koʻz darajasi</text><text x="362" y="145" class="svg-muted" font-size="13">≈ 1600 mm</text>
+      </g>
+      <!-- o'lcham chiziqlari -->
+      <g class="svg-muted" font-size="13">
+        <path d="M90 56 H260 M90 50 V62 M260 50 V62" class="svg-stroke" stroke-width="1.5"/>
+        <text x="175" y="46" text-anchor="middle">850 mm</text>
+        <path d="M60 70 V470 M54 70 H66 M54 470 H66" class="svg-stroke" stroke-width="1.5"/>
+        <text x="50" y="275" text-anchor="middle" transform="rotate(-90 50 275)">2000 mm</text>
+      </g>
+      <!-- odam -->
+      <g transform="translate(305,130)" class="svg-muted" opacity=".75">
+        <circle cx="18" cy="22" r="20"/>
+        <path d="M-6 50 Q18 40 42 50 L48 180 H34 L30 340 H22 L18 200 L14 340 H6 L2 180 H-12 Z"/>
+      </g>
+      <text x="323" y="490" text-anchor="middle" class="svg-muted" font-size="13">≈1700 mm</text>
+      <!-- stol -->
+      <g opacity=".85"><rect x="20" y="398" width="110" height="10" rx="3" fill="#8D6E63"/><rect x="28" y="408" width="8" height="62" fill="#8D6E63"/><rect x="114" y="408" width="8" height="62" fill="#8D6E63"/></g>
+      <!-- o'ng: namunaviy maket -->
+      <clipPath id="a10-rc"><rect width="170" height="400"/></clipPath>
+      <g transform="translate(470,70)">
+        <rect x="-1" y="-1" width="172" height="402" fill="none" stroke="#FF6B7A" stroke-width="1" stroke-dasharray="4 3"/>
+        <rect width="170" height="400" fill="url(#a10-rg)"/>
+        <g clip-path="url(#a10-rc)"><circle cx="150" cy="40" r="70" fill="#fff" opacity=".07"/><circle cx="10" cy="300" r="90" fill="#fff" opacity=".06"/></g>
+        <g transform="translate(55,20)"><rect width="60" height="24" rx="6" fill="#fff"/><text x="30" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#0D5E7A" font-family="Segoe UI,sans-serif">IT·A</text></g>
+        <text x="85" y="78" text-anchor="middle" font-size="19" font-weight="800" fill="#FFD166" font-family="Segoe UI,sans-serif">KASBINGNI</text>
+        <text x="85" y="100" text-anchor="middle" font-size="19" font-weight="800" fill="#FFD166" font-family="Segoe UI,sans-serif">KODLA!</text>
+        <circle cx="85" cy="160" r="44" fill="#fff" opacity=".25"/><circle cx="85" cy="160" r="39" fill="#7FD9B0"/>
+        <g fill="#0A2E4D"><circle cx="85" cy="148" r="12"/><path d="M62 190 Q85 160 108 190 Z"/></g>
+        <g font-size="11" fill="#fff" font-family="Segoe UI,sans-serif"><text x="22" y="226">✓ Python, Web, Dizayn</text><text x="22" y="244">✓ Amaliy loyihalar</text><text x="22" y="262">✓ Sertifikat</text></g>
+        <rect x="28" y="276" width="114" height="26" rx="13" fill="#FF6B5A"/><text x="85" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Segoe UI,sans-serif">Bepul sinov darsi</text>
+        <g transform="translate(62,308)"><rect width="46" height="46" fill="#fff"/><g fill="#0A2E4D"><rect x="4" y="4" width="12" height="12"/><rect x="30" y="4" width="12" height="12"/><rect x="4" y="30" width="12" height="12"/><rect x="20" y="20" width="6" height="6"/><rect x="30" y="30" width="5" height="5"/><rect x="37" y="36" width="5" height="6"/><rect x="20" y="6" width="5" height="5"/></g></g>
+        <rect y="370" width="170" height="30" fill="#000" opacity=".25"/>
+      </g>
+      <g font-size="14">
+        <text x="660" y="94" class="svg-text">← logotip</text>
+        <text x="660" y="160" class="svg-text">← sarlavha</text>
+        <text x="660" y="232" class="svg-text">← obraz</text>
+        <text x="660" y="315" class="svg-text">← afzalliklar</text>
+        <text x="660" y="352" class="svg-text">← CTA</text>
+        <text x="660" y="402" class="svg-text">← QR-kod</text>
+        <text x="660" y="455" class="svg-muted">← mexanizm</text>
+      </g>
+      <g font-size="13" transform="translate(395,500)">
+        <rect x="0" y="-11" width="22" height="10" fill="none" stroke="#FF6B7A" stroke-dasharray="4 3"/><text x="28" y="-2" class="svg-muted">bleed 5 mm</text>
+        <rect x="120" y="-11" width="22" height="10" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-dasharray="5 3"/><text x="148" y="-2" class="svg-muted">xavfsiz hudud 40 mm</text>
+      </g>
+    </svg>
+    <figcaption><b>10.1-rasm.</b> Roll-up banner zonalari va namunaviy maket</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="card"><h4>Bosmaxona talablari</h4><ul class="clean">
+      <li>Maket <strong>1:1 masshtabda</strong> (haqiqiy oʻlchamda: 850×2000 mm) tayyorlanadi.</li>
+      <li>Ruxsat: <strong>100–150 ppi</strong> — keng formatli bosma uchun yetarli.</li>
+      <li>Rang rejimi: <strong>CMYK</strong>.</li>
+      <li>Bleed: odatda <strong>5 mm</strong> har tomondan.</li>
+    </ul></div>
+    <div class="card"><h4>Pastki qism</h4><ul class="clean">
+      <li>Mexanizm (kasseta) ichiga kiradigan qoʻshimcha maydon: odatda <strong>100–150 mm</strong>.</li>
+      <li>Undan yuqorida yana ~<strong>400 mm</strong> «boʻsh zona» — stol va odamlar ortida qoladi.</li>
+      <li>Bu yerga faqat fon, naqsh yoki ikkinchi darajali ma’lumot qoʻyiladi.</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Muhim</span><p>Mexanizm maydonining aniq qiymati stend modeliga bogʻliq — <strong>uni har doim bosmaxonadan soʻrang</strong>. Ba’zi kassetalar 100 mm, ba’zilari 150–200 mm «yutadi». Notoʻgʻri hisoblangan pastki maydon — telefon raqami yoki QR-kodning kassetaga kirib ketishi demak.</p></div>
+
+  <div class="widget" id="a10-zone">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Maket zonalari: bleed, xavfsiz hudud va mexanizm</span></div>
+    <p class="w-desc">Formatni tanlang va zonalarni yoqib-oʻchiring. Soʻng slayder bilan <b>QR-kod</b>ni maket boʻylab yuqori-pastga suring — tizim uning joylashuvi toʻgʻri yoki xato ekanini aytadi. «Odamlar» belgisini yoqing: pastki qism qanday yopilishini koʻrasiz.</p>
+    <div class="demo">
+      <div class="stage" id="a10-zone-stage" style="min-height:360px;padding:12px"></div>
+      <div class="controls">
+        <div class="seg" id="a10-fmt"><button class="on" data-f="0">850×2000</button><button data-f="1">1000×2000</button><button data-f="2">1200×2000</button><button data-f="3">A5 flayer</button></div>
+        <div class="a10-chk" id="a10-tg">
+          <label><input type="checkbox" data-k="bleed" checked> Bleed</label>
+          <label><input type="checkbox" data-k="safe" checked> Xavfsiz hudud</label>
+          <label><input type="checkbox" data-k="empty" checked> Boʻsh zona</label>
+          <label><input type="checkbox" data-k="mech" checked> Mexanizm</label>
+          <label><input type="checkbox" data-k="eye"> Koʻz darajasi</label>
+          <label><input type="checkbox" data-k="crowd"> Odamlar</label>
+        </div>
+        <div class="ctrl"><label>QR-kod markazi (pastdan) <output id="a10-qr-o">700 mm</output></label><input id="a10-qr" type="range" min="0" max="2000" value="700"></div>
+        <div class="verdict" id="a10-zone-v"></div>
+        <div class="a10-kv" id="a10-zone-kv"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var F=[{n:'Roll-up 850×2000',w:850,h:2000,b:5,s:40,e:400,m:150,qr:150,roll:1},
+           {n:'Roll-up 1000×2000',w:1000,h:2000,b:5,s:40,e:400,m:150,qr:150,roll:1},
+           {n:'Roll-up 1200×2000',w:1200,h:2000,b:5,s:40,e:400,m:150,qr:150,roll:1},
+           {n:'A5 flayer 148×210',w:148,h:210,b:3,s:5,e:0,m:0,qr:25,roll:0}];
+    var fi=0, st=document.getElementById('a10-zone-stage'), qr=document.getElementById('a10-qr'), qro=document.getElementById('a10-qr-o'), v=document.getElementById('a10-zone-v'), kv=document.getElementById('a10-zone-kv');
+    var on={bleed:1,safe:1,empty:1,mech:1,eye:0,crowd:0};
+    function draw(){
+      var f=F[fi], H=440, sc=H/(f.h+2*f.b), W=(f.w+2*f.b)*sc, ox=20, oy=10, vbw=Math.max(W+ox*2+150,300);
+      function y(mm){return oy+(f.b+f.h-mm)*sc;} function x(mm){return ox+(f.b+mm)*sc;}
+      var s='<svg viewBox="0 0 '+vbw.toFixed(0)+' 470" role="img" aria-label="'+f.n+' zonalari">';
+      s+='<defs><linearGradient id="a10-zg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11A36F"/><stop offset="1" stop-color="#0A2E4D"/></linearGradient><pattern id="a10-zh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#FF6B7A" opacity=".45"/></pattern></defs>';
+      s+='<rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="url(#a10-zg)"/>';
+      if(!on.bleed) s+='<rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="none"/>';
+      // trim
+      s+='<rect x="'+x(0)+'" y="'+y(f.h)+'" width="'+(f.w*sc)+'" height="'+(f.h*sc)+'" fill="none" stroke="#fff" stroke-width="1.5"/>';
+      if(on.bleed) s+='<rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="none" stroke="#FF6B7A" stroke-width="2" stroke-dasharray="6 4"/>';
+      if(on.mech&&f.m) s+='<rect x="'+x(0)+'" y="'+y(f.m)+'" width="'+(f.w*sc)+'" height="'+(f.m*sc)+'" fill="url(#a10-zh)"/>';
+      if(on.empty&&f.e) s+='<rect x="'+x(0)+'" y="'+y(f.m+f.e)+'" width="'+(f.w*sc)+'" height="'+(f.e*sc)+'" fill="#FFC145" opacity=".28"/>';
+      if(on.safe){ var bot=f.roll?f.m+f.e:f.s; s+='<rect x="'+x(f.s)+'" y="'+y(f.h-f.s)+'" width="'+((f.w-2*f.s)*sc)+'" height="'+((f.h-f.s-bot)*sc)+'" fill="none" stroke="#7FFFC4" stroke-width="2" stroke-dasharray="7 4"/>'; }
+      if(on.eye&&f.roll) s+='<line x1="'+ox+'" x2="'+(ox+W)+'" y1="'+y(1600)+'" y2="'+y(1600)+'" stroke="#52B6FF" stroke-width="2" stroke-dasharray="3 4"/><text x="'+(ox+6)+'" y="'+(y(1600)-6)+'" font-size="12" fill="#BFE6FF">koʻz ≈1600</text>';
+      // QR
+      var q=+qr.value, qs=f.qr*sc; s+='<g><rect x="'+(x(f.w/2)-qs/2)+'" y="'+(y(q)-qs/2)+'" width="'+qs+'" height="'+qs+'" fill="#fff" stroke="#0A2E4D" stroke-width="1"/><rect x="'+(x(f.w/2)-qs/2+qs*.1)+'" y="'+(y(q)-qs/2+qs*.1)+'" width="'+qs*.28+'" height="'+qs*.28+'" fill="#0A2E4D"/><rect x="'+(x(f.w/2)+qs*.12)+'" y="'+(y(q)-qs/2+qs*.1)+'" width="'+qs*.28+'" height="'+qs*.28+'" fill="#0A2E4D"/><rect x="'+(x(f.w/2)-qs/2+qs*.1)+'" y="'+(y(q)+qs*.12)+'" width="'+qs*.28+'" height="'+qs*.28+'" fill="#0A2E4D"/></g>';
+      if(on.crowd&&f.roll){ var cy=y(0); s+='<g opacity=".88"><rect x="'+(ox-10)+'" y="'+y(750)+'" width="'+(W+20)+'" height="'+(14)+'" rx="3" fill="#8D6E63"/><rect x="'+(ox-10)+'" y="'+(y(750)+14)+'" width="'+(W+20)+'" height="'+(750*sc-14)+'" fill="#6D4C41"/>'; [0.12,0.38,0.66,0.9].forEach(function(t,i){ var hh=(330+((i*97)%90))*sc, cx=ox+W*t; s+='<circle cx="'+cx+'" cy="'+(y(750)-hh+90*sc)+'" r="'+(100*sc)+'" fill="#2A2F45"/><rect x="'+(cx-160*sc)+'" y="'+(y(750)-hh+190*sc)+'" width="'+(320*sc)+'" height="'+(hh-190*sc+2)+'" rx="'+(70*sc)+'" fill="#2A2F45"/>'; }); s+='<text x="'+(ox+W/2)+'" y="'+(y(350))+'" text-anchor="middle" font-size="13" fill="#fff">stol</text></g>'; }
+      // legend
+      var lx=ox+W+14; s+='<g font-size="13">';
+      var L=[['#FF6B7A','Bleed '+f.b+' mm'],['#7FFFC4','Xavfsiz '+f.s+' mm']]; if(f.roll){L.push(['#FFC145','Boʻsh zona '+f.e+' mm']);L.push(['#FF6B7A','Mexanizm '+f.m+' mm']);}
+      L.forEach(function(l,i){ s+='<rect x="'+lx+'" y="'+(30+i*26)+'" width="14" height="14" rx="3" fill="'+l[0]+'"/><text x="'+(lx+20)+'" y="'+(42+i*26)+'" class="svg-text">'+l[1]+'</text>'; });
+      s+='<text x="'+lx+'" y="'+(30+L.length*26+20)+'" class="svg-muted">'+f.w+'×'+f.h+' mm</text></g></svg>';
+      st.innerHTML=s;
+      // verdict
+      var half=f.qr/2, msg, cls;
+      if(q-half<0||q+half>f.h){msg='QR-kod kesish chizigʻidan tashqariga chiqib ketdi — u kesib tashlanadi.';cls='bad';}
+      else if(f.roll&&q-half<f.m){msg='Xato: QR-kod mexanizm (kasseta) ichiga kirib ketadi — umuman koʻrinmaydi.';cls='bad';}
+      else if(f.roll&&q-half<f.m+f.e){msg='Ogohlantirish: QR-kod boʻsh zonada — stol va odamlar ortida qolishi mumkin. Biroz yuqoriroq koʻtaring.';cls='warn';}
+      else if(q+half>f.h-f.s){msg='Xato: QR-kod xavfsiz hududdan tashqarida — kesishda chetiga juda yaqin qoladi.';cls='bad';}
+      else if(f.roll&&q>1700){msg='Texnik jihatdan toʻgʻri, lekin QR-kod juda baland: telefonni koʻtarib skanerlash noqulay. 700–1300 mm oraligʻi qulayroq.';cls='warn';}
+      else {msg='Toʻgʻri! QR-kod xavfsiz hudud ichida va koʻz/qoʻl darajasiga yaqin — bemalol skanerlanadi.';cls='ok';}
+      v.className='verdict '+cls; v.textContent=msg;
+      kv.innerHTML='<div><b>'+(f.w+2*f.b)+'×'+(f.h+2*f.b)+'</b><span>bleed bilan hujjat, mm</span></div><div><b>'+(f.w-2*f.s)+' mm</b><span>xavfsiz kenglik</span></div>';
+      qro.textContent=q+' mm';
+    }
+    document.querySelectorAll('#a10-fmt button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#a10-fmt button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); fi=+b.dataset.f; var f=F[fi]; qr.max=f.h; qr.value=Math.round(f.roll?700:f.h*0.2); draw(); }; });
+    document.querySelectorAll('#a10-tg input').forEach(function(c){ c.onchange=function(){ on[c.dataset.k]=c.checked?1:0; draw(); }; });
+    qr.oninput=draw; draw();
+  })();
+  </script>
+
+  <h3>Ruxsat va fayl hajmi: nega 300 ppi shart emas?</h3>
+  <p>Ofset bosmada (kitob, flayer) tasvir 25–40 sm masofadan koʻriladi, shuning uchun <strong>300 ppi</strong> talab qilinadi. Roll-up esa <strong>1–3 metr</strong> masofadan koʻriladi: koʻz bu masofada mayda piksellarni ajrata olmaydi. Inson koʻzining ajrata olish qobiliyati taxminan 1 burchak daqiqasi; bundan kelib chiqadigan amaliy formula: <em>kerakli ppi ≈ 3438 ÷ masofa (dyuymda)</em>. 1 metr (≈39 dyuym) uchun bu ≈ 87 ppi, 2 metr uchun ≈ 44 ppi. Demak, kitobdagi <strong>100–150 ppi</strong> qiymati zaxira bilan yetarli.</p>
+
+  <div class="widget" id="a10-calc">
+    <div class="w-head"><span class="w-badge">Kalkulyator</span><span class="w-title">Oʻlcham – ruxsat – fayl hajmi</span></div>
+    <p class="w-desc">Maket oʻlchamini (mm), ruxsatni (ppi) va rang rejimini kiriting. Kalkulyator piksel oʻlchamini, siqilmagan fayl hajmini va koʻrish masofasiga mos tavsiyani hisoblaydi. Tayyor andozalarni ham sinab koʻring.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:16px;display:block">
+        <div class="a10-kv" id="a10-calc-out" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+        <div style="margin-top:14px">
+          <div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">Fayl hajmi taqqoslash (siqilmagan, MB)</div>
+          <div id="a10-bars" style="display:grid;gap:6px"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" id="a10-pre"><button data-p="850,2000,150,4">Roll-up</button><button data-p="148,210,300,4">A5 flayer</button><button data-p="6000,3000,72,4">Bilbord 6×3 m</button><button data-p="285.75,357.19,96,3">1080×1350 px</button></div>
+        <div class="a10-inrow">
+          <label>Kenglik, mm<input class="inp" id="a10-w" type="number" value="850" min="1"></label>
+          <label>Balandlik, mm<input class="inp" id="a10-h" type="number" value="2000" min="1"></label>
+          <label>Ruxsat, ppi<input class="inp" id="a10-p" type="number" value="150" min="10" max="1200"></label>
+        </div>
+        <div class="seg" id="a10-mode"><button class="on" data-c="4">CMYK (4 kanal)</button><button data-c="3">RGB (3 kanal)</button></div>
+        <div class="ctrl"><label>Koʻrish masofasi <output id="a10-d-o">2 m</output></label><input id="a10-d" type="range" min="0.3" max="20" step="0.1" value="2"></div>
+        <div class="verdict" id="a10-calc-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-w'),h=document.getElementById('a10-h'),p=document.getElementById('a10-p'),d=document.getElementById('a10-d'),dO=document.getElementById('a10-d-o'),out=document.getElementById('a10-calc-out'),bars=document.getElementById('a10-bars'),v=document.getElementById('a10-calc-v'),ch=4;
+    function fmt(n){return n.toLocaleString('ru-RU').replace(/,/g,' ');}
+    function mb(W,H,P,c){ var px=W/25.4*P, py=H/25.4*P; return px*py*c/1048576; }
+    function calc(){
+      var W=+w.value||1,H=+h.value||1,P=+p.value||1,D=+d.value;
+      var px=Math.round(W/25.4*P), py=Math.round(H/25.4*P), size=px*py*ch/1048576, need=Math.round(3438/(D*39.37));
+      dO.textContent=D.toFixed(1).replace('.0','')+' m';
+      out.innerHTML='<div><b>'+fmt(px)+'×'+fmt(py)+'</b><span>piksel</span></div><div><b>'+(px*py/1e6).toFixed(1)+' Mpx</b><span>megapiksel</span></div><div><b>'+(size>=1024?(size/1024).toFixed(2)+' GB':size.toFixed(1)+' MB')+'</b><span>siqilmagan hajm ('+(ch===4?'CMYK':'RGB')+')</span></div><div><b>≈ '+need+' ppi</b><span>'+D.toFixed(1).replace('.0','')+' m dan koʻz ajratadigan chegara</span></div>';
+      var arr=[[P+' ppi (siz)',size],['300 ppi',mb(W,H,300,ch)],['150 ppi',mb(W,H,150,ch)],['100 ppi',mb(W,H,100,ch)]], mx=Math.max.apply(null,arr.map(function(a){return a[1];}));
+      bars.innerHTML=arr.map(function(a,i){ var t=a[1]>=1024?(a[1]/1024).toFixed(2)+' GB':a[1].toFixed(0)+' MB'; return '<div style="display:grid;grid-template-columns:96px minmax(0,1fr) 72px;gap:8px;align-items:center;font-size:.8rem"><span style="color:var(--text-2)">'+a[0]+'</span><span style="height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(2,a[1]/mx*100)+'%;background:'+(i?'var(--line-2)':'var(--accent)')+';border-radius:6px"></i></span><span style="font-family:var(--f-mono);text-align:right">'+t+'</span></div>'; }).join('');
+      var cls,msg;
+      if(P<need*0.8){cls='bad';msg='Ruxsat past: '+D+' m masofadan piksellar (zinapoyalar) koʻrinishi mumkin. Kamida '+need+' ppi kerak.';}
+      else if(P>need*3.5&&size>500){cls='warn';msg='Ruxsat ortiqcha: koʻz baribir farqni sezmaydi, fayl esa '+(size/1024).toFixed(1)+' GB ga yetadi. '+Math.max(need,100)+'–150 ppi yetarli.';}
+      else {cls='ok';msg='Muvozanat yaxshi: sifat koʻz ajratish chegarasidan yuqori, fayl hajmi esa me’yorda.';}
+      v.className='verdict '+cls; v.textContent=msg;
+    }
+    [w,h,p,d].forEach(function(e){e.oninput=calc;});
+    document.querySelectorAll('#a10-mode button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#a10-mode button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');ch=+b.dataset.c;calc();};});
+    document.querySelectorAll('#a10-pre button').forEach(function(b){b.onclick=function(){var a=b.dataset.p.split(',');w.value=a[0];h.value=a[1];p.value=a[2];ch=+a[3];document.querySelectorAll('#a10-mode button').forEach(function(x){x.classList.toggle('on',+x.dataset.c===ch);});d.value=a[0]>1000?15:(a[0]<300?0.4:2);calc();};});
+    calc();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv"><script type="application/json">
+  [{"s":"Roll-up’ning eng keng tarqalgan oʻlchami 850×2000 mm.","a":true,"e":"Toʻgʻri. Shuningdek 1000×2000 va 1200×2000 mm variantlari ham bor."},
+   {"s":"Telefon raqami va QR-kodni roll-up’ning eng pastki qismiga qoʻyish qulay — odamlar pastga qaraydi.","a":false,"e":"Pastki 150 mm mexanizmga kiradi, undan yuqoridagi ~400 mm esa stol va odamlar ortida qoladi."},
+   {"s":"Roll-up maketi bosmaxonaga odatda 1:1 masshtabda, 100–150 ppi ruxsatda topshiriladi.","a":true,"e":"Keng formatli bosmada 1–3 metr masofadan koʻriladi — 100–150 ppi yetarli."},
+   {"s":"Mexanizm maydoni barcha roll-up stendlarida aynan 100 mm.","a":false,"e":"Odatda 100–150 mm, lekin modelga bogʻliq — aniq qiymatni bosmaxonadan soʻrash kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Namunaviy topshiriq" data-sub="10.3-mavzu">
+  <h2>Namunaviy topshiriq: roll-up banner va flayer maketini yaratish</h2>
+  <p class="lead-p">Oʻquv markazi (masalan, <strong>«IT Akademiya»</strong>) uchun <strong>yagona uslubdagi</strong> roll-up va A5 flayer tayyorlanadi. Ikkala maket bir xil logotip, ranglar, shriftlar va obrazdan foydalanadi — tomoshabin koʻrgazmada roll-up’ni koʻrib, keyin qoʻliga flayer olganda ularni bitta brend sifatida taniydi.</p>
+  <div class="timer" data-min="45" data-label="Namunaviy topshiriq uchun"></div>
+
+  <div class="w-hotspot" data-title="CorelDRAW 2026 interfeysi: banner ustida ishlash">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="CorelDRAW oynasi maketi">
+      <rect width="1000" height="600" fill="#1E1E1E"/>
+      <rect width="1000" height="30" fill="#2B2B2B"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#D6D6D6"><text x="14" y="20">File</text><text x="54" y="20">Edit</text><text x="96" y="20">View</text><text x="142" y="20">Layout</text><text x="200" y="20">Object</text><text x="256" y="20">Effects</text><text x="316" y="20">Bitmaps</text><text x="380" y="20">Text</text><text x="420" y="20">Table</text><text x="466" y="20">Tools</text><text x="514" y="20">Window</text><text x="574" y="20">Help</text></g>
+      <rect y="30" width="1000" height="40" fill="#262626"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#BDBDBD"><rect x="12" y="38" width="120" height="24" rx="3" fill="#1A1A1A"/><text x="20" y="54">Custom ▾</text><text x="150" y="54">W: 850,0 mm</text><text x="250" y="54">H: 2000,0 mm</text><text x="360" y="54">Units: millimeters ▾</text><rect x="520" y="38" width="90" height="24" rx="3" fill="#1A1A1A"/><text x="530" y="54">Bleed 5 mm</text></g>
+      <rect y="70" width="46" height="500" fill="#2B2B2B"/>
+      <g fill="#8A8A8A"><path d="M15 90 l14 10 -6 2 4 8 -3 1 -4 -8 -5 4z"/><rect x="14" y="128" width="18" height="14" rx="2" fill="none" stroke="#8A8A8A" stroke-width="2"/><circle cx="23" cy="172" r="8" fill="none" stroke="#8A8A8A" stroke-width="2"/><text x="15" y="214" font-size="20" font-family="Georgia,serif" fill="#8A8A8A">A</text><path d="M12 250 q11 -18 22 0" fill="none" stroke="#8A8A8A" stroke-width="2"/><rect x="13" y="280" width="20" height="20" rx="3" fill="url(#a10-hsg)"/><path d="M14 330 h18 v18 h-18z M18 334 h10 v10 h-10z" fill="#8A8A8A" fill-rule="evenodd"/></g>
+      <defs><linearGradient id="a10-hsg"><stop offset="0" stop-color="#11A36F"/><stop offset="1" stop-color="#0A2E4D"/></linearGradient></defs>
+      <rect x="46" y="70" width="700" height="18" fill="#2F2F2F"/><rect x="46" y="88" width="18" height="482" fill="#2F2F2F"/>
+      <g stroke="#666" stroke-width="1">
+        <path d="M100 70 v8 M150 70 v8 M200 70 v8 M250 70 v8 M300 70 v8 M350 70 v8 M400 70 v8 M450 70 v8 M500 70 v8 M550 70 v8 M600 70 v8 M650 70 v8 M700 70 v8"/>
+      </g>
+      <rect x="64" y="88" width="682" height="482" fill="#3A3A3A"/>
+      <!-- page -->
+      <rect x="341" y="101" width="108" height="252" fill="none" stroke="#FF6B7A" stroke-dasharray="4 3"/>
+      <rect x="345" y="105" width="100" height="244" fill="url(#a10-hsg)"/>
+      <path d="M350 92 V560 M440 92 V560 M330 110 H470 M330 300 H470 M330 330 H470" stroke="#52B6FF" stroke-width="1" opacity=".8"/>
+      <rect x="378" y="112" width="34" height="12" rx="2" fill="#fff"/>
+      <rect x="356" y="134" width="78" height="10" rx="2" fill="#FFD166"/><rect x="366" y="148" width="58" height="10" rx="2" fill="#FFD166"/>
+      <circle cx="395" cy="190" r="24" fill="#7FD9B0"/>
+      <rect x="370" y="262" width="50" height="12" rx="6" fill="#FF6B5A"/>
+      <rect x="383" y="278" width="20" height="20" fill="#fff"/>
+      <!-- right dockers -->
+      <rect x="746" y="70" width="254" height="500" fill="#262626"/>
+      <rect x="746" y="70" width="254" height="28" fill="#2F2F2F"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#E6E6E6"><text x="758" y="89">Properties</text><text x="860" y="89" fill="#8A8A8A">Objects</text><text x="930" y="89" fill="#8A8A8A">Pages</text></g>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#BDBDBD">
+        <text x="760" y="124">Fill</text><rect x="760" y="132" width="226" height="22" rx="3" fill="url(#a10-hsg)"/>
+        <text x="760" y="178">Outline</text><rect x="760" y="186" width="226" height="22" rx="3" fill="#1A1A1A"/><text x="768" y="201">None</text>
+        <text x="760" y="234">Transparency</text><rect x="760" y="242" width="226" height="22" rx="3" fill="#1A1A1A"/>
+      </g>
+      <rect x="746" y="300" width="254" height="270" fill="#232323"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#D0D0D0"><text x="758" y="322" fill="#8A8A8A">Objects</text>
+        <text x="766" y="348">▾ Page 1 — Roll-up</text><text x="782" y="370">◻ Matn: sarlavha</text><text x="782" y="392">◻ PowerClip: foto</text><text x="782" y="414">◻ QR Code</text><text x="782" y="436">◻ Fon (gradient)</text><text x="766" y="466">▸ Page 2 — Flayer A5</text></g>
+      <!-- palette -->
+      <rect x="980" y="300" width="20" height="270" fill="#1E1E1E"/>
+      <g><rect x="983" y="306" width="14" height="14" fill="#11A36F"/><rect x="983" y="322" width="14" height="14" fill="#0A2E4D"/><rect x="983" y="338" width="14" height="14" fill="#FFD166"/><rect x="983" y="354" width="14" height="14" fill="#FF6B5A"/><rect x="983" y="370" width="14" height="14" fill="#fff"/><rect x="983" y="386" width="14" height="14" fill="#000"/></g>
+      <!-- page tabs + status -->
+      <rect y="570" width="1000" height="30" fill="#2B2B2B"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#BDBDBD"><rect x="54" y="575" width="70" height="20" rx="3" fill="#3A3A3A"/><text x="64" y="589">Page 1</text><text x="136" y="589">Page 2</text><text x="190" y="589" fill="#8A8A8A">+</text><text x="440" y="589">Document color: CMYK · 150 dpi</text><text x="740" y="589">Zoom 8 %</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":4,"y":3,"t":"Menyu satri","d":"<span class=\"menu\">File → New</span>, <span class=\"menu\">Layout → Page Layout</span>, <span class=\"menu\">Object → PowerClip</span>, <span class=\"menu\">Object → Insert → QR Code</span>, <span class=\"menu\">Bitmaps → Convert to Bitmap</span>, <span class=\"menu\">File → Publish to PDF</span> — shu darsdagi barcha buyruqlar shu yerda."},
+     {"x":28,"y":8,"t":"Property Bar: sahifa oʻlchami","d":"Hech narsa tanlanmaganda sahifa kengligi va balandligi koʻrsatiladi: 850×2000 mm. Oʻlchov birligi — millimetr."},
+     {"x":56,"y":8,"t":"Bleed","d":"Layout → Page Layout’da Bleed: 5 mm va <b>Show bleed area</b> yoqiladi — sahifa atrofida qizil punktir chiziq paydo boʻladi."},
+     {"x":2.3,"y":36,"t":"Text Tool (F8)","d":"Artistic Text — sarlavha uchun: bosib yozasiz, matn oʻlchami freymga bogʻliq emas."},
+     {"x":2.3,"y":48.5,"t":"Interactive Fill (G)","d":"Fon toʻrtburchagiga brend ranglaridagi gradient beradi: obyekt ustida sudrab yoʻnalish va ranglarni sozlaysiz."},
+     {"x":40,"y":19,"t":"Yordamchi chiziqlar (Guidelines)","d":"Chizgʻichdan sudrab tortiladi: chetlardan 40 mm xavfsiz hudud, pastdan 150 mm mexanizm va 400 mm boʻsh zona."},
+     {"x":40,"y":32,"t":"Hujjat sahifasi","d":"Gradient fon bleed chegarasigacha (qizil punktir) choʻziladi; muhim elementlar koʻk chiziqlar ichida."},
+     {"x":86,"y":24,"t":"Properties docker","d":"Tanlangan obyektning Fill, Outline va Transparency xususiyatlari. Window → Dockers orqali ochiladi."},
+     {"x":86,"y":66,"t":"Objects docker","d":"Sahifalar va obyektlar roʻyxati: fon, PowerClip, matn, QR-kod. Murakkab maketda tartibni shu yerda boshqaring."},
+     {"x":99,"y":58,"t":"Brend palitrasi","d":"Maket ranglarini (CMYK) Document Palette’ga qoʻshing — flayerda ham aynan shu ranglar ishlatiladi."},
+     {"x":10,"y":97,"t":"Sahifa yorliqlari","d":"Page 1 — roll-up, Page 2 — flayer. <span class=\"menu\">Layout → Insert Page</span> bilan qoʻshiladi. CorelDRAW’da har bir sahifa alohida oʻlchamga ega boʻla oladi."},
+     {"x":48,"y":97,"t":"Holat satri","d":"Hujjat rang rejimi (CMYK) va ruxsati (150 dpi) — bosmaga tayyorlik uchun tekshiring."}]
+    </script>
+  </div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Yangi hujjat: 850×2000 mm, CMYK, 150 dpi</div>
+      <p><span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) oynasida: <strong>Name</strong>: <code>IT-Akademiya_rollup</code>, <strong>Width</strong>: 850 mm, <strong>Height</strong>: 2000 mm, <strong>Primary color mode</strong>: CMYK, <strong>Rendering resolution</strong>: 150 dpi. Keyin <span class="menu">Layout → Page Layout</span> (yoki Options → Document → Page Size) da <strong>Bleed: 5 mm</strong> kiriting va <strong>Show bleed area</strong> belgisini yoqing.</p>
+      <p><em>Nega?</em> Maket 1:1 masshtabda boʻlsa, bosmaxonada qayta hisoblash shart emas, oʻlchamlar ham hisoblanmaydi — 120 mm harf haqiqatan 120 mm boʻladi. Natija: atrofida qizil punktir chiziqli uzun vertikal sahifa.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Yordamchi chiziqlar: xavfsiz hudud va pastki zonalar</div>
+      <p>Chap va yuqori chizgʻichdan sichqonchani sudrab <strong>yordamchi chiziqlar</strong> (guidelines) torting: chetlardan <strong>40 mm</strong> ichkarida (x = 40 va 810 mm, yuqoridan y = 1960 mm) — xavfsiz hudud; pastdan <strong>150 mm</strong> — mexanizm maydoni; pastdan <strong>400 mm</strong> «boʻsh zona» (ya’ni 150 + 400 = 550 mm chiziq). Aniq qiymat uchun chiziqni ikki marta bosib, <strong>Guidelines</strong> docker’ida koordinatani kiriting.</p>
+      <p>Bu chiziqlar bosilmaydi — ular faqat sizga «muhim narsa qayerga qoʻyilmasligi»ni eslatib turadi.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Gradient fon</div>
+      <p><strong>Rectangle Tool</strong> (<kbd>F6</kbd>) bilan fon toʻrtburchagini <strong>bleed chegarasigacha</strong> (860×2010 mm) chizing. Toʻrtburchakni sahifaga aniq tekislash uchun <kbd>P</kbd> (markazga) tugmasidan foydalaning. Soʻng <strong>Interactive Fill</strong> (<kbd>G</kbd>) asbobini oling, Property Bar’da <em>Fountain Fill</em> (Linear) ni tanlang va brend ranglarini bering — masalan, yuqorida yashil (C80 M0 Y60 K0), pastda toʻq koʻk (C100 M70 Y30 K30).</p>
+      <p>Gradient yoʻnalishini vertikal qiling: pastga qarab toʻqlashgan fon koʻzni tabiiy ravishda yuqoriga — logotip va sarlavhaga tortadi.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Logotip va sarlavha</div>
+      <p>Logotipni <strong>yuqori markazga</strong> joylang; uning kengligi sahifa kengligining <strong>30–40 %</strong> i (850 mm uchun 255–340 mm). Sarlavhani <strong>Artistic Text</strong> (<kbd>F8</kbd> — bosib yozish) bilan yozing: harflar balandligi <strong>kamida 120 mm</strong> boʻlsin — u <strong>2–4 metrdan</strong> oʻqilishi kerak. Kontrast, qalin serifsiz shrift tanlang (masalan, Montserrat ExtraBold).</p>
+      <p>Amaliy qoida: har 1 metr oʻqish masofasiga taxminan 25–30 mm harf balandligi. 4 m uchun ≈ 100–120 mm — kitobdagi qiymat aynan shundan.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Asosiy obraz: Import va PowerClip</div>
+      <p>Fotosuratni <span class="menu">File → Import</span> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) bilan oching va sahifaga bosib joylang. <strong>Ellipse Tool</strong> (<kbd>F7</kbd>, <kbd>Ctrl</kbd> bilan — doira) yoki Rectangle bilan ramka chizing. Fotosuratni tanlab, <span class="menu">Object → PowerClip → Place Inside Frame</span> buyrugʻini bering va qora strelka bilan ramkani bosing — foto ramka shakliga «kesiladi».</p>
+      <p>Ichidagi tasvirni siljitish uchun PowerClip ostida paydo boʻladigan <strong>Edit PowerClip</strong> tugmasini bosing, tahrirdan soʻng <strong>Finish</strong> ni bosing. Asl foto oʻchirilmaydi — bu buzilmaydigan niqoblash.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Afzalliklar roʻyxati va QR-kod</div>
+      <p>3–4 banddan iborat afzalliklar roʻyxatini belgilar (✓, ●) bilan yozing: «✓ Python, Web va Dizayn yoʻnalishlari», «✓ Real loyihalarda amaliyot», «✓ Xalqaro sertifikat». Keyin <span class="menu">Object → Insert → QR Code</span> orqali markaz saytiga havola QR-kodini yarating: Properties docker’ida <em>URL</em> ni kiriting. QR-kod oʻlchami <strong>kamida 150×150 mm</strong> boʻlsin va boʻsh zonadan yuqorida — qoʻl darajasida joylashsin. CTA plashkasi («Bepul sinov darsiga yoziling!») QR-kod yonida turadi.</p></div></li>
+    <li><div class="st-card"><div class="st-title">A5 flayer: yangi sahifa</div>
+      <p><span class="menu">Layout → Insert Page</span> (eski versiyalarda Page → Insert Page) bilan yangi sahifa qoʻshing va unga <strong>A5 (148×210 mm)</strong> oʻlcham, <strong>bleed 3 mm</strong> bering (CorelDRAW’da har sahifa oʻz oʻlchamiga ega boʻlishi mumkin). Roll-up’dagi elementlarni nusxalab (<kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd>) olib oʻting va oʻlchamini moslang. Xavfsiz hudud flayer uchun 4–5 mm.</p>
+      <p>Flayer qoʻlda, yaqindan oʻqiladi — shuning uchun bu yerga roll-up’da sigʻmagan batafsil ma’lumot (jadval, narxlar, manzil) qoʻshish mumkin. QR-kod 25–30 mm yetarli.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Masofadan oʻqilishni tekshirish</div>
+      <p>Ikkala maketni ekranda <strong>30 % masshtabda</strong> koʻring va kompyuterdan <strong>2–3 metr</strong> uzoqlashing. Sarlavha va logotip aniq oʻqilyaptimi? Agar koʻzni qisib qarashga toʻgʻri kelsa — sarlavhani kattalashtiring yoki kontrastni oshiring. Quyidagi namoyishda ham shuni sinab koʻring.</p></div></li>
+  </ol>
+
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>Fon fotosuratini juda katta ruxsatda (<strong>300 ppi</strong>) 1:1 roll-up’ga joylash fayl hajmini <strong>deyarli bir gigabaytga</strong> oshiradi (yuqoridagi kalkulyatorda tekshiring: 850×2000 mm, 300 ppi, CMYK ≈ 950 MB siqilmagan holda). Keng formatli bosmada <strong>100–150 ppi</strong> yetarli: tomoshabin bannerni 1–3 metr masofadan koʻradi.</p></div>
+
+  <div class="widget" id="a10-dist">
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Masofadan oʻqilish testi</span></div>
+    <p class="w-desc">Sarlavha harfi balandligini va tomoshabin masofasini oʻzgartiring. Sahnadagi banner masofaga mos ravishda kichrayadi va xiralashadi — sarlavha qachon oʻqilmay qolishini his qiling.</p>
+    <div class="demo">
+      <div class="stage" id="a10-dist-stage" style="min-height:320px;background:linear-gradient(#20263A,#151A28)"></div>
+      <div class="controls">
+        <div class="ctrl"><label>Harf balandligi <output id="a10-hh-o">120 mm</output></label><input id="a10-hh" type="range" min="20" max="250" value="120"></div>
+        <div class="ctrl"><label>Masofa <output id="a10-dd-o">3 m</output></label><input id="a10-dd" type="range" min="1" max="15" step="0.5" value="3"></div>
+        <div class="ctrl"><label>Sarlavha matni</label><input class="inp" id="a10-tt" value="KASBINGNI KODLA!" maxlength="24"></div>
+        <div class="verdict" id="a10-dist-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var hh=document.getElementById('a10-hh'),dd=document.getElementById('a10-dd'),tt=document.getElementById('a10-tt'),st=document.getElementById('a10-dist-stage'),v=document.getElementById('a10-dist-v');
+    function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function r(){
+      var H=+hh.value,D=+dd.value, k=1.6/D, bw=170*k, bh=400*k, fs=H*0.2*k, cx=200, by=300;
+      var maxD=H/25*1.0; // ~25 mm har metrga
+      var blur=Math.max(0,(D/maxD-1))*1.6;
+      document.getElementById('a10-hh-o').textContent=H+' mm'; document.getElementById('a10-dd-o').textContent=D+' m';
+      var s='<svg viewBox="0 0 400 320" role="img" aria-label="Masofadan banner koʻrinishi"><defs><filter id="a10-bl"><feGaussianBlur stdDeviation="'+blur.toFixed(2)+'"/></filter><linearGradient id="a10-dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11A36F"/><stop offset="1" stop-color="#0A2E4D"/></linearGradient></defs>';
+      s+='<rect x="0" y="'+by+'" width="400" height="20" fill="#0E1220"/>';
+      s+='<g filter="url(#a10-bl)"><rect x="'+(cx-bw/2)+'" y="'+(by-bh)+'" width="'+bw+'" height="'+bh+'" fill="url(#a10-dg)"/>';
+      s+='<rect x="'+(cx-bw*.18)+'" y="'+(by-bh+bh*.04)+'" width="'+bw*.36+'" height="'+bh*.05+'" rx="2" fill="#fff"/>';
+      var words=esc(tt.value||' ').split(' '), half=Math.ceil(words.length/2), l1=words.slice(0,half).join(' '), l2=words.slice(half).join(' ');
+      s+='<text x="'+cx+'" y="'+(by-bh+bh*.16+fs)+'" text-anchor="middle" font-size="'+fs.toFixed(2)+'" font-weight="800" fill="#FFD166" font-family="Segoe UI,sans-serif" textLength="'+Math.min(bw*.9,l1.length*fs*.62).toFixed(1)+'" lengthAdjust="spacingAndGlyphs">'+l1+'</text>';
+      if(l2) s+='<text x="'+cx+'" y="'+(by-bh+bh*.16+fs*2.15)+'" text-anchor="middle" font-size="'+fs.toFixed(2)+'" font-weight="800" fill="#FFD166" font-family="Segoe UI,sans-serif" textLength="'+Math.min(bw*.9,l2.length*fs*.62).toFixed(1)+'" lengthAdjust="spacingAndGlyphs">'+l2+'</text>';
+      s+='<circle cx="'+cx+'" cy="'+(by-bh*.5)+'" r="'+bh*.1+'" fill="#7FD9B0"/><rect x="'+(cx-bw*.3)+'" y="'+(by-bh*.3)+'" width="'+bw*.6+'" height="'+bh*.06+'" rx="'+bh*.03+'" fill="#FF6B5A"/></g>';
+      s+='<text x="12" y="22" font-size="13" fill="#9AA3BD" font-family="Segoe UI,sans-serif">Tomoshabin koʻzi bilan · '+D+' m</text></svg>';
+      st.innerHTML=s;
+      var cls,msg; if(D<=maxD*0.8){cls='ok';msg='Bemalol oʻqiladi. '+H+' mm harf taxminan '+maxD.toFixed(1)+' m gacha aniq oʻqiladi.';}
+      else if(D<=maxD*1.25){cls='warn';msg='Chegara holat: oʻqish mumkin, lekin koʻz zoʻriqadi. Harfni '+Math.round(D*25)+' mm ga yetkazing.';}
+      else {cls='bad';msg='Oʻqilmaydi: '+D+' m uchun kamida '+Math.round(D*25)+'–'+Math.round(D*30)+' mm harf kerak.';}
+      v.className='verdict '+cls; v.textContent=msg;
+    }
+    hh.oninput=r; dd.oninput=r; tt.oninput=r; r();
+  })();
+  </script>
+
+  <div class="w-kbd" data-title="CorelDRAW tezkor tugmalari trenajyori"><script type="application/json">
+  [{"k":"Ctrl+N","d":"Yangi hujjat yaratish"},
+   {"k":"Ctrl+I","d":"Fotosuratni import qilish"},
+   {"k":"G","d":"Interactive Fill — gradient berish"},
+   {"k":"F8","d":"Text Tool (Artistic Text)"},
+   {"k":"F6","d":"Rectangle Tool — toʻrtburchak"},
+   {"k":"F7","d":"Ellipse Tool — ellips/doira"},
+   {"k":"Ctrl+Q","d":"Matnni egri chiziqlarga aylantirish (Convert to Curves)"},
+   {"k":"Ctrl+A","d":"Hamma obyektni belgilash"},
+   {"k":"Ctrl+E","d":"Eksport (JPEG/PNG)"},
+   {"k":"P","d":"Tanlangan obyektni sahifa markaziga tekislash"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bosma va raqamli format" data-sub="10.4-mavzu">
+  <h2>Maketni bosma va raqamli formatga tayyorlash</h2>
+  <p>Maket tayyor — lekin bosmaxonaga yoki Telegram kanalga yuborishdan oldin uni <strong>«chiqish»</strong>ga tayyorlash kerak. Bu bosqichda yoʻl qoʻyilgan xato (yoʻqolgan shrift, RGB foto, bleedsiz PDF) butun tirajni buzishi mumkin.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Bosma (PDF)">
+      <ol class="num-list">
+        <li><strong>Matnlarni egri chiziqlarga aylantiring.</strong> <kbd>Ctrl</kbd>+<kbd>A</kbd> (hammasini belgilash), soʻng <kbd>Ctrl</kbd>+<kbd>Q</kbd> (<span class="menu">Object → Convert to Curves</span>). Bosmaxona kompyuterida sizning shriftingiz boʻlmasa ham matn oʻzgarmaydi. <strong>Oldin tahrirlanadigan nusxani</strong> alohida faylga saqlang (<code>…_edit.cdr</code>) — egri chiziqqa aylangan matnni tahrirlab boʻlmaydi.</li>
+        <li><strong>Fotosuratlarni CMYK ga oʻtkazing.</strong> <span class="menu">Bitmaps → Convert to Bitmap</span> oynasida <em>Color mode: CMYK Color (32-bit)</em> va ruxsatni (150 dpi) tekshiring. RGB foto bosmada xira yoki boshqacha rangda chiqishi mumkin.</li>
+        <li><strong>PDF yarating.</strong> <span class="menu">File → Publish to PDF</span>: <em>PDF preset</em> — <strong>PDF/X-4</strong>; <em>Settings → Prepress</em> yorligʻida <strong>Bleed limit</strong> (5 mm) va <strong>Crop marks</strong> (kesish belgilari) ni belgilang.</li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Raqamli (JPEG/PNG)">
+      <ol class="num-list">
+        <li>Ijtimoiy tarmoq uchun flayerning <strong>RGB nusxasini</strong> tayyorlang (ekranda RGB ranglar yorqinroq).</li>
+        <li><span class="menu">File → Export</span> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) — formati <strong>JPEG</strong> (foto koʻp boʻlsa) yoki <strong>PNG</strong> (matn va tekis ranglar koʻp boʻlsa).</li>
+        <li>Oʻlcham: <strong>1080×1350 px</strong> (4:5 — Instagram/Telegram lentasi uchun eng qulay vertikal format). A5 nisbati (1:1,42) 4:5 ga (1:1,25) toʻliq mos emas — chetlarida fon kengaytiriladi yoki kompozitsiya biroz moslanadi.</li>
+      </ol>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Bosma PDF va raqamli eksport yoʻllari">
+      <defs><marker id="a10-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="svg-muted"/></marker></defs>
+      <g transform="translate(40,95)"><rect width="150" height="110" rx="14" class="svg-surface svg-stroke" stroke-width="1.5"/><text x="75" y="48" text-anchor="middle" class="svg-text" font-weight="700" font-size="17">Maket .CDR</text><text x="75" y="72" text-anchor="middle" class="svg-muted" font-size="13">tahrirlanadigan</text><text x="75" y="90" text-anchor="middle" class="svg-muted" font-size="13">asl nusxa</text></g>
+      <path d="M195 135 L300 70" class="svg-stroke" stroke-width="2" marker-end="url(#a10-ar2)"/>
+      <path d="M195 165 L300 230" class="svg-stroke" stroke-width="2" marker-end="url(#a10-ar2)"/>
+      <g transform="translate(305,20)"><rect width="250" height="110" rx="14" style="fill:var(--accent)" opacity=".14"/><rect width="250" height="110" rx="14" fill="none" style="stroke:var(--accent)" stroke-width="1.5"/>
+        <text x="16" y="28" class="svg-text" font-weight="700" font-size="15">Bosma</text>
+        <text x="16" y="52" class="svg-muted" font-size="13">Ctrl+Q egri chiziq · CMYK foto</text>
+        <text x="16" y="72" class="svg-muted" font-size="13">PDF/X-4 · Bleed limit · Crop marks</text>
+        <text x="16" y="92" class="svg-muted" font-size="13">100–150 ppi, 1:1</text></g>
+      <g transform="translate(305,170)"><rect width="250" height="110" rx="14" fill="#52B6FF" opacity=".14"/><rect width="250" height="110" rx="14" fill="none" stroke="#52B6FF" stroke-width="1.5"/>
+        <text x="16" y="28" class="svg-text" font-weight="700" font-size="15">Raqamli</text>
+        <text x="16" y="52" class="svg-muted" font-size="13">RGB nusxa · Export (Ctrl+E)</text>
+        <text x="16" y="72" class="svg-muted" font-size="13">JPEG / PNG</text>
+        <text x="16" y="92" class="svg-muted" font-size="13">1080×1350 px (4:5)</text></g>
+      <g transform="translate(600,30)">
+        <rect x="0" y="0" width="70" height="92" fill="#fff" stroke="#bbb"/><rect x="8" y="8" width="54" height="76" fill="#11A36F"/>
+        <g stroke="#8A90A6" stroke-width="1.4"><path d="M8 -10 V-2 M62 -10 V-2 M8 94 V102 M62 94 V102 M-10 8 H-2 M-10 84 H-2 M72 8 H80 M72 84 H80"/></g>
+        <text x="100" y="40" class="svg-text" font-size="14" font-weight="700">PDF</text><text x="100" y="60" class="svg-muted" font-size="12">kesish</text><text x="100" y="76" class="svg-muted" font-size="12">belgilari</text>
+      </g>
+      <g transform="translate(610,180)">
+        <rect width="64" height="80" rx="4" fill="#0D5E7A"/><rect x="6" y="6" width="52" height="58" rx="2" fill="#11A36F"/><circle cx="32" cy="72" r="3" fill="#fff"/>
+        <text x="90" y="34" class="svg-text" font-size="14" font-weight="700">4:5</text><text x="90" y="54" class="svg-muted" font-size="12">telefon</text><text x="90" y="70" class="svg-muted" font-size="12">lentasi</text>
+      </g>
+    </svg>
+    <figcaption><b>Sxema.</b> Bitta maketdan ikki xil chiqish: bosma PDF va raqamli tasvir</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">Bosma va raqamli versiya farqi</div><table>
+    <thead><tr><th>Parametr</th><th>Roll-up / flayer (bosma)</th><th>Ijtimoiy tarmoq (raqamli)</th></tr></thead>
+    <tbody>
+      <tr><td>Rang rejimi</td><td>CMYK</td><td>RGB (sRGB)</td></tr>
+      <tr><td>Oʻlcham birligi</td><td>mm, 1:1</td><td>piksel: 1080×1350</td></tr>
+      <tr><td>Ruxsat</td><td>roll-up 100–150 ppi, flayer 300 ppi</td><td>piksel soni muhim (72/96 ppi shartli)</td></tr>
+      <tr><td>Bleed va crop marks</td><td>Ha (5 mm / 3 mm)</td><td>Yoʻq</td></tr>
+      <tr><td>Matn</td><td>Egri chiziqlarga aylantirilgan</td><td>Rastrlashtiriladi</td></tr>
+      <tr><td>Format</td><td>PDF/X-4</td><td>JPEG / PNG</td></tr>
+    </tbody></table></div>
+
+  <div class="w-order" data-title="Bosmaga tayyorlash ketma-ketligi"><script type="application/json">
+  ["Tahrirlanadigan asl nusxani alohida saqlash","Ctrl+A bilan hamma obyektni belgilash","Ctrl+Q bilan matnlarni egri chiziqlarga aylantirish","Bitmaps → Convert to Bitmap: fotosuratlarni CMYK ga oʻtkazish va ruxsatni tekshirish","File → Publish to PDF: PDF/X-4 andozasi","Prepress yorligʻida Bleed limit va Crop marks ni belgilash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>Sinov ishlari</h2>
+  <p class="lead-p">Quyidagi sinovlarni CorelDRAW’da alohida sinov faylida (<code>A10_sinov.cdr</code>) ketma-ket bajaring. Har birida avval natijani taxmin qiling, keyin dasturda tekshiring va izoh bilan solishtiring. 6, 9 va 10-sinovlarda xatoni <b>ataylab</b> qilasiz — natijani toʻgʻri variant bilan solishtiring.</p>
+  <div class="w-trials" data-title="CorelDRAW’da reklama maketi boʻyicha 10 ta sinov"><script type="application/json">
+[
+ {"t": "Bleed hujjat oʻlchamiga qanday ta’sir qiladi?", "time": "3 daq", "task": "<ol><li><span class=\"menu\">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>): Width 850 mm, Height 2000 mm, CMYK.</li><li><span class=\"menu\">Layout → Page Layout</span>: <b>Bleed: 5 mm</b>, <b>Show bleed area</b> ☑.</li><li>Hech narsa tanlamasdan Property Bar’dagi sahifa oʻlchamiga (W, H) qarang.</li></ol>", "observe": "Sahifa atrofida qanday chiziq paydo boʻldi va Property Bar’dagi W×H qiymati oʻzgardimi?", "predict": {"q": "Bleed 5 mm yoqilgach sahifa oʻlchami qanday boʻladi?", "o": ["860×2010 mm ga kattalashadi", "850×2000 mm boʻlib qoladi, bleed alohida chiziq bilan koʻrsatiladi", "840×1990 mm ga kichrayadi"], "a": 1}, "result": "Property Bar’da hamon 850×2000 mm. Sahifa chegarasidan 5 mm tashqarida qizil punktir chiziq — bleed hududi paydo boʻladi.", "why": "Bleed — sahifaning oʻzi emas, uning <b>tashqarisidagi zaxira</b> maydoni. Tayyor mahsulot oʻlchami (trim) oʻzgarmaydi; faqat PDF’ga har tomondan 5 mm qoʻshimcha tasvir chiqariladi (jami 860×2010 mm), keyin bosmaxona uni kesish chizigʻi boʻyicha qirqadi. Shuning uchun fonni bleed chizigʻigacha choʻzish kerak, matnni esa aksincha — ichkariga, xavfsiz hududga olish kerak.", "more": "Bleed’ni 0 qiling va qizil chiziq yoʻqolishini koʻring; keyin flayer sahifasi uchun 3 mm qoʻying."},
+ {"t": "Artistic Text va Paragraph Text: freymni choʻzing", "time": "4 daq", "task": "<ol><li><b>Text Tool</b> (<kbd>F8</kbd>) bilan sahifani bir marta bosib «IT AKADEMIYA» deb yozing — bu <b>Artistic Text</b>.</li><li>Shu asbob bilan sichqonchani sudrab ramka chizing va 2–3 qator matn yozing — bu <b>Paragraph Text</b>.</li><li><b>Pick Tool</b> bilan ikkalasining burchak markerini tortib kattalashtiring va Property Bar’dagi shrift oʻlchamiga qarang.</li></ol>", "observe": "Qaysi matnning shrift oʻlchami (pt) oʻzgardi, qaysisida faqat qatorlar qayta taqsimlandi?", "predict": {"q": "Paragraph Text ramkasini kengaytirsangiz nima boʻladi?", "o": ["Harflar ham ramka bilan birga kattalashadi", "Ramka kattalashadi, harf oʻlchami oʻzgarmaydi — qatorlar qayta oqadi", "Matn ramkadan chiqib, qizil belgi paydo boʻladi"], "a": 1}, "result": "Artistic Text’da harflar proporsional kattalashadi va pt qiymati oshadi. Paragraph Text’da ramka kengayadi, harf oʻlchami oʻsha-oʻsha — faqat qatorlar uzunlashib, qator soni kamayadi.", "why": "Artistic Text — bitta grafik obyekt: uni masshtablaganingizda CorelDRAW shrift oʻlchamini qayta hisoblaydi. Paragraph Text esa <b>konteyner</b> (ramka) ichidagi matn: ramka oʻlchami faqat matn oqadigan maydonni belgilaydi. Shuning uchun roll-up sarlavhasi uchun Artistic Text (erkin masshtab), afzalliklar roʻyxati va flayer matni uchun Paragraph Text qulay.", "more": "Paragraph Text ramkasini juda kichraytiring — matn sigʻmay qolganda ramka chegarasi qizil rangga kiradi (overflow)."},
+ {"t": "Interactive Fill: gradient oʻtishini boshqarish", "time": "4 daq", "task": "<ol><li><b>Rectangle Tool</b> (<kbd>F6</kbd>) bilan 300×600 mm toʻrtburchak chizing.</li><li><b>Interactive Fill</b> (<kbd>G</kbd>) → Property Bar’da <em>Fountain Fill</em>, <em>Linear</em>. Obyektni yuqoridan pastga sudrab gradient bering: yuqori nuqta — yashil, pastki — toʻq koʻk (palitradan rangni nuqtaga tashlang).</li><li>Endi ikkala nuqtani bir-biriga yaqinlashtiring (oraliq ≈ 50 mm qolsin).</li></ol>", "observe": "Ranglar oʻtishi (yumshoq/keskin) va oʻtish zonasidan tashqaridagi maydonlar qanday rangda?", "predict": {"q": "Nuqtalar yaqinlashganda gradient qanday oʻzgaradi?", "o": ["Oʻtish keskinlashadi, undan tashqarida sof yashil va sof koʻk qoladi", "Gradient butunlay yoʻqoladi", "Oʻtish yanada yumshoq boʻladi"], "a": 0}, "result": "Rang oʻtishi faqat ikki nuqta orasidagi qisqa zonada sodir boʻladi — chegara deyarli chiziqqa aylanadi; yuqori qism tekis yashil, pastki qism tekis toʻq koʻk.", "why": "Linear fountain fill’da rang faqat <b>vektor chizigʻi</b> (ikki tugun orasi) boʻylab interpolyatsiya qilinadi; chetdagi maydonlar oxirgi tugun rangini oladi. Tugunlar orasidagi masofa — oʻtish «kengligi». Roll-up fonida masofa katta boʻlsa, gradient sezilmas va tabiiy; kichik boʻlsa, «gorizont chizigʻi» effekti hosil boʻladi.", "more": "Punktir chiziqni ikki marta bosib oʻrtaga uchinchi rang tugunini qoʻshing va uni siljitib koʻring."},
+ {"t": "PowerClip: rasm yoʻqoladimi yoki yashirinadimi?", "time": "4 daq", "task": "<ol><li><span class=\"menu\">File → Import</span> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) bilan fotosurat joylang.</li><li><b>Ellipse Tool</b> (<kbd>F7</kbd>) + <kbd>Ctrl</kbd> bilan doira chizing.</li><li>Fotoni tanlab <span class=\"menu\">Object → PowerClip → Place Inside Frame</span> → doirani bosing.</li><li>Doirani Pick Tool bilan siljiting, keyin <span class=\"menu\">Object → PowerClip → Extract Contents</span> ni bering.</li></ol>", "observe": "Siljitganda foto ramka bilan birga harakatlanadimi? Extract’dan keyin fotoning kesilgan qismlari qaytadimi?", "predict": {"q": "Extract Contents’dan keyin foto qanday boʻladi?", "o": ["Doira shaklida kesilgan holda qoladi", "Butunlay oʻchib ketadi", "Toʻliq, kesilmagan holda qaytadi"], "a": 2}, "result": "PowerClip’da foto ramka bilan birga siljiydi. Extract Contents’dan soʻng foto asl toʻrtburchak holida, toʻliq qaytadi; doira esa boʻsh kontur boʻlib qoladi.", "why": "PowerClip — <b>buzilmaydigan niqoblash</b>: ramka faqat qaysi qism koʻrinishini belgilaydi, piksellar oʻchirilmaydi. Shuning uchun keyin kompozitsiyani oʻzgartirish (Edit PowerClip orqali fotoni ramka ichida siljitish) mumkin. Agar fotoni boshqa grafik muharrirda qirqib kelsangiz, kesilgan qismni qaytarib boʻlmasdi.", "more": "PowerClip ostidagi kichik panelda <b>Edit PowerClip</b> ni bosib, fotoni ramka ichida kattalashtiring, keyin <b>Finish</b>."},
+ {"t": "Ctrl+Q dan keyin matnni tahrirlab koʻring", "time": "3 daq", "task": "<ol><li>Artistic Text bilan «Bepul sinov darsi» deb yozing va nusxasini (<kbd>Ctrl</kbd>+<kbd>D</kbd>) yoniga qoʻying.</li><li>Nusxani tanlab <kbd>Ctrl</kbd>+<kbd>Q</kbd> (<span class=\"menu\">Object → Convert to Curves</span>) bering.</li><li>Ikkalasini <b>Text Tool</b> (<kbd>F8</kbd>) bilan bosib, bir harfni oʻzgartirishga urinib koʻring; soʻng nusxani <b>Shape Tool</b> (<kbd>F10</kbd>) bilan bosing.</li></ol>", "observe": "Holat satrida obyekt turi qanday yozilgan («Artistic Text» yoki «Curve»)? Shape Tool’da nima koʻrinadi?", "predict": {"q": "Egri chiziqqa aylangan matnni Text Tool bilan tahrirlash mumkinmi?", "o": ["Ha, xuddi oddiy matndek", "Yoʻq — u endi Curve, harflarni faqat tugunlar orqali oʻzgartirish mumkin", "Faqat shriftini almashtirish mumkin"], "a": 1}, "result": "Asl matn tahrirlanadi, nusxa esa tahrirlanmaydi: holat satrida «Curve», Shape Tool’da har bir harf konturining koʻplab tugunlari koʻrinadi.", "why": "Convert to Curves harflarni shrift faylidan uzib, oddiy vektor konturlarga aylantiradi. Shu sababli bosmaxona kompyuterida sizning shriftingiz boʻlmasa ham matn oʻzgarmaydi — lekin imloni tuzatish, shriftni almashtirish endi imkonsiz. Xulosa: egri chiziqqa aylantirishdan <b>oldin</b> tahrirlanadigan nusxani (<code>_edit.cdr</code>) alohida saqlang.", "more": "<kbd>Ctrl</kbd>+<kbd>Z</kbd> bilan ortga qayting va <span class=\"menu\">File → Save As</span> bilan alohida nusxa yarating — keyin Ctrl+Q qiling."},
+ {"t": "Ataylab xato: QR-kodni juda kichik qiling", "time": "5 daq", "task": "<ol><li><span class=\"menu\">Object → Insert → QR Code</span> bilan sayt manzili QR-kodini yarating.</li><li>Bir nusxasini <b>30×30 mm</b>, ikkinchisini <b>150×150 mm</b> qiling (Property Bar’da oʻlcham, qulf belgisi yoqilgan).</li><li>Ekranda <b>100 %</b> (haqiqiy oʻlcham) masshtabda koʻrsating va telefon kamerasi bilan 1,5–2 m masofadan skanerlashga urinib koʻring.</li></ol>", "observe": "Qaysi masofadan har bir QR-kod skanerlanadi?", "predict": {"q": "30 mm QR-kod 2 m masofadan skanerlanadimi?", "o": ["Ha, QR-kod oʻlchamga bogʻliq emas", "Faqat rangli boʻlsa skanerlanadi", "Yoʻq — taxminan 30 sm gacha yaqinlashish kerak"], "a": 2}, "result": "30 mm kod faqat juda yaqindan (≈ 20–30 sm) skanerlanadi; 150 mm kod 1–1,5 m dan bemalol oʻqiladi.", "why": "Kamera QR-kodning har bir katagini (modulini) kamida bir necha piksel bilan koʻrishi kerak. Amaliy qoida: <b>skanerlash masofasi ≈ QR tomoni × 10</b>. Roll-up odatda 1–2 m dan koʻriladi, shuning uchun kitobdagi talab — kamida 150×150 mm; flayer qoʻlda ushlanadi, unda 25–30 mm yetarli. Shuningdek, QR atrofida oq «tinch hudud» (quiet zone) qoldiring.", "more": "QR-kodni toʻq gradient fon ustiga oq chegarasiz qoʻyib skanerlang — kontrast va quiet zone ahamiyatini koʻrasiz."},
+ {"t": "Ruxsat (ppi) va fayl hajmi: 150 dan 300 ga", "time": "4 daq", "task": "<ol><li>Import qilingan fotoni roll-up kengligida (850 mm) joylang.</li><li><span class=\"menu\">Bitmaps → Resample</span> oynasini oching: Resolution 150 dpi kiriting va oynadagi rasm hajmini (MB) yozib oling.</li><li>Shu oynada Resolution’ni 300 dpi ga oʻzgartiring (oʻlcham mm da oʻsha-oʻsha) va yangi hajmni solishtiring.</li></ol>", "observe": "Ruxsat 2 marta oshganda xotiradagi rasm hajmi necha marta oshdi?", "predict": {"q": "150 → 300 dpi da fayl hajmi qanday oʻzgaradi?", "o": ["Taxminan 4 marta oshadi", "2 marta oshadi", "Oʻzgarmaydi"], "a": 0}, "result": "Hajm taxminan 4 baravar oshadi (850×2000 mm, CMYK: ≈ 240 MB dan ≈ 950 MB ga).", "why": "Ruxsat — bir dyuymga toʻgʻri keladigan piksel soni, u ham <b>eniga</b>, ham <b>boʻyiga</b> ta’sir qiladi. 2× ruxsat → eniga 2× va boʻyiga 2× piksel → jami 4× piksel. Roll-up 1–3 m dan koʻrilgani uchun 100–150 ppi’da farq koʻzga sezilmaydi, 300 ppi esa faqat faylni gigabaytlarga oshiradi.", "more": "Shu fotoni A5 flayer kengligida (148 mm) 300 dpi ga qayta hisoblang — hajm qanchaga tushadi?"},
+ {"t": "RGB fotoni CMYK ga oʻtkazing: yorqin ranglar", "time": "4 daq", "task": "<ol><li>Juda yorqin RGB rangli fotoni (masalan, koʻk osmon yoki yashil maysa) import qiling; yoniga nusxasini qoʻying.</li><li>Nusxani tanlab <span class=\"menu\">Bitmaps → Convert to Bitmap</span> → <em>Color mode: CMYK Color (32-bit)</em> → OK.</li><li>Ikkalasini yonma-yon koʻring va pipetka bilan bir xil joydagi rang qiymatlarini solishtiring.</li></ol>", "observe": "Qaysi ranglar eng koʻp oʻzgardi — yorqin koʻk/yashilmi yoki terining, kulrangning ohanglarimi?", "predict": {"q": "CMYK’ga oʻtkazilgan nusxa qanday koʻrinadi?", "o": ["Yanada yorqinroq boʻladi", "Yorqin koʻk va yashil biroz xiralashadi, neytral ranglar deyarli oʻzgarmaydi", "Hech qanday farq boʻlmaydi"], "a": 1}, "result": "Juda toʻyingan koʻk, yashil va zargʻaldoq ohanglar sezilarli xiralashadi; kulrang, teri ohanglari deyarli oʻzgarmaydi.", "why": "RGB (ekran nuri) rang qamrovi (gamut) CMYK (boʻyoq) qamrovidan kengroq. Konvertatsiya paytida CMYK’da yoʻq ranglar eng yaqin bosiladigan rangga «siqiladi» — eng koʻp yoʻqotish toʻyingan koʻk-yashil sohada. Konvertatsiyani oʻzingiz qilsangiz, natijani oldindan koʻrib tuzatasiz; aks holda bu siqishni bosmaxona qiladi va siz uni faqat tayyor bannerda koʻrasiz.", "more": "CMYK nusxada <span class=\"menu\">Effects → Adjust → Hue/Saturation/Lightness</span> bilan yashilni biroz toʻyintirib, asl bilan yaqinlashtirib koʻring."},
+ {"t": "Ataylab xato: fonni sahifa chetida tugating", "time": "5 daq", "task": "<ol><li>Flayer sahifasida (A5, bleed 3 mm) ikki variant tayyorlang: <b>A</b> — fon toʻrtburchagi aynan 148×210 mm (sahifa chetida tugaydi); <b>B</b> — fon 154×216 mm (bleed chizigʻigacha).</li><li>Har birini <span class=\"menu\">File → Publish to PDF</span> → PDF/X-4 → <em>Settings → Prepress</em>: <b>Bleed limit 3 mm</b>, <b>Crop marks</b> ☑ bilan saqlang.</li><li>Ikkala PDF’ni ochib, kesish belgilari atrofini kattalashtirib koʻring.</li></ol>", "observe": "Kesish belgisi va PDF chekkasi orasidagi 3 mm zonada A va B variantda nima bor?", "predict": {"q": "A variant kesilganda nima boʻlishi mumkin?", "o": ["Hech narsa — kesish aniq chiziq boʻyicha boʻladi", "Fon avtomatik bleed’gacha choʻziladi", "Chetlardan birida ingichka oq chiziq qolishi mumkin"], "a": 2}, "result": "A variantda bleed zonasi oq — kesish chizigʻidan biroz tashqariga qirqilsa, mahsulot chetida oq tasma koʻrinadi. B variantda bleed zonasi fon bilan toʻla.", "why": "Gilyotina yuzlab varaqni birga kesadi va ±1–2 mm xatolik bilan ishlaydi. Bleed — aynan shu xatolik uchun «sugʻurta»: fon kesish chizigʻidan tashqariga chiqib turadi, shuning uchun pichoq biroz siljisa ham chetda qogʻozning oq rangi chiqmaydi. Bleed limit faqat zaxira <b>maydonini</b> PDF’ga qoʻshadi — uni toʻldirish dizaynerning vazifasi.", "more": "B variantda Bleed limit’ni 0 qilib eksport qiling — bleed chizilgan boʻlsa ham PDF’ga tushmaydi."},
+ {"t": "Ataylab xato: flayerni 1080×1350 px ga «majburlab» eksport qiling", "time": "5 daq", "task": "<ol><li>A5 flayer sahifasida <span class=\"menu\">File → Export</span> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) → JPEG → Export.</li><li>Export to JPEG oynasida <b>Maintain aspect ratio</b> ☑ holatida Width’ga 1080 px kiriting — Height’ga qarang.</li><li>Soʻng belgini olib, Height’ga 1350 px kiriting va natijani eksport qilib koʻring.</li></ol>", "observe": "Aspect ratio yoqilganda Height qancha boʻldi? Oʻchirilganda logotip va doira shakli qanday chiqdi?", "predict": {"q": "Maintain aspect ratio ☑ va Width 1080 px boʻlsa, Height qancha boʻladi?", "o": ["≈ 1532 px", "1350 px", "1080 px"], "a": 0}, "result": "Height ≈ 1532 px (210/148 × 1080). Belgini oʻchirib 1350 px berilsa, rasm vertikal boʻyicha siqiladi: doira ellipsga, harflar pakanaga aylanadi.", "why": "A5 nisbati 1:1,42, Instagram/Telegram lentasi formati esa 4:5 = 1:1,25. Nisbat har xil boʻlgani uchun bir formatni ikkinchisiga toʻgʻridan-toʻgʻri «sigʻdirish» faqat choʻzish yoki siqish orqali boʻladi — bu professional xato. Toʻgʻri yoʻl: alohida 1080×1350 px (yoki shu nisbatdagi) sahifa yaratib, elementlarni qayta kompozitsiya qilish yoki fonni kengaytirish.", "more": "Yangi sahifa qoʻshib (<span class=\"menu\">Layout → Insert Page</span>) uni 1080×1350 px qiling, RGB rejimida flayer elementlarini moslang va qayta eksport qiling."}
+]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Koʻp uchraydigan xatolar" data-sub="Tahlil">
+  <h2>Koʻp uchraydigan xatolar</h2>
+  <div class="dodont">
+    <div class="do"><h4>Toʻgʻri</h4><ul>
+      <li>Fon bleed chegarasigacha choʻzilgan.</li>
+      <li>Muhim matn va logotip 40 mm xavfsiz hudud ichida.</li>
+      <li>QR-kod 150×150 mm, qoʻl darajasida.</li>
+      <li>Fotosuratlar 100–150 ppi, CMYK.</li>
+      <li>Matnlar egri chiziqda, asl nusxa alohida saqlangan.</li>
+    </ul></div>
+    <div class="dont"><h4>Notoʻgʻri</h4><ul>
+      <li>Fon aynan kesish chizigʻida tugaydi — chetda oq chiziq qoladi.</li>
+      <li>Telefon raqami pastki 150 mm da — kassetaga kirib ketadi.</li>
+      <li>Sarlavha 40 mm harf bilan — 2 metrdan oʻqilmaydi.</li>
+      <li>300 ppi fon — fayl bir necha GB, bosmaxona qabul qilmaydi.</li>
+      <li>Ctrl+Q dan keyin saqlab qoʻyib, tahrirlanadigan nusxani yoʻqotish.</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Keng tarqalgan xato</span><p><strong>Xato:</strong> bosmaga RGB fotosurat bilan PDF yuborish. <strong>Sabab:</strong> fotolar telefon/kamerada RGB boʻladi va import paytida oʻzgarmaydi. <strong>Tuzatish:</strong> <span class="menu">Bitmaps → Convert to Bitmap</span> → CMYK; yorqin koʻk va yashil ranglar biroz xiralashishini oldindan koʻrib, kerak boʻlsa tuzating.</p></div>
+  <div class="callout bad"><span class="ct">Keng tarqalgan xato</span><p><strong>Xato:</strong> roll-up maketida juda koʻp matn. <strong>Sabab:</strong> flayerdagi barcha ma’lumotni bannerga koʻchirish. <strong>Tuzatish:</strong> roll-up — «yuz», flayer — «tafsilot». Bannerda 6 ta element yetarli; qolgan ma’lumot QR-kod va flayerga.</p></div>
+</section>
+
+<section class="sec" data-toc="Individual topshiriq" data-sub="Variantlar">
+  <h2>Individual topshiriq variantlari</h2>
+  <p>Mashgʻulotdagi namunaviy topshiriqni talaba jurnaldagi tartib raqamiga mos variant mavzusi boʻyicha mustaqil bajaradi (11-variantdan boshlab roʻyxat qaytadan takrorlanadi). Har bir variant uchun <strong>roll-up (850×2000 mm)</strong> va <strong>A5 flayer</strong> yagona uslubda tayyorlanadi (10.1-jadval).</p>
+  <div class="w-variant" data-title="10.1-jadval. Individual topshiriq variantlari"><script type="application/json">
+  ["Ingliz tili kursi","Fitnes klub ochilishi","Kitob yarmarkasi","IT-hakaton","Tibbiy klinika","Mebel doʻkoni chegirmasi","Sport musobaqasi","Kontsert e’loni","Sayyohlik turi","Universitet ochiq eshiklar kuni"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Baholash mezonlari" data-sub="Oʻz-oʻzini tekshirish">
+  <h2>Baholash mezonlari</h2>
+  <p>Ishingizni topshirishdan oldin har bir mezonni belgilang — jami 10 ball.</p>
+  <ul class="checklist">
+    <li data-pts="1">Hujjat 850×2000 mm, CMYK, 150 dpi; bleed 5 mm yoqilgan.</li>
+    <li data-pts="1">Yordamchi chiziqlar: 40 mm xavfsiz hudud, 150 mm mexanizm, 400 mm boʻsh zona.</li>
+    <li data-pts="1">Fon bleed chegarasigacha, brend ranglaridagi gradient.</li>
+    <li data-pts="1.5">Logotip yuqori markazda (30–40 %), sarlavha kamida 120 mm, 2–4 m dan oʻqiladi.</li>
+    <li data-pts="1">Fotosurat PowerClip ramka ichida.</li>
+    <li data-pts="1">3–4 afzallik, CTA va kamida 150×150 mm QR-kod toʻgʻri zonada.</li>
+    <li data-pts="1.5">A5 flayer (148×210, bleed 3 mm) roll-up bilan yagona uslubda.</li>
+    <li data-pts="1">PDF/X-4: matnlar egri chiziqda, foto CMYK, Bleed limit va Crop marks.</li>
+    <li data-pts="1">1080×1350 px RGB JPEG/PNG eksport qilingan.</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Saqlash va topshirish" data-sub="Natija">
+  <h2>Faylni saqlash va topshirish</h2>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">CDR</div><h4>Tahrirlanadigan asl</h4><p><code>Familiya_A10_V3_edit.cdr</code> — matnlar egri chiziqqa aylantirilmagan nusxa.</p></div>
+    <div class="feature"><div class="ic">PDF</div><h4>Bosma uchun</h4><p><code>Familiya_A10_V3_rollup_PDFX4.pdf</code> va <code>…_flayer_A5.pdf</code> — bleed va crop marks bilan.</p></div>
+    <div class="feature"><div class="ic">JPG</div><h4>Raqamli</h4><p><code>Familiya_A10_V3_flayer_1080x1350.jpg</code> — RGB, ijtimoiy tarmoq uchun.</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Eslatma</span><p>Fayl nomlarida boʻshliq va maxsus belgilar (ʻ, ’) ishlatmang — ba’zi bosmaxona serverlari ularni notoʻgʻri oʻqiydi. Lotin harflari, raqam va pastki chiziq (_) yetarli.</p></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1. Reklama maketi qanday elementlardan tashkil topadi?</summary><p>Odatda olti elementdan: <strong>logotip</strong> (kim?), <strong>sarlavha</strong> (asosiy taklif, USP), <strong>asosiy obraz</strong> (fotosurat yoki illyustratsiya), <strong>qoʻshimcha matn</strong> (afzalliklar, shartlar), <strong>CTA</strong> (harakatga chaqiriq) va <strong>aloqa ma’lumotlari</strong> (telefon, sayt, manzil, QR-kod). Ular koʻzning harakat yoʻnalishiga mos — vertikal formatda yuqoridan pastga — joylashtiriladi va AIDA modelining bosqichlariga mos keladi.</p></details>
+    <details class="qa"><summary>2. Roll-up bannerning zonalari qanday taqsimlanadi va nima uchun pastki qism boʻsh qoldiriladi?</summary><p>Roll-up (odatda 850×2000 mm) atrofida 5 mm bleed, chetlardan 40 mm xavfsiz hudud boʻladi. Yuqori va oʻrta qism — oʻqish zonasi: logotip, sarlavha (koʻz darajasida), obraz, afzalliklar, CTA va QR-kod. Pastdan 100–150 mm mexanizm (kasseta) ichiga kiradi, undan yuqoridagi ~400 mm esa «boʻsh zona»: banner tik turgan odam koʻz darajasida oʻqiladi, pastki qism koʻpincha stol yoki odamlar ortida qoladi. Shuning uchun u yerga muhim ma’lumot qoʻyilmaydi.</p></details>
+    <details class="qa"><summary>3. CorelDRAW’da PowerClip buyrugʻi qanday ishlatiladi?</summary><p>PowerClip obyektni boshqa obyekt shakli ichiga joylashtiradi (niqoblaydi). Fotosurat <kbd>Ctrl</kbd>+<kbd>I</kbd> bilan import qilinadi, ramka (doira yoki toʻrtburchak) chiziladi, foto tanlanib <span class="menu">Object → PowerClip → Place Inside Frame</span> buyrugʻi beriladi va ramka bosiladi. Ichki tasvirni siljitish uchun Edit PowerClip, tugatish uchun Finish bosiladi. Asl foto oʻchirilmaydi.</p></details>
+    <details class="qa"><summary>4. Keng formatli bosma uchun qanday ruxsat yetarli va nima uchun?</summary><p><strong>100–150 ppi</strong> yetarli, chunki tomoshabin bannerni 1–3 metr masofadan koʻradi va koʻz bu masofada mayda piksellarni ajrata olmaydi. 300 ppi’da 1:1 roll-up fayl hajmi bir necha gigabaytga oshadi, sifatda esa sezilarli farq boʻlmaydi.</p></details>
+    <details class="qa"><summary>5. Bosmaxonaga yuboriladigan PDF qanday sozlamalar bilan yaratiladi?</summary><p>Avval tahrirlanadigan nusxa saqlanadi, barcha matnlar egri chiziqlarga aylantiriladi (<kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>Q</kbd>), fotosuratlar <span class="menu">Bitmaps → Convert to Bitmap</span> orqali CMYK ga oʻtkaziladi va ruxsati tekshiriladi. Soʻng <span class="menu">File → Publish to PDF</span> da <strong>PDF/X-4</strong> andozasi tanlanadi, Prepress yorligʻida <strong>Bleed limit</strong> va <strong>Crop marks</strong> belgilanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Oʻzini tekshirish" data-sub="Test">
+  <h2>Oʻzini tekshirish</h2>
+  <div class="w-quiz" data-title="8 savollik test"><script type="application/json">
+  [{"q":"Roll-up’ning eng keng tarqalgan oʻlchami qaysi?","o":["850×2000 mm","594×841 mm","148×210 mm","3000×6000 mm"],"a":0,"e":"Odatiy oʻlcham 850×2000 mm; 1000×2000 va 1200×2000 mm ham bor. 594×841 — A1, 148×210 — A5."},
+   {"q":"Roll-up maketida bosmaxona odatda qanday ruxsatni qabul qiladi?","o":["100–150 ppi, 1:1 masshtabda","300 ppi, 1:10 masshtabda","72 ppi, 1:1 masshtabda","600 ppi, 1:1 masshtabda"],"a":0,"e":"Banner 1–3 m dan koʻriladi — 100–150 ppi yetarli, fayl hajmi esa me’yorda qoladi."},
+   {"q":"Roll-up’ning pastki qismiga nima uchun muhim ma’lumot qoʻyilmaydi?","o":["U mexanizmga kiradi hamda stol va odamlar ortida qoladi","Pastki qismda bosma sifati past boʻladi","Pastki qism faqat logotip uchun ajratiladi","Pastki qismda CMYK ishlamaydi"],"a":0,"e":"100–150 mm kassetaga kiradi, yana ~400 mm odatda koʻrinmay qoladi."},
+   {"q":"Fotosuratni doira shakli ichiga joylashtiruvchi CorelDRAW buyrugʻi?","o":["Object → PowerClip → Place Inside Frame","Bitmaps → Convert to Bitmap","Object → Convert to Curves","Layout → Page Layout"],"a":0,"e":"PowerClip — obyektni boshqa obyekt shakli ichiga joylashtirish (niqoblash)."},
+   {"q":"<kbd>Ctrl</kbd>+<kbd>Q</kbd> nima qiladi?","o":["Matn va obyektlarni egri chiziqlarga aylantiradi","Fotosuratni import qiladi","PDF eksport qiladi","Gradient beradi"],"a":0,"e":"Convert to Curves — shriftga bogʻliqlikni yoʻqotadi. Undan oldin tahrirlanadigan nusxani saqlang."},
+   {"q":"Roll-up’dagi QR-kodning minimal oʻlchami kitob boʻyicha qancha?","o":["150×150 mm","25×25 mm","50×50 mm","400×400 mm"],"a":0,"e":"Kamida 150×150 mm — masofadan ham telefon bilan oson skanerlanadi."},
+   {"q":"Flayer uchun kitobda koʻrsatilgan format va bleed qaysi?","o":["A5 148×210 mm, bleed 3 mm","A4 210×297 mm, bleed 5 mm","A6 105×148 mm, bleed 0 mm","A5 148×210 mm, bleed 40 mm"],"a":0,"e":"Topshiriqning 7-qadamida: A5 (148×210 mm, bleed 3 mm). 40 mm — roll-up xavfsiz hududi."},
+   {"q":"Ijtimoiy tarmoq uchun flayer qanday eksport qilinadi?","o":["RGB nusxa, File → Export, 1080×1350 px JPEG/PNG","CMYK, Publish to PDF, PDF/X-4","CMYK, 300 ppi TIFF, crop marks bilan","RGB, 850×2000 mm PDF"],"a":0,"e":"Ekran uchun RGB va piksel oʻlchami muhim: Ctrl+E, 1080×1350 px."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo'limlarni o'qib, mashqlarni bajarib chiqing.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Chop etish / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="09_CorelDRAW_dasturida_logotip_va_matn_bilan_ishlash.html"><small>← Oldingi dars</small><b>9-amaliy. CorelDRAW dasturida logotip va matn bilan ishlash</b></a><a class="next" href="11_Adobe_InDesignda_tipografiya_va_matn_bloklari_bilan_ishlash.html"><small>Keyingi dars →</small><b>11-amaliy. Adobe InDesign’da tipografiya va matn bloklari bilan ishlash</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. «Kompyuter grafikasi» darsligi asosida · Andijon davlat universiteti · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

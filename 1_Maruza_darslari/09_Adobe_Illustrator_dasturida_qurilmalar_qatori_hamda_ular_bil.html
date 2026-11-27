@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9-ma’ruza. Adobe Illustrator dasturida qurilmalar qatori hamda ular bilan ishlash — Kompyuter grafikasi</title>
+<meta name="description" content="Illustrator’ning instrumentlar paneli — dizaynerning «asboblar qutisi». Bu darsda tanlash, Pen bilan chizish, Pathfinder va Shape Builder bilan murakkab shakl yasash hamda obyektlarni aniq transformatsiya qilish va tekislashni jonli namoyishlarda qoʻlda sinab koʻrasiz.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ai">
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ai", "title": "Adobe Illustrator dasturida qurilmalar qatori hamda ular bilan ishlash", "lead": "Illustrator’ning instrumentlar paneli — dizaynerning «asboblar qutisi». Bu darsda tanlash, Pen bilan chizish, Pathfinder va Shape Builder bilan murakkab shakl yasash hamda obyektlarni aniq transformatsiya qilish va tekislashni jonli namoyishlarda qoʻlda sinab koʻrasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["instrumentlar panelining tuzilishi va 9 ta asosiy guruhini tushuntira olasiz", "Selection, Direct Selection, Group Selection va Magic Wand farqini amalda koʻrsata olasiz", "Pen, Curvature va Shape instrumentlari bilan burchakli va silliq tayanch nuqtali konturlar chiza olasiz", "Pathfinder amallari va Shape Builder yordamida oddiy shakllardan murakkab shakl hosil qila olasiz", "transformatsiyaning uch usulini, Transform Again va Align panelini qoʻllay olasiz"], "plan": ["Instrumentlar paneli va uning tuzilishi", "Selection va Direct Selection instrumentlari", "Pen va Shape instrumentlari bilan vektor obyektlar yaratish", "Pathfinder va Shape Builder yordamida murakkab shakllar hosil qilish", "Obyektlarni transformatsiya qilish va tekislash"], "file": "09_Adobe_Illustrator_dasturida_qurilmalar_qatori_hamda_ular_bil.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ai</span><span>Kompyuter grafikasi</span></a>
+  <span class="crumb">/ Ma’ruza darsi / 9-ma’ruza</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong'i / yorug' rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O'zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Ma’ruza darsi · Adobe Illustrator</span>
+  <h1>Adobe Illustrator dasturida qurilmalar qatori hamda ular bilan ishlash</h1>
+  <p class="lead">Illustrator’ning instrumentlar paneli — dizaynerning «asboblar qutisi». Bu darsda tanlash, Pen bilan chizish, Pathfinder va Shape Builder bilan murakkab shakl yasash hamda obyektlarni aniq transformatsiya qilish va tekislashni jonli namoyishlarda qoʻlda sinab koʻrasiz.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>9-ma’ruza</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">🛠 <b>Adobe Illustrator</b></span>
+    <span class="chip">🎓 60610100 – Axborot tizimlari va texnologiyalari</span>
+  </div>
+  <div class="num">09</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>instrumentlar panelining tuzilishi va 9 ta asosiy guruhini tushuntira olasiz</li><li>Selection, Direct Selection, Group Selection va Magic Wand farqini amalda koʻrsata olasiz</li><li>Pen, Curvature va Shape instrumentlari bilan burchakli va silliq tayanch nuqtali konturlar chiza olasiz</li><li>Pathfinder amallari va Shape Builder yordamida oddiy shakllardan murakkab shakl hosil qila olasiz</li><li>transformatsiyaning uch usulini, Transform Again va Align panelini qoʻllay olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja</h4><ol class="plan"><li>Instrumentlar paneli va uning tuzilishi</li><li>Selection va Direct Selection instrumentlari</li><li>Pen va Shape instrumentlari bilan vektor obyektlar yaratish</li><li>Pathfinder va Shape Builder yordamida murakkab shakllar hosil qilish</li><li>Obyektlarni transformatsiya qilish va tekislash</li></ol></div></div></section>
+<style>
+  .m09-tb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+  @media (max-width:640px){.m09-tb{grid-template-columns:1fr}}
+  .m09-bar{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:#2B2B2B;border:1px solid #3A3A3A;width:max-content}
+  @media (max-width:640px){.m09-bar{flex-direction:row;flex-wrap:wrap;width:auto}}
+  .m09-bar button{width:44px;height:44px;border-radius:8px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;position:relative;color:#D6D6D6}
+  .m09-bar button:hover{background:#3A3A3A}
+  .m09-bar button.on{background:#4B4B4B;box-shadow:inset 0 0 0 2px var(--accent)}
+  .m09-bar button::after{content:"";position:absolute;right:4px;bottom:4px;border:3px solid transparent;border-right-color:#9A9A9A;border-bottom-color:#9A9A9A}
+  .m09-bar svg{width:24px;height:24px}
+  .m09-info{border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:16px 18px}
+  .m09-info h4{margin:0 0 4px;font-size:1.1rem}
+  .m09-tools{display:grid;gap:6px;margin:12px 0}
+  .m09-tools div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:.92rem}
+  .m09-tools div.hit{border-color:var(--accent);background:rgba(var(--accent-rgb),.16)}
+  .m09-svgbox{width:100%;touch-action:none;user-select:none;display:block}
+  .m09-pill{display:inline-block;font:600 .8rem var(--f-mono);padding:3px 9px;border-radius:99px;background:rgba(var(--accent-rgb),.14);color:var(--accent)}
+  .m09-pfbtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .m09-pfbtns button{padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:600 .78rem var(--f-body);cursor:pointer}
+  .m09-pfbtns button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+  .m09-res{font-size:.92rem;color:var(--text-2);min-height:3.2em}
+  .m09-algn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .m09-algn button{height:40px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;display:grid;place-items:center;color:var(--text)}
+  .m09-algn button:hover{border-color:var(--accent)}
+  .m09-algn svg{width:22px;height:22px}
+  #m09-align-svg g.obj{transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+</style>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval darsning asosiy atamalari bilan tanishing. Kartani bosing — orqasida ta’rif chiqadi. Oxirgi toʻrttasi kitobdagi atamalarni toʻldiruvchi qoʻshimcha tushunchalar.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Instrument (tool)","d":"Ma’lum amalni bajarish uchun moʻljallangan, instrumentlar panelidan tanlanadigan vosita. Masalan, Selection — tanlash, Pen — chizish."},
+   {"t":"Pen instrumenti","d":"Tayanch nuqtalarni ketma-ket qoʻyib, toʻgʻri va egri konturlar chizish vositasi. Tugmasi — <kbd>P</kbd>."},
+   {"t":"Pathfinder","d":"Bir-birini qoplagan shakllardan qoʻshish, ayirish va kesishma orqali yangi shakl hosil qiluvchi panel. <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F9</kbd>"},
+   {"t":"Shape Builder","d":"Shakllarning kesishgan qismlarini sichqoncha bilan birlashtirish yoki oʻchirish vositasi. <kbd>Shift</kbd>+<kbd>M</kbd>"},
+   {"t":"Transformatsiya","d":"Obyekt oʻlchami, joyi, burchagi va shaklini oʻzgartirish: Scale, Rotate, Reflect, Shear."},
+   {"t":"Murakkab kontur (compound path)","d":"Bir nechta konturdan iborat, ustma-ust joylarida teshik hosil qiladigan yaxlit obyekt. Masalan, «O» harfi yoki bublik shakli."},
+   {"t":"Tayanch nuqta (anchor point)","d":"Konturdagi segmentlarni tutashtiruvchi nuqta. Burchakli (corner) yoki silliq (smooth) boʻladi; silliq nuqtada ikki dastak bor."},
+   {"t":"Dastak (direction handle)","d":"Silliq nuqtadan chiqadigan «moʻylov»: yoʻnalishi egrilik yoʻnalishini, uzunligi esa egrilik «kuchini» belgilaydi."},
+   {"t":"Chegaralovchi ramka (bounding box)","d":"Selection bilan tanlangan obyekt atrofidagi 8 ta dastakli toʻrtburchak ramka: surish, masshtablash va burish uchun."},
+   {"t":"Jonli shakl (Live Shape)","d":"Chizilgandan keyin ham burchak radiusi, tomonlar soni va burilish burchagi Properties/Transform panelida oʻzgaradigan shakl."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Instrumentlar paneli" data-sub="9.1-mavzu">
+  <h2>Instrumentlar paneli va uning tuzilishi</h2>
+  <p class="lead-p">Illustrator’dagi har qanday ish — chizish, tanlash, boʻyash, oʻzgartirish — <strong>instrumentlar paneli</strong>dan (Toolbar) boshlanadi. Darslikda u «qurilmalar qatori» deb ham ataladi. Uni duradgorning asboblar qutisiga oʻxshatish mumkin: arra, rand, bolgʻa — har biri oʻz ishi uchun, va usta kerakli asbobni koʻr-koʻrona topadi.</p>
+
+  <p>Instrumentlar paneli ekranning <strong>chap tomonida</strong> joylashgan va dastlab <strong>Basic</strong> (asosiy) holatda koʻrsatiladi: unda faqat eng koʻp ishlatiladigan instrumentlar boʻladi. Barcha instrumentlarni koʻrish uchun panelning eng pastidagi <strong>uch nuqta</strong> (<span class="menu">Edit Toolbar</span>) tugmasini bosing yoki <span class="menu">Window → Toolbars → Advanced</span> buyrugʻini tanlang. Panelni oʻzingizga moslab, kerakli instrumentlarni sudrab qoʻshish yoki olib tashlash mumkin.</p>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">B</div><h4>Basic toolbar</h4><p>Boshlovchilar uchun soddalashtirilgan panel: Selection, Pen, Shape, Type, Rotate kabi eng zarur instrumentlar. Ekranni ortiqcha tugmalar bilan toʻldirmaydi.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Advanced toolbar</h4><p>Barcha instrumentlar: Shape Builder, Width, Mesh, Blend, Perspective Grid va boshqalar. Professional ish uchun odatda shu holat yoqiladi.</p></div>
+  </div>
+
+  <p>Instrumentlar <strong>vazifasiga koʻra guruhlarga</strong> boʻlinadi. Tugma burchagidagi kichik uchburchak — shu tugma ostida <strong>yashirin instrumentlar</strong> borligini bildiradi. Ularni koʻrish uchun tugmani <strong>bosib turing</strong>; ochilgan roʻyxatning oʻng chetidagi uchburchakni bossangiz, guruh alohida <strong>suzuvchi panel</strong>ga (tear-off) aylanadi — tez-tez almashtiriladigan instrumentlar uchun qulay.</p>
+
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>Yashirin instrumentlar orasida <kbd>Alt</kbd> bosib tugmani bosish orqali ham aylanib chiqish mumkin. Lekin eng tezi — tezkor tugmalar: <kbd>V</kbd>, <kbd>A</kbd>, <kbd>P</kbd>, <kbd>M</kbd>, <kbd>L</kbd> kabi harflarni yodlasangiz, sichqonchani panelga olib bormay ishlaysiz.</p></div>
+
+  <div class="w-hotspot" data-title="Illustrator 2026 oynasi">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Adobe Illustrator oynasi maketi">
+      <rect width="1000" height="600" fill="#1E1E1E"/>
+      <rect width="1000" height="34" fill="#2B2B2B"/>
+      <rect x="10" y="7" width="22" height="20" rx="4" fill="#330000" stroke="#FF9A00" stroke-width="1.5"/><text x="14" y="22" fill="#FF9A00" font-size="12" font-weight="700" font-family="Segoe UI,sans-serif">Ai</text>
+      <g fill="#D0D0D0" font-size="14" font-family="Segoe UI,sans-serif"><text x="48" y="22">File</text><text x="88" y="22">Edit</text><text x="128" y="22">Object</text><text x="184" y="22">Type</text><text x="226" y="22">Select</text><text x="278" y="22">Effect</text><text x="330" y="22">View</text><text x="374" y="22">Window</text><text x="434" y="22">Help</text></g>
+      <rect x="860" y="8" width="120" height="18" rx="9" fill="#3A3A3A"/><text x="878" y="21" fill="#BDBDBD" font-size="12" font-family="Segoe UI,sans-serif">Essentials ▾</text>
+      <rect y="34" width="1000" height="30" fill="#262626"/>
+      <rect x="60" y="34" width="190" height="30" fill="#323232"/><text x="72" y="54" fill="#E6E6E6" font-size="13" font-family="Segoe UI,sans-serif">Logo.ai @ 150% (RGB)  ✕</text>
+      <rect x="0" y="34" width="52" height="540" fill="#2B2B2B"/>
+      <g fill="none" stroke="#D6D6D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M19 78 l0 22 l6-6 l5 9 l3-2 l-5-8 l8 0z" fill="#D6D6D6"/>
+        <path d="M19 118 l0 22 l6-6 l5 9 l3-2 l-5-8 l8 0z" fill="none"/>
+        <path d="M26 160 l-8 18 l8 6 l8-6z M26 160 v12"/>
+        <rect x="16" y="198" width="20" height="16" rx="1"/>
+        <path d="M18 238 q8-14 16 0 q-8 14-16 0" />
+        <text x="19" y="285" fill="#D6D6D6" stroke="none" font-size="20" font-family="Georgia,serif">T</text>
+        <path d="M26 304 a10 10 0 1 1 -9 6 M17 302 v8 h8"/>
+        <circle cx="22" cy="340" r="7"/><circle cx="31" cy="340" r="7"/>
+        <path d="M18 380 l12-12 l4 4 l-12 12 l-5 1z"/>
+        <path d="M20 410 v-6 a2 2 0 0 1 4 0 v4 v-6 a2 2 0 0 1 4 0 v6 v-4 a2 2 0 0 1 4 0 v10 q0 8-8 8 q-6 0-9-6 l-3-6 a2 2 0 0 1 3-2z"/>
+        <circle cx="24" cy="446" r="7"/><path d="M29 451 l6 6"/>
+      </g>
+      <g fill="#D6D6D6"><circle cx="19" cy="490" r="2"/><circle cx="26" cy="490" r="2"/><circle cx="33" cy="490" r="2"/></g>
+      <rect x="12" y="514" width="16" height="16" fill="#fff"/><rect x="22" y="524" width="16" height="16" fill="none" stroke="#fff" stroke-width="3"/>
+      <rect x="52" y="64" width="708" height="510" fill="#535353"/>
+      <rect x="170" y="110" width="470" height="380" fill="#FFFFFF"/>
+      <text x="170" y="102" fill="#BDBDBD" font-size="12" font-family="Segoe UI,sans-serif">01 - Logo_asosiy</text>
+      <g transform="translate(300,170)">
+        <circle cx="100" cy="90" r="80" fill="#FF9A00"/>
+        <circle cx="140" cy="90" r="60" fill="#2F6BFF" opacity=".9"/>
+        <rect x="40" y="10" width="160" height="160" fill="none" stroke="#2F6BFF" stroke-width="1.5"/>
+        <g fill="#fff" stroke="#2F6BFF" stroke-width="1.5"><rect x="36" y="6" width="8" height="8"/><rect x="196" y="6" width="8" height="8"/><rect x="36" y="166" width="8" height="8"/><rect x="196" y="166" width="8" height="8"/><rect x="116" y="6" width="8" height="8"/><rect x="116" y="166" width="8" height="8"/><rect x="36" y="86" width="8" height="8"/><rect x="196" y="86" width="8" height="8"/></g>
+      </g>
+      <rect x="290" y="372" width="230" height="36" rx="18" fill="#2B2B2B" stroke="#444"/>
+      <g fill="#D6D6D6" font-size="12" font-family="Segoe UI,sans-serif"><text x="306" y="395">Recolor</text><text x="366" y="395">Mockup</text><text x="424" y="395">Pathfinder ▾</text><text x="500" y="395">⋯</text></g>
+      <rect x="760" y="64" width="240" height="510" fill="#262626"/>
+      <rect x="760" y="64" width="240" height="30" fill="#2B2B2B"/>
+      <g font-size="13" font-family="Segoe UI,sans-serif"><text x="774" y="84" fill="#FFFFFF" font-weight="700">Properties</text><text x="854" y="84" fill="#9A9A9A">Layers</text><text x="914" y="84" fill="#9A9A9A">Libraries</text></g>
+      <g font-size="12" font-family="Segoe UI,sans-serif" fill="#BDBDBD">
+        <text x="774" y="118" fill="#E6E6E6">Path</text>
+        <text x="774" y="146">Transform</text>
+        <rect x="774" y="154" width="100" height="22" rx="3" fill="#1B1B1B"/><text x="780" y="170">X: 120 px</text>
+        <rect x="884" y="154" width="100" height="22" rx="3" fill="#1B1B1B"/><text x="890" y="170">Y: 96 px</text>
+        <rect x="774" y="182" width="100" height="22" rx="3" fill="#1B1B1B"/><text x="780" y="198">W: 160 px</text>
+        <rect x="884" y="182" width="100" height="22" rx="3" fill="#1B1B1B"/><text x="890" y="198">H: 160 px</text>
+        <text x="774" y="236">Appearance</text>
+        <rect x="774" y="246" width="20" height="20" fill="#FF9A00"/><text x="802" y="261">Fill</text>
+        <rect x="774" y="274" width="20" height="20" fill="none" stroke="#fff" stroke-width="3"/><text x="802" y="289">Stroke  1 pt</text>
+        <text x="774" y="326">Align</text>
+        <g fill="#8A8A8A"><rect x="774" y="336" width="24" height="20" rx="3"/><rect x="804" y="336" width="24" height="20" rx="3"/><rect x="834" y="336" width="24" height="20" rx="3"/><rect x="864" y="336" width="24" height="20" rx="3"/><rect x="894" y="336" width="24" height="20" rx="3"/><rect x="924" y="336" width="24" height="20" rx="3"/></g>
+        <text x="774" y="392">Pathfinder</text>
+        <g fill="#8A8A8A"><rect x="774" y="402" width="24" height="20" rx="3"/><rect x="804" y="402" width="24" height="20" rx="3"/><rect x="834" y="402" width="24" height="20" rx="3"/><rect x="864" y="402" width="24" height="20" rx="3"/></g>
+        <text x="774" y="456">Quick Actions</text>
+        <rect x="774" y="466" width="100" height="24" rx="4" fill="#3A3A3A"/><text x="790" y="482">Offset Path</text>
+        <rect x="884" y="466" width="100" height="24" rx="4" fill="#3A3A3A"/><text x="900" y="482">Recolor</text>
+      </g>
+      <rect y="574" width="1000" height="26" fill="#2B2B2B"/>
+      <g fill="#BDBDBD" font-size="12" font-family="Segoe UI,sans-serif"><text x="60" y="592">150% ▾</text><text x="130" y="592">⟨  1  ⟩ ▾</text><text x="220" y="592">Selection</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":50,"y":3,"t":"Menyu satri","d":"File, Edit, Object, Type, Select, Effect, View, Window, Help. Masalan, <span class=\"menu\">Window → Toolbars → Advanced</span> va <span class=\"menu\">Window → Pathfinder</span> shu yerda."},
+     {"x":2.6,"y":30,"t":"Instrumentlar paneli (Toolbar)","d":"Chap tomondagi vertikal panel. Burchagida uchburchak bor tugmalarda yashirin instrumentlar bor — bosib turing."},
+     {"x":2.6,"y":81.6,"t":"Edit Toolbar (uch nuqta)","d":"Barcha instrumentlar roʻyxati. Kerakli instrumentni panelga sudrab qoʻshish yoki olib tashlash mumkin."},
+     {"x":2.6,"y":88,"t":"Fill va Stroke namunalari","d":"Toʻldirish (Fill) va kontur (Stroke) rangi. <kbd>X</kbd> — ular orasida almashish, <kbd>D</kbd> — standart oq/qora."},
+     {"x":15,"y":7.5,"t":"Hujjat yorligʻi","d":"Fayl nomi, masshtab va rang rejimi (RGB/CMYK). Bir nechta hujjat yorliqlar bilan ochiladi."},
+     {"x":46,"y":30,"t":"Tanlangan obyekt va bounding box","d":"Selection (<kbd>V</kbd>) bilan tanlangan obyekt atrofida 8 ta dastakli chegaralovchi ramka paydo boʻladi."},
+     {"x":40,"y":65,"t":"Contextual Task Bar","d":"Tanlangan obyekt ostida chiqadigan kontekst panel: eng kerakli keyingi amallarni (Recolor, Pathfinder…) taklif qiladi."},
+     {"x":28,"y":17,"t":"Artboard","d":"Ishchi maydon — eksport va bosmaga chiqadigan sahifa. Bitta hujjatda bir nechta artboard boʻlishi mumkin (Artboard instrumenti — <kbd>Shift</kbd>+<kbd>O</kbd>)."},
+     {"x":88,"y":30,"t":"Properties paneli","d":"Tanlangan obyektga mos sozlamalar: Transform (X, Y, W, H), Appearance, Align, Pathfinder, Quick Actions."},
+     {"x":12,"y":98.5,"t":"Holat satri","d":"Masshtab, artboardlar orasida oʻtish va joriy instrument nomi."}]
+    </script>
+  </div>
+
+  <h3>Instrumentlarning asosiy guruhlari</h3>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Illustrator instrumentlarining asosiy guruhlari</div>
+  <table><thead><tr><th>Guruh</th><th>Instrumentlar (tugma)</th><th>Vazifasi</th></tr></thead><tbody>
+   <tr><td><b>Tanlash</b></td><td>Selection (<kbd>V</kbd>), Direct Selection (<kbd>A</kbd>), Group Selection, Magic Wand (<kbd>Y</kbd>), Lasso (<kbd>Q</kbd>)</td><td>Obyekt, guruh yoki alohida nuqtalarni tanlash</td></tr>
+   <tr><td><b>Chizish</b></td><td>Pen (<kbd>P</kbd>), Curvature (<kbd>Shift</kbd>+<kbd>~</kbd>), Pencil (<kbd>N</kbd>), Paintbrush (<kbd>B</kbd>), Blob Brush (<kbd>Shift</kbd>+<kbd>B</kbd>)</td><td>Kontur va erkin chiziqlar chizish</td></tr>
+   <tr><td><b>Shakllar</b></td><td>Rectangle (<kbd>M</kbd>), Ellipse (<kbd>L</kbd>), Polygon, Star, Line Segment (<kbd>\</kbd>)</td><td>Geometrik shakllar</td></tr>
+   <tr><td><b>Tahrirlash</b></td><td>Anchor Point (<kbd>Shift</kbd>+<kbd>C</kbd>), Scissors (<kbd>C</kbd>), Eraser (<kbd>Shift</kbd>+<kbd>E</kbd>), Knife</td><td>Konturni oʻzgartirish va boʻlish</td></tr>
+   <tr><td><b>Matn</b></td><td>Type (<kbd>T</kbd>), Area Type, Type on a Path, Touch Type (<kbd>Shift</kbd>+<kbd>T</kbd>)</td><td>Matn yozish va harflarni alohida oʻzgartirish</td></tr>
+   <tr><td><b>Transformatsiya</b></td><td>Rotate (<kbd>R</kbd>), Reflect (<kbd>O</kbd>), Scale (<kbd>S</kbd>), Shear, Free Transform (<kbd>E</kbd>), Width (<kbd>Shift</kbd>+<kbd>W</kbd>)</td><td>Burish, aks ettirish, masshtablash</td></tr>
+   <tr><td><b>Birlashtirish</b></td><td>Shape Builder (<kbd>Shift</kbd>+<kbd>M</kbd>), Live Paint Bucket (<kbd>K</kbd>)</td><td>Shakllarni birlashtirish va boʻyash</td></tr>
+   <tr><td><b>Rang</b></td><td>Eyedropper (<kbd>I</kbd>), Gradient (<kbd>G</kbd>), Mesh (<kbd>U</kbd>)</td><td>Rangni namunaga olish, gradient va toʻr</td></tr>
+   <tr><td><b>Navigatsiya</b></td><td>Artboard (<kbd>Shift</kbd>+<kbd>O</kbd>), Hand (<kbd>H</kbd>), Zoom (<kbd>Z</kbd>)</td><td>Artboard va koʻrinishni boshqarish</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m09-toolbar">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Instrumentlar paneli: guruhlar va yashirin instrumentlar</span></div>
+    <p class="w-desc">Chapdagi tugmalarni bosing — guruhdagi barcha yashirin instrumentlar, ularning tezkor tugmasi va vazifasi chiqadi. Soʻng maydonni bir marta bosib, klaviaturada <kbd>V</kbd>, <kbd>P</kbd>, <kbd>M</kbd>, <kbd>R</kbd>, <kbd>I</kbd> kabi harflarni bosib koʻring: dastur qaysi instrumentni yoqishini topadi.</p>
+    <div class="m09-tb" tabindex="0" style="outline:none">
+      <div class="m09-bar" id="m09-bar"></div>
+      <div class="m09-info" id="m09-tinfo"></div>
+    </div>
+    <div class="row" style="margin-top:12px;gap:10px;align-items:center;flex-wrap:wrap"><span class="m09-pill" id="m09-kstat">Klaviatura: kutilmoqda…</span><span style="font-size:.88rem;color:var(--muted)">Topilgan guruhlar: <b id="m09-kcount">0</b> / 9</span></div>
+  </div>
+  <script>
+  (function(){
+    var ic={
+      sel:'<path d="M7 3v16l4.5-4.5 3 6 2.5-1.2-3-6H20z" fill="currentColor"/>',
+      draw:'<path d="M12 3l-6 13 6 5 6-5z M12 3v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="1.6" fill="currentColor"/>',
+      shape:'<rect x="4" y="6" width="16" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+      edit:'<circle cx="7" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 15L19 4M15 15L5 4" stroke="currentColor" stroke-width="1.8"/>',
+      type:'<path d="M5 5h14M12 5v14M9 19h6" stroke="currentColor" stroke-width="2" fill="none"/>',
+      tr:'<path d="M18 12a6 6 0 1 1-2-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 3v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+      sb:'<circle cx="9" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19 3v4M17 5h4" stroke="currentColor" stroke-width="1.8"/>',
+      col:'<path d="M15 4l5 5-9 9-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 19l2-2" stroke="currentColor" stroke-width="1.8"/>',
+      nav:'<path d="M8 11V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6c-2.5 0-4-1.2-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.5-1.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+    };
+    var G=[
+      {id:'sel',n:'Tanlash',v:'Obyekt, guruh yoki alohida nuqtalarni tanlash',t:[['Selection','V','Obyektni butunligicha tanlaydi (qora strelka)'],['Direct Selection','A','Alohida nuqta va segmentlarni tanlaydi (oq strelka)'],['Group Selection','—','Guruh ichidagi obyektni, keyingi bosishda keyingi guruhni'],['Magic Wand','Y','Bir xil rang/kontur/shaffoflikdagi obyektlarni'],['Lasso','Q','Erkin chiziq bilan nuqtalarni oʻrab tanlaydi']]},
+      {id:'draw',n:'Chizish',v:'Kontur va erkin chiziqlar chizish',t:[['Pen','P','Tayanch nuqtalar bilan aniq kontur'],['Curvature','Shift+~','Nuqtalar orasidan avtomatik silliq egri'],['Pencil','N','Qoʻlda erkin chiziq'],['Paintbrush','B','Choʻtka uslubidagi erkin chiziq'],['Blob Brush','Shift+B','Chizgan izi toʻldirilgan shaklga aylanadi']]},
+      {id:'shape',n:'Shakllar',v:'Geometrik shakllar',t:[['Rectangle','M','Toʻrtburchak (Shift — kvadrat)'],['Ellipse','L','Ellips (Shift — doira)'],['Polygon','—','Koʻpburchak, strelkalar — tomonlar soni'],['Star','—','Yulduz, strelkalar — uchlar soni'],['Line Segment','\\','Toʻgʻri chiziq kesmasi']]},
+      {id:'edit',n:'Tahrirlash',v:'Konturni oʻzgartirish va boʻlish',t:[['Anchor Point','Shift+C','Silliq nuqtani burchakliga va aksincha'],['Scissors','C','Konturni nuqtada kesadi'],['Eraser','Shift+E','Vektor shakllarni oʻchirib boʻladi'],['Knife','—','Shaklni erkin chiziq boʻyicha boʻlaklaydi']]},
+      {id:'type',n:'Matn',v:'Matn yozish va harflarni alohida oʻzgartirish',t:[['Type','T','Nuqtaviy yoki ramkali matn'],['Area Type','—','Yopiq shakl ichiga matn'],['Type on a Path','—','Kontur boʻylab matn'],['Touch Type','Shift+T','Har bir harfni alohida surish, burish']]},
+      {id:'tr',n:'Transformatsiya',v:'Burish, aks ettirish, masshtablash',t:[['Rotate','R','Burish'],['Reflect','O','Koʻzgu aksi'],['Scale','S','Masshtablash'],['Shear','—','Qiyshaytirish'],['Free Transform','E','Erkin transformatsiya, perspektiva'],['Width','Shift+W','Kontur qalinligini joyida oʻzgartirish']]},
+      {id:'sb',n:'Birlashtirish',v:'Shakllarni birlashtirish va boʻyash',t:[['Shape Builder','Shift+M','Kesishgan boʻlaklarni birlashtirish/oʻchirish'],['Live Paint Bucket','K','Kesishgan sohalarni boʻyash']]},
+      {id:'col',n:'Rang',v:'Rangni namunaga olish, gradient va toʻr',t:[['Eyedropper','I','Rang va uslubni namunadan olish'],['Gradient','G','Gradientni joyida tahrirlash'],['Mesh','U','Gradient toʻri (fotorealistik boʻyash)']]},
+      {id:'nav',n:'Navigatsiya',v:'Artboard va koʻrinishni boshqarish',t:[['Artboard','Shift+O','Artboard yaratish va oʻzgartirish'],['Hand','H','Koʻrinishni surish (Space — vaqtincha)'],['Zoom','Z','Kattalashtirish (Alt — kichraytirish)']]}
+    ];
+    var bar=document.getElementById('m09-bar'), info=document.getElementById('m09-tinfo'), root=document.querySelector('#m09-toolbar .m09-tb'), kst=document.getElementById('m09-kstat'), kc=document.getElementById('m09-kcount'), found={};
+    function kb(s){ if(s==='—') return '<span style="color:var(--muted)">—</span>'; return s.split('+').map(function(x){return '<kbd>'+x+'</kbd>';}).join('+'); }
+    function show(i,hit){ var g=G[i]; [].forEach.call(bar.children,function(b,j){b.classList.toggle('on',j===i);});
+      info.innerHTML='<span class="m09-pill">'+(i+1)+'-guruh</span><h4 style="margin-top:8px">'+g.n+'</h4><p style="margin:0;color:var(--text-2)">'+g.v+'</p><div class="m09-tools">'+g.t.map(function(t,j){return '<div class="'+(j===hit?'hit':'')+'"><span><b>'+t[0]+'</b><br><small style="color:var(--muted)">'+t[2]+'</small></span><span style="white-space:nowrap">'+kb(t[1])+'</span></div>';}).join('')+'</div><small style="color:var(--muted)">Illustrator’da bu roʻyxat tugmani bosib turganda chiqadi; oʻng chetdagi uchburchak uni suzuvchi panelga aylantiradi.</small>'; }
+    G.forEach(function(g,i){ var b=document.createElement('button'); b.type='button'; b.title=g.n; b.innerHTML='<svg viewBox="0 0 24 24">'+ic[g.id]+'</svg>'; b.onclick=function(){show(i);}; bar.appendChild(b); });
+    root.addEventListener('keydown',function(e){ if(e.ctrlKey||e.altKey||e.metaKey) return; var k=e.key.length===1?e.key.toUpperCase():''; if(e.key==='~'||e.key==='`') k='~'; if(!k) return; var combo=(e.shiftKey&&k!=='~'?'Shift+':'')+k; if(k==='~') combo='Shift+~';
+      for(var i=0;i<G.length;i++) for(var j=0;j<G[i].t.length;j++){ if(G[i].t[j][1]===combo){ e.preventDefault(); show(i,j); kst.textContent=combo+' → '+G[i].t[j][0]; found[i]=1; kc.textContent=Object.keys(found).length; return; } }
+      kst.textContent=combo+' → bu tugmaga instrument biriktirilmagan'; });
+    root.addEventListener('click',function(){ root.focus({preventScroll:true}); });
+    show(0);
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: instrumentlar paneli"><script type="application/json">
+  [{"s":"Illustrator ochilganda instrumentlar paneli dastlab Advanced holatda, barcha instrumentlar bilan koʻrsatiladi.","a":false,"e":"Dastlab <b>Basic</b> holat; barchasini koʻrish uchun uch nuqta (Edit Toolbar) yoki Window → Toolbars → Advanced."},
+   {"s":"Tugma burchagidagi kichik uchburchak uning ostida yashirin instrumentlar borligini bildiradi.","a":true,"e":"Tugmani bosib tursangiz, guruhdagi yashirin instrumentlar roʻyxati ochiladi."},
+   {"s":"Shape Builder va Live Paint Bucket «Birlashtirish» guruhiga kiradi.","a":true,"e":"9.1-jadvalga koʻra Shape Builder (Shift+M) va Live Paint Bucket (K) shakllarni birlashtirish va boʻyash uchun."},
+   {"s":"Eyedropper instrumentining tezkor tugmasi — E.","a":false,"e":"Eyedropper — <kbd>I</kbd>. <kbd>E</kbd> — Free Transform."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Selection va Direct Selection" data-sub="9.2-mavzu">
+  <h2>Selection va Direct Selection instrumentlari</h2>
+  <p class="lead-p">Illustrator’da <strong>istalgan amal obyektni tanlashdan boshlanadi</strong>: rang berish, surish, burish — avval «nimani?» degan savolga javob berasiz. Ikkita asosiy tanlash instrumentining farqini yaxshi tushunish kerak.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Selection va Direct Selection farqi">
+      <defs><linearGradient id="m09-lg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FF6A00"/></linearGradient></defs>
+      <rect x="20" y="20" width="370" height="290" rx="18" class="svg-surface"/>
+      <rect x="410" y="20" width="370" height="290" rx="18" class="svg-surface"/>
+      <g transform="translate(205,160)">
+        <path d="M0-90 C55-90 90-40 90 0 C90 55 40 90 0 90 C-50 90-90 50-90 0 C-90-50-55-90 0-90Z" fill="url(#m09-lg1)" transform="scale(.8)"/>
+        <rect x="-72" y="-72" width="144" height="144" fill="none" stroke="#2F6BFF" stroke-width="1.5"/>
+        <g fill="#fff" stroke="#2F6BFF" stroke-width="1.5"><rect x="-77" y="-77" width="10" height="10"/><rect x="67" y="-77" width="10" height="10"/><rect x="-77" y="67" width="10" height="10"/><rect x="67" y="67" width="10" height="10"/><rect x="-5" y="-77" width="10" height="10"/><rect x="-5" y="67" width="10" height="10"/><rect x="-77" y="-5" width="10" height="10"/><rect x="67" y="-5" width="10" height="10"/></g>
+      </g>
+      <path d="M50 52 v26 l7-7 6 11 4-2-6-11 h10z" class="svg-text"/>
+      <text x="80" y="66" font-size="17" font-weight="700" class="svg-text">Selection (V)</text>
+      <text x="205" y="292" font-size="15" text-anchor="middle" class="svg-muted">butun obyekt · 8 dastakli ramka</text>
+      <g transform="translate(595,160) scale(.8)">
+        <path d="M0-90 C55-90 90-40 90 0 C90 55 40 90 0 90 C-50 90-90 50-90 0 C-90-50-55-90 0-90Z" fill="url(#m09-lg1)" opacity=".35"/>
+        <path d="M0-90 C55-90 90-40 90 0 C90 55 40 90 0 90 C-50 90-90 50-90 0 C-90-50-55-90 0-90Z" fill="none" stroke="#2F6BFF" stroke-width="2"/>
+        <path d="M-55-90 H55" stroke="#2F6BFF" stroke-width="1.5"/><circle cx="-55" cy="-90" r="5" fill="#2F6BFF"/><circle cx="55" cy="-90" r="5" fill="#2F6BFF"/>
+        <rect x="-7" y="-97" width="14" height="14" fill="#2F6BFF"/>
+        <rect x="83" y="-7" width="14" height="14" fill="#fff" stroke="#2F6BFF" stroke-width="2"/>
+        <rect x="-7" y="83" width="14" height="14" fill="#fff" stroke="#2F6BFF" stroke-width="2"/>
+        <rect x="-97" y="-7" width="14" height="14" fill="#fff" stroke="#2F6BFF" stroke-width="2"/>
+      </g>
+      <path d="M440 52 v26 l7-7 6 11 4-2-6-11 h10z" fill="none" class="svg-stroke" style="stroke:var(--text)" stroke-width="1.6"/>
+      <text x="470" y="66" font-size="17" font-weight="700" class="svg-text">Direct Selection (A)</text>
+      <text x="595" y="292" font-size="15" text-anchor="middle" class="svg-muted">alohida nuqta · dastaklari bilan</text>
+    </svg>
+    <figcaption><b>Sxema.</b> Qora strelka obyektni butunligicha, oq strelka esa uning alohida tayanch nuqtalarini tanlaydi</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">V</div><h4>Selection — qora strelka</h4><p>Obyekt yoki guruhni <strong>butunligicha</strong> tanlaydi. Atrofida <strong>8 ta dastakli chegaralovchi ramka</strong> (bounding box) paydo boʻladi: ular bilan obyektni surish, kattalashtirish va burish mumkin (burchak dastagidan biroz tashqarida kursor egri strelkaga aylanadi). <kbd>Shift</kbd> bosib tanlash — bir nechta obyektni qoʻshish; sudrab ramka chizish — ramka ichidagi barcha obyektlarni tanlash.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Direct Selection — oq strelka</h4><p>Kontur ichidagi <strong>alohida tayanch nuqtalar va segmentlarni</strong> tanlaydi. U bilan shaklni oʻzgartirish, nuqtani surish, dastaklarni burish mumkin. Toʻrtburchak burchaklari yonida paydo boʻladigan yumaloq belgilar — <strong>Live Corners</strong> — burchaklarni silliqlash imkonini beradi.</p></div>
+    <div class="feature"><div class="ic">G</div><h4>Group Selection</h4><p>Guruh ichidagi <strong>alohida obyektni</strong> tanlaydi; har qoʻshimcha bosishda <strong>keyingi darajadagi guruhni</strong> tanlaydi. Masalan, «gul» guruhi ichidagi «barglar» guruhidan bitta bargni, keyin barcha barglarni, keyin butun gulni.</p></div>
+    <div class="feature"><div class="ic">Y</div><h4>Magic Wand</h4><p>Bir xil <strong>rang, kontur yoki shaffoflik</strong>dagi barcha obyektlarni bir bosishda tanlaydi. Shunga oʻxshash buyruq <span class="menu">Select → Same</span> menyusida ham bor (Fill Color, Stroke Weight, Opacity…).</p></div>
+  </div>
+
+  <div class="widget" id="m09-select">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Qora va oq strelka farqini his qiling</span></div>
+    <p class="w-desc"><b>V</b> rejimida shaklni sudrang (butunligicha suriladi) yoki burchak dastagini torting (masshtablanadi). <b>A</b> rejimida tayanch nuqtani bosing — dastaklari chiqadi; nuqtani yoki dastak uchini sudrab shaklni oʻzgartiring.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;background:#fff"><svg id="m09-sel-svg" class="m09-svgbox" viewBox="0 0 440 320"></svg></div>
+      <div class="controls">
+        <div class="seg" id="m09-sel-mode"><button class="on" data-m="V">Selection (V)</button><button data-m="A">Direct Selection (A)</button></div>
+        <div class="card" style="margin:0"><div id="m09-sel-info" style="font-size:.92rem;color:var(--text-2)"></div></div>
+        <button class="btn sm" id="m09-sel-reset" type="button">Asl holatga qaytarish</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m09-sel-svg'), info=document.getElementById('m09-sel-info'), mode='V', sel=-1, drag=null;
+    var base=[{x:220,y:60,i:[160,60],o:[280,60]},{x:330,y:170,i:[330,110],o:[330,230]},{x:220,y:270,i:[290,270],o:[150,270]},{x:110,y:170,i:[110,230],o:[110,110]}];
+    var N; function reset(){ N=JSON.parse(JSON.stringify(base)); sel=-1; draw(); }
+    function d(){ var s='M'+N[0].x+' '+N[0].y; for(var k=0;k<N.length;k++){ var a=N[k], b=N[(k+1)%N.length]; s+=' C'+a.o[0]+' '+a.o[1]+' '+b.i[0]+' '+b.i[1]+' '+b.x+' '+b.y; } return s+'Z'; }
+    function bbox(){ var xs=[],ys=[]; for(var k=0;k<N.length;k++){ var a=N[k],b=N[(k+1)%N.length]; for(var t=0;t<=1;t+=.05){ var mt=1-t; xs.push(mt*mt*mt*a.x+3*mt*mt*t*a.o[0]+3*mt*t*t*b.i[0]+t*t*t*b.x); ys.push(mt*mt*mt*a.y+3*mt*mt*t*a.o[1]+3*mt*t*t*b.i[1]+t*t*t*b.y);} } return {x:Math.min.apply(0,xs),y:Math.min.apply(0,ys),X:Math.max.apply(0,xs),Y:Math.max.apply(0,ys)}; }
+    function draw(){ var h='<defs><linearGradient id="m09-sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FF6A00"/></linearGradient></defs>';
+      h+='<path data-k="body" d="'+d()+'" fill="url(#m09-sg)" style="cursor:move"/>';
+      if(mode==='V'){ var b=bbox(); h+='<rect x="'+b.x+'" y="'+b.y+'" width="'+(b.X-b.x)+'" height="'+(b.Y-b.y)+'" fill="none" stroke="#2F6BFF" stroke-width="1.2" pointer-events="none"/>';
+        [[b.x,b.y,'nw'],[b.X,b.y,'ne'],[b.x,b.Y,'sw'],[b.X,b.Y,'se'],[(b.x+b.X)/2,b.y,'n'],[(b.x+b.X)/2,b.Y,'s'],[b.x,(b.y+b.Y)/2,'w'],[b.X,(b.y+b.Y)/2,'e']].forEach(function(p){ h+='<rect data-k="h-'+p[2]+'" x="'+(p[0]-6)+'" y="'+(p[1]-6)+'" width="12" height="12" fill="#fff" stroke="#2F6BFF" stroke-width="1.5" style="cursor:'+p[2]+'-resize"/>'; });
+        info.innerHTML='<b>Selection (qora strelka)</b><br>Obyekt butunligicha tanlangan. Ramka: '+Math.round(b.X-b.x)+' × '+Math.round(b.Y-b.y)+' px. Ichidan sudrang — suriladi; dastakdan torting — masshtablanadi (Illustrator’da <kbd>Shift</kbd> proporsiyani, <kbd>Alt</kbd> markazdan oʻzgartirishni ta’minlaydi).';
+      } else { h+='<path d="'+d()+'" fill="none" stroke="#2F6BFF" stroke-width="1.5" pointer-events="none"/>';
+        N.forEach(function(n,k){ if(k===sel){ h+='<line x1="'+n.i[0]+'" y1="'+n.i[1]+'" x2="'+n.o[0]+'" y2="'+n.o[1]+'" stroke="#2F6BFF" stroke-width="1.2"/><circle data-k="i-'+k+'" cx="'+n.i[0]+'" cy="'+n.i[1]+'" r="6" fill="#2F6BFF" style="cursor:pointer"/><circle data-k="o-'+k+'" cx="'+n.o[0]+'" cy="'+n.o[1]+'" r="6" fill="#2F6BFF" style="cursor:pointer"/>'; }
+          h+='<rect data-k="n-'+k+'" x="'+(n.x-7)+'" y="'+(n.y-7)+'" width="14" height="14" fill="'+(k===sel?'#2F6BFF':'#fff')+'" stroke="#2F6BFF" stroke-width="2" style="cursor:pointer"/>'; });
+        info.innerHTML='<b>Direct Selection (oq strelka)</b><br>'+(sel<0?'Biror tayanch nuqtani (kvadratcha) bosing.':'Tanlangan nuqta: '+(sel+1)+'-nuqta (toʻldirilgan kvadrat). Qolganlari boʻsh — tanlanmagan. Dastak uchini sudrasangiz, egrilik yoʻnalishi va kuchi oʻzgaradi.'); }
+      svg.innerHTML=h; }
+    function pt(e){ var r=svg.getBoundingClientRect(); return {x:(e.clientX-r.left)*440/r.width, y:(e.clientY-r.top)*320/r.height}; }
+    svg.addEventListener('pointerdown',function(e){ var k=e.target.getAttribute('data-k'); var p=pt(e);
+      if(!k){ if(mode==='A'){sel=-1;draw();} return; }
+      svg.setPointerCapture(e.pointerId); drag={k:k,p:p,orig:JSON.parse(JSON.stringify(N)),b:bbox()};
+      if(mode==='A' && k[0]==='n'){ sel=+k.split('-')[1]; draw(); } });
+    svg.addEventListener('pointermove',function(e){ if(!drag) return; var p=pt(e), dx=p.x-drag.p.x, dy=p.y-drag.p.y, k=drag.k, O=drag.orig;
+      if(k==='body'){ if(mode!=='V') return; N=O.map(function(n){return {x:n.x+dx,y:n.y+dy,i:[n.i[0]+dx,n.i[1]+dy],o:[n.o[0]+dx,n.o[1]+dy]};}); }
+      else if(k.indexOf('h-')===0){ var b=drag.b, dir=k.slice(2), ax=dir.indexOf('w')>=0?b.X:b.x, ay=dir.indexOf('n')>=0?b.Y:b.y;
+        var sx=dir.indexOf('w')>=0?(b.X-(b.x+dx))/(b.X-b.x):dir.indexOf('e')>=0?((b.X+dx)-b.x)/(b.X-b.x):1;
+        var sy=dir.indexOf('n')>=0?(b.Y-(b.y+dy))/(b.Y-b.y):dir.indexOf('s')>=0?((b.Y+dy)-b.y)/(b.Y-b.y):1;
+        sx=Math.max(.15,sx); sy=Math.max(.15,sy); function f(x,y){return [ax+(x-ax)*sx, ay+(y-ay)*sy];}
+        N=O.map(function(n){var a=f(n.x,n.y);return {x:a[0],y:a[1],i:f(n.i[0],n.i[1]),o:f(n.o[0],n.o[1])};}); }
+      else { var t=k.split('-'), j=+t[1], n=N[j], o=O[j];
+        if(t[0]==='n'){ n.x=o.x+dx; n.y=o.y+dy; n.i=[o.i[0]+dx,o.i[1]+dy]; n.o=[o.o[0]+dx,o.o[1]+dy]; }
+        else { var h=t[0]==='i'?'i':'o', q=h==='i'?'o':'i'; n[h]=[o[h][0]+dx,o[h][1]+dy]; var vx=n.x-n[h][0], vy=n.y-n[h][1], L=Math.hypot(o[q][0]-o.x,o[q][1]-o.y), l=Math.hypot(vx,vy)||1; n[q]=[n.x+vx/l*L, n.y+vy/l*L]; } }
+      draw(); });
+    svg.addEventListener('pointerup',function(){ drag=null; });
+    document.querySelectorAll('#m09-sel-mode button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m09-sel-mode button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); mode=b.dataset.m; sel=-1; draw(); }; });
+    document.getElementById('m09-sel-reset').onclick=reset; reset();
+  })();
+  </script>
+
+  <h3>Guruhlash, izolyatsiya, qulflash va yashirish</h3>
+  <p>Bir nechta obyektni <strong>guruhlash</strong> (<kbd>Ctrl</kbd>+<kbd>G</kbd>) ularni yaxlit boshqarish imkonini beradi: surasiz, burasiz — ular bir-biriga nisbatan joyini saqlaydi. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> esa guruhni ajratadi (Ungroup).</p>
+  <p>Guruh ichidagi obyektni tahrirlash uchun guruhni <strong>ikki marta bosib izolyatsiya rejimiga</strong> kiring — boshqa obyektlar vaqtincha xiralashadi va ularga tasodifan tegib ketmaysiz. Rejimdan chiqish uchun <kbd>Esc</kbd> tugmasini bosing.</p>
+  <div class="table-wrap"><div class="cap">Qoʻshimcha jadval. Tanlash bilan bogʻliq buyruqlar</div>
+  <table><thead><tr><th>Amal</th><th>Tugma</th><th>Qachon kerak</th></tr></thead><tbody>
+   <tr><td>Guruhlash / ajratish</td><td><kbd>Ctrl</kbd>+<kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>Logotip belgisi va yozuvini birga surish</td></tr>
+   <tr><td>Izolyatsiya rejimi</td><td>Guruhni ikki marta bosish · chiqish <kbd>Esc</kbd></td><td>Guruh ichidagi bitta detalni tahrirlash</td></tr>
+   <tr><td>Tanlanganni qulflash</td><td><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Fon yoki setka tasodifan surilmasin</td></tr>
+   <tr><td>Barcha qulflarni ochish</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd></td><td>Qulflangan elementlarni yana tahrirlash</td></tr>
+   <tr><td>Tanlanganni yashirish</td><td><kbd>Ctrl</kbd>+<kbd>3</kbd></td><td>Pastdagi obyektga xalaqit bermasin</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: tanlash"><script type="application/json">
+  [{"s":"Direct Selection (A) bilan tayanch nuqtani surib, shaklni oʻzgartirish mumkin.","a":true,"e":"Oq strelka alohida nuqtalar, segmentlar va dastaklar bilan ishlaydi."},
+   {"s":"Selection instrumentida obyekt atrofida 4 ta dastakli ramka paydo boʻladi.","a":false,"e":"Chegaralovchi ramkada <b>8 ta</b> dastak bor: 4 ta burchakda va 4 ta tomon oʻrtasida."},
+   {"s":"Izolyatsiya rejimidan chiqish uchun Esc tugmasi bosiladi.","a":true,"e":"Guruhni ikki marta bosib kiriladi, Esc bilan chiqiladi."},
+   {"s":"Ctrl+3 tanlangan obyektni qulflaydi.","a":false,"e":"Ctrl+3 — yashirish. Qulflash — <kbd>Ctrl</kbd>+<kbd>2</kbd>."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Pen va Shape instrumentlari" data-sub="9.3-mavzu">
+  <h2>Pen va Shape instrumentlari bilan vektor obyektlar yaratish</h2>
+  <p class="lead-p">Vektor obyekt — bu matematik kontur: tayanch nuqtalar va ularni tutashtiruvchi toʻgʻri yoki egri segmentlar. Oddiy geometriya uchun <strong>Shape</strong> instrumentlari, istalgan erkin shakl uchun <strong>Pen</strong> ishlatiladi.</p>
+
+  <h3>Shape instrumentlari</h3>
+  <p>Shape instrumentlari bilan oddiy geometrik shakllar chiziladi: <strong>Rectangle</strong> (<kbd>M</kbd>), <strong>Rounded Rectangle</strong>, <strong>Ellipse</strong> (<kbd>L</kbd>), <strong>Polygon</strong> (koʻpburchak) va <strong>Star</strong> (yulduz).</p>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">⇧</div><h4>Shift</h4><p>Proporsiyani saqlaydi: toʻrtburchak → <b>kvadrat</b>, ellips → <b>doira</b>.</p></div>
+    <div class="feature"><div class="ic">⌥</div><h4>Alt</h4><p>Shaklni bosilgan nuqtadan — <b>markazdan</b> chizadi.</p></div>
+    <div class="feature"><div class="ic">⌖</div><h4>Bir marta bosish</h4><p>Ochilgan oynaga <b>eni va boʻyi</b>ni kiritib, aniq oʻlchamli shakl olasiz.</p></div>
+    <div class="feature"><div class="ic">↑↓</div><h4>Strelkalar</h4><p>Polygon va Star chizilayotganda <b>burchaklar sonini</b> oshiradi yoki kamaytiradi.</p></div>
+  </div>
+  <p>Illustrator shakllari <strong>jonli shakllar (Live Shapes)</strong> hisoblanadi: ularning parametrlari — burchak radiusi, tomonlar soni, burilish burchagi — chizilgandan keyin ham <strong>Properties</strong> paneli yoki <strong>Transform</strong> panelida oʻzgartiriladi. Ya’ni oltiburchakni chizib qoʻyib, keyin uni sakkizburchakka aylantirish uchun qayta chizish shart emas.</p>
+
+  <div class="widget" id="m09-live">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Jonli shakl (Live Shape) parametrlari</span></div>
+    <p class="w-desc">Shakl turini tanlang va Properties panelidagidek parametrlarni oʻzgartiring — shakl qayta chizilmaydi, faqat parametri yangilanadi.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:280px"><svg id="m09-live-svg" viewBox="0 0 300 260" style="width:100%;max-width:360px"></svg></div>
+      <div class="controls">
+        <div class="seg" id="m09-live-t"><button class="on" data-t="rect">Rectangle</button><button data-t="poly">Polygon</button><button data-t="star">Star</button></div>
+        <div class="ctrl"><label>Burchak radiusi (Corner Radius) <output id="m09-lr-o">0 px</output></label><input id="m09-lr" type="range" min="0" max="60" value="0"></div>
+        <div class="ctrl"><label>Tomonlar / uchlar soni <output id="m09-ls-o">6</output></label><input id="m09-ls" type="range" min="3" max="12" value="6"></div>
+        <div class="ctrl"><label>Burilish burchagi (Rotate) <output id="m09-la-o">0°</output></label><input id="m09-la" type="range" min="0" max="180" value="0"></div>
+        <div class="ctrl"><label>Yulduz ichki radiusi <output id="m09-li-o">45%</output></label><input id="m09-li" type="range" min="20" max="90" value="45"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m09-live-svg'), t='rect', $=function(i){return document.getElementById(i);};
+    function rounded(pts,r){ var n=pts.length, s=''; for(var i=0;i<n;i++){ var p=pts[i], a=pts[(i-1+n)%n], b=pts[(i+1)%n];
+        var v1=[a[0]-p[0],a[1]-p[1]], v2=[b[0]-p[0],b[1]-p[1]], l1=Math.hypot(v1[0],v1[1]), l2=Math.hypot(v2[0],v2[1]);
+        var ang=Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/(l1*l2)))); var d=Math.min(r/Math.tan(ang/2), l1/2, l2/2);
+        var p1=[p[0]+v1[0]/l1*d,p[1]+v1[1]/l1*d], p2=[p[0]+v2[0]/l2*d,p[1]+v2[1]/l2*d];
+        s+=(i?'L':'M')+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1); } return s+'Z'; }
+    function draw(){ var r=+$('m09-lr').value, n=+$('m09-ls').value, a=+$('m09-la').value, ir=+$('m09-li').value/100, pts=[], cx=150, cy=130;
+      $('m09-lr-o').textContent=r+' px'; $('m09-ls-o').textContent=t==='rect'?'4 (oʻzgarmaydi)':n; $('m09-la-o').textContent=a+'°'; $('m09-li-o').textContent=t==='star'?Math.round(ir*100)+'%':'—';
+      $('m09-ls').disabled=t==='rect'; $('m09-li').disabled=t!=='star';
+      if(t==='rect') pts=[[60,60],[240,60],[240,200],[60,200]];
+      else if(t==='poly') for(var i=0;i<n;i++){ var q=-Math.PI/2+i*2*Math.PI/n; pts.push([cx+100*Math.cos(q),cy+100*Math.sin(q)]); }
+      else for(var j=0;j<n*2;j++){ var q2=-Math.PI/2+j*Math.PI/n, R=j%2?100*ir:100; pts.push([cx+R*Math.cos(q2),cy+R*Math.sin(q2)]); }
+      var dd=rounded(pts,r);
+      svg.innerHTML='<defs><linearGradient id="m09-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC766"/><stop offset="1" stop-color="#FF7A00"/></linearGradient></defs><g transform="rotate('+a+' '+cx+' '+cy+')"><path d="'+dd+'" fill="url(#m09-lg)" stroke="#2F6BFF" stroke-width="1.2"/>'+pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff" stroke="#2F6BFF"/>';}).join('')+'</g><circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#2F6BFF"/>'; }
+    document.querySelectorAll('#m09-live-t button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m09-live-t button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); t=b.dataset.t; draw(); }; });
+    ['m09-lr','m09-ls','m09-la','m09-li'].forEach(function(i){ $(i).oninput=draw; }); draw();
+  })();
+  </script>
+
+  <h3>Pen instrumenti</h3>
+  <p><strong>Pen</strong> (<kbd>P</kbd>) — Illustrator’ning <strong>eng muhim va oʻzlashtirish eng qiyin</strong> instrumenti. U bilan istalgan murakkablikdagi aniq konturni chizish mumkin: logotip harflari, personaj silueti, ikona detallari. Pen bilan chizilgan egri chiziqlar <strong>Bezier egri chiziqlari</strong> deb ataladi — har bir segment ikki tayanch nuqta va ularning dastaklari bilan belgilanadi. Pen bilan ishlashning asosiy usullari 9.1-rasmda koʻrsatilgan.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 420" role="img" aria-label="Pen instrumenti bilan ishlash usullari">
+      <g font-size="15">
+        <g transform="translate(20,20)">
+          <rect width="240" height="180" rx="16" class="svg-surface"/>
+          <text x="16" y="28" font-weight="700" class="svg-text">1 · Bosish</text>
+          <path d="M40 140 L100 70 L160 140 L210 80" fill="none" style="stroke:var(--accent)" stroke-width="3"/>
+          <g fill="#fff" stroke="#2F6BFF" stroke-width="2"><rect x="34" y="134" width="12" height="12"/><rect x="94" y="64" width="12" height="12"/><rect x="154" y="134" width="12" height="12"/><rect x="204" y="74" width="12" height="12"/></g>
+          <text x="16" y="168" class="svg-muted" font-size="13">burchakli nuqtalar · toʻgʻri segment</text>
+        </g>
+        <g transform="translate(280,20)">
+          <rect width="240" height="180" rx="16" class="svg-surface"/>
+          <text x="16" y="28" font-weight="700" class="svg-text">2 · Bosib sudrash</text>
+          <path d="M30 130 C60 60 100 60 120 100 C140 140 180 140 210 70" fill="none" style="stroke:var(--accent)" stroke-width="3"/>
+          <line x1="95" y1="130" x2="145" y2="70" stroke="#2F6BFF" stroke-width="1.5"/>
+          <circle cx="95" cy="130" r="5" fill="#2F6BFF"/><circle cx="145" cy="70" r="5" fill="#2F6BFF"/>
+          <rect x="114" y="94" width="12" height="12" fill="#2F6BFF"/>
+          <text x="16" y="168" class="svg-muted" font-size="13">silliq nuqta · 2 ta dastak</text>
+        </g>
+        <g transform="translate(540,20)">
+          <rect width="240" height="180" rx="16" class="svg-surface"/>
+          <text x="16" y="28" font-weight="700" class="svg-text">3 · Alt + dastak</text>
+          <path d="M30 140 C50 70 100 60 120 110 C150 60 190 60 210 140" fill="none" style="stroke:var(--accent)" stroke-width="3"/>
+          <line x1="120" y1="110" x2="90" y2="60" stroke="#2F6BFF" stroke-width="1.5"/><line x1="120" y1="110" x2="150" y2="60" stroke="#2F6BFF" stroke-width="1.5"/>
+          <circle cx="90" cy="60" r="5" fill="#2F6BFF"/><circle cx="150" cy="60" r="5" fill="#2F6BFF"/>
+          <rect x="114" y="104" width="12" height="12" fill="#2F6BFF"/>
+          <text x="16" y="168" class="svg-muted" font-size="13">dastaklar ajratilgan · «choʻqqi»</text>
+        </g>
+        <g transform="translate(150,220)">
+          <rect width="240" height="180" rx="16" class="svg-surface"/>
+          <text x="16" y="28" font-weight="700" class="svg-text">4 · Konturni yopish</text>
+          <path d="M60 140 L120 55 L190 140 Z" fill="rgba(255,154,0,.25)" style="stroke:var(--accent)" stroke-width="3"/>
+          <g fill="#fff" stroke="#2F6BFF" stroke-width="2"><rect x="114" y="49" width="12" height="12"/><rect x="184" y="134" width="12" height="12"/></g>
+          <rect x="54" y="134" width="12" height="12" fill="#2F6BFF"/>
+          <path d="M78 150 v18 l5-5 4 8 3-1.5-4-8 h7z" class="svg-text"/><circle cx="98" cy="166" r="5" fill="none" class="svg-stroke" style="stroke:var(--text)" stroke-width="1.6"/>
+          <text x="16" y="168" class="svg-muted" font-size="13" text-anchor="start" dx="100">kursor yonida «○»</text>
+        </g>
+        <g transform="translate(410,220)">
+          <rect width="240" height="180" rx="16" class="svg-surface"/>
+          <text x="16" y="28" font-weight="700" class="svg-text">5 · Nuqta qoʻshish / oʻchirish</text>
+          <path d="M30 120 C80 50 160 50 210 120" fill="none" style="stroke:var(--accent)" stroke-width="3"/>
+          <g fill="#fff" stroke="#2F6BFF" stroke-width="2"><rect x="24" y="114" width="12" height="12"/><rect x="204" y="114" width="12" height="12"/></g>
+          <circle cx="120" cy="68" r="13" fill="#2F6BFF"/><text x="120" y="74" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">+</text>
+          <circle cx="210" cy="92" r="11" fill="#E5484D"/><text x="210" y="97" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">−</text>
+          <text x="16" y="168" class="svg-muted" font-size="13">Add / Delete Anchor Point · Shift+C</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> Pen instrumenti bilan ishlash usullari</figcaption>
+  </figure>
+
+  <ol class="num-list">
+    <li><b>Bosish</b> — burchakli tayanch nuqta qoʻyadi; ketma-ket bosishlar toʻgʻri chiziqli segmentlar hosil qiladi. <kbd>Shift</kbd> bosib turilsa, chiziq <strong>45° ga karrali</strong> burchak ostida (0°, 45°, 90°…) chiziladi.</li>
+    <li><b>Bosib sudrash</b> — silliq nuqta va uning <strong>ikki dastagini</strong> yaratadi. Sudrash <strong>yoʻnalishi</strong> egrilik yoʻnalishini, <strong>masofa</strong> esa uning «kuchini» belgilaydi.</li>
+    <li><b>Alt bosib dastakni sudrash</b> — silliq nuqtaning dastaklarini bir-biridan ajratadi; shunda egri chiziq bir yoʻnalishda kelib, boshqa yoʻnalishda davom etadi (masalan, yurak shaklining yuqori «choʻqqisi»).</li>
+    <li><b>Konturni yopish</b> — kursor birinchi nuqtaga yaqinlashganda yonida kichik doira paydo boʻladi; bosilsa, kontur yopiladi. Ochiq qoldirish uchun <kbd>Esc</kbd> yoki <kbd>Ctrl</kbd> bosib boʻsh joyga bosing.</li>
+    <li><b>Nuqta qoʻshish va oʻchirish</b> — Pen kontur ustiga kelganda «+» (<strong>Add Anchor Point</strong>), nuqta ustida «−» (<strong>Delete Anchor Point</strong>) belgisi bilan ishlaydi. <strong>Anchor Point</strong> instrumenti (<kbd>Shift</kbd>+<kbd>C</kbd>) silliq nuqtani burchakliga va aksincha aylantiradi.</li>
+  </ol>
+
+  <div class="widget" id="m09-pen">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Pen va Curvature trenajyori</span></div>
+    <p class="w-desc"><b>Pen</b>: bosing — burchakli nuqta; bosib sudrang — silliq nuqta; <b>Alt</b> tugmasini (yoki pastdagi «Alt» belgisini) yoqib sudrasangiz — dastaklar ajraladi; <b>Shift</b> — 45° qadam. Birinchi nuqtaga qayting — kontur yopiladi. <b>Curvature</b>: faqat bosing, egri chiziq oʻzi silliq oʻtadi; nuqtani ikki marta bosing — burchakli boʻladi.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:320px;background:#fff"><svg id="m09-pen-svg" class="m09-svgbox" viewBox="0 0 440 320" style="cursor:crosshair"></svg></div>
+      <div class="controls">
+        <div class="seg" id="m09-pen-m"><button class="on" data-m="pen">Pen (P)</button><button data-m="curv">Curvature (Shift+~)</button></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <label style="display:flex;gap:6px;align-items:center;font-size:.9rem"><input type="checkbox" id="m09-pen-alt"> Alt</label>
+          <label style="display:flex;gap:6px;align-items:center;font-size:.9rem"><input type="checkbox" id="m09-pen-shift"> Shift</label>
+          <label style="display:flex;gap:6px;align-items:center;font-size:.9rem"><input type="checkbox" id="m09-pen-tpl" checked> Andoza (yurak)</label>
+        </div>
+        <div class="card" style="margin:0;font-size:.9rem;color:var(--text-2)" id="m09-pen-info">Nuqtalar: 0</div>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" id="m09-pen-end" type="button">Esc — ochiq qoldirish</button><button class="btn sm" id="m09-pen-undo" type="button">Ctrl+Z</button><button class="btn sm" id="m09-pen-clr" type="button">Tozalash</button></div>
+        <div class="callout tip" style="margin:0"><span class="ct">Maqsad</span><p>Kulrang yurak andozasini <b>4–5 ta</b> nuqta bilan chizishga harakat qiling: pastki uchi va yuqori choʻqqi — burchakli/ajratilgan, yon tomonlari — silliq.</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m09-pen-svg'), info=document.getElementById('m09-pen-info'), $=function(i){return document.getElementById(i);};
+    var mode='pen', P=[], closed=false, done=false, drag=null, hover=null, keyAlt=false, keyShift=false, lastTap=0;
+    function alt(){return keyAlt||$('m09-pen-alt').checked;} function shf(){return keyShift||$('m09-pen-shift').checked;}
+    function pt(e){ var r=svg.getBoundingClientRect(); return [(e.clientX-r.left)*440/r.width,(e.clientY-r.top)*320/r.height]; }
+    function curvHandles(){ var n=P.length; P.forEach(function(p,i){ if(p.corner||n<2){p.i=null;p.o=null;return;} var a=P[i-1]||(closed?P[n-1]:null), b=P[i+1]||(closed?P[0]:null); if(!a||!b){p.i=null;p.o=null;return;}
+        var tx=(b.x-a.x)/6, ty=(b.y-a.y)/6; p.i=[p.x-tx,p.y-ty]; p.o=[p.x+tx,p.y+ty]; }); }
+    function seg(a,b){ var c1=a.o||[a.x,a.y], c2=b.i||[b.x,b.y]; return ' C'+c1[0].toFixed(1)+' '+c1[1].toFixed(1)+' '+c2[0].toFixed(1)+' '+c2[1].toFixed(1)+' '+b.x.toFixed(1)+' '+b.y.toFixed(1); }
+    function path(){ if(!P.length) return ''; var s='M'+P[0].x+' '+P[0].y; for(var i=1;i<P.length;i++) s+=seg(P[i-1],P[i]); if(closed) s+=seg(P[P.length-1],P[0])+'Z'; return s; }
+    function draw(){ if(mode==='curv') curvHandles(); var h='';
+      if($('m09-pen-tpl').checked) h+='<path d="M220 270 C160 225 85 180 85 120 C85 80 115 55 150 55 C185 55 210 75 220 100 C230 75 255 55 290 55 C325 55 355 80 355 120 C355 180 280 225 220 270Z" fill="#EEE" stroke="#CCC" stroke-dasharray="5 4"/>';
+      h+='<path d="'+path()+'" fill="'+(closed?'rgba(255,122,0,.35)':'none')+'" stroke="#FF7A00" stroke-width="3" stroke-linejoin="round"/>';
+      if(!closed && !done && hover && P.length && mode==='pen'){ var L=P[P.length-1]; h+='<path d="M'+L.x+' '+L.y+seg(L,{x:hover[0],y:hover[1],i:null})+'" fill="none" stroke="#2F6BFF" stroke-width="1" stroke-dasharray="4 3"/>'; }
+      P.forEach(function(p,i){ if(mode==='pen' && (i===P.length-1 || (drag&&drag.i===i))){ if(p.i) h+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+p.i[0]+'" y2="'+p.i[1]+'" stroke="#2F6BFF"/><circle cx="'+p.i[0]+'" cy="'+p.i[1]+'" r="4" fill="#2F6BFF"/>'; if(p.o) h+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+p.o[0]+'" y2="'+p.o[1]+'" stroke="#2F6BFF"/><circle cx="'+p.o[0]+'" cy="'+p.o[1]+'" r="4" fill="#2F6BFF"/>'; }
+        h+=(mode==='curv'&&!p.corner)?'<circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="#fff" stroke="#2F6BFF" stroke-width="2"/>':'<rect x="'+(p.x-5)+'" y="'+(p.y-5)+'" width="10" height="10" fill="'+(i===P.length-1?'#2F6BFF':'#fff')+'" stroke="#2F6BFF" stroke-width="2"/>'; });
+      if(!closed&&!done&&hover&&P.length>2&&Math.hypot(hover[0]-P[0].x,hover[1]-P[0].y)<12) h+='<circle cx="'+(P[0].x+12)+'" cy="'+(P[0].y+12)+'" r="5" fill="none" stroke="#111" stroke-width="1.5"/>';
+      svg.innerHTML=h;
+      var sm=P.filter(function(p){return mode==='curv'?!p.corner:(p.i&&p.o&&!p.broken);}).length, br=P.filter(function(p){return p.broken;}).length;
+      info.innerHTML='Nuqtalar: <b>'+P.length+'</b> · silliq: <b>'+sm+'</b> · burchakli: <b>'+(P.length-sm-br)+'</b>'+(mode==='pen'?' · ajratilgan dastakli: <b>'+br+'</b>':'')+'<br>Kontur: <b>'+(closed?'yopiq ✓':done?'ochiq (tugatilgan)':'chizilmoqda…')+'</b>'+(closed&&P.length<=6&&$('m09-pen-tpl').checked?'<br><span style="color:var(--ok)">Ajoyib! Kam nuqtali kontur — silliq va oson tahrirlanadi.</span>':''); }
+    svg.addEventListener('pointerdown',function(e){ if(closed||done) { P=[];closed=false;done=false; } var p=pt(e); keyAlt=e.altKey; keyShift=e.shiftKey; svg.setPointerCapture(e.pointerId);
+      if(mode==='curv'){ var now=Date.now(); for(var k=0;k<P.length;k++){ if(Math.hypot(p[0]-P[k].x,p[1]-P[k].y)<10){ if(now-lastTap<400){P[k].corner=!P[k].corner;} else if(k===0&&P.length>2){closed=true;} lastTap=now; drag={i:k,move:true}; draw(); return; } } lastTap=now; P.push({x:p[0],y:p[1]}); drag={i:P.length-1,move:true}; draw(); return; }
+      if(P.length>2 && Math.hypot(p[0]-P[0].x,p[1]-P[0].y)<12){ closed=true; drag=null; draw(); return; }
+      if(shf()&&P.length){ var L=P[P.length-1], dx=p[0]-L.x, dy=p[1]-L.y, a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*Math.PI/4, r=Math.hypot(dx,dy); p=[L.x+r*Math.cos(a),L.y+r*Math.sin(a)]; }
+      P.push({x:p[0],y:p[1],i:null,o:null}); drag={i:P.length-1,s:p}; draw(); });
+    svg.addEventListener('pointermove',function(e){ var p=pt(e); hover=p; keyAlt=e.altKey; keyShift=e.shiftKey;
+      if(drag){ var n=P[drag.i]; if(mode==='curv'||drag.move){ if(mode==='curv'){n.x=p[0];n.y=p[1];} }
+        else if(Math.hypot(p[0]-n.x,p[1]-n.y)>4){ n.o=[p[0],p[1]]; if(alt()){ n.broken=true; if(!n.i) n.i=null; } else { n.broken=false; n.i=[2*n.x-p[0],2*n.y-p[1]]; } } }
+      draw(); });
+    svg.addEventListener('pointerup',function(){ drag=null; draw(); });
+    svg.addEventListener('pointerleave',function(){ hover=null; draw(); });
+    document.querySelectorAll('#m09-pen-m button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m09-pen-m button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); mode=b.dataset.m; P=[];closed=false;done=false; draw(); }; });
+    $('m09-pen-end').onclick=function(){ if(P.length) done=true; draw(); };
+    $('m09-pen-undo').onclick=function(){ if(closed) closed=false; else { P.pop(); done=false; } draw(); };
+    $('m09-pen-clr').onclick=function(){ P=[];closed=false;done=false; draw(); };
+    $('m09-pen-tpl').onchange=draw;
+    var w=document.getElementById('m09-pen'); w.addEventListener('keydown',function(e){ if(e.key==='Escape'&&P.length){done=true;draw();} });
+    draw();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>Pen bilan chizishda <strong>iloji boricha kam nuqta</strong> qoʻying va nuqtalarni egri chiziqning <strong>eng chekka (eng qavariq) joylariga</strong> joylashtiring. Dastaklarni egri chiziqqa <strong>urinma boʻylab</strong>, segment uzunligining taxminan <strong>uchdan biricha</strong> qilib torting. Kam nuqtali kontur silliq koʻrinadi va oson tahrirlanadi. Pen’ni mashq qilish uchun bepul «The Bézier Game» (bezier.method.ac) oʻyini juda foydali.</p></div>
+
+  <div class="tabs">
+    <div class="tab" data-label="Curvature">
+      <p><strong>Curvature</strong> instrumenti (<kbd>Shift</kbd>+<kbd>~</kbd>) — Pen’ga muqobil. U bilan faqat nuqtalar bosib qoʻyiladi, dastur esa ular orasidan <strong>avtomatik silliq egri chiziq</strong> oʻtkazadi; <strong>ikki marta bosilgan</strong> nuqta burchakli boʻladi. Boshlovchilar uchun bu eng tez yoʻl: dastaklar haqida oʻylamay, faqat «qayerdan oʻtsin» degan savolga javob berasiz.</p>
+    </div>
+    <div class="tab" data-label="Pencil va Paintbrush">
+      <p><strong>Pencil</strong> (<kbd>N</kbd>) va <strong>Paintbrush</strong> (<kbd>B</kbd>) qoʻlda <strong>erkin chizish</strong>, ayniqsa <strong>grafik planshet</strong> bilan ishlash uchun moʻljallangan. Pencil chiziqni avtomatik silliqlab vektor konturga aylantiradi; Paintbrush esa choʻtka uslubini (kalligrafik, art, pattern) qoʻllaydi va planshet bosimini sezadi.</p>
+    </div>
+    <div class="tab" data-label="Qaysi birini tanlash?">
+      <div class="table-wrap"><table><thead><tr><th>Vazifa</th><th>Tavsiya</th></tr></thead><tbody>
+        <tr><td>Logotip, harf, aniq geometrik kontur</td><td>Pen (P) yoki Shape + Pathfinder</td></tr>
+        <tr><td>Silliq organik shakl tez</td><td>Curvature (Shift+~)</td></tr>
+        <tr><td>Eskiz, qoʻlda chizilgan illyustratsiya</td><td>Pencil (N), Paintbrush (B), planshet</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: Pen va Shape"><script type="application/json">
+  [{"q":"Pen bilan bosib <b>sudralganda</b> qanday tayanch nuqta hosil boʻladi?","o":["Ikki dastakli silliq nuqta","Burchakli nuqta","Dastaksiz nuqta","Murakkab kontur"],"a":0,"e":"Sudrash silliq nuqta va uning ikki dastagini yaratadi; yoʻnalish — egrilik yoʻnalishi, masofa — «kuchi»."},
+   {"q":"Ellips chizayotganda doira hosil qilish uchun qaysi tugma bosib turiladi?","o":["<kbd>Shift</kbd>","<kbd>Alt</kbd>","<kbd>Ctrl</kbd>","<kbd>Tab</kbd>"],"a":0,"e":"Shift proporsiyani saqlaydi, Alt esa markazdan chizadi."},
+   {"q":"Silliq nuqtani burchakliga aylantiruvchi instrument qaysi?","o":["Anchor Point (<kbd>Shift</kbd>+<kbd>C</kbd>)","Scissors (<kbd>C</kbd>)","Width (<kbd>Shift</kbd>+<kbd>W</kbd>)","Lasso (<kbd>Q</kbd>)"],"a":0,"e":"Anchor Point instrumenti silliq ↔ burchakli nuqtani aylantiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Pathfinder va Shape Builder" data-sub="9.4-mavzu">
+  <h2>Pathfinder va Shape Builder yordamida murakkab shakllar</h2>
+  <p class="lead-p">Murakkab shakllarni Pen bilan chizishdan koʻra <strong>oddiy shakllarni birlashtirib</strong> hosil qilish tez va aniq. Doira + doira + toʻrtburchak = bulut; kvadrat − doira = oy; ikki doira kesishmasi = barg. Professional ikona va logotiplarning aksariyati shu tarzda yasaladi.</p>
+  <p>Buning uchun <strong>Pathfinder</strong> paneli (<span class="menu">Window → Pathfinder</span>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F9</kbd>) ishlatiladi. Panelning yuqori qatori — <strong>Shape Modes</strong> (shakl rejimlari), pastki qatori — <strong>Pathfinders</strong> (9.2-rasm).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 400" role="img" aria-label="Pathfinder paneli amallari">
+      <defs>
+        <clipPath id="m09-cA"><rect x="0" y="0" width="44" height="44"/></clipPath>
+        <clipPath id="m09-cB"><circle cx="46" cy="44" r="24"/></clipPath>
+        <mask id="m09-mB"><rect x="-10" y="-10" width="100" height="100" fill="#fff"/><circle cx="46" cy="44" r="24" fill="#000"/></mask>
+        <mask id="m09-mA"><rect x="-10" y="-10" width="100" height="100" fill="#fff"/><rect x="0" y="0" width="44" height="44" fill="#000"/></mask>
+        <g id="m09-src"><rect x="0" y="0" width="44" height="44" fill="#FF9A00"/><circle cx="46" cy="44" r="24" fill="#2F6BFF"/></g>
+      </defs>
+      <rect x="10" y="10" width="780" height="380" rx="16" fill="#262626"/>
+      <rect x="10" y="10" width="780" height="40" rx="16" fill="#323232"/><rect x="10" y="34" width="780" height="16" fill="#323232"/>
+      <text x="30" y="36" fill="#E6E6E6" font-size="16" font-family="Segoe UI,sans-serif" font-weight="700">Pathfinder</text><text x="140" y="36" fill="#9A9A9A" font-size="14" font-family="Segoe UI,sans-serif">Shift+Ctrl+F9</text>
+      <text x="30" y="80" fill="#BDBDBD" font-size="14" font-family="Segoe UI,sans-serif">Shape Modes:</text>
+      <rect x="640" y="62" width="120" height="28" rx="5" fill="#3A3A3A"/><text x="700" y="81" fill="#E6E6E6" font-size="14" text-anchor="middle" font-family="Segoe UI,sans-serif">Expand</text>
+      <g font-size="13" font-family="Segoe UI,sans-serif" fill="#D0D0D0" text-anchor="middle">
+        <g transform="translate(40,100)"><rect width="130" height="120" rx="10" fill="#1B1B1B"/><g transform="translate(30,16)"><rect width="44" height="44" fill="#2F6BFF"/><circle cx="46" cy="44" r="24" fill="#2F6BFF"/></g><text x="65" y="108">Unite</text></g>
+        <g transform="translate(185,100)"><rect width="130" height="120" rx="10" fill="#1B1B1B"/><g transform="translate(30,16)"><rect width="44" height="44" fill="#FF9A00" mask="url(#m09-mB)"/><circle cx="46" cy="44" r="24" fill="none" stroke="#666" stroke-dasharray="3 3"/></g><text x="65" y="108">Minus Front</text></g>
+        <g transform="translate(330,100)"><rect width="130" height="120" rx="10" fill="#1B1B1B"/><g transform="translate(30,16)"><rect width="44" height="44" fill="none" stroke="#666" stroke-dasharray="3 3"/><circle cx="46" cy="44" r="24" fill="none" stroke="#666" stroke-dasharray="3 3"/><rect width="44" height="44" fill="#2F6BFF" clip-path="url(#m09-cB)"/></g><text x="65" y="108">Intersect</text></g>
+        <g transform="translate(475,100)"><rect width="130" height="120" rx="10" fill="#1B1B1B"/><g transform="translate(30,16)"><rect width="44" height="44" fill="#2F6BFF" mask="url(#m09-mB)"/><circle cx="46" cy="44" r="24" fill="#2F6BFF" mask="url(#m09-mA)"/></g><text x="65" y="108">Exclude</text></g>
+      </g>
+      <text x="30" y="250" fill="#BDBDBD" font-size="14" font-family="Segoe UI,sans-serif">Pathfinders:</text>
+      <g font-size="13" font-family="Segoe UI,sans-serif" fill="#D0D0D0" text-anchor="middle">
+        <g transform="translate(40,262)"><rect width="130" height="116" rx="10" fill="#1B1B1B"/><g transform="translate(30,12)"><use href="#m09-src"/><rect width="44" height="44" fill="#2F6BFF" clip-path="url(#m09-cB)"/><g fill="none" stroke="#fff" stroke-width="1"><rect width="44" height="44"/><circle cx="46" cy="44" r="24"/></g></g><text x="65" y="104">Divide</text></g>
+        <g transform="translate(185,262)"><rect width="130" height="116" rx="10" fill="#1B1B1B"/><g transform="translate(30,12)"><use href="#m09-src"/><g fill="none" stroke="#fff" stroke-width="1"><circle cx="46" cy="44" r="24"/></g></g><text x="65" y="104">Trim</text></g>
+        <g transform="translate(330,262)"><rect width="130" height="116" rx="10" fill="#1B1B1B"/><g transform="translate(30,12)"><use href="#m09-src"/></g><text x="65" y="104">Merge</text></g>
+        <g transform="translate(475,262)"><rect width="130" height="116" rx="10" fill="#1B1B1B"/><g transform="translate(30,12)"><circle cx="46" cy="44" r="24" fill="none" stroke="#666" stroke-dasharray="3 3"/><rect width="44" height="44" fill="#FF9A00" clip-path="url(#m09-cB)"/></g><text x="65" y="104">Crop</text></g>
+        <g transform="translate(620,262)"><rect width="74" height="116" rx="10" fill="#1B1B1B"/><g transform="translate(8,18) scale(.8)"><rect width="44" height="44" fill="none" stroke="#FF9A00" stroke-width="2"/><circle cx="46" cy="44" r="24" fill="none" stroke="#2F6BFF" stroke-width="2"/></g><text x="37" y="104">Outline</text></g>
+        <g transform="translate(700,262)"><rect width="80" height="116" rx="10" fill="#1B1B1B"/><g transform="translate(10,18) scale(.8)"><circle cx="46" cy="44" r="24" fill="#2F6BFF" mask="url(#m09-mA)"/><rect width="44" height="44" fill="none" stroke="#666" stroke-dasharray="3 3"/></g><text x="40" y="104">Minus Back</text></g>
+      </g>
+      <g transform="translate(640,110)" font-family="Segoe UI,sans-serif"><text x="0" y="14" fill="#9A9A9A" font-size="13">Manba:</text><g transform="translate(20,26) scale(1.1)"><use href="#m09-src"/></g><text x="0" y="118" fill="#9A9A9A" font-size="12">orqada ■, oldinda ●</text></g>
+    </svg>
+    <figcaption><b>9.2-rasm.</b> Pathfinder panelining asosiy amallari (manba: orqadagi toʻq sariq kvadrat va oldingi koʻk doira)</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">9.2-jadval. Pathfinder amallari</div>
+  <table><thead><tr><th>Amal</th><th>Natija</th></tr></thead><tbody>
+   <tr><td><b>Unite</b> (birlashtirish)</td><td>Barcha tanlangan shakllar bitta umumiy konturga qoʻshiladi</td></tr>
+   <tr><td><b>Minus Front</b> (oldingisini ayirish)</td><td>Eng pastdagi shakldan ustidagi shakllar «kesib» olinadi</td></tr>
+   <tr><td><b>Intersect</b> (kesishma)</td><td>Faqat barcha shakllar ustma-ust tushgan qism qoladi</td></tr>
+   <tr><td><b>Exclude</b> (istisno)</td><td>Ustma-ust tushgan qism oʻchiriladi, qolganlari qoladi</td></tr>
+   <tr><td><b>Divide</b> (boʻlish)</td><td>Shakllar kesishish chiziqlari boʻyicha alohida boʻlaklarga ajraladi</td></tr>
+   <tr><td><b>Trim</b> (qirqish)</td><td>Yashirin qismlar olib tashlanadi, bir xil rangdagilar birlashmaydi</td></tr>
+   <tr><td><b>Merge</b> (birlashtirish)</td><td>Yashirin qismlar olib tashlanadi, bir xil rangdagilar birlashadi</td></tr>
+   <tr><td><b>Crop</b> (kesish)</td><td>Yuqoridagi shakl ichidagi qismlar qoladi</td></tr>
+   <tr><td><b>Outline</b> (kontur)</td><td>Shakllar faqat kesishish chiziqlariga aylanadi</td></tr>
+   <tr><td><b>Minus Back</b> (orqadagini ayirish)</td><td>Eng yuqoridagi shakldan ostidagilar ayiriladi</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m09-pf">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Pathfinder laboratoriyasi</span></div>
+    <p class="w-desc">Koʻk doirani (oldingi shakl) sichqoncha bilan suring, keyin 10 ta amaldan birini tanlang. Boʻlaklar oq chiziq bilan ajratib koʻrsatiladi. «Bir xil rang» belgisini yoqib, <b>Trim</b> va <b>Merge</b> farqini tekshiring.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;background:#fff"><svg id="m09-pf-svg" class="m09-svgbox" viewBox="0 0 400 300"></svg></div>
+      <div class="controls">
+        <div class="m09-pfbtns" id="m09-pf-b1"></div>
+        <div class="m09-pfbtns" id="m09-pf-b2"></div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="m09-pf-same"> Ikkala shakl bir xil rangda</label>
+        <div class="m09-res" id="m09-pf-res"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m09-pf-svg'), res=document.getElementById('m09-pf-res'), same=document.getElementById('m09-pf-same');
+    var C={x:230,y:170,r:80}, op='orig', drag=null;
+    var OPS=[['orig','Asl','Ikki manba shakl: orqadagi kvadrat va oldingi doira.'],['unite','Unite','Bitta umumiy kontur. Natija rangi — eng yuqoridagi obyekt rangi.'],['minusf','Minus Front','Pastdagi kvadratdan doira «kesib» olindi — oy yoki tishlangan shakl.'],['inter','Intersect','Faqat ustma-ust tushgan qism qoldi (yuqori obyekt rangida).'],['excl','Exclude','Kesishma teshikka aylandi — natija murakkab kontur (compound path).'],
+             ['divide','Divide','3 ta alohida boʻlak: faqat kvadrat, kesishma, faqat doira. Ular guruhlangan — Direct/Group Selection bilan tanlang.'],['trim','Trim','Yashirin qism olib tashlandi; ranglar bir xil boʻlsa ham birlashmaydi.'],['merge','Merge','Yashirin qism olib tashlandi; bir xil rangdagilar bitta shaklga birlashdi.'],['crop','Crop','Yuqoridagi doira ichidagi qismlar qoldi; doira oʻzi «trafaret» boʻlib, yoʻqoldi.'],['outline','Outline','Faqat kesishish chiziqlari qoldi — toʻldirishsiz, rangli konturlar.'],['minusb','Minus Back','Yuqoridagi doiradan ostidagi kvadrat ayirildi.']];
+    function btns(id,arr){ var el=document.getElementById(id); arr.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.dataset.op=o[0]; b.onclick=function(){op=o[0];draw();}; el.appendChild(b); }); }
+    btns('m09-pf-b1',OPS.slice(0,5)); btns('m09-pf-b2',OPS.slice(5));
+    function draw(){ var A='#FF9A00', B=same.checked?'#FF9A00':'#2F6BFF', sq='<rect x="70" y="60" width="170" height="170"', ci='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+C.r+'"';
+      var defs='<defs><clipPath id="m09-pfc"><circle cx="'+C.x+'" cy="'+C.y+'" r="'+C.r+'"/></clipPath><clipPath id="m09-pfs"><rect x="70" y="60" width="170" height="170"/></clipPath><mask id="m09-pfmc"><rect width="400" height="300" fill="#fff"/>'+ci+' fill="#000"/></mask><mask id="m09-pfms"><rect width="400" height="300" fill="#fff"/>'+sq+' fill="#000"/></mask></defs>';
+      var g='', ghost=sq+' fill="none" stroke="#BBB" stroke-dasharray="5 4"/>'+ci+' fill="none" stroke="#BBB" stroke-dasharray="5 4"/>', W=' stroke="#fff" stroke-width="2"';
+      switch(op){
+        case 'orig': g=sq+' fill="'+A+'"/>'+ci+' fill="'+B+'" opacity=".92"/>'; break;
+        case 'unite': g=sq+' fill="'+B+'"/>'+ci+' fill="'+B+'"/>'; break;
+        case 'minusf': g=ghost+sq+' fill="'+A+'" mask="url(#m09-pfmc)"/>'; break;
+        case 'inter': g=ghost+sq+' fill="'+B+'" clip-path="url(#m09-pfc)"/>'; break;
+        case 'excl': g=sq+' fill="'+B+'" mask="url(#m09-pfmc)"/>'+ci+' fill="'+B+'" mask="url(#m09-pfms)"/>'; break;
+        case 'divide': g=sq+' fill="'+A+'" mask="url(#m09-pfmc)"'+W+'/>'+ci+' fill="'+B+'" mask="url(#m09-pfms)"'+W+'/>'+sq+' fill="'+B+'" clip-path="url(#m09-pfc)"/>'+'<g fill="none"'+W+'>'+sq+'/>'+ci+'/></g>'; break;
+        case 'trim': g=sq+' fill="'+A+'" mask="url(#m09-pfmc)"/>'+ci+' fill="'+B+'"/>'+'<g fill="none"'+W+'>'+ci+'/></g>'; break;
+        case 'merge': g=sq+' fill="'+A+'" mask="url(#m09-pfmc)"/>'+ci+' fill="'+B+'"/>'+(A===B?'':'<g fill="none"'+W+'>'+ci+'/></g>'); break;
+        case 'crop': g='<g opacity=".25">'+ci+' fill="none" stroke="#999" stroke-dasharray="5 4"/></g>'+sq+' fill="'+A+'" clip-path="url(#m09-pfc)"/>'; break;
+        case 'outline': g=sq+' fill="none" stroke="'+A+'" stroke-width="3"/>'+ci+' fill="none" stroke="'+B+'" stroke-width="3"/>'; break;
+        case 'minusb': g=ghost+ci+' fill="'+B+'" mask="url(#m09-pfms)"/>'; break; }
+      var hint=(op==='orig'||op==='unite')?'':'';
+      svg.innerHTML=defs+g+'<circle cx="'+C.x+'" cy="'+C.y+'" r="'+C.r+'" fill="transparent" style="cursor:move" data-d="1"/>'+hint;
+      document.querySelectorAll('#m09-pf .m09-pfbtns button').forEach(function(b){b.classList.toggle('on',b.dataset.op===op);});
+      var o=OPS.filter(function(x){return x[0]===op;})[0]; var extra='';
+      if(op==='trim'&&same.checked) extra=' <b>Diqqat:</b> ranglar bir xil, lekin boʻlaklar alohida qoldi (oq chiziq).';
+      if(op==='merge'&&same.checked) extra=' <b>Diqqat:</b> bir xil rangli boʻlaklar yagona shaklga qoʻshildi.';
+      res.innerHTML='<b>'+o[1]+'</b> — '+o[2]+extra; }
+    function pt(e){ var r=svg.getBoundingClientRect(); return [(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*300/r.height]; }
+    svg.addEventListener('pointerdown',function(e){ var p=pt(e); if(Math.hypot(p[0]-C.x,p[1]-C.y)<C.r){ drag={dx:p[0]-C.x,dy:p[1]-C.y}; svg.setPointerCapture(e.pointerId);} });
+    svg.addEventListener('pointermove',function(e){ if(!drag) return; var p=pt(e); C.x=Math.max(40,Math.min(360,p[0]-drag.dx)); C.y=Math.max(40,Math.min(260,p[1]-drag.dy)); draw(); });
+    svg.addEventListener('pointerup',function(){drag=null;}); same.onchange=draw; draw();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p><strong>Shape Modes</strong> amallarini <kbd>Alt</kbd> bosib qoʻllasangiz, natija <strong>murakkab shakl (compound shape)</strong> boʻlib qoladi: asl shakllar saqlanadi va ularni keyin ham surish mumkin. Yakuniy shaklga aylantirish uchun panel menyusidagi <strong>Expand</strong> tugmasini bosing. Bu — «buzilmaydigan» (non-destructive) ish usuli: mijoz «oy biroz ingichkaroq boʻlsin» desa, doirani surish kifoya.</p></div>
+
+  <h3>Shape Builder — intuitiv muqobil</h3>
+  <p><strong>Shape Builder</strong> (<kbd>Shift</kbd>+<kbd>M</kbd>) instrumenti Pathfinder’ning <strong>intuitiv muqobili</strong>. Bir-birini qoplagan bir nechta shaklni tanlang va Shape Builder bilan:</p>
+  <ul class="clean">
+    <li>kesishgan boʻlaklar ustidan sichqonchani <strong>sudrang</strong> — ular bitta shaklga <strong>birlashadi</strong>;</li>
+    <li>boʻlak ustida <kbd>Alt</kbd> bosib bosing — u <strong>oʻchiriladi</strong>;</li>
+    <li>instrument parametrlarida (instrument tugmasini ikki marta bosing) <strong>rang manbasini</strong> tanlab, boʻlaklarni bir vaqtning oʻzida boʻyash mumkin.</li>
+  </ul>
+  <p>Logotip va ikonalar yaratishda Shape Builder juda qulay: masalan, bir nechta doira va toʻrtburchak chizib, keraksiz qismlarni <kbd>Alt</kbd> bilan oʻchirib, kerakli qismlarni birlashtirib, <strong>bulut, barg yoki harf</strong> shaklini bir necha soniyada hosil qilish mumkin.</p>
+
+  <div class="widget" id="m09-sb">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Shape Builder: uchta shakldan bulut yasang</span></div>
+    <p class="w-desc">Ikki doira va toʻrtburchak bir-birini qoplab, 7 ta boʻlak hosil qilgan. <b>Birlashtirish</b> rejimida boʻlaklar ustidan sudrang — ular bitta shaklga qoʻshiladi. <b>Alt (oʻchirish)</b> rejimida (yoki <kbd>Alt</kbd> bosib) boʻlakni bosing — oʻchadi. <b>Boʻyash</b> rejimida tanlangan rang bilan boʻyang. Maqsad: barcha boʻlaklarni bitta bulutga birlashtirish.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:280px;background:#fff"><canvas id="m09-sb-cv" width="440" height="300" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair"></canvas></div>
+      <div class="controls">
+        <div class="seg" id="m09-sb-m"><button class="on" data-m="merge">Birlashtirish</button><button data-m="del">Alt (oʻchirish)</button><button data-m="paint">Boʻyash</button></div>
+        <div class="row" style="gap:6px" id="m09-sb-col"></div>
+        <div class="card" style="margin:0;font-size:.9rem;color:var(--text-2)" id="m09-sb-info"></div>
+        <button class="btn sm" id="m09-sb-reset" type="button">Qaytadan</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var cv=document.getElementById('m09-sb-cv'), ctx=cv.getContext('2d'), W=440, H=300, info=document.getElementById('m09-sb-info'), mode='merge', paint='#2F6BFF';
+    var shapes=[function(x,y){return Math.hypot(x-165,y-150)<75;},function(x,y){return Math.hypot(x-265,y-130)<90;},function(x,y){return x>95&&x<360&&y>150&&y<235;}];
+    var mask=new Uint8Array(W*H); for(var y=0;y<H;y++) for(var x=0;x<W;x++){ var m=0; for(var s=0;s<3;s++) if(shapes[s](x,y)) m|=1<<s; mask[y*W+x]=m; }
+    var group, color, alive, drag=null, path={};
+    var COLS=['#FFD9A8','#FFB866','#FF9A00','#E67E22','#D35400','#FFC266','#F5A623'];
+    function reset(){ group={}; color={}; alive={}; for(var k=1;k<8;k++){ group[k]=k; color[k]=COLS[k-1]; alive[k]=true; } draw(); }
+    function draw(){ var img=ctx.createImageData(W,H), d=img.data;
+      for(var i=0;i<W*H;i++){ var m=mask[i], o=i*4; var r=255,g=255,b=255;
+        if(m&&alive[m]){ var c=color[group[m]]; r=parseInt(c.substr(1,2),16); g=parseInt(c.substr(3,2),16); b=parseInt(c.substr(5,2),16);
+          var x=i%W, y=(i/W)|0; var nb=[x>0?mask[i-1]:0,x<W-1?mask[i+1]:0,y>0?mask[i-W]:0,y<H-1?mask[i+W]:0];
+          for(var q=0;q<4;q++){ var n=nb[q]; if(!(n&&alive[n]) || group[n]!==group[m]){ r=40;g=60;b=110; break; } }
+          if(path[m]){ r=Math.round(r*.6+47*.4); g=Math.round(g*.6+107*.4); b=Math.round(b*.6+255*.4); } }
+        else if(m){ var xx=i%W, yy=(i/W)|0; if((xx+yy)%10===0){r=200;g=200;b=200;} }
+        d[o]=r;d[o+1]=g;d[o+2]=b;d[o+3]=255; }
+      ctx.putImageData(img,0,0);
+      var gs={}; for(var k=1;k<8;k++) if(alive[k]) gs[group[k]]=1; var n=Object.keys(gs).length, dead=0; for(var k2=1;k2<8;k2++) if(!alive[k2]) dead++;
+      info.innerHTML='Boʻlaklar: <b>7</b> · alohida shakllar: <b>'+n+'</b> · oʻchirilgan: <b>'+dead+'</b>'+(n===1&&dead===0?'<br><span style="color:var(--ok)"><b>Tayyor!</b> Uch shakl bitta bulutga aylandi — xuddi Unite kabi, lekin sichqoncha bilan.</span>':n===1?'<br><span style="color:var(--ok)">Bitta yaxlit shakl hosil boʻldi.</span>':''); }
+    function at(e){ var r=cv.getBoundingClientRect(); var x=Math.floor((e.clientX-r.left)*W/r.width), y=Math.floor((e.clientY-r.top)*H/r.height); if(x<0||y<0||x>=W||y>=H) return 0; return mask[y*W+x]; }
+    cv.addEventListener('pointerdown',function(e){ var m=at(e); if(!m||!alive[m]) return; var md=e.altKey?'del':mode;
+      if(md==='del'){ alive[m]=false; draw(); return; }
+      if(md==='paint'){ var g=group[m]; color[g]=paint; draw(); return; }
+      cv.setPointerCapture(e.pointerId); drag=true; path={}; path[m]=1; draw(); });
+    cv.addEventListener('pointermove',function(e){ if(!drag) return; var m=at(e); if(m&&alive[m]&&!path[m]){ path[m]=1; draw(); } });
+    cv.addEventListener('pointerup',function(){ if(!drag) return; drag=false; var ks=Object.keys(path).map(Number); if(ks.length){ var tg=group[ks[0]], gs=ks.map(function(k){return group[k];}); for(var k=1;k<8;k++) if(gs.indexOf(group[k])>=0) group[k]=tg; } path={}; draw(); });
+    document.querySelectorAll('#m09-sb-m button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m09-sb-m button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); mode=b.dataset.m; }; });
+    var cw=document.getElementById('m09-sb-col'); ['#2F6BFF','#FF9A00','#3DDC97','#E5484D','#8B5CF6'].forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.title=c; b.style.cssText='width:30px;height:30px;border-radius:50%;border:2px solid '+(i?'transparent':'var(--text)')+';background:'+c+';cursor:pointer'; b.onclick=function(){ paint=c; [].forEach.call(cw.children,function(x){x.style.borderColor='transparent';}); b.style.borderColor='var(--text)'; }; cw.appendChild(b); });
+    document.getElementById('m09-sb-reset').onclick=reset; reset();
+  })();
+  </script>
+
+  <div class="callout note"><span class="ct">Eslatma</span><p>Pathfinder va Shape Builder <strong>faqat yopiq konturlar</strong> bilan toʻgʻri ishlaydi. Agar shakllaringizda qalin chiziq (stroke) boʻlsa, avval uni <span class="menu">Object → Path → Outline Stroke</span> buyrugʻi bilan toʻldirilgan shaklga aylantiring.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: Pathfinder"><script type="application/json">
+  [{"s":"Minus Front amali eng pastdagi shakldan ustidagi shakllarni kesib oladi.","a":true,"e":"Minus Front — oldingisini ayirish; Minus Back esa aksincha, yuqoridagidan ostidagilarni ayiradi."},
+   {"s":"Trim va Merge farqi: Merge bir xil rangdagi boʻlaklarni birlashtiradi, Trim esa birlashtirmaydi.","a":true,"e":"Ikkalasi ham yashirin qismlarni olib tashlaydi, farqi faqat bir xil rangdagi boʻlaklarda."},
+   {"s":"Shape Builder’da boʻlakni oʻchirish uchun Shift bosib bosiladi.","a":false,"e":"Oʻchirish — <kbd>Alt</kbd> bosib bosish. Sudrash — birlashtirish."},
+   {"s":"Shape Modes’ni Alt bilan qoʻllaganda natija compound shape boʻlib, asl shakllar saqlanadi.","a":true,"e":"Yakuniy shaklga aylantirish uchun Expand tugmasi bosiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Transformatsiya va tekislash" data-sub="9.5-mavzu">
+  <h2>Obyektlarni transformatsiya qilish va tekislash</h2>
+  <p class="lead-p"><strong>Transformatsiya</strong> — obyektning shakli va joylashuvini oʻzgartirish: surish, masshtablash (Scale), burish (Rotate), aks ettirish (Reflect) va qiyshaytirish (Shear). Illustrator’da uni <strong>uch xil usulda</strong> bajarish mumkin.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Chegaralovchi ramka bilan</h4><p>Selection instrumenti tanlagan obyektning dastaklarini sudrash: <kbd>Shift</kbd> — proporsiya, <kbd>Alt</kbd> — markazdan. Eng tez, lekin «koʻz bilan» — aniq emas.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Transformatsiya instrumentlari bilan</h4><p>Rotate (<kbd>R</kbd>), Reflect (<kbd>O</kbd>), Scale (<kbd>S</kbd>), Shear. Instrument tanlangach, <kbd>Alt</kbd> bosib bosilgan nuqta <strong>transformatsiya markazi</strong> boʻladi va aniq qiymat kiritish oynasi ochiladi. Oynadagi <strong>Copy</strong> tugmasi obyektning oʻzgartirilgan nusxasini yaratadi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Aniq qiymatlar bilan</h4><p>Properties yoki Transform panelida <b>X, Y</b> koordinatalar, <b>W, H</b> oʻlchamlar va burchak kiritiladi. Maydonlarga <strong>matematik ifoda</strong> yozish mumkin: masalan, «120/2» yoki «80 mm+5».</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 250" role="img" aria-label="Transformatsiya turlari">
+      <g font-size="15" text-anchor="middle">
+        <g transform="translate(100,110)"><rect x="-45" y="-45" width="90" height="90" rx="8" fill="none" class="svg-stroke" stroke-dasharray="5 4" stroke-width="2"/><path d="M-45 45 L-45 -10 L0 -45 L45 -10 L45 45Z" style="fill:var(--accent)" opacity=".85" transform="scale(.6)"/><text y="95" class="svg-text" font-weight="700">Asl obyekt</text></g>
+        <g transform="translate(260,110)"><path d="M-45 45 L-45 -10 L0 -45 L45 -10 L45 45Z" style="fill:var(--accent)" opacity=".85" transform="scale(.95)"/><text y="95" class="svg-text" font-weight="700">Scale (S)</text></g>
+        <g transform="translate(420,110)"><path d="M-45 45 L-45 -10 L0 -45 L45 -10 L45 45Z" fill="none" class="svg-stroke" stroke-dasharray="4 3" stroke-width="1.5" transform="scale(.6)"/><path d="M-45 45 L-45 -10 L0 -45 L45 -10 L45 45Z" style="fill:var(--accent)" opacity=".85" transform="rotate(30) scale(.6)"/><path d="M0 -50 A50 50 0 0 1 25 -43" fill="none" style="stroke:var(--accent)" stroke-width="2"/><circle r="3" class="svg-text"/><text x="34" y="-40" font-size="13" class="svg-muted">30°</text><text y="95" class="svg-text" font-weight="700">Rotate (R)</text></g>
+        <g transform="translate(580,110)"><g transform="translate(-30,0)"><path d="M-45 45 L-45 -10 L0 -45 L45 -10 L45 45Z" style="fill:var(--accent)" opacity=".85" transform="scale(.45,.6) skewY(15)"/></g><g transform="translate(30,0) scale(-1,1)"><path d="M-45 45 L-45 -10 L0 -45 L45 -10 L45 45Z" fill="#2F6BFF" opacity=".75" transform="scale(.45,.6) skewY(15)"/></g><line x1="0" y1="-55" x2="0" y2="55" class="svg-stroke" style="stroke:var(--text)" stroke-dasharray="4 3" stroke-width="1.5"/><text y="95" class="svg-text" font-weight="700">Reflect (O)</text></g>
+        <g transform="translate(720,110)"><path d="M-45 45 L-45 -10 L0 -45 L45 -10 L45 45Z" style="fill:var(--accent)" opacity=".85" transform="skewX(-25) scale(.6)"/><text y="95" class="svg-text" font-weight="700">Shear</text></g>
+      </g>
+    </svg>
+    <figcaption><b>Sxema.</b> Transformatsiyaning asosiy turlari: masshtablash, burish, koʻzgu aksi va qiyshaytirish</figcaption>
+  </figure>
+
+  <h3>Transform Each va Transform Again</h3>
+  <p><span class="menu">Object → Transform → Transform Each</span> buyrugʻi bir nechta obyektni <strong>har birini oʻz markazi atrofida</strong> oʻzgartiradi (oddiy Rotate esa hammasini umumiy markaz atrofida buradi). <kbd>Ctrl</kbd>+<kbd>D</kbd> (<strong>Transform Again</strong>) oxirgi transformatsiyani takrorlaydi: masalan, doirani 30° burib nusxalab, <kbd>Ctrl</kbd>+<kbd>D</kbd> ni 10 marta bossangiz, <strong>gul yoki soat siferblatiga</strong> oʻxshash radial kompozitsiya hosil boʻladi (1 + 1 + 10 = 12 ta element × 30° = 360°).</p>
+
+  <div class="widget" id="m09-radial">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Rotate + Copy + Ctrl+D: radial kompozitsiya</span></div>
+    <p class="w-desc">Shakl va burish burchagini tanlang, soʻng <b>Rotate… Copy</b> tugmasini bir marta, keyin <b>Ctrl+D</b> ni (yoki klaviaturada <kbd>Ctrl</kbd>+<kbd>D</kbd>) takroran bosing. Transformatsiya markazini (<b>Alt</b>+bosish) siljitib, natija qanday oʻzgarishini koʻring.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;background:#fff"><svg id="m09-rad-svg" class="m09-svgbox" viewBox="0 0 320 320" style="max-width:340px"></svg></div>
+      <div class="controls">
+        <div class="seg" id="m09-rad-sh"><button class="on" data-s="petal">Barg (ellips)</button><button data-s="dot">Doira</button><button data-s="tick">Chiziq</button></div>
+        <div class="ctrl"><label>Rotate → Angle <output id="m09-rad-ao">30°</output></label><input id="m09-rad-a" type="range" min="10" max="90" step="5" value="30"></div>
+        <div class="ctrl"><label>Markaz (pivot) masofasi <output id="m09-rad-po">0 px</output></label><input id="m09-rad-p" type="range" min="0" max="60" value="0"></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary sm" id="m09-rad-copy" type="button">Rotate… Copy</button><button class="btn sm" id="m09-rad-d" type="button">Ctrl+D</button><button class="btn sm" id="m09-rad-r" type="button">Tozalash</button></div>
+        <div class="card" style="margin:0;font-size:.9rem;color:var(--text-2)" id="m09-rad-info"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m09-rad-svg'), $=function(i){return document.getElementById(i);}, n=1, last=false, shape='petal', w=document.getElementById('m09-radial');
+    var SH={petal:'<ellipse cx="160" cy="95" rx="22" ry="58" fill="#FF9A00" fill-opacity=".55" stroke="#D35400" stroke-width="1.5"/>',dot:'<circle cx="160" cy="70" r="22" fill="#2F6BFF" fill-opacity=".6" stroke="#1E40AF" stroke-width="1.5"/>',tick:'<rect x="155" y="40" width="10" height="38" rx="5" fill="#1F2937"/>'};
+    function draw(){ var a=+$('m09-rad-a').value, p=+$('m09-rad-p').value, cx=160, cy=160+p; $('m09-rad-ao').textContent=a+'°'; $('m09-rad-po').textContent=p+' px';
+      var h='<circle cx="160" cy="160" r="128" fill="none" stroke="#EEE"/>'; for(var i=0;i<n;i++) h+='<g transform="rotate('+(i*a)+' '+cx+' '+cy+')">'+SH[shape]+'</g>';
+      h+='<g stroke="#00A3FF" stroke-width="1.5"><line x1="'+(cx-9)+'" y1="'+cy+'" x2="'+(cx+9)+'" y2="'+cy+'"/><line x1="'+cx+'" y1="'+(cy-9)+'" x2="'+cx+'" y2="'+(cy+9)+'"/></g><circle cx="'+cx+'" cy="'+cy+'" r="4" fill="none" stroke="#00A3FF" stroke-width="1.5"/>';
+      svg.innerHTML=h; var tot=n*a;
+      $('m09-rad-info').innerHTML='Nusxalar: <b>'+n+'</b> · umumiy burilish: <b>'+((n-1)*a)+'°</b>'+((n-1)*a>=360-a&&n>1?'<br><span style="color:var(--ok)">Doira yopildi! '+Math.round(360/a)+' ta element = 360°.</span>':'<br>Toʻliq aylana uchun yana <b>'+Math.max(0,Math.ceil(360/a)-n)+'</b> marta Ctrl+D.'); }
+    $('m09-rad-copy').onclick=function(){ n=2; last=true; draw(); };
+    function again(){ if(!last){ $('m09-rad-info').innerHTML='<span style="color:var(--bad)">Avval Rotate… Copy bajaring — Ctrl+D faqat <b>oxirgi</b> transformatsiyani takrorlaydi.</span>'; return; } if(n<72) n++; draw(); }
+    $('m09-rad-d').onclick=again;
+    w.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&(e.key==='d'||e.key==='D')){ e.preventDefault(); again(); } }); w.tabIndex=0;
+    $('m09-rad-r').onclick=function(){ n=1; last=false; draw(); };
+    ['m09-rad-a','m09-rad-p'].forEach(function(i){ $(i).oninput=draw; });
+    document.querySelectorAll('#m09-rad-sh button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m09-rad-sh button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); shape=b.dataset.s; draw(); }; });
+    draw();
+  })();
+  </script>
+
+  <div class="callout def"><span class="ct">Jonli effektlar</span><p><span class="menu">Effect → Distort &amp; Transform</span> menyusidagi effektlar (<strong>Transform, Zig Zag, Pucker &amp; Bloat, Twist</strong>) ham obyektni oʻzgartiradi, lekin ular <strong>jonli effekt</strong> sifatida qoʻllanadi: asl kontur saqlanadi va effekt sozlamasini <strong>Appearance</strong> panelida istalgan vaqtda oʻzgartirish mumkin. Kontur nuqtalarini haqiqatan oʻzgartirish kerak boʻlsa — <span class="menu">Object → Expand Appearance</span>.</p></div>
+
+  <h3>Align paneli</h3>
+  <p>Obyektlarni bir-biriga nisbatan tartibli joylash uchun <strong>Align</strong> paneli (<kbd>Shift</kbd>+<kbd>F7</kbd>) ishlatiladi. Unda obyektlarni <strong>chap, oʻng, yuqori, past chetlari yoki markazi</strong> boʻyicha tekislash (<strong>Align Objects</strong>) va ular orasidagi masofani teng taqsimlash (<strong>Distribute</strong>) mumkin. Tekislash nimaga nisbatan bajarilishi tanlanadi:</p>
+  <ul class="clean">
+    <li><b>Align to Selection</b> — tanlangan obyektlarga (ularning umumiy ramkasiga) nisbatan;</li>
+    <li><b>Align to Artboard</b> — artboardga nisbatan (masalan, logotipni sahifa markaziga qoʻyish);</li>
+    <li><b>Align to Key Object</b> — <strong>kalit obyekt</strong>ka nisbatan: tanlangan obyektlardan birini yana bir marta bosib belgilanadi (u qalin ramka bilan ajraladi va joyidan qimirlamaydi).</li>
+  </ul>
+
+  <div class="widget" id="m09-align">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Align paneli simulyatori</span></div>
+    <p class="w-desc">«Nimaga nisbatan» rejimini tanlang. <b>Key Object</b> rejimida shakllardan birini bosib kalit obyekt qiling. Soʻng tekislash yoki taqsimlash tugmalarini bosing. «Aralashtirish» — shakllarni tasodifiy joylaydi.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:280px;background:#535353"><svg id="m09-align-svg" class="m09-svgbox" viewBox="0 0 420 300"></svg></div>
+      <div class="controls">
+        <div class="seg" id="m09-al-to"><button class="on" data-t="sel">Selection</button><button data-t="art">Artboard</button><button data-t="key">Key Object</button></div>
+        <div><div style="font-size:.82rem;color:var(--muted);margin-bottom:4px">Align Objects</div><div class="m09-algn" id="m09-al-a"></div></div>
+        <div><div style="font-size:.82rem;color:var(--muted);margin-bottom:4px">Distribute</div><div class="m09-algn" id="m09-al-d"></div></div>
+        <button class="btn sm" id="m09-al-mix" type="button">Aralashtirish</button>
+        <div class="m09-res" id="m09-al-res"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m09-align-svg'), res=document.getElementById('m09-al-res'), to='sel', key=-1;
+    var AB={x:40,y:30,w:340,h:240};
+    var O=[{w:60,h:60,c:'#FF9A00',t:'r'},{w:80,h:50,c:'#2F6BFF',t:'e'},{w:44,h:90,c:'#3DDC97',t:'r'}];
+    function mix(){ O[0].x=70;O[0].y=60; O[1].x=170;O[1].y=170; O[2].x=280;O[2].y=90; }
+    mix();
+    function bb(){ if(to==='art') return {x:AB.x,y:AB.y,X:AB.x+AB.w,Y:AB.y+AB.h}; if(to==='key'&&key>=0){ var k=O[key]; return {x:k.x,y:k.y,X:k.x+k.w,Y:k.y+k.h}; }
+      return {x:Math.min.apply(0,O.map(function(o){return o.x;})),y:Math.min.apply(0,O.map(function(o){return o.y;})),X:Math.max.apply(0,O.map(function(o){return o.x+o.w;})),Y:Math.max.apply(0,O.map(function(o){return o.y+o.h;}))}; }
+    function draw(){ var h='<rect x="'+AB.x+'" y="'+AB.y+'" width="'+AB.w+'" height="'+AB.h+'" fill="#fff"/>';
+      O.forEach(function(o,i){ h+='<g class="obj" data-i="'+i+'" style="cursor:pointer;transform:translate('+o.x+'px,'+o.y+'px)">'+(o.t==='e'?'<ellipse cx="'+o.w/2+'" cy="'+o.h/2+'" rx="'+o.w/2+'" ry="'+o.h/2+'" fill="'+o.c+'"/>':'<rect width="'+o.w+'" height="'+o.h+'" rx="6" fill="'+o.c+'"/>')+'<rect x="-2" y="-2" width="'+(o.w+4)+'" height="'+(o.h+4)+'" fill="none" stroke="#00A3FF" stroke-width="'+(i===key&&to==='key'?4:1)+'"/></g>'; });
+      svg.innerHTML=h; }
+    svg.addEventListener('click',function(e){ var g=e.target.closest('g.obj'); if(!g||to!=='key') return; key=+g.dataset.i; draw(); res.innerHTML='Kalit obyekt belgilandi — u joyidan qimirlamaydi, qolganlari unga tekislanadi.'; });
+    var IC={l:'<path d="M3 2v20M7 6h12v4H7zM7 14h8v4H7z" stroke="currentColor" stroke-width="2" fill="none"/>',hc:'<path d="M12 2v20M5 6h14v4H5zM8 14h8v4H8z" stroke="currentColor" stroke-width="2" fill="none"/>',r:'<path d="M21 2v20M5 6h12v4H5zM9 14h8v4H9z" stroke="currentColor" stroke-width="2" fill="none"/>',t:'<path d="M2 3h20M6 7v12h4V7zM14 7v8h4V7z" stroke="currentColor" stroke-width="2" fill="none"/>',vc:'<path d="M2 12h20M6 5v14h4V5zM14 8v8h4V8z" stroke="currentColor" stroke-width="2" fill="none"/>',b:'<path d="M2 21h20M6 5v12h4V5zM14 9v8h4V9z" stroke="currentColor" stroke-width="2" fill="none"/>',dh:'<path d="M3 8h4v8H3zM10 8h4v8h-4zM17 8h4v8h-4z" stroke="currentColor" stroke-width="2" fill="none"/>',dv:'<path d="M8 3h8v4H8zM8 10h8v4H8zM8 17h8v4H8z" stroke="currentColor" stroke-width="2" fill="none"/>'};
+    var A=[['l','Horizontal Align Left'],['hc','Horizontal Align Center'],['r','Horizontal Align Right'],['t','Vertical Align Top'],['vc','Vertical Align Center'],['b','Vertical Align Bottom']], D=[['dh','Horizontal Distribute Center'],['dv','Vertical Distribute Center']];
+    function mk(id,arr){ var el=document.getElementById(id); arr.forEach(function(a){ var b=document.createElement('button'); b.type='button'; b.title=a[1]; b.innerHTML='<svg viewBox="0 0 24 24">'+IC[a[0]]+'</svg>'; b.onclick=function(){act(a[0],a[1]);}; el.appendChild(b); }); }
+    mk('m09-al-a',A); mk('m09-al-d',D);
+    function act(k,name){ if(to==='key'&&key<0){ res.innerHTML='<span style="color:var(--bad)">Avval shakllardan birini bosib kalit obyekt qiling.</span>'; return; } var B=bb();
+      O.forEach(function(o,i){ if(to==='key'&&i===key) return;
+        if(k==='l') o.x=B.x; if(k==='r') o.x=B.X-o.w; if(k==='hc') o.x=(B.x+B.X)/2-o.w/2;
+        if(k==='t') o.y=B.y; if(k==='b') o.y=B.Y-o.h; if(k==='vc') o.y=(B.y+B.Y)/2-o.h/2; });
+      if(k==='dh'||k==='dv'){ var ax=k==='dh'?'x':'y', sz=k==='dh'?'w':'h', s=O.slice().sort(function(a,b){return (a[ax]+a[sz]/2)-(b[ax]+b[sz]/2);});
+        var c0=s[0][ax]+s[0][sz]/2, c2=s[2][ax]+s[2][sz]/2; if(to==='art'){ c0=(k==='dh'?AB.x:AB.y)+s[0][sz]/2; c2=(k==='dh'?AB.x+AB.w:AB.y+AB.h)-s[2][sz]/2; s[0][ax]=c0-s[0][sz]/2; s[2][ax]=c2-s[2][sz]/2; }
+        s[1][ax]=(c0+c2)/2-s[1][sz]/2; }
+      draw(); res.innerHTML='<b>'+name+'</b> — '+(to==='sel'?'tanlangan obyektlarning umumiy ramkasiga':to==='art'?'artboard chegarasiga':'kalit obyektga')+' nisbatan bajarildi.'; }
+    document.querySelectorAll('#m09-al-to button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m09-al-to button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); to=b.dataset.t; if(to!=='key') key=-1; draw(); res.innerHTML=to==='key'?'Shakllardan birini bosing — u kalit obyekt boʻladi.':''; }; });
+    document.getElementById('m09-al-mix').onclick=function(){ O.forEach(function(o){ o.x=AB.x+Math.random()*(AB.w-o.w); o.y=AB.y+Math.random()*(AB.h-o.h); }); draw(); };
+    draw();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>Ikonalar va logotiplarda <strong>Smart Guides</strong> (<kbd>Ctrl</kbd>+<kbd>U</kbd>) yoqilgan boʻlsin: ular obyektlarni surganda <strong>markazlar, chetlar va teng masofalarni</strong> avtomatik koʻrsatadi. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> va <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>]</kbd> buyruqlari obyektni <strong>eng orqaga</strong> yoki <strong>eng oldinga</strong> oʻtkazadi.</p></div>
+
+  <div class="w-kbd" data-title="Tezkor tugmalar trenajyori"><script type="application/json">
+  [{"k":"V","d":"Selection — obyektni butunligicha tanlash"},
+   {"k":"A","d":"Direct Selection — alohida tayanch nuqtani tanlash"},
+   {"k":"P","d":"Pen instrumenti"},
+   {"k":"Shift+~","d":"Curvature instrumenti"},
+   {"k":"M","d":"Rectangle instrumenti"},
+   {"k":"L","d":"Ellipse instrumenti"},
+   {"k":"Shift+C","d":"Anchor Point — silliq ↔ burchakli nuqta"},
+   {"k":"Shift+M","d":"Shape Builder instrumenti"},
+   {"k":"Shift+Ctrl+F9","d":"Pathfinder panelini ochish"},
+   {"k":"Ctrl+G","d":"Obyektlarni guruhlash"},
+   {"k":"Ctrl+Shift+G","d":"Guruhni ajratish (Ungroup)"},
+   {"k":"Ctrl+2","d":"Tanlangan obyektni qulflash"},
+   {"k":"Ctrl+Alt+2","d":"Barcha qulflarni ochish"},
+   {"k":"Ctrl+3","d":"Tanlangan obyektni yashirish"},
+   {"k":"Ctrl+D","d":"Transform Again — oxirgi transformatsiyani takrorlash"},
+   {"k":"Shift+F7","d":"Align panelini ochish"},
+   {"k":"Ctrl+U","d":"Smart Guides ni yoqish/oʻchirish"},
+   {"k":"Ctrl+Shift+]","d":"Obyektni eng oldinga chiqarish"},
+   {"k":"R","d":"Rotate instrumenti"},
+   {"k":"O","d":"Reflect instrumenti"}]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: transformatsiya"><script type="application/json">
+  [{"s":"Transform panelidagi W maydoniga «120/2» yozsangiz, Illustrator uni 60 deb hisoblaydi.","a":true,"e":"Maydonlarga matematik ifoda yozish mumkin: 120/2, 80 mm+5 va h.k."},
+   {"s":"Ctrl+D — Transform Each buyrugʻining tezkor tugmasi.","a":false,"e":"<kbd>Ctrl</kbd>+<kbd>D</kbd> — <b>Transform Again</b>, oxirgi transformatsiyani takrorlaydi. Transform Each — Object → Transform menyusida."},
+   {"s":"Effect → Distort & Transform effektlari asl konturni saqlaydi va Appearance panelida tahrirlanadi.","a":true,"e":"Ular jonli effektlar."},
+   {"s":"Align to Key Object rejimida kalit obyekt ham boshqalar bilan birga suriladi.","a":false,"e":"Kalit obyekt joyida qoladi, qolganlari unga tekislanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <p class="lead-p">Atamalarni vazifasi bilan moslang va oddiy shakllardan ikona yasash ketma-ketligini tiklang.</p>
+  <div class="w-match" data-title="Instrument va vazifa"><script type="application/json">
+  [["Selection (V)","Obyektni 8 dastakli ramka bilan butunligicha tanlaydi"],["Direct Selection (A)","Alohida tayanch nuqta va segmentlarni tanlaydi"],["Magic Wand (Y)","Bir xil rangdagi obyektlarni bir bosishda tanlaydi"],["Curvature","Nuqtalar orasidan avtomatik silliq egri oʻtkazadi"],["Intersect","Faqat ustma-ust tushgan qismni qoldiradi"],["Exclude","Ustma-ust tushgan qismni oʻchiradi"],["Shape Builder","Boʻlaklarni sudrab birlashtiradi, Alt bilan oʻchiradi"],["Align paneli","Obyektlarni chet yoki markaz boʻyicha tekislaydi"]]
+  </script></div>
+  <div class="w-order" data-title="Shakllardan ikona yasash ketma-ketligi"><script type="application/json">
+  ["Rectangle va Ellipse bilan asosiy oddiy shakllarni chizish","Smart Guides va Align paneli bilan shakllarni aniq joylashtirish","Kerak boʻlsa Object → Path → Outline Stroke bilan konturni shaklga aylantirish","Barcha shakllarni tanlab, Shape Builder yoki Pathfinder bilan birlashtirish/ayirish","Direct Selection bilan nuqtalarni nozik tuzatish","Natijani guruhlab, rang berish va saqlash"]
+  </script></div>
+  <div class="w-order" data-title="Pen bilan yurak chizish"><script type="application/json">
+  ["Pen (P) instrumentini tanlash","Pastki uchiga bosish — burchakli nuqta","Chap yon tomonda bosib sudrash — silliq nuqta","Yuqori choʻqqida bosib sudrab, Alt bilan dastakni sindirish","Oʻng yon tomonda bosib sudrash — silliq nuqta","Birinchi nuqtaga qaytib (kursor yonida doira) konturni yopish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <p class="lead-p">12 ta savol. Har bir javobdan keyin izohni oʻqing — xato qilgan savollaringizni tegishli boʻlimdan qayta koʻrib chiqing.</p>
+  <div class="w-quiz" data-title="Yakuniy test"><script type="application/json">
+  [{"q":"Illustrator’da barcha instrumentlarni koʻrsatish uchun qaysi buyruq ishlatiladi?","o":["<span class=\"menu\">Window → Toolbars → Advanced</span>","<span class=\"menu\">View → Show All Tools</span>","<span class=\"menu\">Edit → Preferences → Tools</span>","<span class=\"menu\">Window → Workspace → Reset</span>"],"a":0,"e":"Yoki panel pastidagi uch nuqta — Edit Toolbar tugmasi."},
+   {"q":"Selection instrumenti bilan tanlangan obyekt atrofidagi ramkada nechta dastak boʻladi?","o":["8 ta","4 ta","6 ta","12 ta"],"a":0,"e":"4 ta burchak + 4 ta tomon oʻrtasi = 8 ta dastak (bounding box)."},
+   {"q":"Toʻrtburchak burchaklari yonidagi yumaloq belgilar qanday ataladi?","o":["Live Corners","Smart Guides","Anchor Handles","Corner Widgets"],"a":0,"e":"Live Corners Direct Selection bilan koʻrinadi va burchaklarni silliqlaydi."},
+   {"q":"Guruh ichidagi obyektni tahrirlash uchun izolyatsiya rejimiga qanday kiriladi?","o":["Guruhni ikki marta bosib","Ctrl+G bosib","Alt bosib bosish orqali","Ctrl+2 bosib"],"a":0,"e":"Ikki marta bosish — izolyatsiya rejimi, chiqish — Esc."},
+   {"q":"Pen bilan chizishda Shift bosib turilsa nima boʻladi?","o":["Chiziq 45° ga karrali burchak ostida chiziladi","Silliq nuqta hosil boʻladi","Kontur yopiladi","Dastaklar ajraladi"],"a":0,"e":"Shift — 0°, 45°, 90° … qadamli yoʻnalish. Dastaklarni ajratish — Alt."},
+   {"q":"Pen bilan chizilgan konturni <b>ochiq</b> qoldirish uchun nima qilinadi?","o":["Esc bosiladi yoki Ctrl bosib boʻsh joyga bosiladi","Birinchi nuqtaga bosiladi","Shift+C bosiladi","Alt bosib dastak sudraladi"],"a":0,"e":"Birinchi nuqtaga bosish esa konturni yopadi."},
+   {"q":"Dastaklarni qanday uzunlikda tortish tavsiya etiladi?","o":["Segment uzunligining taxminan uchdan biricha","Segment uzunligiga teng","Segment uzunligining ikki baravari","Iloji boricha qisqa"],"a":0,"e":"Urinma boʻylab, segmentning ~1/3 qismi — silliq va tabiiy egrilik beradi."},
+   {"q":"Pathfinder’dagi qaysi amal yashirin qismlarni olib tashlab, bir xil rangdagi boʻlaklarni <b>birlashtiradi</b>?","o":["Merge","Trim","Divide","Crop"],"a":0,"e":"Trim ham yashirin qismlarni olib tashlaydi, lekin bir xil rangdagilarni birlashtirmaydi."},
+   {"q":"Pathfinder paneliga qaysi tezkor tugma bilan chaqiriladi?","o":["<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F9</kbd>","<kbd>Shift</kbd>+<kbd>F7</kbd>","<kbd>Ctrl</kbd>+<kbd>U</kbd>","<kbd>Shift</kbd>+<kbd>M</kbd>"],"a":0,"e":"Shift+F7 — Align, Ctrl+U — Smart Guides, Shift+M — Shape Builder instrumenti."},
+   {"q":"Stroke’li shakllarni Pathfinder’dan oldin qaysi buyruq bilan tayyorlash kerak?","o":["<span class=\"menu\">Object → Path → Outline Stroke</span>","<span class=\"menu\">Object → Expand Appearance</span>","<span class=\"menu\">Object → Group</span>","<span class=\"menu\">Object → Path → Simplify</span>"],"a":0,"e":"Pathfinder va Shape Builder faqat yopiq, toʻldirilgan konturlar bilan toʻgʻri ishlaydi."},
+   {"q":"Doirani 30° burib nusxalagach, toʻliq «soat siferblati» uchun Ctrl+D ni necha marta bosish kerak?","o":["10 marta","12 marta","30 marta","6 marta"],"a":0,"e":"Asl + 1 nusxa + 10 ta takror = 12 element × 30° = 360°."},
+   {"q":"Bir nechta obyektni <b>har birini oʻz markazi atrofida</b> burish uchun qaysi buyruq ishlatiladi?","o":["<span class=\"menu\">Object → Transform → Transform Each</span>","Rotate (R) instrumenti","<kbd>Ctrl</kbd>+<kbd>D</kbd>","<span class=\"menu\">Effect → Distort &amp; Transform → Twist</span>"],"a":0,"e":"Oddiy Rotate obyektlarni umumiy markaz atrofida buradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <p class="lead-p">Avval oʻzingiz javob berib koʻring, soʻng savolni bosib javob namunasi bilan solishtiring.</p>
+  <div class="qa-list">
+    <details class="qa"><summary>1. Illustrator instrumentlar panelidagi asosiy guruhlarni va ularning vazifalarini sanab bering.</summary><p>Instrumentlar paneli ekranning chap tomonida, dastlab Basic holatda boʻladi (barchasi — Edit Toolbar yoki Window → Toolbars → Advanced). Asosiy guruhlar: <b>Tanlash</b> (Selection V, Direct Selection A, Group Selection, Magic Wand Y, Lasso Q) — obyekt, guruh yoki nuqtalarni tanlash; <b>Chizish</b> (Pen P, Curvature Shift+~, Pencil N, Paintbrush B, Blob Brush Shift+B) — kontur va erkin chiziqlar; <b>Shakllar</b> (Rectangle M, Ellipse L, Polygon, Star, Line Segment \) — geometrik shakllar; <b>Tahrirlash</b> (Anchor Point Shift+C, Scissors C, Eraser Shift+E, Knife) — konturni oʻzgartirish va boʻlish; <b>Matn</b> (Type T, Area Type, Type on a Path, Touch Type Shift+T); <b>Transformatsiya</b> (Rotate R, Reflect O, Scale S, Shear, Free Transform E, Width Shift+W); <b>Birlashtirish</b> (Shape Builder Shift+M, Live Paint Bucket K); <b>Rang</b> (Eyedropper I, Gradient G, Mesh U); <b>Navigatsiya</b> (Artboard Shift+O, Hand H, Zoom Z). Yashirin instrumentlar tugmani bosib turganda ochiladi va suzuvchi panelga aylantirilishi mumkin.</p></details>
+    <details class="qa"><summary>2. Selection va Direct Selection instrumentlarining farqi nimada?</summary><p><b>Selection (qora strelka, V)</b> obyekt yoki guruhni butunligicha tanlaydi; atrofida 8 dastakli chegaralovchi ramka chiqadi va u bilan obyekt suriladi, masshtablanadi, buriladi. Shift — tanlovga qoʻshish, ramka chizish — ichidagi barcha obyektlarni tanlash. <b>Direct Selection (oq strelka, A)</b> esa kontur ichidagi alohida tayanch nuqtalar va segmentlarni tanlaydi: nuqtani surish, dastaklarni burish orqali shaklning oʻzini oʻzgartiradi; Live Corners bilan burchaklarni silliqlaydi. Qisqasi: Selection — «nima» va «qayerda», Direct Selection — «qanday shaklda».</p></details>
+    <details class="qa"><summary>3. Pen instrumenti bilan burchakli va silliq nuqtalar qanday qoʻyiladi? Curvature instrumentining afzalligi nimada?</summary><p>Pen (P) bilan <b>bosish</b> burchakli nuqta qoʻyadi va toʻgʻri segment hosil qiladi (Shift bilan — 45° ga karrali). <b>Bosib sudrash</b> ikki dastakli silliq nuqta yaratadi: sudrash yoʻnalishi — egrilik yoʻnalishi, masofa — «kuchi». <b>Alt bosib dastakni sudrash</b> dastaklarni ajratadi. Kontur birinchi nuqtaga bosib yopiladi, ochiq qoldirish uchun Esc yoki Ctrl+boʻsh joy. Pen kontur ustida «+», nuqta ustida «−» boʻladi; Anchor Point (Shift+C) nuqta turini almashtiradi. <b>Curvature</b> (Shift+~) afzalligi — faqat nuqtalar bosib qoʻyiladi, silliq egrilikni dastur avtomatik hisoblaydi; ikki marta bosish nuqtani burchakli qiladi. Bu boshlovchilar uchun eng tez yoʻl.</p></details>
+    <details class="qa"><summary>4. Pathfinder panelidagi Unite, Minus Front, Intersect va Exclude amallari qanday natija beradi? Shape Builder qanday ishlaydi?</summary><p>Pathfinder (Window → Pathfinder, Shift+Ctrl+F9) yuqori qatori — Shape Modes: <b>Unite</b> — barcha shakllar bitta umumiy konturga qoʻshiladi; <b>Minus Front</b> — eng pastdagi shakldan ustidagilar kesib olinadi; <b>Intersect</b> — faqat ustma-ust tushgan qism qoladi; <b>Exclude</b> — ustma-ust qism oʻchirilib, qolganlari qoladi. Alt bilan qoʻllansa compound shape hosil boʻladi (Expand bilan yakunlanadi). <b>Shape Builder</b> (Shift+M): bir-birini qoplagan shakllar tanlanadi, boʻlaklar ustidan sudralsa — birlashadi, Alt bilan bosilsa — oʻchadi, parametrlarda rang manbasi tanlab boʻyash mumkin. Ikkalasi ham faqat yopiq konturlar bilan ishlaydi; stroke avval Outline Stroke bilan shaklga aylantiriladi.</p></details>
+    <details class="qa"><summary>5. Illustrator’da transformatsiyani bajarishning qanday usullarini bilasiz? Align paneli nima uchun kerak?</summary><p>Uch usul: 1) <b>chegaralovchi ramka</b> dastaklarini sudrash (Shift — proporsiya, Alt — markazdan); 2) <b>transformatsiya instrumentlari</b> — Rotate (R), Reflect (O), Scale (S), Shear: Alt bilan bosilgan nuqta markaz boʻladi, oynada aniq qiymat va Copy tugmasi; 3) <b>aniq qiymatlar</b> — Properties/Transform panelida X, Y, W, H va burchak, matematik ifodalar bilan («120/2»). Qoʻshimcha: Transform Each — har birini oʻz markazi atrofida; Ctrl+D — Transform Again; Effect → Distort &amp; Transform — jonli effektlar (Appearance’da tahrirlanadi). <b>Align paneli</b> (Shift+F7) obyektlarni chap/oʻng/yuqori/past chet yoki markaz boʻyicha tekislash va orasidagi masofani teng taqsimlash (Distribute) uchun kerak; tanlovga, artboardga yoki kalit obyektga nisbatan ishlaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriqlar">
+  <h2>Mustaqil ish uchun topshiriqlar</h2>
+  <p>Darslikning «Mustaqil bajarish uchun topshiriqlar» boʻlimidan shu mavzuga oid ishlar (fan dasturidagi 9-mavzu: «Illustrator’da geometrik shakllar, Bezier egri chiziqlari», 6 soat):</p>
+  <ol class="num-list">
+    <li><b>Murakkab shakl yoʻriqnomasi.</b> Uchta oddiy shakldan murakkab shakl yasang va natijani Pathfinder (Expand bilan va Alt bilan murakkab shakl holatida) hamda Shape Builder yordamida qanday olish mumkinligini solishtirib, qisqa yoʻriqnoma yozing.</li>
+    <li><b>Ob-havo piktogrammalari.</b> Illustrator’da faqat geometrik shakllar, Pathfinder va Shape Builder yordamida 6 ta ob-havo piktogrammasini (quyosh, bulut, yomgʻir, qor, momaqaldiroq, shamol) yagona uslubda yarating va SVG formatida eksport qiling.</li>
+    <li><b>Pen mashqi (qoʻshimcha).</b> «The Bézier Game» oʻyinining barcha bosqichlarini oʻting va Pen bilan oʻz ismingizning bosh harfini eng kam nuqta bilan chizing; nuqtalar sonini guruhdoshlaringiz bilan solishtiring.</li>
+  </ol>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Panel — asboblar qutisi</b>Basic holatdan Advanced’ga oʻting, yashirin instrumentlarni bosib turib oching, tezkor harflarni yodlang.</div>
+    <div><b>Avval tanlash</b>Qora strelka (V) — obyekt butunligicha, oq strelka (A) — nuqta va dastaklar. Guruh, izolyatsiya, qulf (Ctrl+2) va yashirish (Ctrl+3) tartib saqlaydi.</div>
+    <div><b>Live Shapes</b>Shift — proporsiya, Alt — markazdan; radius, tomonlar soni va burchak keyin ham Properties’da oʻzgaradi.</div>
+    <div><b>Pen = kam nuqta</b>Bosish — burchak, sudrash — silliq, Alt — sindirish. Nuqtalar eng qavariq joyda, dastak ~1/3 uzunlikda. Boshlovchiga Curvature.</div>
+    <div><b>Pen emas, Pathfinder</b>Murakkab shaklni oddiy shakllardan yasang: Unite, Minus Front, Intersect, Exclude; Alt — compound shape, Expand — yakuniy.</div>
+    <div><b>Shape Builder</b>Sudrash — birlashtirish, Alt — oʻchirish. Faqat yopiq konturlar: stroke avval Outline Stroke.</div>
+    <div><b>Uch xil transformatsiya</b>Ramka, instrument (Alt — markaz, Copy), aniq qiymat (120/2). Ctrl+D — takrorlash, Transform Each — har biri oʻz markazida.</div>
+    <div><b>Tartib — Align</b>Shift+F7: tanlovga, artboardga yoki kalit obyektga nisbatan tekislash va Distribute; Smart Guides (Ctrl+U) doim yoqiq.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo'limlarni o'qib, mashqlarni bajarib chiqing.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Chop etish / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="08_Adobe_Illustrator_dasturiga_kirish_va_uning_interfeysi.html"><small>← Oldingi dars</small><b>8-ma’ruza. Adobe Illustrator dasturiga kirish va uning interfeysi</b></a><a class="next" href="10_Adobe_Illustrator_dasturida_Brand_Book_hamda_eksport_turlari.html"><small>Keyingi dars →</small><b>10-ma’ruza. Adobe Illustrator dasturida Brand Book hamda eksport turlari</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. «Kompyuter grafikasi» darsligi asosida · Andijon davlat universiteti · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

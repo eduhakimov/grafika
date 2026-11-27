@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-ma’ruza. Adobe Photoshop dasturida poster dizayni — Kompyuter grafikasi</title>
+<meta name="description" content="Koʻchadagi afisha bir necha soniyada e’tiborni tortib, xabarni yetkazishi kerak. Bu darsda poster turlari, kompozitsiya toʻrlari, vizual markaz, rang-shrift uygʻunligi va Photoshop’da bosmaga tayyorlashni jonli namoyishlar orqali oʻrganasiz.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ps">
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "ps", "title": "Adobe Photoshop dasturida poster dizayni", "lead": "Koʻchadagi afisha bir necha soniyada e’tiborni tortib, xabarni yetkazishi kerak. Bu darsda poster turlari, kompozitsiya toʻrlari, vizual markaz, rang-shrift uygʻunligi va Photoshop’da bosmaga tayyorlashni jonli namoyishlar orqali oʻrganasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["posterning vazifalari va maqsadiga koʻra turlarini (reklama, ijtimoiy, axborot) farqlay olasiz", "posterning tarkibiy elementlari va ularga qoʻyiladigan talablarni sanab bera olasiz", "vizual markazni kontrast, oʻlcham, izolyatsiya va yoʻnalish orqali hosil qila olasiz", "uchdan bir qoidasi, markaziy, diagonal va Z-sxema kompozitsiyalarini qoʻllay olasiz", "poster ustida ishlash bosqichlarini brifdan eksportgacha bajara olasiz", "Photoshop’da bleed, ruxsat va rang rejimini hisobga olib bosma poster hujjatini tayyorlay olasiz"], "plan": ["Poster dizaynining vazifalari va turlari", "Posterning kompozitsion tuzilishi va vizual markaz", "Posterda rang, tipografiya va tasvir elementlarining uygʻunligi", "Reklama, ijtimoiy va axborot posterlarini loyihalash tamoyillari", "Photoshop’da posterni tayyorlash va bosmaga chiqarish"], "file": "04_Adobe_Photoshop_dasturida_poster_dizayni.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ps</span><span>Kompyuter grafikasi</span></a>
+  <span class="crumb">/ Ma’ruza darsi / 4-ma’ruza</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong'i / yorug' rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O'zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Ma’ruza darsi · Adobe Photoshop</span>
+  <h1>Adobe Photoshop dasturida poster dizayni</h1>
+  <p class="lead">Koʻchadagi afisha bir necha soniyada e’tiborni tortib, xabarni yetkazishi kerak. Bu darsda poster turlari, kompozitsiya toʻrlari, vizual markaz, rang-shrift uygʻunligi va Photoshop’da bosmaga tayyorlashni jonli namoyishlar orqali oʻrganasiz.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>4-ma’ruza</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">🛠 <b>Adobe Photoshop</b></span>
+    <span class="chip">🎓 60610100 – Axborot tizimlari va texnologiyalari</span>
+  </div>
+  <div class="num">04</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>posterning vazifalari va maqsadiga koʻra turlarini (reklama, ijtimoiy, axborot) farqlay olasiz</li><li>posterning tarkibiy elementlari va ularga qoʻyiladigan talablarni sanab bera olasiz</li><li>vizual markazni kontrast, oʻlcham, izolyatsiya va yoʻnalish orqali hosil qila olasiz</li><li>uchdan bir qoidasi, markaziy, diagonal va Z-sxema kompozitsiyalarini qoʻllay olasiz</li><li>poster ustida ishlash bosqichlarini brifdan eksportgacha bajara olasiz</li><li>Photoshop’da bleed, ruxsat va rang rejimini hisobga olib bosma poster hujjatini tayyorlay olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja</h4><ol class="plan"><li>Poster dizaynining vazifalari va turlari</li><li>Posterning kompozitsion tuzilishi va vizual markaz</li><li>Posterda rang, tipografiya va tasvir elementlarining uygʻunligi</li><li>Reklama, ijtimoiy va axborot posterlarini loyihalash tamoyillari</li><li>Photoshop’da posterni tayyorlash va bosmaga chiqarish</li></ol></div></div></section>
+<style>
+#m04-grid-stage,#m04-hier-stage,#m04-con-stage{width:100%;display:grid;place-items:center;padding:16px}
+#m04-grid-stage svg,#m04-hier-stage svg,#m04-con-stage svg{width:min(100%,320px);height:auto;display:block;touch-action:none}
+.m04-verdict{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.9rem;line-height:1.45}
+.m04-verdict.ok{border-color:rgba(61,220,151,.5);background:rgba(61,220,151,.10)}
+.m04-verdict.no{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.10)}
+.m04-verdict.mid{border-color:rgba(255,193,69,.5);background:rgba(255,193,69,.10)}
+.m04-rank{display:grid;gap:6px;margin:0;padding:0;list-style:none;counter-reset:r}
+.m04-rank li{display:flex;align-items:center;gap:10px;font-size:.88rem;padding:6px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.m04-rank li::before{counter-increment:r;content:counter(r);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(var(--accent-rgb),.18);color:var(--accent);font-weight:700;font-size:.8rem;flex:none}
+.m04-rank li .bar{flex:1;height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.m04-rank li .bar i{display:block;height:100%;background:var(--accent)}
+.m04-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.m04-stats div{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.m04-stats b{display:block;font:700 1.05rem var(--f-mono);color:var(--accent);word-break:break-word}
+.m04-stats span{font-size:.78rem;color:var(--muted)}
+#m04-5s-box{width:100%;min-height:300px;display:grid;place-items:center;padding:16px}
+#m04-5s-box svg{width:min(100%,260px);height:auto}
+.m04-qs{display:grid;gap:10px}
+.m04-qs .q{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.m04-qs .q p{margin:0 0 8px;font-size:.9rem}
+.m04-qs .q .row{gap:6px;flex-wrap:wrap}
+.m04-qs .q button.right{border-color:var(--ok);background:rgba(61,220,151,.15)}
+.m04-qs .q button.wrong{border-color:var(--bad);background:rgba(255,107,122,.15)}
+.m04-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.m04-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m04-mini .feature svg{width:100%;height:auto;display:block;margin-bottom:8px;border-radius:10px}
+</style>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Darsni boshlashdan oldin asosiy atamalar bilan tanishing. Kartani bosing — orqasida ta’rif va qisqa izoh bor.</p>
+  <div class="w-flip" data-title="Poster dizayni atamalari"><script type="application/json">
+  [
+   {"t":"Poster (afisha)","d":"Uzoqdan koʻrishga moʻljallangan, qisqa xabarni yirik tasvir va matn orqali yetkazuvchi bir varaqli grafik mahsulot."},
+   {"t":"Vizual markaz","d":"Kompozitsiyada nigoh birinchi tushadigan, eng kuchli ajralib turgan element yoki soha. Posterda faqat <b>bitta</b> boʻladi."},
+   {"t":"CTA (Call to Action)","d":"Tomoshabinni aniq harakatga undovchi qisqa ibora yoki tugma: «Roʻyxatdan oʻting», «Chipta oling». Fe’l bilan boshlanadi."},
+   {"t":"Uchdan bir qoidasi","d":"Formatni 3×3 toʻrga boʻlib, muhim elementlarni chiziqlar kesishgan nuqtalarga joylash usuli."},
+   {"t":"Bleed (vylet)","d":"Bosmada qirqishdagi xatoni yashirish uchun maket chetidan tashqariga chiqarilgan 3–5 mm qoʻshimcha maydon."},
+   {"t":"Moodboard","d":"Loyiha uslubi, ranglari va kayfiyatini belgilash uchun yigʻilgan namunaviy tasvirlar toʻplami."},
+   {"t":"Vizual iyerarxiya","d":"Elementlarning muhimlik darajasi boʻyicha tartiblanishi: nigoh avval eng kuchli, keyin kuchsizroq elementlarga oʻtadi (sarlavha → tasvir → tafsilot → chaqiruv)."},
+   {"t":"Z-sxema","d":"Nigohning chap yuqoridan oʻngga, diagonal boʻylab chap pastga va yana oʻngga harakatlanish yoʻli. Sarlavha chap yuqorida, CTA oʻng pastda."},
+   {"t":"Xavfsiz zona (safe zone)","d":"Qirqish chizigʻidan kamida 5 mm ichkaridagi hudud: muhim matn va logotip faqat shu yerda turadi."},
+   {"t":"PDF/X-4","d":"Bosmaxonalar uchun moʻljallangan PDF standarti: ranglar, shriftlar va shaffoflik saqlanadi. Photoshop’da <span class=\"menu\">Adobe PDF Preset</span> roʻyxatidan tanlanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Vazifalar va turlar" data-sub="4.1-mavzu">
+  <h2>Poster dizaynining vazifalari va turlari</h2>
+  <p class="lead-p"><strong>Poster</strong> (afisha, plakat) – grafik dizaynning eng qadimiy va eng yorqin janrlaridan biri. U koʻchada, bekatda, oʻquv binosi yoʻlagida yoki ijtimoiy tarmoq lentasida <strong>bir necha soniya</strong> ichida e’tiborni tortishi, asosiy xabarni yetkazishi va tomoshabinni biror harakatga undashi kerak.</p>
+  <p>Shu sababli poster <strong>«uzoqdan oʻqiladigan»</strong> mahsulot hisoblanadi: unda <em>kam soʻz, yirik tasvir va aniq iyerarxiya</em> boʻladi. Tasavvur qiling: siz avtobusda ketyapsiz, bekatdagi afisha deraza oldidan 2–3 soniyada oʻtib ketadi. Shu vaqt ichida siz nimani eslab qolasiz? Faqat bitta yirik obraz va bir-ikki soʻzni. Kitob sahifasi yaqindan, sekin oʻqiladi; poster esa — uzoqdan va tez. Bu farq posterning barcha qoidalarini belgilaydi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Poster (afisha)</strong> – uzoqdan koʻrishga moʻljallangan, qisqa xabarni yirik tasvir va matn orqali yetkazuvchi bir varaqli grafik mahsulot.</p></div>
+
+  <h3>Posterning toʻrt asosiy vazifasi</h3>
+  <ol class="num-list">
+    <li><strong>E’tiborni tortish</strong> – yorqin obraz, kutilmagan rang yoki gʻayrioddiy kompozitsiya orqali tomoshabinni toʻxtatish. <em>Misol:</em> kulrang devorlar orasida bitta toʻq sariq afisha darhol koʻzga tashlanadi.</li>
+    <li><strong>Xabarni yetkazish</strong> – bitta asosiy fikrni tez va bir ma’noda tushunarli qilib berish. Ikki xil talqin qilinadigan poster — muvaffaqiyatsiz poster.</li>
+    <li><strong>Esda qolish</strong> – obraz, shior yoki rang orqali xabarni xotirada saqlab qolish. Kuchli metafora yoki qisqa qofiyali shior bir necha kun esda turadi.</li>
+    <li><strong>Harakatga undash</strong> – chipta olish, roʻyxatdan oʻtish, saytga kirish yoki xulq-atvorni oʻzgartirishga chaqirish. Bu vazifani CTA (chaqiruv) bajaradi.</li>
+  </ol>
+
+  <h3>Maqsadiga koʻra posterlar turlari</h3>
+  <p>Maqsadiga koʻra posterlar <strong>uch asosiy turga</strong> boʻlinadi (4.1-rasm):</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">R</div><h4>Reklama posteri</h4><p>Mahsulot, xizmat yoki tadbirni <strong>sotishga</strong> qaratilgan. Unda <strong>brend, taklif va chaqiruv</strong> albatta boʻladi. <em>Misol:</em> yangi telefon, konsert chiptasi, kafe aksiyasi.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Ijtimoiy poster</h4><p>Jamiyat muammosiga (<strong>sogʻliq, ekologiya, yoʻl harakati xavfsizligi, kitobxonlik</strong>) e’tibor qaratadi va <strong>tijoriy maqsad koʻzlamaydi</strong>. <em>Misol:</em> «Suvni asrang», «Kitob — eng yaxshi doʻst».</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Axborot posteri</h4><p>Tadbir, qoida yoki yoʻriqnoma haqida <strong>aniq ma’lumot</strong> beradi: <strong>sana, joy, vaqt va tartib</strong> tushunarli boʻlishi asosiy talab. <em>Misol:</em> ADU ochiq eshiklar kuni, kutubxona ish tartibi.</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 430" role="img" aria-label="Uch turdagi poster maketi: reklama, ijtimoiy, axborot">
+      <defs>
+        <linearGradient id="m04-f1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A3C"/><stop offset="1" stop-color="#B8123E"/></linearGradient>
+        <linearGradient id="m04-f1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2433"/><stop offset="1" stop-color="#0B0F18"/></linearGradient>
+        <linearGradient id="m04-f1c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E8E2D4"/></linearGradient>
+        <filter id="m04-f1s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-opacity=".28"/></filter>
+      </defs>
+      <!-- Reklama -->
+      <g transform="translate(55,30)" filter="url(#m04-f1s)">
+        <rect width="200" height="282" rx="6" fill="url(#m04-f1a)"/>
+        <text x="16" y="38" fill="#fff" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif" letter-spacing="2">ANDIJON</text>
+        <text x="16" y="70" fill="#fff" font-size="30" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">JAZZ</text>
+        <text x="16" y="100" fill="#FFD9CF" font-size="30" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">KECHASI</text>
+        <circle cx="140" cy="168" r="44" fill="#FFC145"/>
+        <path d="M118 150 q22 -30 50 0 v46 h-10 v-38 q-15 -14 -30 0 v38 h-10z" fill="#1B0B12"/>
+        <text x="16" y="224" fill="#fff" font-size="13" font-family="Segoe UI,sans-serif">15-noyabr · 19:00</text>
+        <rect x="16" y="238" width="112" height="28" rx="14" fill="#FFC145"/>
+        <text x="72" y="257" fill="#1B0B12" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI,sans-serif">Chipta oling</text>
+        <circle cx="178" cy="252" r="10" fill="none" stroke="#fff" stroke-width="2"/>
+      </g>
+      <!-- Ijtimoiy -->
+      <g transform="translate(300,30)" filter="url(#m04-f1s)">
+        <rect width="200" height="282" rx="6" fill="url(#m04-f1b)"/>
+        <path d="M100 52 C 70 100 60 128 60 150 a40 40 0 0 0 80 0 c0 -22 -10 -50 -40 -98z" fill="#3FA9F5"/>
+        <path d="M100 52 C 70 100 60 128 60 150 a40 40 0 0 0 40 40z" fill="#2A7CC0"/>
+        <rect x="96" y="190" width="8" height="26" rx="2" fill="#8A93A6"/>
+        <path d="M84 210 h32" stroke="#8A93A6" stroke-width="5" stroke-linecap="round"/>
+        <text x="100" y="244" fill="#fff" font-size="20" font-weight="800" text-anchor="middle" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="3">SUVNI ASRANG</text>
+        <text x="100" y="266" fill="#8A93A6" font-size="12" text-anchor="middle" font-family="Segoe UI,sans-serif">Har tomchi — hayot</text>
+      </g>
+      <!-- Axborot -->
+      <g transform="translate(545,30)" filter="url(#m04-f1s)">
+        <rect width="200" height="282" rx="6" fill="url(#m04-f1c)"/>
+        <rect x="0" y="0" width="200" height="8" fill="#0A84D6"/>
+        <text x="16" y="44" fill="#0A84D6" font-size="12" font-weight="700" font-family="Segoe UI,sans-serif" letter-spacing="1.5">ADU · E’LON</text>
+        <text x="16" y="74" fill="#151826" font-size="22" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">Ochiq eshiklar</text>
+        <text x="16" y="98" fill="#151826" font-size="22" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">kuni</text>
+        <g font-family="Segoe UI,sans-serif" font-size="13" fill="#41465A">
+          <circle cx="22" cy="128" r="4" fill="#0A84D6"/><text x="34" y="132">Sana: 20-aprel</text>
+          <circle cx="22" cy="152" r="4" fill="#0A84D6"/><text x="34" y="156">Vaqt: 10:00</text>
+          <circle cx="22" cy="176" r="4" fill="#0A84D6"/><text x="34" y="180">Joy: Bosh bino</text>
+          <circle cx="22" cy="200" r="4" fill="#0A84D6"/><text x="34" y="204">Tartib: roʻyxat</text>
+        </g>
+        <g transform="translate(130,212)"><rect width="54" height="54" fill="#fff" stroke="#151826"/><g fill="#151826"><rect x="5" y="5" width="14" height="14"/><rect x="35" y="5" width="14" height="14"/><rect x="5" y="35" width="14" height="14"/><rect x="24" y="24" width="6" height="6"/><rect x="36" y="38" width="6" height="6"/><rect x="24" y="40" width="6" height="9"/><rect x="40" y="26" width="9" height="6"/></g></g>
+      </g>
+      <g font-size="17" font-weight="700" text-anchor="middle" class="svg-text">
+        <text x="155" y="350">Reklama</text><text x="400" y="350">Ijtimoiy</text><text x="645" y="350">Axborot</text>
+      </g>
+      <g font-size="14" text-anchor="middle" class="svg-muted">
+        <text x="155" y="374">brend + taklif + chaqiruv</text><text x="400" y="374">muammo + metafora</text><text x="645" y="374">sana, joy, vaqt, tartib</text>
+        <text x="155" y="396">maqsad: sotish</text><text x="400" y="396">maqsad: xulqni oʻzgartirish</text><text x="645" y="396">maqsad: xabardor qilish</text>
+      </g>
+    </svg>
+    <figcaption><b>4.1-rasm.</b> Maqsadiga koʻra posterlarning asosiy turlari</figcaption>
+  </figure>
+
+  <h3>Boshqa guruhlar va formatlar</h3>
+  <p>Bulardan tashqari quyidagilar ham alohida guruhlarni tashkil etadi:</p>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">🎬</div><h4>Kino va teatr afishalari</h4><p>Asar kayfiyatini bitta obrazda beradi; nom va premyera sanasi asosiy.</p></div>
+    <div class="feature"><div class="ic">🎨</div><h4>Koʻrgazma va konsert</h4><p>Ijodkor uslubi, sana va joy; koʻpincha tajribaviy tipografiya.</p></div>
+    <div class="feature"><div class="ic">📣</div><h4>Siyosiy plakatlar</h4><p>Qisqa shior, kuchli obraz, ommaviy chaqiruv.</p></div>
+    <div class="feature"><div class="ic">🔬</div><h4>Oʻquv-ilmiy posterlar</h4><p>Konferensiyalarda tadqiqot natijalarini koʻrsatadi: maqsad, usul, natija, grafiklar.</p></div>
+  </div>
+  <p>Bugungi kunda posterlarning katta qismi bir vaqtning oʻzida ham <strong>bosma</strong>, ham <strong>raqamli</strong> formatda (Instagram post va story, Telegram kanal) tayyorlanadi. Demak, dizayner bitta gʻoyani bir nechta nisbatga (vertikal A3, 4:5 post, 9:16 story) moslay olishi kerak.</p>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Zamonaviy koʻcha afishasining «otasi» fransuz rassomi <strong>Jyul Sheré</strong> hisoblanadi. U <strong>1860–1890-yillarda</strong> rangli litografiya usulida <strong>mingdan ortiq</strong> afisha yaratgan. Oʻzbekistonda <strong>XX asrning 20–30-yillarida</strong> savodsizlikka qarshi kurash va kooperatsiya mavzusidagi plakatlar ommaviy tarqalgan; ularda oʻzbek tilidagi matn va milliy kiyimdagi obrazlar qoʻllangan.</p></div>
+
+  <div class="timeline">
+    <div class="tl"><span class="yr">1860–1890</span><h4>Jyul Sheré va litografiya</h4><p>Rangli litografiya ommaviy, yorqin koʻcha afishasini tugʻdirdi — mingdan ortiq afisha.</p></div>
+    <div class="tl"><span class="yr">1920–1930</span><h4>Oʻzbekistonda ommaviy plakat</h4><p>Savodsizlikka qarshi kurash va kooperatsiya plakatlari: oʻzbekcha matn, milliy kiyimdagi obrazlar.</p></div>
+    <div class="tl"><span class="yr">Bugun</span><h4>Bosma + raqamli</h4><p>Bitta poster A3 bosma, Instagram post (4:5) va story (9:16) koʻrinishida birga tayyorlanadi; Photoshop 2026 generativ vositalari moslashni tezlashtiradi.</p></div>
+  </div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: poster turlari"><script type="application/json">
+  [{"s":"Ijtimoiy poster tijoriy maqsad koʻzlamaydi.","a":true,"e":"Ijtimoiy poster jamiyat muammosiga (sogʻliq, ekologiya, yoʻl xavfsizligi, kitobxonlik) e’tibor qaratadi, sotishni emas."},
+   {"s":"Axborot posterining asosiy talabi — iloji boricha koʻproq rang va obraz ishlatish.","a":false,"e":"Axborot posterida sana, joy, vaqt va tartibning tushunarli boʻlishi asosiy talab."},
+   {"s":"Reklama posterida brend, taklif va chaqiruv albatta boʻladi.","a":true,"e":"Aynan shu uch element reklama posterini sotuvchi qiladi."},
+   {"s":"Poster yaqindan, sekin oʻqishga moʻljallangan mahsulot.","a":false,"e":"Aksincha — poster «uzoqdan oʻqiladigan» mahsulot: kam soʻz, yirik tasvir, aniq iyerarxiya."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kompozitsiya va vizual markaz" data-sub="4.2-mavzu">
+  <h2>Posterning kompozitsion tuzilishi va vizual markaz</h2>
+  <p class="lead-p">Har qanday poster, uslubidan qat’i nazar, <strong>bir xil tarkibiy elementlardan</strong> iborat (4.2-rasm). Ular toʻgʻri iyerarxiyada joylashganda tomoshabin xabarni <strong>«sarlavha → tasvir → tafsilot → chaqiruv»</strong> tartibida oʻqiydi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 500" role="img" aria-label="Poster anatomiyasi: sarlavha, vizual markaz, qoʻshimcha sarlavha, asosiy matn, CTA, logotip, chetlar">
+      <defs>
+        <linearGradient id="m04-f2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3B66"/><stop offset="1" stop-color="#07192C"/></linearGradient>
+        <radialGradient id="m04-f2sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FF9F1C"/></radialGradient>
+      </defs>
+      <g transform="translate(270,20)">
+        <rect width="260" height="460" rx="4" fill="url(#m04-f2bg)"/>
+        <rect x="13" y="13" width="234" height="434" fill="none" stroke="#7FD0FF" stroke-dasharray="5 5" stroke-width="1.2" opacity=".7"/>
+        <text x="24" y="62" fill="#fff" font-size="34" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="2">KITOB</text>
+        <text x="24" y="98" fill="#FFC145" font-size="34" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="2">BAYRAMI</text>
+        <circle cx="130" cy="210" r="70" fill="url(#m04-f2sun)"/>
+        <path d="M80 236 q50 -26 50 -10 q0 -16 50 10 v16 q-50 -24 -50 -8 q0 -16 -50 8z" fill="#fff"/>
+        <path d="M130 226 v24" stroke="#0E3B66" stroke-width="2"/>
+        <text x="24" y="318" fill="#BFD7EE" font-size="15" font-family="Segoe UI,sans-serif">12–14-may · Bobur bogʻi</text>
+        <text x="24" y="346" fill="#8FB0CF" font-size="12" font-family="Segoe UI,sans-serif">Mualliflar bilan uchrashuv, yarmarka,</text>
+        <text x="24" y="362" fill="#8FB0CF" font-size="12" font-family="Segoe UI,sans-serif">bolalar uchun ustaxonalar</text>
+        <rect x="24" y="384" width="124" height="32" rx="16" fill="#FFC145"/>
+        <text x="86" y="405" fill="#07192C" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI,sans-serif">Roʻyxatdan oʻting</text>
+        <g transform="translate(196,388)"><rect width="38" height="38" fill="#fff"/><g fill="#07192C"><rect x="4" y="4" width="10" height="10"/><rect x="24" y="4" width="10" height="10"/><rect x="4" y="24" width="10" height="10"/><rect x="20" y="20" width="5" height="5"/><rect x="27" y="27" width="7" height="7"/></g></g>
+        <circle cx="34" cy="436" r="6" fill="none" stroke="#fff" stroke-width="1.5"/><text x="46" y="440" fill="#BFD7EE" font-size="10" font-family="Segoe UI,sans-serif">ADU · Andijon</text>
+      </g>
+      <g font-size="15" font-family="Segoe UI,sans-serif">
+        <g style="stroke:var(--accent)" stroke-width="1.6" fill="none">
+          <path d="M287 70 H210"/><path d="M380 200 H210"/><path d="M287 326 H210"/><path d="M460 350 H580"/><path d="M400 420 H580"/><path d="M310 455 H210"/><path d="M528 30 v-8 H580"/>
+        </g>
+        <g style="fill:var(--accent)"><circle cx="287" cy="70" r="4"/><circle cx="380" cy="200" r="4"/><circle cx="287" cy="326" r="4"/><circle cx="460" cy="350" r="4"/><circle cx="400" cy="420" r="4"/><circle cx="310" cy="455" r="4"/><circle cx="528" cy="30" r="4"/></g>
+        <text x="40" y="66" class="svg-text" font-weight="700">① Sarlavha</text><text x="40" y="86" class="svg-muted" font-size="13">2–5 soʻz, eng yirik</text>
+        <text x="40" y="196" class="svg-text" font-weight="700">② Vizual markaz</text><text x="40" y="216" class="svg-muted" font-size="13">bitta kuchli obraz</text>
+        <text x="40" y="326" class="svg-text" font-weight="700">③ Qoʻsh. sarlavha</text><text x="40" y="346" class="svg-muted" font-size="13">sana, joy, izoh</text>
+        <text x="40" y="451" class="svg-text" font-weight="700">⑥ Logotip</text><text x="40" y="471" class="svg-muted" font-size="13">pastki burchakda</text>
+        <text x="590" y="26" class="svg-text" font-weight="700">⑦ Chetlar</text><text x="590" y="46" class="svg-muted" font-size="13">kamida 5 % boʻsh joy</text>
+        <text x="590" y="346" class="svg-text" font-weight="700">④ Asosiy matn</text><text x="590" y="366" class="svg-muted" font-size="13">1–3 qator + QR-kod</text>
+        <text x="590" y="416" class="svg-text" font-weight="700">⑤ Chaqiruv (CTA)</text><text x="590" y="436" class="svg-muted" font-size="13">fe’l + kontrast rang</text>
+      </g>
+    </svg>
+    <figcaption><b>4.2-rasm.</b> Posterning tarkibiy elementlari</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">4.1-jadval. Poster elementlari va ularga qoʻyiladigan talablar</div>
+  <table><thead><tr><th>Element</th><th>Talab</th><th>Nima uchun?</th></tr></thead><tbody>
+    <tr><td>Sarlavha</td><td>2–5 soʻz, eng yirik shrift; <strong>5–10 metr</strong> uzoqdan oʻqilishi kerak</td><td>Tomoshabin yurib ketayotgan boʻladi — sarlavha birinchi va koʻpincha yagona oʻqiladigan matn.</td></tr>
+    <tr><td>Vizual markaz</td><td>Bitta kuchli obraz: fotosurat, illyustratsiya yoki tipografik kompozitsiya</td><td>Nigohni «ushlab qoladigan» ilmoq; ikki markaz bir-birini kuchsizlantiradi.</td></tr>
+    <tr><td>Qoʻshimcha sarlavha</td><td>Sarlavhani aniqlashtiradi: sana, joy, qisqa izoh</td><td>Sarlavha «nima?» desa, qoʻshimcha sarlavha «qachon? qayerda?» deydi.</td></tr>
+    <tr><td>Asosiy matn</td><td>1–3 qator; mayda tafsilotlar uchun QR-kod yoki sayt manzili</td><td>Uzun matnni koʻchada hech kim oʻqimaydi — tafsilotni telefonga oʻtkazing.</td></tr>
+    <tr><td>Chaqiruv (CTA)</td><td>Fe’l bilan boshlanadi: «Roʻyxatdan oʻting», «Chipta oling»; <strong>kontrast rangda</strong></td><td>Tomoshabinga keyingi aniq qadamni aytadi.</td></tr>
+    <tr><td>Logotip va rekvizitlar</td><td>Odatda pastki burchakda, kichik, lekin aniq koʻrinadi</td><td>Kim aytayotganini bildiradi, lekin xabar bilan raqobat qilmaydi.</td></tr>
+    <tr><td>Boʻsh joy va chetlar</td><td>Elementlarni ajratadi, chetdan kamida <strong>5 %</strong> masofa qoldiriladi</td><td>«Nafas» beradi; A3 da 5 % ≈ 15–21 mm.</td></tr>
+  </tbody></table></div>
+
+  <h3>Vizual markaz qanday hosil qilinadi?</h3>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Vizual markaz</strong> – posterda nigoh birinchi tushadigan joy, kompozitsiyadagi eng kuchli ajralib turgan element yoki soha.</p></div>
+  <p>U toʻrt usul bilan yaratiladi. Har bir kichik rasmda bir xil elementlar orasidan bittasi turli usul bilan «ajratib» koʻrsatilgan:</p>
+  <div class="m04-mini">
+    <div class="feature"><svg viewBox="0 0 160 110" aria-label="Kontrast"><rect width="160" height="110" rx="10" class="svg-surface"/><g fill="#8A93A6"><circle cx="30" cy="35" r="12"/><circle cx="80" cy="35" r="12"/><circle cx="130" cy="35" r="12"/><circle cx="30" cy="78" r="12"/><circle cx="130" cy="78" r="12"/></g><circle cx="80" cy="78" r="12" fill="#FF5A3C"/></svg><h4>Kontrast</h4><p>Eng yorqin yoki eng toʻq joy nigohni tortadi.</p></div>
+    <div class="feature"><svg viewBox="0 0 160 110" aria-label="Oʻlcham"><rect width="160" height="110" rx="10" class="svg-surface"/><g fill="#8A93A6"><circle cx="24" cy="30" r="9"/><circle cx="24" cy="80" r="9"/><circle cx="136" cy="30" r="9"/><circle cx="136" cy="80" r="9"/></g><circle cx="80" cy="55" r="32" style="fill:var(--accent)"/></svg><h4>Oʻlcham</h4><p>Eng katta element birinchi koʻrinadi.</p></div>
+    <div class="feature"><svg viewBox="0 0 160 110" aria-label="Izolyatsiya"><rect width="160" height="110" rx="10" class="svg-surface"/><g fill="#8A93A6"><circle cx="18" cy="22" r="8"/><circle cx="38" cy="22" r="8"/><circle cx="18" cy="42" r="8"/><circle cx="38" cy="42" r="8"/><circle cx="18" cy="62" r="8"/><circle cx="38" cy="62" r="8"/><circle cx="18" cy="82" r="8"/><circle cx="38" cy="82" r="8"/></g><circle cx="115" cy="55" r="8" style="fill:var(--accent)"/></svg><h4>Izolyatsiya</h4><p>Atrofida boʻsh joy boʻlgan element yakka va muhim koʻrinadi.</p></div>
+    <div class="feature"><svg viewBox="0 0 160 110" aria-label="Yoʻnalish"><rect width="160" height="110" rx="10" class="svg-surface"/><g stroke="#8A93A6" stroke-width="2.5"><path d="M10 10 L104 50"/><path d="M10 100 L104 62"/><path d="M150 10 L120 46"/><path d="M150 100 L120 66"/><path d="M80 4 L106 46"/></g><circle cx="112" cy="56" r="10" style="fill:var(--accent)"/></svg><h4>Yoʻnalish</h4><p>Chiziqlar va qarash yoʻnalishi bir nuqtaga olib boradi.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Muhim</span><p>Posterda <strong>faqat bitta asosiy vizual markaz</strong> boʻlishi kerak: ikki-uchta teng kuchli element bir-biri bilan <strong>«raqobat»</strong> qiladi va tomoshabin chalgʻiydi. Xuddi choyxonada hamma bir vaqtda gapirsa, hech kimni eshitmaganingiz kabi.</p></div>
+
+  <h3>Sinalgan kompozitsion sxemalar</h3>
+  <p>Elementlarni joylashda bir nechta sinalgan kompozitsion sxemalardan foydalaniladi (4.3-rasm):</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Toʻrt kompozitsion sxema: uchdan bir, markaziy, diagonal, Z-sxema">
+      <defs><marker id="m04-ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>
+      <g font-family="Segoe UI,sans-serif">
+        <!-- thirds -->
+        <g transform="translate(30,20)">
+          <rect width="160" height="226" rx="6" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <g class="svg-stroke" stroke-width="1" stroke-dasharray="4 4"><path d="M53.3 0 V226 M106.7 0 V226 M0 75.3 H160 M0 150.7 H160"/></g>
+          <g class="svg-muted"><circle cx="53.3" cy="75.3" r="4"/><circle cx="106.7" cy="75.3" r="4"/><circle cx="53.3" cy="150.7" r="4"/></g>
+          <circle cx="106.7" cy="150.7" r="26" style="fill:var(--accent)" opacity=".85"/>
+          <rect x="14" y="18" width="80" height="12" rx="3" class="svg-muted"/>
+        </g>
+        <!-- central -->
+        <g transform="translate(225,20)">
+          <rect width="160" height="226" rx="6" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <path d="M80 0 V226" class="svg-stroke" stroke-dasharray="4 4"/>
+          <circle cx="80" cy="105" r="42" style="fill:var(--accent)" opacity=".85"/>
+          <rect x="35" y="170" width="90" height="14" rx="3" class="svg-muted"/><rect x="55" y="192" width="50" height="9" rx="3" class="svg-muted" opacity=".6"/>
+        </g>
+        <!-- diagonal -->
+        <g transform="translate(420,20)">
+          <rect width="160" height="226" rx="6" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <path d="M0 226 L160 0" class="svg-stroke" stroke-dasharray="4 4"/>
+          <g style="fill:var(--accent)"><circle cx="30" cy="184" r="12" opacity=".5"/><circle cx="72" cy="126" r="18" opacity=".7"/><circle cx="124" cy="52" r="26"/></g>
+          <rect x="12" y="20" width="62" height="12" rx="3" class="svg-muted" transform="rotate(-54 43 26)"/>
+        </g>
+        <!-- Z -->
+        <g transform="translate(615,20)">
+          <rect width="160" height="226" rx="6" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <rect x="14" y="16" width="70" height="16" rx="3" class="svg-text"/>
+          <rect x="106" y="190" width="42" height="20" rx="10" style="fill:var(--accent)"/>
+          <path d="M20 46 H140 L24 176 H120" fill="none" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#m04-ar)" opacity=".85"/>
+          <text x="20" y="64" font-size="13" class="svg-muted">1</text><text x="140" y="64" font-size="13" class="svg-muted">2</text><text x="20" y="196" font-size="13" class="svg-muted">3</text><text x="88" y="208" font-size="13" class="svg-muted">4</text>
+        </g>
+        <g font-size="16" font-weight="700" text-anchor="middle" class="svg-text"><text x="110" y="276">Uchdan bir</text><text x="305" y="276">Markaziy</text><text x="500" y="276">Diagonal</text><text x="695" y="276">Z-sxema</text></g>
+        <g font-size="13" text-anchor="middle" class="svg-muted"><text x="110" y="298">kuchli nuqtada</text><text x="305" y="298">simmetrik, tantanali</text><text x="500" y="298">harakat, dinamika</text><text x="695" y="298">sarlavha → CTA</text></g>
+      </g>
+    </svg>
+    <figcaption><b>4.3-rasm.</b> Posterda koʻp qoʻllaniladigan kompozitsion sxemalar</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="card"><h4>▪ Uchdan bir qoidasi</h4><p>Format 3×3 toʻrga boʻlinadi, vizual markaz chiziqlar kesishgan <strong>toʻrt nuqtadan biriga</strong> qoʻyiladi. Natija markazga qoʻyilganga qaraganda <strong>jonliroq</strong> boʻladi: obraz atrofida notekis boʻsh joy paydo boʻlib, kompozitsiyaga «harakat» beradi.</p></div>
+    <div class="card"><h4>▪ Markaziy kompozitsiya</h4><p>Asosiy obraz oʻrtada, simmetrik joylashadi. <strong>Tantanali, barqaror va kuchli</strong> koʻrinadi; <strong>ijtimoiy posterlarda</strong> koʻp uchraydi (masalan, oʻrtadagi bitta suv tomchisi).</p></div>
+    <div class="card"><h4>▪ Diagonal kompozitsiya</h4><p>Elementlar diagonal boʻylab joylashadi va <strong>harakat, dinamika</strong> hissini beradi; <strong>sport va musiqa</strong> posterlarida qulay. Pastdan yuqoriga koʻtariluvchi diagonal — oʻsish, gʻalaba hissi.</p></div>
+    <div class="card"><h4>▪ Z-sxema</h4><p>Nigoh chap yuqoridan oʻngga, soʻng diagonal boʻylab chap pastga va yana oʻngga harakatlanadi. <strong>Sarlavhani chap yuqoriga, chaqiruvni oʻng pastga</strong> qoʻyish shu tabiiy yoʻlga asoslanadi (biz chapdan oʻngga oʻqiymiz).</p></div>
+  </div>
+
+  <div class="widget" id="m04-grid">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Kompozitsiya toʻrlari: obrazni kuchli nuqtaga qoʻying</span></div>
+    <p class="w-desc">Posterdagi sariq obrazni sichqoncha yoki barmoq bilan suring. Toʻr turini almashtiring — uchdan bir toʻri, oltin kesim, diagonallar yoki Z-yoʻl. Obraz kuchli nuqtaga yaqinlashsa, nuqta yonadi va baho oʻzgaradi.</p>
+    <div class="demo">
+      <div class="stage"><div id="m04-grid-stage">
+        <svg id="m04-grid-svg" viewBox="0 0 300 420" aria-label="Poster maketi va kompozitsiya toʻri">
+          <defs><linearGradient id="m04-g-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173A5E"/><stop offset="1" stop-color="#0A1626"/></linearGradient>
+          <radialGradient id="m04-g-sun"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FF9F1C"/></radialGradient></defs>
+          <rect width="300" height="420" fill="url(#m04-g-bg)"/>
+          <path d="M0 330 Q75 300 150 330 T300 330 V420 H0z" fill="#0E2A44"/>
+          <text x="20" y="44" fill="#fff" font-size="26" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="2">QUYOSH</text>
+          <text x="20" y="66" fill="#8FB0CF" font-size="12" font-family="Segoe UI,sans-serif">energiyasi festivali · 2026</text>
+          <rect x="196" y="378" width="86" height="24" rx="12" fill="#FFC145"/><text x="239" y="394" fill="#0A1626" font-size="11" font-weight="700" text-anchor="middle" font-family="Segoe UI,sans-serif">Qatnashing</text>
+          <g id="m04-g-ov" pointer-events="none"></g>
+          <g id="m04-g-obj" style="cursor:grab"><circle r="46" fill="url(#m04-g-sun)"/><circle r="56" fill="none" stroke="#FFE08A" stroke-opacity=".35" stroke-width="4"/></g>
+        </svg>
+      </div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Toʻr turi</label>
+          <div class="seg" id="m04-g-seg"><button class="on" data-v="thirds">Uchdan bir</button><button data-v="golden">Oltin kesim</button><button data-v="diag">Diagonal</button><button data-v="z">Z-yoʻl</button><button data-v="none">Yoʻq</button></div></div>
+        <div class="ctrl"><label>Tayyor joylashuvlar</label>
+          <div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-p="c">Markazga</button><button class="btn sm" data-p="t">Kuchli nuqtaga</button><button class="btn sm" data-p="e">Chetga</button></div></div>
+        <div class="m04-stats"><div><b id="m04-g-pos">50% · 50%</b><span>obraz markazi (x · y)</span></div><div><b id="m04-g-dist">–</b><span>eng yaqin kuchli nuqtagacha</span></div></div>
+        <div class="m04-verdict" id="m04-g-v">Obrazni suring…</div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m04-grid-svg'), ov=document.getElementById('m04-g-ov'), obj=document.getElementById('m04-g-obj');
+    var W=300,H=420, pos={x:150,y:210}, mode='thirds', drag=false;
+    var NS='http://www.w3.org/2000/svg';
+    function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+    function pts(){
+      if(mode==='golden'){var a=0.382,b=0.618;return [[W*a,H*a],[W*b,H*a],[W*a,H*b],[W*b,H*b]];}
+      if(mode==='diag'){return [[W*0.36,H*0.64],[W*0.64,H*0.36],[W*0.5,H*0.5]];}
+      if(mode==='z'){return [[W*0.2,H*0.12],[W*0.8,H*0.12],[W*0.2,H*0.88],[W*0.8,H*0.88]];}
+      if(mode==='none') return [];
+      return [[W/3,H/3],[2*W/3,H/3],[W/3,2*H/3],[2*W/3,2*H/3]];
+    }
+    function drawOv(){
+      ov.innerHTML=''; var st={stroke:'#7FD0FF','stroke-width':1.2,'stroke-dasharray':'5 5',fill:'none',opacity:.85};
+      function line(x1,y1,x2,y2){var o=el('line',{x1:x1,y1:y1,x2:x2,y2:y2});for(var k in st)o.setAttribute(k,st[k]);ov.appendChild(o);}
+      if(mode==='thirds'){line(W/3,0,W/3,H);line(2*W/3,0,2*W/3,H);line(0,H/3,W,H/3);line(0,2*H/3,W,2*H/3);}
+      if(mode==='golden'){[0.382,0.618].forEach(function(f){line(W*f,0,W*f,H);line(0,H*f,W,H*f);});}
+      if(mode==='diag'){line(0,H,W,0);line(0,0,W,H);}
+      if(mode==='z'){var p=el('path',{d:'M'+W*0.08+' '+H*0.12+' H'+W*0.92+' L'+W*0.08+' '+H*0.88+' H'+W*0.92,stroke:'#7FD0FF','stroke-width':3,fill:'none',opacity:.7,'stroke-linejoin':'round'});ov.appendChild(p);}
+      pts().forEach(function(p,i){ov.appendChild(el('circle',{cx:p[0],cy:p[1],r:6,fill:'#7FD0FF','data-i':i,opacity:.9}));});
+      update();
+    }
+    function update(){
+      obj.setAttribute('transform','translate('+pos.x.toFixed(1)+','+pos.y.toFixed(1)+')');
+      document.getElementById('m04-g-pos').textContent=Math.round(pos.x/W*100)+'% · '+Math.round(pos.y/H*100)+'%';
+      var P=pts(), best=1e9, bi=-1;
+      P.forEach(function(p,i){var d=Math.hypot(p[0]-pos.x,p[1]-pos.y);if(d<best){best=d;bi=i;}});
+      var cs=ov.querySelectorAll('circle');
+      cs.forEach(function(c,i){c.setAttribute('r',i===bi&&best<24?11:6);c.setAttribute('fill',i===bi&&best<24?'#3DDC97':'#7FD0FF');});
+      var v=document.getElementById('m04-g-v'), dd=document.getElementById('m04-g-dist');
+      var cx=Math.abs(pos.x-W/2)<14&&Math.abs(pos.y-H/2)<18;
+      if(mode==='none'){dd.textContent='–';v.className='m04-verdict';v.innerHTML='Toʻr oʻchirilgan. Koʻzingiz bilan baholang: obraz qayerda «tinch», qayerda «jonli» koʻrinadi?';return;}
+      dd.textContent=Math.round(best/W*100)+'% kenglik';
+      if(best<24){v.className='m04-verdict ok';v.innerHTML=(mode==='diag'?'<b>Diagonalda!</b> Kompozitsiya harakat va dinamika hissini beradi — sport, musiqa posterlari uchun qulay.':mode==='z'?'<b>Z-yoʻl nuqtasida.</b> Nigoh shu yerga tabiiy yetib keladi. Sarlavha — 1-nuqtada, CTA — 4-nuqtada boʻlsa ideal.':'<b>Ajoyib!</b> Vizual markaz kuchli nuqtada: kompozitsiya markazdagidan jonliroq, atrofida notekis boʻsh joy hosil boʻldi.');}
+      else if(cx){v.className='m04-verdict mid';v.innerHTML='<b>Markaziy kompozitsiya.</b> Tantanali va barqaror, lekin statik. Ijtimoiy posterda yaxshi; dinamika kerak boʻlsa — kuchli nuqtaga suring.';}
+      else if(pos.x<40||pos.x>W-40||pos.y<40||pos.y>H-40){v.className='m04-verdict no';v.innerHTML='<b>Juda chetda!</b> Obraz format chetiga «tiralib» qoldi, 5 % chet talabi buzildi. Ichkariga suring.';}
+      else{v.className='m04-verdict';v.innerHTML='Obraz hech qaysi kuchli nuqtada emas — kompozitsiya «tasodifiy» koʻrinadi. Yonib turgan nuqtalardan biriga yaqinlashtiring.';}
+    }
+    function toSvg(e){var r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+    obj.addEventListener('pointerdown',function(e){drag=true;obj.style.cursor='grabbing';try{obj.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});
+    obj.addEventListener('pointermove',function(e){if(!drag)return;var p=toSvg(e);pos.x=Math.max(30,Math.min(W-30,p.x));pos.y=Math.max(30,Math.min(H-30,p.y));update();});
+    function up(){drag=false;obj.style.cursor='grab';}
+    obj.addEventListener('pointerup',up);obj.addEventListener('pointercancel',up);
+    svg.addEventListener('click',function(e){if(e.target.closest('#m04-g-obj'))return;var p=toSvg(e);pos.x=Math.max(30,Math.min(W-30,p.x));pos.y=Math.max(30,Math.min(H-30,p.y));update();});
+    document.querySelectorAll('#m04-g-seg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#m04-g-seg button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mode=b.dataset.v;drawOv();};});
+    document.querySelectorAll('#m04-grid [data-p]').forEach(function(b){b.onclick=function(){var p=b.dataset.p;if(p==='c'){pos={x:W/2,y:H/2};}else if(p==='t'){var P=pts();if(!P.length)P=[[2*W/3,2*H/3]];pos={x:P[P.length>3?3:0][0],y:P[P.length>3?3:0][1]};}else{pos={x:34,y:H-60};}update();};});
+    drawOv();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>Photoshop’da uchdan bir toʻrini yoqish uchun <span class="menu">View → Guides → New Guide Layout</span> buyrugʻida <strong>3 ustun va 3 qator</strong> kiriting (Gutter = 0). Crop instrumentining (<kbd>C</kbd>) parametrlar panelida ham <strong>Rule of Thirds, Golden Ratio</strong> va boshqa yoʻnaltiruvchi toʻrlar mavjud — <kbd>O</kbd> tugmasi bilan ular almashtiriladi.</p></div>
+
+  <div class="widget" id="m04-hier">
+    <div class="w-head"><span class="w-badge">Oʻyin</span><span class="w-title">Vizual iyerarxiya: kim birinchi «gapiradi»?</span></div>
+    <p class="w-desc">Har bir elementning oʻlchamini oʻzgartiring va CTA kontrastini tanlang. Oʻngda nigoh qaysi tartibda yurishi hisoblanadi. «Koʻzni qisish» tugmasi posterni xira qiladi — shunda faqat eng kuchli element ajralib turishi kerak. Maqsad: <b>Sarlavha → Obraz → Sana → CTA → Logotip</b> va hech qanday «raqobat» yoʻq.</p>
+    <div class="demo">
+      <div class="stage"><div id="m04-hier-stage">
+        <svg id="m04-h-svg" viewBox="0 0 300 420" aria-label="Iyerarxiya oʻyini posteri" style="transition:filter .3s">
+          <rect width="300" height="420" fill="#F3EEE4"/>
+          <rect x="0" y="0" width="300" height="6" fill="#E4572E"/>
+          <text id="m04-h-title" x="20" y="64" fill="#1A1A1A" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">KITOB OʻQI</text>
+          <g id="m04-h-img"><circle cx="0" cy="0" fill="#E4572E"/><path d="M-28 6 q28 -16 28 -4 q0 -12 28 4 v12 q-28 -14 -28 -4 q0 -10 -28 4z" fill="#F3EEE4"/></g>
+          <text id="m04-h-info" x="20" fill="#5A5248" font-family="Segoe UI,sans-serif">23-aprel · Navoiy kutubxonasi</text>
+          <g id="m04-h-cta"><rect rx="14"/><text text-anchor="middle" font-weight="700" font-family="Segoe UI,sans-serif">Qatnashing</text></g>
+          <g id="m04-h-logo"><circle fill="none" stroke-width="2"/><text font-family="Segoe UI,sans-serif" font-weight="700">ADU</text></g>
+        </svg>
+      </div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Sarlavha oʻlchami <output id="m04-h-o1"></output></label><input type="range" id="m04-h-s1" min="10" max="100" value="80"></div>
+        <div class="ctrl"><label>Obraz oʻlchami <output id="m04-h-o2"></output></label><input type="range" id="m04-h-s2" min="10" max="100" value="65"></div>
+        <div class="ctrl"><label>Sana va joy oʻlchami <output id="m04-h-o3"></output></label><input type="range" id="m04-h-s3" min="10" max="100" value="35"></div>
+        <div class="ctrl"><label>CTA oʻlchami <output id="m04-h-o4"></output></label><input type="range" id="m04-h-s4" min="10" max="100" value="28"></div>
+        <div class="ctrl"><label>Logotip oʻlchami <output id="m04-h-o5"></output></label><input type="range" id="m04-h-s5" min="10" max="100" value="15"></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <div class="seg" id="m04-h-ct"><button class="on" data-v="1">CTA kontrast</button><button data-v="0">CTA xira</button></div>
+          <button class="btn sm" id="m04-h-sq">👁 Koʻzni qisish</button>
+          <button class="btn sm" id="m04-h-bad">«Hamma baqiradi»</button>
+          <button class="btn sm" id="m04-h-good">Toʻgʻri variant</button>
+        </div>
+        <ol class="m04-rank" id="m04-h-rank"></ol>
+        <div class="m04-verdict" id="m04-h-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S=[1,2,3,4,5].map(function(i){return document.getElementById('m04-h-s'+i);});
+    var O=[1,2,3,4,5].map(function(i){return document.getElementById('m04-h-o'+i);});
+    var names=['Sarlavha','Obraz','Sana va joy','CTA','Logotip'], ideal=[0,1,2,3,4], ctaC=1, sq=false;
+    var svg=document.getElementById('m04-h-svg');
+    function render(){
+      var v=S.map(function(s){return +s.value;});
+      O.forEach(function(o,i){o.textContent=v[i];});
+      var tfs=10+v[0]*0.26; var t=document.getElementById('m04-h-title'); t.setAttribute('font-size',tfs.toFixed(1)); t.setAttribute('y',(20+tfs).toFixed(1)); t.setAttribute('textLength',Math.min(260,tfs*6.2).toFixed(0)); t.setAttribute('lengthAdjust','spacingAndGlyphs');
+      var r=12+v[1]*0.8, cy=Math.max(40+tfs+r*0.9, 200); var g=document.getElementById('m04-h-img'); g.setAttribute('transform','translate(150,'+Math.min(cy,330-r*0.2).toFixed(0)+') scale('+(r/50).toFixed(2)+')'); g.querySelector('circle').setAttribute('r',50);
+      var ifs=7+v[2]*0.14; var inf=document.getElementById('m04-h-info'); inf.setAttribute('font-size',ifs.toFixed(1)); inf.setAttribute('y',(350).toFixed(0)); inf.setAttribute('textLength',Math.min(260,ifs*15).toFixed(0)); inf.setAttribute('lengthAdjust','spacingAndGlyphs');
+      var cw=40+v[3]*1.3, ch=14+v[3]*0.22, cta=document.getElementById('m04-h-cta'), cr=cta.querySelector('rect'), ctx=cta.querySelector('text');
+      cr.setAttribute('x',280-cw);cr.setAttribute('y',408-ch);cr.setAttribute('width',cw);cr.setAttribute('height',ch);cr.setAttribute('rx',ch/2);cr.setAttribute('fill',ctaC?'#E4572E':'#DDD5C7');
+      ctx.setAttribute('x',280-cw/2);ctx.setAttribute('y',408-ch/2+ch*0.17);ctx.setAttribute('font-size',(ch*0.48).toFixed(1));ctx.setAttribute('fill',ctaC?'#fff':'#9A9184');
+      var lr=5+v[4]*0.2, lg=document.getElementById('m04-h-logo'); lg.querySelector('circle').setAttribute('cx',20+lr);lg.querySelector('circle').setAttribute('cy',400-lr);lg.querySelector('circle').setAttribute('r',lr);lg.querySelector('circle').setAttribute('stroke','#1A1A1A');
+      var lt=lg.querySelector('text');lt.setAttribute('x',26+lr*2);lt.setAttribute('y',400-lr*0.6);lt.setAttribute('font-size',(lr*0.9+3).toFixed(1));lt.setAttribute('fill','#1A1A1A');
+      // weights
+      var w=[v[0]*1.0, v[1]*1.05, v[2]*0.7, v[3]*(ctaC?1.0:0.45), v[4]*0.6];
+      var ord=[0,1,2,3,4].sort(function(a,b){return w[b]-w[a];}), mx=w[ord[0]];
+      var rk=document.getElementById('m04-h-rank'); rk.innerHTML='';
+      ord.forEach(function(i){var li=document.createElement('li');li.innerHTML='<span style="min-width:92px">'+names[i]+'</span><span class="bar"><i style="width:'+(w[i]/mx*100).toFixed(0)+'%"></i></span>';rk.appendChild(li);});
+      var vv=document.getElementById('m04-h-v'), comp=(w[ord[0]]-w[ord[1]])/w[ord[0]]<0.12;
+      var same=ord.every(function(x,i){return x===ideal[i];});
+      var orderOk=(ord[0]===0||ord[0]===1)&&(ord[1]===0||ord[1]===1)&&ord[4]===4;
+      if(comp){vv.className='m04-verdict no';vv.innerHTML='<b>Raqobat!</b> «'+names[ord[0]]+'» va «'+names[ord[1]]+'» deyarli teng kuchli — ikkalasi bir vaqtda «qichqiryapti», tomoshabin chalgʻiydi. Bittasini kattalashtiring yoki ikkinchisini kichraytiring.';}
+      else if(same){vv.className='m04-verdict ok';vv.innerHTML='<b>Mukammal iyerarxiya!</b> Nigoh: sarlavha → obraz → sana → chaqiruv → logotip. Koʻzni qisib tekshiring — faqat sarlavha aniq qolishi kerak.';}
+      else if(orderOk){vv.className='m04-verdict mid';vv.innerHTML='<b>Yaxshi.</b> Asosiy juftlik (sarlavha va obraz) toʻgʻri, lekin oʻrta darajalar tartibi ideal emas. Sana CTA dan kuchliroq boʻlsin: avval «qachon?», keyin «nima qilay?».';}
+      else{vv.className='m04-verdict no';vv.innerHTML='<b>Iyerarxiya buzilgan.</b> Hozir birinchi boʻlib «'+names[ord[0]]+'» koʻrinadi. Logotip yoki tafsilot sarlavhadan kuchli boʻlmasligi kerak.';}
+    }
+    S.forEach(function(s){s.oninput=render;});
+    document.querySelectorAll('#m04-h-ct button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#m04-h-ct button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');ctaC=+b.dataset.v;render();};});
+    document.getElementById('m04-h-sq').onclick=function(){sq=!sq;svg.style.filter=sq?'blur(5px) saturate(.7)':'';this.classList.toggle('primary',sq);};
+    function set(a){S.forEach(function(s,i){s.value=a[i];});render();}
+    document.getElementById('m04-h-bad').onclick=function(){set([70,70,68,66,60]);};
+    document.getElementById('m04-h-good').onclick=function(){set([85,65,50,28,14]);};
+    render();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: kompozitsiya"><script type="application/json">
+  [{"q":"Uchdan bir qoidasida vizual markaz qayerga qoʻyiladi?","o":["3×3 toʻr chiziqlari kesishgan toʻrt nuqtadan biriga","Formatning aniq oʻrtasiga","Chap yuqori burchakka","Chiziqlardan uzoqroq boʻsh joyga"],"a":0,"e":"Format 3×3 toʻrga boʻlinadi, vizual markaz kesishish nuqtalaridan biriga qoʻyiladi — natija markazdagidan jonliroq."},
+   {"q":"Z-sxemaga koʻra chaqiruv (CTA) qayerda boʻlgani ma’qul?","o":["Oʻng pastda","Chap yuqorida","Oʻrtada","Chap pastda"],"a":0,"e":"Nigoh chap yuqoridan boshlanib, oʻng pastda tugaydi: sarlavha — chap yuqorida, CTA — oʻng pastda."},
+   {"q":"Posterda ikki teng kuchli vizual markaz boʻlsa nima boʻladi?","o":["Ular raqobat qiladi va tomoshabin chalgʻiydi","Poster ikki barobar kuchli boʻladi","Hech narsa oʻzgarmaydi","Poster faqat yaqindan oʻqiladi"],"a":0,"e":"Posterda faqat bitta asosiy vizual markaz boʻlishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Rang, shrift, tasvir" data-sub="4.3-mavzu">
+  <h2>Posterda rang, tipografiya va tasvir elementlarining uygʻunligi</h2>
+  <p class="lead-p">Poster qisqa vaqt ichida idrok etilgani uchun unda rang, shrift va tasvir <strong>bir-birini toʻldirishi</strong>, <strong>bitta kayfiyat va bitta gʻoyaga</strong> xizmat qilishi kerak. Ular orkestr kabi: har bir cholgʻu yaxshi boʻlsa ham, turli kuylarni chalsa — shovqin chiqadi.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">◐</div><h4>Rang</h4>
+      <ul class="clean">
+        <li>Odatda <strong>2–3 asosiy rang</strong> ishlatiladi.</li>
+        <li>Fon va sarlavha orasidagi kontrast <strong>yuqori</strong> boʻlishi shart: uzoqdan qaralganda rang tafovuti emas, <strong>yorugʻlik tafovuti</strong> seziladi.</li>
+        <li>Brend posterlarida <strong>korporativ ranglar</strong> saqlanadi, <strong>aksent rang</strong> (koʻpincha komplementar) chaqiruv tugmasi uchun ajratiladi.</li>
+        <li>Ijtimoiy posterlarda cheklangan, hatto <strong>monoxrom</strong> palitra xabarning jiddiyligini kuchaytiradi.</li>
+      </ul></div>
+    <div class="feature"><div class="ic">Aa</div><h4>Tipografiya</h4>
+      <ul class="clean">
+        <li>Sarlavha uchun <strong>yirik, qalin, aniq shakldagi</strong> shrift (koʻpincha serifsiz yoki display).</li>
+        <li>Asosiy matn uchun oʻqilishi oson oddiy shrift.</li>
+        <li>Bitta posterda <strong>ikki shrift oilasi</strong> yetarli.</li>
+        <li>Sarlavha <strong>bosh harflar</strong> bilan yozilsa, harflar orasini (<strong>tracking</strong>) biroz kengaytirish oʻqilishni yaxshilaydi.</li>
+        <li>Matn tasvir ustiga tushsa, ostiga <strong>yarim shaffof plashka</strong> yoki <strong>gradient soya</strong> qoʻyiladi.</li>
+      </ul></div>
+    <div class="feature"><div class="ic">▣</div><h4>Tasvir</h4>
+      <ul class="clean">
+        <li>Fotosurat, illyustratsiya yoki kollaj gʻoyani <strong>toʻgʻridan-toʻgʻri</strong> koʻrsatishi yoki <strong>metafora</strong> orqali ifodalashi mumkin (5-ma’ruza).</li>
+        <li>Yuqori sifatli, <strong>ruxsatnomasi aniq</strong> tasvirlar: Adobe Stock, Unsplash, Pexels yoki oʻzingiz olgan suratlar.</li>
+        <li>Tasvirdagi odamning <strong>qarash yoʻnalishi</strong> tomoshabin nigohini matnga yoʻnaltiradi — kuchli kompozitsion vosita.</li>
+      </ul></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Qarash yoʻnalishi nigohni matnga yoʻnaltiradi">
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(40,20)">
+          <rect width="330" height="230" rx="10" fill="#22303F"/>
+          <g transform="translate(250,120)"><circle r="56" fill="#E9B98F"/><path d="M-56 -6 q8 -66 64 -60 q50 6 48 66 q-14 -40 -60 -40 q-40 0 -52 34z" fill="#2B1B12"/><ellipse cx="-24" cy="2" rx="7" ry="8" fill="#fff"/><circle cx="-28" cy="3" r="4" fill="#2B1B12"/><ellipse cx="6" cy="2" rx="7" ry="8" fill="#fff"/><circle cx="2" cy="3" r="4" fill="#2B1B12"/><path d="M-20 30 q10 6 18 0" stroke="#7A3E2A" stroke-width="3" fill="none"/></g>
+          <text x="22" y="110" fill="#fff" font-size="22" font-weight="800">YANGI</text><text x="22" y="138" fill="#FFC145" font-size="22" font-weight="800">KURS</text>
+          <path d="M180 112 L118 118" stroke="#3DDC97" stroke-width="3" stroke-dasharray="6 5"/><path d="M118 118 l10 -7 l-1 13z" fill="#3DDC97"/>
+        </g>
+        <g transform="translate(430,20)">
+          <rect width="330" height="230" rx="10" fill="#22303F"/>
+          <g transform="translate(80,120)"><circle r="56" fill="#E9B98F"/><path d="M-56 -6 q8 -66 64 -60 q50 6 48 66 q-14 -40 -60 -40 q-40 0 -52 34z" fill="#2B1B12"/><ellipse cx="-24" cy="2" rx="7" ry="8" fill="#fff"/><circle cx="-28" cy="3" r="4" fill="#2B1B12"/><ellipse cx="6" cy="2" rx="7" ry="8" fill="#fff"/><circle cx="2" cy="3" r="4" fill="#2B1B12"/><path d="M-20 30 q10 6 18 0" stroke="#7A3E2A" stroke-width="3" fill="none"/></g>
+          <text x="200" y="110" fill="#fff" font-size="22" font-weight="800">YANGI</text><text x="200" y="138" fill="#FFC145" font-size="22" font-weight="800">KURS</text>
+          <path d="M40 112 L-10 110" stroke="#FF6B7A" stroke-width="3" stroke-dasharray="6 5"/>
+        </g>
+        <text x="205" y="282" text-anchor="middle" font-size="15" class="svg-text">✓ Qarash matnga qaragan — nigoh matnga oʻtadi</text>
+        <text x="595" y="282" text-anchor="middle" font-size="15" class="svg-text">✗ Qarash formatdan tashqariga «olib ketadi»</text>
+      </g>
+    </svg>
+    <figcaption><b>Qoʻshimcha rasm.</b> Tasvirdagi qarash yoʻnalishi — kuchli kompozitsion vosita</figcaption>
+  </figure>
+
+  <div class="widget" id="m04-con">
+    <div class="w-head"><span class="w-badge">Laboratoriya</span><span class="w-title">Uzoqdan oʻqiladimi? Kontrast va tracking sinovi</span></div>
+    <p class="w-desc">Fon va sarlavha rangini tanlang, harflar orasini (tracking) va plashkani sozlang. «Uzoqdan qarash» rejimi posterni kichraytirib, kulrangga oʻtkazadi — shunda faqat <b>yorugʻlik tafovuti</b> qoladi. Kontrast koeffitsiyenti (WCAG formulasi) avtomatik hisoblanadi.</p>
+    <div class="demo">
+      <div class="stage"><div id="m04-con-stage">
+        <svg id="m04-c-svg" viewBox="0 0 300 420" aria-label="Kontrast sinovi posteri" style="transition:all .35s">
+          <defs><linearGradient id="m04-c-photo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DA3C9"/><stop offset=".5" stop-color="#E7C79A"/><stop offset="1" stop-color="#9B6B4A"/></linearGradient></defs>
+          <rect id="m04-c-bg" width="300" height="420"/>
+          <g id="m04-c-ph" opacity="0"><rect width="300" height="420" fill="url(#m04-c-photo)"/><circle cx="210" cy="120" r="60" fill="#F7E3B5" opacity=".7"/><path d="M0 300 L80 220 L150 280 L220 200 L300 270 V420 H0z" fill="#5B4636" opacity=".75"/></g>
+          <rect id="m04-c-pl" x="0" y="150" width="300" height="120" fill="#000" opacity="0"/>
+          <text id="m04-c-t" x="150" y="210" text-anchor="middle" font-size="40" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">BAHOR</text>
+          <text id="m04-c-s" x="150" y="246" text-anchor="middle" font-size="15" font-family="Segoe UI,sans-serif">Navroʻz konserti · 21-mart</text>
+        </svg>
+      </div></div>
+      <div class="controls">
+        <div class="row" style="gap:14px;align-items:center;flex-wrap:wrap">
+          <label style="display:flex;gap:8px;align-items:center;font-size:.86rem">Fon <input type="color" id="m04-c-c1" value="#1D3557"></label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:.86rem">Sarlavha <input type="color" id="m04-c-c2" value="#F1FAEE"></label>
+        </div>
+        <div class="ctrl"><label>Tayyor juftliklar</label><div class="row" style="gap:6px;flex-wrap:wrap" id="m04-c-pre">
+          <button class="btn sm" data-a="#1D3557" data-b="#F1FAEE">Toʻq koʻk / oq</button>
+          <button class="btn sm" data-a="#E63946" data-b="#2A9D8F">Qizil / yashil</button>
+          <button class="btn sm" data-a="#F4A261" data-b="#E9C46A">Toʻq sariq / sariq</button>
+          <button class="btn sm" data-a="#111111" data-b="#FFD60A">Qora / sariq</button>
+        </div></div>
+        <div class="ctrl"><label>Tracking (harflar orasi) <output id="m04-c-to">40</output></label><input type="range" id="m04-c-tr" min="-40" max="300" value="40"></div>
+        <div class="ctrl"><label>Fon</label><div class="seg" id="m04-c-mode"><button class="on" data-v="flat">Tekis rang</button><button data-v="photo">Fotosurat</button><button data-v="plate">Foto + plashka</button></div></div>
+        <button class="btn sm" id="m04-c-far">🔭 Uzoqdan qarash (kulrang + kichik)</button>
+        <div class="m04-stats"><div><b id="m04-c-ratio">–</b><span>kontrast koeffitsiyenti</span></div><div><b id="m04-c-dl">–</b><span>yorugʻlik farqi (L*)</span></div></div>
+        <div class="m04-verdict" id="m04-c-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var c1=document.getElementById('m04-c-c1'),c2=document.getElementById('m04-c-c2'),tr=document.getElementById('m04-c-tr'),svg=document.getElementById('m04-c-svg');
+    var mode='flat',far=false;
+    function lin(c){c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
+    function lum(h){var n=parseInt(h.slice(1),16);return 0.2126*lin(n>>16&255)+0.7152*lin(n>>8&255)+0.0722*lin(n&255);}
+    function Lstar(Y){return Y>0.008856?116*Math.cbrt(Y)-16:903.3*Y;}
+    function render(){
+      var a=c1.value,b=c2.value;
+      document.getElementById('m04-c-bg').setAttribute('fill',a);
+      document.getElementById('m04-c-t').setAttribute('fill',b);document.getElementById('m04-c-s').setAttribute('fill',b);
+      document.getElementById('m04-c-t').setAttribute('letter-spacing',(tr.value/1000*40).toFixed(2));
+      document.getElementById('m04-c-to').textContent=tr.value;
+      document.getElementById('m04-c-ph').setAttribute('opacity',mode==='flat'?0:1);
+      document.getElementById('m04-c-pl').setAttribute('opacity',mode==='plate'?.55:0);
+      var L1=lum(a),L2=lum(b),r=(Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05),dl=Math.abs(Lstar(L1)-Lstar(L2));
+      document.getElementById('m04-c-ratio').textContent=r.toFixed(2)+' : 1';
+      document.getElementById('m04-c-dl').textContent=dl.toFixed(0);
+      var v=document.getElementById('m04-c-v'),msg='',cls='';
+      if(mode==='photo'){cls='no';msg='<b>Ehtiyot!</b> Matn rang-barang fotosurat ustida — ayrim joylarda kontrast yoʻqoladi. Ostiga yarim shaffof plashka yoki gradient soya qoʻying (3-tugma).';}
+      else if(r>=7){cls='ok';msg='<b>A’lo kontrast ('+r.toFixed(1)+':1).</b> Sarlavha 5–10 metrdan ham oʻqiladi. Kulrang rejimda ham aniq — yorugʻlik farqi katta.';}
+      else if(r>=4.5){cls='ok';msg='<b>Yaxshi.</b> Sarlavha va asosiy matn uchun yetarli.';}
+      else if(r>=3){cls='mid';msg='<b>Chegaraviy.</b> Faqat juda yirik sarlavha uchun yaraydi. Uzoqdan qarab tekshiring.';}
+      else{cls='no';msg='<b>Zaif kontrast ('+r.toFixed(1)+':1).</b> Ranglar turlicha koʻrinsa ham, yorugʻligi yaqin — uzoqdan va kulrangda matn «erib» ketadi. «Uzoqdan qarash» tugmasini bosib ishonch hosil qiling.';}
+      if(mode!=='photo'){var t=+tr.value;if(t<0)msg+=' <br>Manfiy tracking bosh harflarni bir-biriga yopishtiradi — uzoqdan oʻqish qiyinlashadi.';else if(t>220)msg+=' <br>Tracking haddan tashqari katta — soʻz yaxlitligini yoʻqotyapti.';else if(t>=20)msg+=' <br>Bosh harfli sarlavha uchun tracking toʻgʻri tanlangan.';}
+      v.className='m04-verdict '+cls;v.innerHTML=msg;
+      svg.style.filter=far?'grayscale(1) blur(1.2px)':'';svg.style.width=far?'110px':'';
+    }
+    [c1,c2,tr].forEach(function(e){e.oninput=render;});
+    document.querySelectorAll('#m04-c-pre button').forEach(function(b){b.onclick=function(){c1.value=b.dataset.a;c2.value=b.dataset.b;render();};});
+    document.querySelectorAll('#m04-c-mode button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#m04-c-mode button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mode=b.dataset.v;render();};});
+    document.getElementById('m04-c-far').onclick=function(){far=!far;this.classList.toggle('primary',far);render();};
+    render();
+  })();
+  </script>
+
+  <div class="callout note"><span class="ct">Eslatma</span><p>Qizil va yashil turli rang boʻlsa ham, yorugʻligi bir-biriga yaqin: kulrangga oʻtkazilganda deyarli bir xil boʻlib qoladi. Shuning uchun poster ranglarini tanlagach, Photoshop’da <span class="menu">View → Proof Setup → Custom</span> yoki vaqtincha Black &amp; White tuzatish qatlami bilan kulrangda tekshirib koʻring.</p></div>
+
+  <div class="table-wrap"><div class="cap">4.2-jadval. Poster turiga qarab tavsiya etiladigan yechimlar</div>
+  <table><thead><tr><th>Jihat</th><th>Reklama posteri</th><th>Ijtimoiy poster</th><th>Axborot posteri</th></tr></thead><tbody>
+    <tr><td>Asosiy maqsad</td><td>Sotish, taklif</td><td>Fikr va xulqni oʻzgartirish</td><td>Aniq ma’lumot berish</td></tr>
+    <tr><td>Vizual markaz</td><td>Mahsulot yoki obraz</td><td>Kuchli metafora</td><td>Sarlavha va sana</td></tr>
+    <tr><td>Rang</td><td>Brend ranglari + aksent</td><td>Cheklangan, jiddiy</td><td>Neytral fon, aniq aksent</td></tr>
+    <tr><td>Matn hajmi</td><td>Kam, shior</td><td>Juda kam, shior</td><td>Koʻproq, tartibli roʻyxat</td></tr>
+    <tr><td>Chaqiruv</td><td>Albatta (xarid, sayt)</td><td>Ijtimoiy harakat</td><td>Joy, vaqt, QR-kod</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: rang va shrift"><script type="application/json">
+  [{"s":"Uzoqdan qaralganda rang tafovutidan koʻra yorugʻlik tafovuti koʻproq seziladi.","a":true,"e":"Shuning uchun fon va sarlavha yorugʻligi jihatidan keskin farq qilishi kerak."},
+   {"s":"Bitta posterda 4–5 xil shrift oilasi ishlatish ifodalilikni oshiradi.","a":false,"e":"Ikki shrift oilasi yetarli: sarlavha uchun display/serifsiz, matn uchun oddiy oʻqiladigan shrift."},
+   {"s":"Bosh harfli sarlavhada trackingni biroz kengaytirish oʻqilishni yaxshilaydi.","a":true,"e":"Bosh harflar zich koʻrinadi; kichik tracking ularga «nafas» beradi."},
+   {"s":"Aksent rang odatda chaqiruv (CTA) tugmasi uchun ajratiladi.","a":true,"e":"Koʻpincha komplementar aksent rang CTA ni darhol ajratib koʻrsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyihalash tamoyillari" data-sub="4.4-mavzu">
+  <h2>Reklama, ijtimoiy va axborot posterlarini loyihalash tamoyillari</h2>
+  <p class="lead-p">Poster ustida ishlash tartibi dizayn jarayonining umumiy bosqichlariga mos keladi. Bosqichni tashlab oʻtish — eng koʻp vaqt yoʻqotish sababi: eskizsiz boshlangan maket koʻpincha uch marta qayta chiziladi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 250" role="img" aria-label="Poster ustida ishlashning olti bosqichi">
+      <g font-family="Segoe UI,sans-serif">
+        <path d="M70 90 H730" style="stroke:var(--accent)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <g text-anchor="middle">
+          <g transform="translate(70,90)"><circle r="34" class="svg-surface" style="stroke:var(--accent)" stroke-width="2.5"/><text y="9" font-size="24">📋</text><text y="62" font-size="15" font-weight="700" class="svg-text">Brif</text><text y="82" font-size="13" class="svg-muted">kimga, nima,</text><text y="98" font-size="13" class="svg-muted">qayerda, qachon</text></g>
+          <g transform="translate(202,90)"><circle r="34" class="svg-surface" style="stroke:var(--accent)" stroke-width="2.5"/><text y="9" font-size="24">💡</text><text y="62" font-size="15" font-weight="700" class="svg-text">Gʻoya</text><text y="82" font-size="13" class="svg-muted">1 jumla +</text><text y="98" font-size="13" class="svg-muted">moodboard</text></g>
+          <g transform="translate(334,90)"><circle r="34" class="svg-surface" style="stroke:var(--accent)" stroke-width="2.5"/><text y="9" font-size="24">✏️</text><text y="62" font-size="15" font-weight="700" class="svg-text">Eskizlar</text><text y="82" font-size="13" class="svg-muted">5–10 ta →</text><text y="98" font-size="13" class="svg-muted">eng yaxshi 2–3</text></g>
+          <g transform="translate(466,90)"><circle r="34" class="svg-surface" style="stroke:var(--accent)" stroke-width="2.5"/><text y="9" font-size="24">🖥️</text><text y="62" font-size="15" font-weight="700" class="svg-text">Maket</text><text y="82" font-size="13" class="svg-muted">Photoshop’da</text><text y="98" font-size="13" class="svg-muted">ishchi variant</text></g>
+          <g transform="translate(598,90)"><circle r="34" class="svg-surface" style="stroke:var(--accent)" stroke-width="2.5"/><text y="9" font-size="24">🔍</text><text y="62" font-size="15" font-weight="700" class="svg-text">Tekshirish</text><text y="82" font-size="13" class="svg-muted">kichik, uzoqdan,</text><text y="98" font-size="13" class="svg-muted">imlo, buyurtmachi</text></g>
+          <g transform="translate(730,90)"><circle r="34" style="fill:var(--accent)"/><text y="9" font-size="24">🖨️</text><text y="62" font-size="15" font-weight="700" class="svg-text">Eksport</text><text y="82" font-size="13" class="svg-muted">bosma yoki</text><text y="98" font-size="13" class="svg-muted">raqamli fayl</text></g>
+        </g>
+        <text x="400" y="232" text-anchor="middle" font-size="14" class="svg-muted">Tekshirishda kamchilik chiqsa — maket yoki hatto eskiz bosqichiga qaytiladi</text>
+        <path d="M598 150 Q466 210 334 150" fill="none" class="svg-stroke" stroke-width="1.5" stroke-dasharray="5 5"/>
+      </g>
+    </svg>
+    <figcaption><b>Qoʻshimcha rasm.</b> Poster ustida ishlash bosqichlari</figcaption>
+  </figure>
+
+  <ol class="num-list">
+    <li><strong>Brifni tahlil qilish.</strong> Kimga, nima uchun, qayerda (bosma yoki ekran), qanday oʻlchamda va qachongacha kerakligi aniqlanadi. <em>Misol:</em> «Talabalar uchun, kitob bayramiga taklif, ADU yoʻlaklari + Telegram kanal, A3 va 4:5, 10-maygacha».</li>
+    <li><strong>Gʻoya izlash.</strong> Asosiy xabar <strong>bitta jumlaga</strong> keltiriladi. <strong>Moodboard</strong> (namunalar toʻplami) yigʻiladi: uslub, rang va kayfiyat tanlanadi.</li>
+    <li><strong>Eskizlar.</strong> Qogʻozda yoki planshetda <strong>5–10 ta kichik eskiz</strong> chiziladi, ulardan eng kuchli <strong>2–3 tasi</strong> tanlanadi.</li>
+    <li><strong>Maket.</strong> Photoshop’da format, ranglar, shriftlar va tasvirlar bilan ishchi variant yigʻiladi.</li>
+    <li><strong>Tekshirish.</strong> Poster <strong>kichraytirib</strong> (telefon ekranidagi kabi) va <strong>uzoqdan</strong> koʻriladi, imlo va ma’lumotlar tekshiriladi, buyurtmachi bilan muhokama qilinadi.</li>
+    <li><strong>Yakuniy tayyorlash.</strong> Bosma yoki raqamli talablarga mos fayllar eksport qilinadi.</li>
+  </ol>
+
+  <h3>Har bir tur uchun asosiy tamoyil</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Reklama"><p>Reklama posterida <strong>brend va taklif aniq</strong> boʻlishi kerak. Tomoshabin 3 soniyada «Bu nima? Kim taklif qilyapti? Menga nima foyda? Nima qilishim kerak?» savollariga javob olishi lozim. Brend ranglari saqlanadi, CTA aksent rangda ajratiladi.</p></div>
+    <div class="tab" data-label="Ijtimoiy"><p>Ijtimoiy posterda obraz <strong>qoʻrqitish yoki uyaltirish emas</strong>, balki <strong>tushunish va hamdardlik</strong> uygʻotishi kerak. Qoʻrquv odamni himoyaga oʻtkazadi va u posterdan nigohini olib qochadi; hamdardlik esa oʻylashga majbur qiladi. Cheklangan, jiddiy palitra va kuchli metafora tanlanadi.</p></div>
+    <div class="tab" data-label="Axborot"><p>Axborot posterida asosiy xavf — <strong>ma’lumotning koʻpligi</strong>. Barcha tafsilotlarni posterga sigʻdirmasdan, <strong>QR-kod orqali saytga</strong> yoʻnaltirish ma’qul. Sana, vaqt, joy — yirik va tartibli; qolgani — QR ortida.</p></div>
+  </div>
+
+  <div class="callout warn"><span class="ct">Muhim</span><p>Posterda boshqa birovning <strong>fotosurati, logotipi yoki personajidan ruxsatsiz</strong> foydalanish <strong>mualliflik huquqi buzilishi</strong> hisoblanadi. <strong>Davlat ramzlari</strong> (bayroq, gerb) faqat qonunda belgilangan tartibda, aniq rang va proporsiyalarda tasvirlanadi.</p></div>
+
+  <div class="dodont">
+    <div class="do"><h4>Toʻgʻri</h4><ul><li>Xabar bitta jumlada: «Kitob bayrami — 12-may, Bobur bogʻida».</li><li>Bitta kuchli obraz va bitta vizual markaz.</li><li>Tafsilotlar QR-kod ortida.</li><li>Litsenziyasi aniq yoki oʻzingiz olgan surat.</li></ul></div>
+    <div class="dont"><h4>Notoʻgʻri</h4><ul><li>Butun dastur, barcha homiylar va uzun matn posterga «tiqilgan».</li><li>Uch xil obraz teng kattalikda raqobat qilmoqda.</li><li>Internetdan olingan begona logotip yoki personaj.</li><li>Ijtimoiy posterda qoʻrqituvchi, uyaltiruvchi obraz.</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Bosmaga tayyorlash" data-sub="4.5-mavzu">
+  <h2>Photoshop’da posterni tayyorlash va bosmaga chiqarish</h2>
+  <p class="lead-p">Bosma poster uchun hujjat yaratishda uning <strong>qirqilgan (yakuniy) oʻlchami</strong> va <strong>bleed (vylet)</strong> hisobga olinadi. Bosmaxonadagi gilotina qogʻozni millimetrgacha aniq kesa olmaydi — 1–2 mm siljish boʻladi. Agar fon aynan chetgacha boʻlsa, siljishda oq ingichka chiziq qolib ketadi. Bleed shu xatoni yashiradi.</p>
+
+  <div class="callout def"><span class="ct">Misol</span><p>A3 (<strong>297×420 mm</strong>) poster uchun har tomondan <strong>3 mm</strong> qoʻshib, <strong>303×426 mm</strong> oʻlchamdagi, <strong>300 ppi</strong> ruxsatdagi hujjat yaratiladi. Fon va chetga tegib turuvchi tasvirlar bleed hududigacha choʻziladi, muhim matn va logotip esa qirqish chizigʻidan <strong>kamida 5 mm ichkarida</strong> joylashadi. Qirqish chiziqlarini yordamchi chiziqlar (<strong>guides</strong>) bilan belgilab qoʻying.</p></div>
+
+  <div class="widget" id="m04-size">
+    <div class="w-head"><span class="w-badge">Kalkulyator</span><span class="w-title">Poster oʻlchamlari, bleed va ruxsat</span></div>
+    <p class="w-desc">Format, ruxsat (ppi) va bleed miqdorini tanlang. Oʻngda Photoshop’ning <span class="menu">File → New</span> oynasiga kiritiladigan aniq qiymatlar va taxminiy fayl hajmi chiqadi. Chapdagi sxemada: <b style="color:#FF6B7A">qizil</b> — bleed, <b>uzluksiz chiziq</b> — qirqish chizigʻi, <b style="color:#3DDC97">yashil punktir</b> — 5 mm xavfsiz zona. Pastda formatlar bir-biriga nisbatan haqiqiy masshtabda.</p>
+    <div class="demo">
+      <div class="stage" style="padding:14px"><svg id="m04-s-svg" viewBox="0 0 360 400" style="width:100%;max-width:380px;height:auto" aria-label="Bleed va xavfsiz zona sxemasi"></svg></div>
+      <div class="controls">
+        <div class="ctrl"><label>Format</label><select id="m04-s-f">
+          <option value="A4">A4 — 210×297 mm</option><option value="A3" selected>A3 — 297×420 mm</option><option value="A2">A2 — 420×594 mm</option><option value="A1">A1 — 594×841 mm</option><option value="IG">Instagram post — 1080×1350 px</option><option value="ST">Story / Reels — 1080×1920 px</option></select></div>
+        <div class="ctrl"><label>Ruxsat (ppi)</label><div class="seg" id="m04-s-ppi"><button data-v="72">72</button><button data-v="150">150</button><button class="on" data-v="300">300</button></div></div>
+        <div class="ctrl"><label>Bleed (har tomondan) <output id="m04-s-bo">3 mm</output></label><input type="range" id="m04-s-b" min="0" max="5" value="3"></div>
+        <div class="ctrl"><label>Rang rejimi</label><div class="seg" id="m04-s-cm"><button data-v="3">RGB</button><button class="on" data-v="4">CMYK</button></div></div>
+        <div class="m04-stats">
+          <div><b id="m04-s-doc">–</b><span>hujjat oʻlchami (bleed bilan)</span></div>
+          <div><b id="m04-s-px">–</b><span>piksel oʻlchami</span></div>
+          <div><b id="m04-s-mp">–</b><span>megapiksel</span></div>
+          <div><b id="m04-s-mb">–</b><span>bir qatlam hajmi (8 bit)</span></div>
+        </div>
+        <div class="m04-verdict" id="m04-s-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var F={A4:[210,297,'E’lon taxtasi, flayer'],A3:[297,420,'Oʻquv binosi, doʻkon'],A2:[420,594,'Koʻrgazma, tadbir'],A1:[594,841,'Koʻcha afishasi'],IG:[1080,1350,'Ijtimoiy tarmoq (4:5)','px'],ST:[1080,1920,'Ijtimoiy tarmoq (9:16)','px']};
+    var f='A3',ppi=300,bl=3,ch=4, svg=document.getElementById('m04-s-svg');
+    function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');cb(+b.dataset.v);render();};});}
+    function fmt(n){return n.toLocaleString('ru-RU').replace(/,/g,' ');}
+    function render(){
+      var d=F[f], px=d[3]==='px', v=document.getElementById('m04-s-v');
+      document.getElementById('m04-s-bo').textContent=bl+' mm';
+      var W,H,pw,ph;
+      if(px){W=d[0];H=d[1];pw=W;ph=H;document.getElementById('m04-s-doc').textContent=W+'×'+H+' px';}
+      else{W=d[0]+2*bl;H=d[1]+2*bl;pw=Math.round(W/25.4*ppi);ph=Math.round(H/25.4*ppi);document.getElementById('m04-s-doc').textContent=W+'×'+H+' mm';}
+      document.getElementById('m04-s-px').textContent=fmt(pw)+'×'+fmt(ph);
+      document.getElementById('m04-s-mp').textContent=(pw*ph/1e6).toFixed(1)+' MP';
+      var cc=px?3:ch, mb=pw*ph*cc/1048576;
+      document.getElementById('m04-s-mb').textContent=(mb>1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(0)+' MB');
+      var msg='',cls='';
+      if(px){cls='ok';msg='<b>'+d[2]+'.</b> Ekran uchun ruxsat va bleed ahamiyatsiz — oʻlcham pikselda beriladi. Rang: <b>RGB (sRGB)</b>, eksport: <span class="menu">File → Export → Export As</span> → JPEG/PNG.';}
+      else{
+        var trimPx=Math.round(d[0]/25.4*ppi)+'×'+Math.round(d[1]/25.4*ppi);
+        msg='<b>'+f+' · '+d[2]+'.</b> Qirqilgan oʻlcham '+d[0]+'×'+d[1]+' mm = '+trimPx+' px ('+ppi+' ppi). ';
+        if(ppi===72){cls='no';msg+='72 ppi bosma uchun juda past — piksellar koʻrinadi. ';}
+        else if(ppi===150){cls=(f==='A1'||f==='A2')?'ok':'mid';msg+=(f==='A1'||f==='A2')?'Katta format uzoqdan koʻriladi — 150 ppi yetarli, fayl hajmi 300 ppi dagidan 4 marta kichik. ':'Kichik format yaqindan koʻriladi — 300 ppi tavsiya etiladi. ';}
+        else{cls='ok';msg+=(f==='A1')?'A1 uchun 300 ppi juda ogʻir fayl beradi — odatda 150 ppi yetarli. ':'Bosma uchun standart ruxsat. ';}
+        if(bl<3){cls='no';msg+='<br><b>Bleed '+bl+' mm — kam!</b> Kamida 3 mm qoʻying, aks holda qirqishda oq chiziq qolishi mumkin.';}
+        if(ch===3)msg+='<br>RGB’da ishlash mumkin, lekin yakuniy faylni CMYK’ga oʻgiring (yoki bosmaxonaga qoldiring).';
+      }
+      v.className='m04-verdict '+cls;v.innerHTML=msg;
+      // drawing
+      var s='', maxW=170,maxH=230, tw=px?d[0]:d[0], th=px?d[1]:d[1];
+      var sc=Math.min(maxW/(tw+20),maxH/(th+20)), b2=px?0:Math.max(bl*sc,bl?4:0), safe=px?0:Math.max(5*sc,7);
+      var cx=180, cy=135, x0=cx-tw*sc/2, y0=cy-th*sc/2;
+      s+='<rect x="'+(x0-b2)+'" y="'+(y0-b2)+'" width="'+(tw*sc+2*b2)+'" height="'+(th*sc+2*b2)+'" fill="#FF6B7A" opacity=".35"/>';
+      s+='<rect x="'+(x0-b2)+'" y="'+(y0-b2)+'" width="'+(tw*sc+2*b2)+'" height="'+(th*sc+2*b2)+'" fill="url(#m04-s-gr)" opacity=".9" clip-path="none"/>';
+      s='<defs><linearGradient id="m04-s-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173A5E"/><stop offset="1" stop-color="#31A8FF"/></linearGradient></defs>'+s;
+      if(b2){s+='<rect x="'+(x0-b2)+'" y="'+(y0-b2)+'" width="'+(tw*sc+2*b2)+'" height="'+(th*sc+2*b2)+'" fill="none" stroke="#FF6B7A" stroke-width="'+(b2*2)+'" opacity=".55"/>';}
+      s+='<rect x="'+x0+'" y="'+y0+'" width="'+(tw*sc)+'" height="'+(th*sc)+'" fill="none" stroke="#fff" stroke-width="1.6"/>';
+      if(safe)s+='<rect x="'+(x0+safe)+'" y="'+(y0+safe)+'" width="'+(tw*sc-2*safe)+'" height="'+(th*sc-2*safe)+'" fill="none" stroke="#3DDC97" stroke-width="1.4" stroke-dasharray="4 3"/>';
+      s+='<text x="'+(x0+safe+6)+'" y="'+(y0+safe+22)+'" fill="#fff" font-size="16" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">SARLAVHA</text>';
+      s+='<circle cx="'+(x0+tw*sc*0.62)+'" cy="'+(y0+th*sc*0.55)+'" r="'+(Math.min(tw,th)*sc*0.2)+'" fill="#FFC145"/>';
+      if(!px){
+        // crop marks
+        var m=[[x0,y0],[x0+tw*sc,y0],[x0,y0+th*sc],[x0+tw*sc,y0+th*sc]];
+        m.forEach(function(p){var dx=p[0]===x0?-1:1,dy=p[1]===y0?-1:1;s+='<path d="M'+(p[0])+' '+(p[1]+dy*(b2+3))+' v'+(dy*10)+' M'+(p[0]+dx*(b2+3))+' '+p[1]+' h'+(dx*10)+'" class="svg-stroke" style="stroke:var(--text)" stroke-width="1"/>';});
+      }
+      s+='<text x="'+cx+'" y="'+(y0+th*sc+b2+30)+'" text-anchor="middle" font-size="14" class="svg-text" font-family="Segoe UI,sans-serif">'+(px?d[0]+'×'+d[1]+' px':d[0]+'×'+d[1]+' mm + '+bl+' mm bleed')+'</text>';
+      // scale comparison
+      var keys=['A4','A3','A2','A1'], k=60/841, by=388;
+      keys.forEach(function(kk,i){var a=F[kk],w=a[0]*k,h=a[1]*k,x=40+i*80;s+='<rect x="'+x+'" y="'+(by-h)+'" width="'+w+'" height="'+h+'" rx="2" '+(kk===f?'style="fill:var(--accent)"':'class="svg-surface svg-stroke"')+' stroke-width="1"/><text x="'+(x+w/2)+'" y="'+(by-h-6)+'" text-anchor="middle" font-size="13" class="svg-muted" font-family="Segoe UI,sans-serif">'+kk+'</text>';});
+      svg.innerHTML=s;
+    }
+    document.getElementById('m04-s-f').onchange=function(){f=this.value;render();};
+    document.getElementById('m04-s-b').oninput=function(){bl=+this.value;render();};
+    seg('m04-s-ppi',function(v){ppi=v;});seg('m04-s-cm',function(v){ch=v;});
+    render();
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">4.3-jadval. Posterlarning keng tarqalgan oʻlchamlari</div>
+  <table><thead><tr><th>Format</th><th>Oʻlcham</th><th>300 ppi’dagi piksel oʻlchami</th><th>Qoʻllanishi</th></tr></thead><tbody>
+    <tr><td>A4</td><td>210×297 mm</td><td>2480×3508</td><td>E’lon taxtasi, flayer</td></tr>
+    <tr><td>A3</td><td>297×420 mm</td><td>3508×4961</td><td>Oʻquv binosi, doʻkon</td></tr>
+    <tr><td>A2</td><td>420×594 mm</td><td>4961×7016</td><td>Koʻrgazma, tadbir</td></tr>
+    <tr><td>A1</td><td>594×841 mm</td><td>7016×9933 (odatda 150 ppi yetarli)</td><td>Koʻcha afishasi</td></tr>
+    <tr><td>Instagram post</td><td>1080×1350 px (4:5)</td><td>–</td><td>Ijtimoiy tarmoq</td></tr>
+    <tr><td>Story / Reels muqovasi</td><td>1080×1920 px (9:16)</td><td>–</td><td>Ijtimoiy tarmoq</td></tr>
+  </tbody></table></div>
+  <p>Katta formatdagi posterlar uzoqdan koʻrilgani uchun ularni <strong>150 ppi</strong> ruxsatda tayyorlash ham yetarli boʻladi; bu fayl hajmini <strong>toʻrt marta</strong> kamaytiradi (ruxsat 2 marta kamaysa, piksellar soni 2×2 = 4 marta kamayadi). Ishni boshlashdan oldin bosmaxonadan talablarni (<strong>ruxsat, bleed, rang profili, fayl formati</strong>) soʻrab oling.</p>
+
+  <div class="w-hotspot" data-title="Photoshop: New Document oynasi (A3 + bleed)">
+    <svg viewBox="0 0 1000 560" role="img" aria-label="Photoshop New Document oynasi maketi">
+      <rect width="1000" height="560" rx="10" fill="#1E1E1E"/>
+      <rect width="1000" height="44" rx="10" fill="#2B2B2B"/><rect y="30" width="1000" height="14" fill="#2B2B2B"/>
+      <text x="24" y="28" fill="#E6E6E6" font-size="16" font-family="Segoe UI,sans-serif">New Document</text>
+      <g font-family="Segoe UI,sans-serif" font-size="14" fill="#BDBDBD">
+        <text x="30" y="80">Recent</text><text x="110" y="80">Saved</text><text x="180" y="80" fill="#fff">Print</text><text x="240" y="80">Art &amp; Illustration</text><text x="390" y="80">Web</text><text x="440" y="80">Mobile</text>
+        <rect x="178" y="86" width="40" height="3" fill="#31A8FF"/>
+      </g>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#BDBDBD">
+        <rect x="30" y="110" width="130" height="150" rx="6" fill="#2B2B2B"/><rect x="65" y="125" width="60" height="85" fill="#fff"/><text x="95" y="235" text-anchor="middle">A4</text>
+        <rect x="175" y="110" width="130" height="150" rx="6" fill="#2B2B2B" stroke="#31A8FF" stroke-width="2"/><rect x="210" y="125" width="60" height="85" fill="#fff"/><text x="240" y="235" text-anchor="middle" fill="#fff">A3</text>
+        <rect x="320" y="110" width="130" height="150" rx="6" fill="#2B2B2B"/><rect x="355" y="125" width="60" height="85" fill="#fff"/><text x="385" y="235" text-anchor="middle">Tabloid</text>
+        <rect x="465" y="110" width="130" height="150" rx="6" fill="#2B2B2B"/><rect x="500" y="125" width="60" height="85" fill="#fff"/><text x="530" y="235" text-anchor="middle">Letter</text>
+      </g>
+      <rect x="640" y="56" width="340" height="490" rx="6" fill="#262626"/>
+      <g font-family="Segoe UI,sans-serif" font-size="14">
+        <text x="660" y="86" fill="#9A9A9A" font-size="12">PRESET DETAILS</text>
+        <text x="660" y="112" fill="#fff" font-size="17">Poster_A3_bleed</text>
+        <text x="660" y="150" fill="#9A9A9A">Width</text><rect x="660" y="158" width="150" height="28" rx="3" fill="#1B1B1B"/><text x="670" y="177" fill="#fff">303</text><rect x="820" y="158" width="140" height="28" rx="3" fill="#1B1B1B"/><text x="830" y="177" fill="#fff">Millimeters ▾</text>
+        <text x="660" y="214" fill="#9A9A9A">Height</text><rect x="660" y="222" width="150" height="28" rx="3" fill="#1B1B1B"/><text x="670" y="241" fill="#fff">426</text>
+        <text x="830" y="214" fill="#9A9A9A">Orientation</text><rect x="830" y="224" width="16" height="24" fill="#31A8FF"/><rect x="856" y="230" width="24" height="16" fill="#555"/>
+        <text x="660" y="278" fill="#9A9A9A">Resolution</text><rect x="660" y="286" width="150" height="28" rx="3" fill="#1B1B1B"/><text x="670" y="305" fill="#fff">300</text><rect x="820" y="286" width="140" height="28" rx="3" fill="#1B1B1B"/><text x="830" y="305" fill="#fff">Pixels/Inch ▾</text>
+        <text x="660" y="342" fill="#9A9A9A">Color Mode</text><rect x="660" y="350" width="150" height="28" rx="3" fill="#1B1B1B"/><text x="670" y="369" fill="#fff">CMYK Color ▾</text><rect x="820" y="350" width="140" height="28" rx="3" fill="#1B1B1B"/><text x="830" y="369" fill="#fff">8 bit ▾</text>
+        <text x="660" y="406" fill="#9A9A9A">Background Contents</text><rect x="660" y="414" width="300" height="28" rx="3" fill="#1B1B1B"/><text x="670" y="433" fill="#fff">White ▾</text>
+        <text x="660" y="470" fill="#9A9A9A">▸ Advanced Options (Color Profile)</text>
+        <rect x="760" y="500" width="90" height="32" rx="16" fill="#31A8FF"/><text x="805" y="521" fill="#fff" text-anchor="middle">Create</text>
+        <rect x="860" y="500" width="100" height="32" rx="16" fill="none" stroke="#777"/><text x="910" y="521" fill="#ddd" text-anchor="middle">Close</text>
+      </g>
+      <g font-family="Segoe UI,sans-serif"><rect x="30" y="300" width="565" height="230" rx="8" fill="#252525"/>
+        <rect x="200" y="315" width="140" height="196" fill="#FF6B7A" opacity=".45"/><rect x="206" y="321" width="128" height="184" fill="#173A5E"/><rect x="216" y="331" width="108" height="164" fill="none" stroke="#3DDC97" stroke-dasharray="4 3"/>
+        <text x="360" y="360" fill="#FF9AA5" font-size="14">qizil: 3 mm bleed</text><text x="360" y="390" fill="#fff" font-size="14">oq chet: qirqish chizigʻi</text><text x="360" y="420" fill="#7FE8B8" font-size="14">yashil: 5 mm xavfsiz zona</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":19,"y":15,"t":"Print yorligʻi","d":"Bosma uchun tayyor presetlar (A4, A3, …). Ular bleedsiz — shuning uchun oʻlchamni qoʻlda oʻzgartiramiz."},
+     {"x":24,"y":33,"t":"A3 preseti","d":"297×420 mm, 300 ppi. Tanlangach, oʻngda qiymatlar paydo boʻladi."},
+     {"x":75,"y":30,"t":"Width / Height","d":"Bleed bilan: 297+2×3 = <b>303</b> mm va 420+2×3 = <b>426</b> mm. Oʻlchov birligi — Millimeters."},
+     {"x":75,"y":53,"t":"Resolution","d":"Bosma uchun <b>300 Pixels/Inch</b>; katta format (A1) uchun 150 ppi yetarli."},
+     {"x":75,"y":64,"t":"Color Mode","d":"CMYK Color, 8 bit. Yoki RGB’da ishlab, oxirida nusxani CMYK’ga oʻgiring (bosmaxona RGB qabul qilsa — ularga qoldiring)."},
+     {"x":72,"y":84,"t":"Advanced Options","d":"Rang profili bosmaxona talabiga koʻra tanlanadi (masalan, Coated FOGRA39)."},
+     {"x":34,"y":74,"t":"Bleed va xavfsiz zona","d":"Fon qizil hududgacha choʻziladi; matn va logotip yashil punktir ichida. Qirqish chizigʻini <span class=\"menu\">View → Guides → New Guide</span> bilan 3 mm dan belgilang."}]
+    </script>
+  </div>
+
+  <h3>Photoshop 2026’ning generativ vositalari</h3>
+  <p>Photoshop 2026’ning generativ vositalari poster ustida ishlashni sezilarli tezlashtiradi:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">⤢</div><h4>Generative Expand</h4><p>Crop instrumenti (<kbd>C</kbd>) bilan kanvasni kengaytirib, <strong>Generate</strong> tugmasini bosish. Gorizontal fotosuratni <strong>vertikal poster formatiga</strong> moslab, yetishmayotgan fonni chizib beradi.</p></div>
+    <div class="feature"><div class="ic">✦</div><h4>Generative Fill</h4><p>Keraksiz obyektni <strong>olib tashlaydi</strong> yoki matnli soʻrov boʻyicha <strong>yangi element qoʻshadi</strong>. Avval sohani ajratasiz, soʻng Contextual Task Bar’da soʻrov yozasiz.</p></div>
+    <div class="feature"><div class="ic">☀</div><h4>Harmonize</h4><p>Kollajdagi obyektlarni <strong>yagona yorugʻlikka</strong> keltiradi: rang, yorugʻlik va soyani fonga moslaydi.</p></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Generative Expand: gorizontal fotosuratdan vertikal poster">
+      <defs><linearGradient id="m04-ge-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DA9E9"/><stop offset="1" stop-color="#F6D6A8"/></linearGradient>
+      <pattern id="m04-ge-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#5DA9E9" opacity=".25"/><path d="M0 0 V8" stroke="#31A8FF" stroke-width="2" opacity=".6"/></pattern></defs>
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(40,80)"><rect width="240" height="150" rx="6" fill="url(#m04-ge-sky)"/><path d="M0 110 L60 70 L110 100 L170 55 L240 95 V150 H0z" fill="#3F6B4E"/><path d="M110 98 h22 v-26 l-11 -10 l-11 10z" fill="#F2EEE6"/><text x="120" y="180" text-anchor="middle" font-size="14" class="svg-muted">Asl surat (gorizontal)</text></g>
+        <path d="M300 155 H380" style="stroke:var(--accent)" stroke-width="3"/><path d="M380 155 l-12 -8 v16z" style="fill:var(--accent)"/>
+        <text x="340" y="140" text-anchor="middle" font-size="13" class="svg-text">Crop + Generate</text>
+        <g transform="translate(420,20)">
+          <rect x="40" y="0" width="160" height="260" rx="6" fill="url(#m04-ge-hatch)"/>
+          <rect x="40" y="0" width="160" height="70" fill="#5DA9E9" opacity=".75"/>
+          <rect x="40" y="70" width="160" height="100" fill="url(#m04-ge-sky)"/>
+          <path d="M40 143 L80 116 L113 136 L153 106 L200 132 V170 H40z" fill="#3F6B4E"/>
+          <rect x="40" y="170" width="160" height="90" fill="#2F5A3E" opacity=".85"/>
+          <rect x="40" y="70" width="160" height="100" fill="none" stroke="#fff" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="208" y="40" font-size="13" class="svg-muted">generatsiya</text><text x="208" y="124" font-size="13" class="svg-text">asl qism</text><text x="208" y="220" font-size="13" class="svg-muted">generatsiya</text>
+          <text x="120" y="40" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">TOGʻ SAYRI</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Qoʻshimcha rasm.</b> Generative Expand gorizontal suratni vertikal poster formatiga kengaytiradi</figcaption>
+  </figure>
+  <div class="callout bad"><span class="ct">Diqqat</span><p>Generatsiya natijasini <strong>doim diqqat bilan tekshiring</strong>: <strong>qoʻl, yozuv va mayda detallarda</strong> xatolar uchrab turadi (olti barmoq, ma’nosiz harflar, «erib ketgan» bezaklar). Bir nechta variant yaratib, eng mosini tanlang.</p></div>
+
+  <h3>Yakuniy eksport</h3>
+  <ol class="num-list">
+    <li><strong>Ishchi PSD fayl saqlanadi</strong> — barcha qatlamlar bilan (<span class="menu">File → Save As</span>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>S</kbd>). Bu — keyingi tahrirlar uchun «asl nusxa».</li>
+    <li><strong>Uning nusxasi CMYK rejimiga oʻgiriladi</strong> (<span class="menu">Image → Mode → CMYK Color</span>). Bosmaxona RGB qabul qilsa, bu qadam ularga qoldiriladi.</li>
+    <li><span class="menu">File → Save a Copy</span> orqali <strong>PDF</strong> (Adobe PDF Preset – <strong>PDF/X-4</strong>) yoki <strong>TIFF</strong> formatida saqlanadi.</li>
+    <li>Raqamli nusxa uchun <span class="menu">File → Export → Export As</span> buyrugʻi bilan <strong>JPEG yoki PNG (sRGB)</strong> chiqariladi.</li>
+  </ol>
+  <div class="table-wrap"><div class="cap">Qoʻshimcha jadval. Qaysi fayl qayerga?</div>
+  <table><thead><tr><th>Fayl</th><th>Rang</th><th>Buyruq</th><th>Kimga</th></tr></thead><tbody>
+    <tr><td>PSD</td><td>RGB yoki CMYK</td><td>File → Save As</td><td>Oʻzingizga (arxiv, tahrir)</td></tr>
+    <tr><td>PDF/X-4 yoki TIFF</td><td>CMYK</td><td>File → Save a Copy</td><td>Bosmaxonaga</td></tr>
+    <tr><td>JPEG / PNG</td><td>sRGB</td><td>File → Export → Export As</td><td>Instagram, Telegram, sayt</td></tr>
+  </tbody></table></div>
+
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>Posterni tekshirishning <strong>«5 soniya testi»</strong>: uni tanishingizga 5 soniya koʻrsatib, soʻng nimani eslab qolganini soʻrang. Agar u <strong>sarlavhani, nima boʻlishini va qachonligini</strong> ayta olmasa, iyerarxiyani soddalashtiring.</p></div>
+
+  <div class="widget" id="m04-5s">
+    <div class="w-head"><span class="w-badge">Sinov</span><span class="w-title">«5 soniya testi»ni oʻzingizda sinang</span></div>
+    <p class="w-desc">«Boshlash»ni bosing: poster faqat 5 soniya koʻrinadi. Soʻng uch savolga javob bering. Keyin ikkinchi — iyerarxiyasi buzilgan posterni sinab, farqni his qiling.</p>
+    <div class="demo">
+      <div class="stage"><div id="m04-5s-box"><div style="text-align:center;color:var(--muted)">Poster shu yerda paydo boʻladi</div></div></div>
+      <div class="controls">
+        <div class="seg" id="m04-5s-seg"><button class="on" data-v="0">1-poster (toʻgʻri)</button><button data-v="1">2-poster (buzilgan)</button></div>
+        <button class="btn primary" id="m04-5s-go">▶ Boshlash (5 s)</button>
+        <div class="m04-qs" id="m04-5s-q"></div>
+        <div class="m04-verdict" id="m04-5s-v" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var P=[
+      '<svg viewBox="0 0 300 420"><rect width="300" height="420" fill="#0F2C4A"/><text x="24" y="70" fill="#fff" font-size="40" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="2">SHAXMAT</text><text x="24" y="104" fill="#FFC145" font-size="24" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">TURNIRI</text><g transform="translate(150,215)" fill="#FFC145"><circle cy="-58" r="16"/><path d="M-14 -44 h28 l-6 50 h-16z"/><path d="M-30 10 h60 l6 24 h-72z"/></g><text x="24" y="320" fill="#BFD7EE" font-size="20" font-weight="700" font-family="Segoe UI,sans-serif">5-dekabr · 10:00</text><text x="24" y="344" fill="#8FB0CF" font-size="14" font-family="Segoe UI,sans-serif">ADU sport zali</text><rect x="168" y="372" width="110" height="30" rx="15" fill="#FFC145"/><text x="223" y="392" text-anchor="middle" fill="#0F2C4A" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif">Yoziling</text></svg>',
+      '<svg viewBox="0 0 300 420"><rect width="300" height="420" fill="#E9E4D8"/><g font-family="Segoe UI,sans-serif" fill="#5A5248"><text x="16" y="34" font-size="15" font-weight="700" fill="#C0392B">Hurmatli talabalar va oʻqituvchilar!</text><text x="16" y="58" font-size="12">Universitetimizda anʼanaviy tarzda</text><text x="16" y="74" font-size="12">intellektual sport musobaqasi boʻlib</text><text x="16" y="90" font-size="12">oʻtishini maʼlum qilamiz. Unda barcha</text><text x="16" y="106" font-size="12">fakultet vakillari ishtirok etishi mumkin.</text></g><g transform="translate(70,170)" fill="#7F8C8D"><circle cy="-30" r="12"/><path d="M-10 -20 h20 l-4 36 h-12z"/><path d="M-22 16 h44 l4 16 h-52z"/></g><g transform="translate(220,170)"><circle r="34" fill="#C0392B"/><text y="6" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Segoe UI,sans-serif">ADU</text></g><text x="150" y="260" text-anchor="middle" fill="#2E86C1" font-size="22" font-weight="800" font-family="Segoe UI,sans-serif">Shaxmat turniri</text><g font-family="Segoe UI,sans-serif" font-size="12" fill="#5A5248"><text x="16" y="300">Sana: 5-dekabr, soat 10:00 da, sport zalida.</text><text x="16" y="318">Roʻyxatdan oʻtish: dekanatda yoki</text><text x="16" y="336">telegram orqali. Gʻoliblarga sovgʻalar.</text><text x="16" y="354">Barchani kutib qolamiz!</text></g><rect x="16" y="372" width="268" height="30" fill="#C0392B"/><text x="150" y="392" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif">KASABA UYUSHMASI · TALABALAR ITTIFOQI</text></svg>'
+    ];
+    var Q=[
+      {q:'Poster nima haqida edi?',o:['Shaxmat turniri','Kitob bayrami','Futbol oʻyini'],a:0},
+      {q:'Qachon boʻladi?',o:['5-dekabr','15-noyabr','20-aprel'],a:0},
+      {q:'Nima qilish kerak?',o:['Yozilish (roʻyxatdan oʻtish)','Chipta sotib olish','Saytga ovoz berish'],a:0}
+    ];
+    var cur=0, box=document.getElementById('m04-5s-box'), qd=document.getElementById('m04-5s-q'), v=document.getElementById('m04-5s-v'), go=document.getElementById('m04-5s-go'), t=null;
+    document.querySelectorAll('#m04-5s-seg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#m04-5s-seg button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');cur=+b.dataset.v;reset();};});
+    function reset(){clearInterval(t);box.innerHTML='<div style="text-align:center;color:var(--muted)">Poster shu yerda paydo boʻladi</div>';qd.innerHTML='';v.style.display='none';go.disabled=false;go.textContent='▶ Boshlash (5 s)';}
+    go.onclick=function(){
+      reset(); go.disabled=true; box.innerHTML=P[cur]; var s=5; go.textContent='⏱ '+s+' s';
+      t=setInterval(function(){s--; go.textContent='⏱ '+s+' s'; if(s<=0){clearInterval(t); box.innerHTML='<div style="text-align:center;color:var(--muted);font-size:2.4rem">?</div>'; ask(); go.disabled=false; go.textContent='↻ Qayta koʻrish';}},1000);
+    };
+    function ask(){
+      var score=0,done=0; qd.innerHTML='';
+      Q.forEach(function(it){
+        var d=document.createElement('div');d.className='q';d.innerHTML='<p>'+it.q+'</p>';var r=document.createElement('div');r.className='row';
+        var opts=it.o.map(function(o,i){return {o:o,i:i};}).sort(function(){return Math.random()-.5;});
+        opts.forEach(function(op){var b=document.createElement('button');b.className='btn sm';b.type='button';b.textContent=op.o;b.onclick=function(){r.querySelectorAll('button').forEach(function(x){x.disabled=true;});if(op.i===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');}done++;if(done===Q.length)fin(score);};r.appendChild(b);});
+        d.appendChild(r);qd.appendChild(d);
+      });
+    }
+    function fin(s){v.style.display='';
+      if(cur===0){v.className='m04-verdict '+(s===3?'ok':'mid');v.innerHTML='<b>'+s+'/3.</b> '+(s===3?'Toʻgʻri iyerarxiya: sarlavha, sana va CTA 5 soniyada «yetkazildi». Endi 2-posterni sinab koʻring.':'Javob berish qiyin boʻldimi? Qayta koʻrib, nigohingiz qaysi tartibda yurganini kuzating.');}
+      else{v.className='m04-verdict '+(s===3?'mid':'no');v.innerHTML='<b>'+s+'/3.</b> Bu posterda sarlavha oʻrtada yoʻqolgan, logotip va uzun matn eng koʻp joy olgan, CTA yoʻq, ikkita obraz raqobat qiladi. '+(s===3?'Siz javob topdingiz — lekin qancha kuch sarfladingiz? Koʻchadagi tomoshabin bunga vaqt ajratmaydi.':'Aynan shuning uchun 5 soniya yetmadi — iyerarxiyani soddalashtirish kerak.');}
+    }
+  })();
+  </script>
+
+  <div class="w-kbd" data-title="Poster ustida ishlash tugmalari"><script type="application/json">
+  [{"k":"Ctrl+N","d":"Yangi hujjat (New Document) — A3 + bleed"},
+   {"k":"Ctrl+R","d":"Chizgʻichlarni (Rulers) koʻrsatish/yashirish"},
+   {"k":"Ctrl+;","d":"Yordamchi chiziqlarni (Guides) koʻrsatish/yashirish"},
+   {"k":"Ctrl+'","d":"Setkani (Grid) koʻrsatish/yashirish"},
+   {"k":"C","d":"Crop instrumenti (Rule of Thirds toʻri, Generative Expand)"},
+   {"k":"T","d":"Type Tool — sarlavha va matn yozish"},
+   {"k":"Ctrl+T","d":"Free Transform — obrazni masshtablash"},
+   {"k":"Shift+Ctrl+S","d":"Save As — ishchi PSD faylni saqlash"},
+   {"k":"Alt+Shift+Ctrl+W","d":"Export As — JPEG/PNG (sRGB) raqamli nusxa"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-match" data-title="Atama va uning mazmuni"><script type="application/json">
+  [["Bleed (vylet)","Qirqish xatosini yashiruvchi 3–5 mm qoʻshimcha maydon"],["Vizual markaz","Nigoh birinchi tushadigan eng kuchli element"],["CTA","Fe’l bilan boshlanuvchi harakatga chaqiruv"],["Moodboard","Uslub, rang va kayfiyat namunalari toʻplami"],["Z-sxema","Sarlavha chap yuqorida, chaqiruv oʻng pastda"],["Diagonal kompozitsiya","Harakat va dinamika hissi — sport, musiqa"],["PDF/X-4","Bosmaxona uchun PDF preset"],["150 ppi","Uzoqdan koʻriladigan A1 poster uchun yetarli ruxsat"]]
+  </script></div>
+  <div class="w-order" data-title="Poster ustida ishlash bosqichlari"><script type="application/json">
+  ["Brifni tahlil qilish: kimga, nima uchun, qayerda, qanday oʻlchamda, qachongacha","Gʻoya izlash: xabarni bitta jumlaga keltirish va moodboard yigʻish","5–10 ta kichik eskiz chizib, eng kuchli 2–3 tasini tanlash","Photoshop’da maket yigʻish: format, rang, shrift, tasvir","Tekshirish: kichraytirib va uzoqdan koʻrish, imlo, buyurtmachi bilan muhokama","Yakuniy tayyorlash: PSD saqlash, CMYK nusxa, PDF/X-4 va JPEG eksport"]
+  </script></div>
+  <div class="w-order" data-title="Kitob boʻyicha nigoh yoʻli (iyerarxiya)"><script type="application/json">
+  ["Sarlavha","Tasvir (vizual markaz)","Tafsilot (sana, joy, izoh)","Chaqiruv (CTA)"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="Yakuniy test: poster dizayni"><script type="application/json">
+  [{"q":"Nima uchun poster «uzoqdan oʻqiladigan» mahsulot deyiladi?","o":["U bir necha soniyada, masofadan idrok etiladi — shuning uchun kam soʻz, yirik tasvir va aniq iyerarxiya kerak","U faqat A1 formatda chop etiladi","Unda faqat matn boʻladi","U doim koʻchaga osiladi"],"a":0,"e":"Poster bekatda, yoʻlakda yoki lentada bir necha soniyada e’tiborni tortishi kerak."},
+   {"q":"Qaysi biri posterning toʻrt asosiy vazifasiga kirmaydi?","o":["Barcha tafsilotlarni toʻliq bayon qilish","E’tiborni tortish","Esda qolish","Harakatga undash"],"a":0,"e":"Vazifalar: e’tiborni tortish, xabarni yetkazish, esda qolish, harakatga undash. Tafsilotlar QR-kodga oʻtkaziladi."},
+   {"q":"Ijtimoiy poster qaysi xususiyati bilan ajralib turadi?","o":["Jamiyat muammosiga e’tibor qaratadi va tijoriy maqsad koʻzlamaydi","Mahsulotni sotishga qaratilgan","Faqat sana va joyni bildiradi","Faqat konferensiyalarda ishlatiladi"],"a":0,"e":"Sogʻliq, ekologiya, yoʻl xavfsizligi, kitobxonlik — ijtimoiy poster mavzulari."},
+   {"q":"4.1-jadvalga koʻra sarlavha qanday boʻlishi kerak?","o":["2–5 soʻz, eng yirik shrift, 5–10 metrdan oʻqiladigan","10–15 soʻzli, oʻrtacha shrift","Faqat logotip bilan bir xil oʻlchamda","Kichik, pastki burchakda"],"a":0,"e":"Sarlavha — eng yirik va qisqa element."},
+   {"q":"Posterda chetdan kamida qancha masofa qoldiriladi?","o":["5 %","0,5 %","25 %","Chet qoldirilmaydi"],"a":0,"e":"Boʻsh joy va chetlar elementlarni ajratadi — kamida 5 %."},
+   {"q":"Vizual markaz qaysi usullar bilan hosil qilinadi?","o":["Kontrast, oʻlcham, izolyatsiya, yoʻnalish","Faqat qizil rang bilan","Faqat matn hajmi bilan","Filtrlar va effektlar bilan"],"a":0,"e":"Eng yorqin/toʻq, eng katta, atrofida boʻsh joy, chiziqlar bir nuqtaga olib boradi."},
+   {"q":"Markaziy kompozitsiya qanday taassurot beradi?","o":["Tantanali, barqaror va kuchli","Tez harakat va dinamika","Tartibsizlik","Kulgili"],"a":0,"e":"Simmetrik markaziy joylashuv ijtimoiy posterlarda koʻp uchraydi."},
+   {"q":"Photoshop’da uchdan bir toʻrini qanday yoqasiz?","o":["View → Guides → New Guide Layout: 3 ustun va 3 qator","Image → Canvas Size","Filter → Render → Grid","Layer → New → Guide"],"a":0,"e":"Shuningdek, Crop instrumentining parametrlar panelida Rule of Thirds va Golden Ratio toʻrlari bor."},
+   {"q":"Uzoqdan qaralganda qaysi tafovut koʻproq seziladi?","o":["Yorugʻlik tafovuti","Rang toni tafovuti","Shrift oilasi tafovuti","Fayl formati tafovuti"],"a":0,"e":"Shuning uchun fon va sarlavha yorugʻlik jihatidan keskin farq qilishi kerak."},
+   {"q":"A3 poster uchun har tomondan 3 mm bleed bilan hujjat oʻlchami qancha?","o":["303×426 mm","297×420 mm","300×423 mm","309×432 mm"],"a":0,"e":"297+6 = 303, 420+6 = 426 mm; ruxsat 300 ppi."},
+   {"q":"Katta posterni 300 emas, 150 ppi’da tayyorlash fayl hajmini qanchaga kamaytiradi?","o":["4 marta","2 marta","8 marta","Oʻzgartirmaydi"],"a":0,"e":"Ruxsat ikki marta kamaysa, piksellar soni eni va boʻyi boʻyicha — jami 4 marta kamayadi."},
+   {"q":"Bosmaxona uchun poster qaysi buyruq va preset bilan saqlanadi?","o":["File → Save a Copy → PDF (PDF/X-4) yoki TIFF","File → Export As → PNG","File → Save for Web → GIF","Edit → Copy Merged"],"a":0,"e":"Raqamli nusxa uchun esa File → Export → Export As (JPEG/PNG, sRGB)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <p>Avval javobni oʻzingiz ovoz chiqarib ayting, soʻng savolni ochib namuna bilan solishtiring.</p>
+  <div class="qa-list">
+    <details class="qa"><summary>1. Posterning asosiy vazifalari nimalardan iborat? Reklama, ijtimoiy va axborot posterlari qanday farqlanadi?</summary><p>Posterning toʻrt vazifasi: <b>e’tiborni tortish</b> (yorqin obraz, kutilmagan rang, gʻayrioddiy kompozitsiya), <b>xabarni yetkazish</b> (bitta fikrni tez va bir ma’noda), <b>esda qolish</b> (obraz, shior, rang orqali) va <b>harakatga undash</b> (chipta olish, roʻyxatdan oʻtish, saytga kirish, xulqni oʻzgartirish). <b>Reklama posteri</b> mahsulot, xizmat yoki tadbirni sotishga qaratilgan — brend, taklif va chaqiruv albatta boʻladi. <b>Ijtimoiy poster</b> jamiyat muammosiga (sogʻliq, ekologiya, yoʻl harakati xavfsizligi, kitobxonlik) e’tibor qaratadi va tijoriy maqsad koʻzlamaydi. <b>Axborot posteri</b> tadbir, qoida yoki yoʻriqnoma haqida aniq ma’lumot beradi: sana, joy, vaqt va tartib tushunarli boʻlishi asosiy talab.</p></details>
+    <details class="qa"><summary>2. Posterning tarkibiy elementlarini sanab, ularning har biriga qoʻyiladigan talablarni aytib bering.</summary><p><b>Sarlavha</b> — 2–5 soʻz, eng yirik shrift, 5–10 metrdan oʻqiladi. <b>Vizual markaz</b> — bitta kuchli obraz (fotosurat, illyustratsiya yoki tipografik kompozitsiya). <b>Qoʻshimcha sarlavha</b> — sana, joy, qisqa izoh. <b>Asosiy matn</b> — 1–3 qator, tafsilotlar QR-kod yoki sayt manzilida. <b>Chaqiruv (CTA)</b> — fe’l bilan boshlanadi («Roʻyxatdan oʻting», «Chipta oling»), kontrast rangda. <b>Logotip va rekvizitlar</b> — odatda pastki burchakda, kichik, lekin aniq. <b>Boʻsh joy va chetlar</b> — elementlarni ajratadi, chetdan kamida 5 % masofa. Toʻgʻri iyerarxiyada tomoshabin «sarlavha → tasvir → tafsilot → chaqiruv» tartibida oʻqiydi.</p></details>
+    <details class="qa"><summary>3. Vizual markaz nima va u qanday usullar bilan hosil qilinadi?</summary><p>Vizual markaz — posterda nigoh birinchi tushadigan, eng kuchli ajralib turgan element yoki soha. U <b>kontrast</b> (eng yorqin yoki eng toʻq joy), <b>oʻlcham</b> (eng katta element), <b>izolyatsiya</b> (atrofida boʻsh joy) yoki <b>yoʻnalish</b> (chiziqlar va qarash yoʻnalishi bir nuqtaga olib boradi) orqali hosil qilinadi. Posterda faqat bitta asosiy vizual markaz boʻlishi kerak: ikki-uchta teng kuchli element raqobat qiladi va tomoshabin chalgʻiydi.</p></details>
+    <details class="qa"><summary>4. Uchdan bir qoidasi, diagonal va Z-sxema kompozitsiyalarining mohiyatini tushuntiring.</summary><p><b>Uchdan bir qoidasi</b>: format 3×3 toʻrga boʻlinadi, vizual markaz chiziqlar kesishgan toʻrt nuqtadan biriga qoʻyiladi — natija markazdagidan jonliroq. Photoshop’da <span class="menu">View → Guides → New Guide Layout</span> (3 ustun, 3 qator) yoki Crop’dagi Rule of Thirds toʻri bilan quriladi. <b>Diagonal kompozitsiya</b>: elementlar diagonal boʻylab joylashib, harakat va dinamika hissini beradi — sport va musiqa posterlarida qulay. <b>Z-sxema</b>: nigoh chap yuqoridan oʻngga, soʻng diagonal boʻylab chap pastga va yana oʻngga harakatlanadi; shuning uchun sarlavha chap yuqoriga, chaqiruv oʻng pastga qoʻyiladi. (Shuningdek, markaziy kompozitsiya — tantanali va barqaror, ijtimoiy posterlarda koʻp.)</p></details>
+    <details class="qa"><summary>5. Bosma poster uchun hujjat yaratishda qanday parametrlar (oʻlcham, bleed, ruxsat, rang rejimi) hisobga olinadi?</summary><p><b>Oʻlcham</b> — qirqilgan (yakuniy) oʻlcham, masalan A3 = 297×420 mm. <b>Bleed</b> — har tomondan 3 mm (3–5 mm): A3 uchun hujjat 303×426 mm; fon bleedgacha choʻziladi, matn va logotip qirqish chizigʻidan kamida 5 mm ichkarida; qirqish chiziqlari guides bilan belgilanadi. <b>Ruxsat</b> — 300 ppi; katta formatlar (A1) uchun 150 ppi yetarli, bu fayl hajmini 4 marta kamaytiradi. <b>Rang rejimi</b> — CMYK (yoki RGB’da ishlab, nusxani CMYK’ga oʻgirish; bosmaxona RGB qabul qilsa, ularga qoldiriladi). Eksport: ishchi PSD, <span class="menu">File → Save a Copy</span> → PDF/X-4 yoki TIFF; raqamli nusxa — <span class="menu">File → Export → Export As</span> → JPEG/PNG (sRGB). Ishdan oldin bosmaxonadan ruxsat, bleed, rang profili va fayl formati talablarini soʻrab olish kerak.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Poster — uzoqdan va tez</b>Kam soʻz, yirik tasvir, aniq iyerarxiya. Vazifasi: e’tibor → xabar → esda qolish → harakat.</div>
+    <div><b>Uch tur — uch strategiya</b>Reklama sotadi (brend + taklif + CTA), ijtimoiy xulqni oʻzgartiradi (metafora), axborot xabardor qiladi (sana, joy, vaqt, QR).</div>
+    <div><b>Bitta vizual markaz</b>Kontrast, oʻlcham, izolyatsiya yoki yoʻnalish bilan yaratiladi; ikki markaz — raqobat.</div>
+    <div><b>Sinalgan sxemalar</b>Uchdan bir — jonli, markaziy — tantanali, diagonal — dinamik, Z — sarlavhadan CTA ga tabiiy yoʻl.</div>
+    <div><b>2–3 rang, 2 shrift</b>Yorugʻlik kontrasti, aksent rang CTA uchun, bosh harflarda kengroq tracking.</div>
+    <div><b>Jarayon</b>Brif → gʻoya va moodboard → 5–10 eskiz → maket → tekshirish → eksport.</div>
+    <div><b>Bosma texnikasi</b>A3 + 3 mm bleed = 303×426 mm, 300 ppi, 5 mm xavfsiz zona, CMYK, PDF/X-4.</div>
+    <div><b>5 soniya testi</b>Tomoshabin sarlavha, nima va qachonni ayta olmasa — iyerarxiyani soddalashtiring.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo'limlarni o'qib, mashqlarni bajarib chiqing.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Chop etish / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="03_Adobe_Photoshop_dasturida_rang_nazariyasi_va_effektlar.html"><small>← Oldingi dars</small><b>3-ma’ruza. Adobe Photoshop dasturida rang nazariyasi va effektlar</b></a><a class="next" href="05_Adobe_Photoshop_dasturida_vizual_metafora_va_semiotika.html"><small>Keyingi dars →</small><b>5-ma’ruza. Adobe Photoshop dasturida vizual metafora va semiotika</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. «Kompyuter grafikasi» darsligi asosida · Andijon davlat universiteti · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>实践课 2. Adobe Photoshop 界面与图层操作 — 计算机图形学</title>
+<title>实践课 2. Photoshop 界面与图层（layers）的实际操作 — 计算机图形学</title>
 <meta name="description" content="你将根据自己的习惯设置工作区，并为一款本地特产制作 1080×1350 px 的分层广告拼贴画：蒙版、Smart Object、Drop Shadow、Clipping Mask 和调整图层——全部在一次实践中完成。">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
 <style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
@@ -442,7 +442,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
 <body data-prog="ps">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "ps", "title": "Adobe Photoshop 界面与图层操作", "lead": "你将根据自己的习惯设置工作区，并为一款本地特产制作 1080×1350 px 的分层广告拼贴画：蒙版、Smart Object、Drop Shadow、Clipping Mask 和调整图层——全部在一次实践中完成。", "duration": "2 学时（80 分钟）", "goals": ["自定义 Photoshop 工作区，并将其保存为「拼贴」", "为社交媒体帖子创建参数正确的文档", "把对象放到图层上，并进行命名、编组和变换", "用 Layer Mask 和 Clipping Mask 进行无损编辑", "用 Drop Shadow 和调整图层让画面更协调", "以 PSD 和 JPEG/PNG 格式正确保存并提交作品"], "plan": ["设置工作区并新建文档", "图层操作的基本方法", "示例任务：制作分层广告拼贴画", "保存并提交文件"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或绘图板，以及课上提供的图片和字体文件。", "file": "02_Adobe_Photoshop_interfeysi_va_qatlamlar_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "ps", "title": "Photoshop 界面与图层（layers）的实际操作", "lead": "你将根据自己的习惯设置工作区，并为一款本地特产制作 1080×1350 px 的分层广告拼贴画：蒙版、Smart Object、Drop Shadow、Clipping Mask 和调整图层——全部在一次实践中完成。", "duration": "2 学时（80 分钟）", "goals": ["自定义 Photoshop 工作区，并将其保存为「拼贴」", "为社交媒体帖子创建参数正确的文档", "把对象放到图层上，并进行命名、编组和变换", "用 Layer Mask 和 Clipping Mask 进行无损编辑", "用 Drop Shadow 和调整图层让画面更协调", "以 PSD 和 JPEG/PNG 格式正确保存并提交作品"], "plan": ["设置工作区并新建文档", "图层操作的基本方法", "示例任务：制作分层广告拼贴画", "保存并提交文件"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或绘图板，以及课上提供的图片和字体文件。", "file": "02_Adobe_Photoshop_interfeysi_va_qatlamlar_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">Ps</span><span>计算机图形学</span></a>
@@ -463,7 +463,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Adobe Photoshop</span>
-  <h1>Adobe Photoshop 界面与图层操作</h1>
+  <h1>Photoshop 界面与图层（layers）的实际操作</h1>
   <p class="lead">你将根据自己的习惯设置工作区，并为一款本地特产制作 1080×1350 px 的分层广告拼贴画：蒙版、Smart Object、Drop Shadow、Clipping Mask 和调整图层——全部在一次实践中完成。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 2</b></span>
@@ -1094,7 +1094,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="01_Grafik_dizayn_asoslari_va_yonalishlari_bilan_tanishuv.html"><small>← 上一课</small><b>实践课 1. 了解平面设计的基础和方向</b></a><a class="next" href="03_Rang_nazariyasi_asosida_murakkab_kompozitsiya_yaratish.html"><small>下一课 →</small><b>实践课 3. 基于色彩理论创建复杂构图</b></a></nav>
+<nav class="pager"><a class="prev" href="01_Grafik_dizayn_asoslari_va_yonalishlari_bilan_tanishuv.html"><small>← 上一课</small><b>实践课 1. 了解平面设计的基础和方向</b></a><a class="next" href="03_Rang_nazariyasi_asosida_murakkab_kompozitsiya_yaratish.html"><small>下一课 →</small><b>实践课 3. 基于色彩理论创建复杂构图（Photoshop）</b></a></nav>
 <footer class="foot">基于Djuraboyev M.K.、Hakimov B.M.编写的《计算机图形学》教材 · 安集延国立大学 · 2026</footer>
 </main>
 </div>

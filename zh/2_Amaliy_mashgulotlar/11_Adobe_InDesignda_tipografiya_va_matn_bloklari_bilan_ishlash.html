@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第11次实践课：Adobe InDesign 中的排版与文本框 — 计算机图形学</title>
+<title>第11次实践课：排版基础与文本块布局（InDesign） — 计算机图形学</title>
 <meta name="description" content="你将从零开始为学生杂志排版《阅读文化》一文的页面：两栏、基线网格、首字下沉、导语和六种样式。最后只改一个数字就能修改正文样式，亲眼看到整篇文章瞬间更新。">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
 <style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
@@ -442,7 +442,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
 <body data-prog="id">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "实践课", "num": 11, "prog": "id", "title": "Adobe InDesign 中的排版与文本框", "lead": "你将从零开始为学生杂志排版《阅读文化》一文的页面：两栏、基线网格、首字下沉、导语和六种样式。最后只改一个数字就能修改正文样式，亲眼看到整篇文章瞬间更新。", "duration": "2 学时（80 分钟）", "goals": ["设置 Text Frame Options 中的 Columns、Gutter、Balance Columns、Inset Spacing、Vertical Justification 和 Auto-Size 参数", "用 Placeholder text 在没有真实文字的情况下测试版面", "理解行距与基线网格（Baseline Grid）的关系，让相邻栏的行对齐到同一条线上", "为标题、导语、正文、首段和副标题创建 Paragraph Styles，并为首字下沉、加粗强调和斜体创建 Character Styles", "使用 Drop Cap 和 Keep with Next，并在应用样式的同时清除 override", "在 Preview 模式下检查页面，并以 INDD 和 PDF 格式提交作业"], "plan": ["文本框及其参数", "设置字体和段落参数", "示例任务：用样式排版杂志文章页面", "检查结果"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或绘图板，以及课上提供的图片和字体文件。", "file": "11_Adobe_InDesignda_tipografiya_va_matn_bloklari_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "实践课", "num": 11, "prog": "id", "title": "排版基础与文本块布局（InDesign）", "lead": "你将从零开始为学生杂志排版《阅读文化》一文的页面：两栏、基线网格、首字下沉、导语和六种样式。最后只改一个数字就能修改正文样式，亲眼看到整篇文章瞬间更新。", "duration": "2 学时（80 分钟）", "goals": ["设置 Text Frame Options 中的 Columns、Gutter、Balance Columns、Inset Spacing、Vertical Justification 和 Auto-Size 参数", "用 Placeholder text 在没有真实文字的情况下测试版面", "理解行距与基线网格（Baseline Grid）的关系，让相邻栏的行对齐到同一条线上", "为标题、导语、正文、首段和副标题创建 Paragraph Styles，并为首字下沉、加粗强调和斜体创建 Character Styles", "使用 Drop Cap 和 Keep with Next，并在应用样式的同时清除 override", "在 Preview 模式下检查页面，并以 INDD 和 PDF 格式提交作业"], "plan": ["文本框及其参数", "设置字体和段落参数", "示例任务：用样式排版杂志文章页面", "检查结果"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或绘图板，以及课上提供的图片和字体文件。", "file": "11_Adobe_InDesignda_tipografiya_va_matn_bloklari_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">Id</span><span>计算机图形学</span></a>
@@ -463,7 +463,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Adobe InDesign</span>
-  <h1>Adobe InDesign 中的排版与文本框</h1>
+  <h1>排版基础与文本块布局（InDesign）</h1>
   <p class="lead">你将从零开始为学生杂志排版《阅读文化》一文的页面：两栏、基线网格、首字下沉、导语和六种样式。最后只改一个数字就能修改正文样式，亲眼看到整篇文章瞬间更新。</p>
   <div class="meta">
     <span class="chip">📘 <b>第11次实践课</b></span>
@@ -1059,7 +1059,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_CorelDRAW_dasturida_banner_va_reklama_maketi.html"><small>← 上一课</small><b>实践课 10. 在 CorelDRAW 中制作横幅和广告版面</b></a><a class="next" href="12_Adobe_InDesignda_grid_tizimi_va_sahifa_maketi.html"><small>下一课 →</small><b>实践课 12. 在 Adobe InDesign 中使用网格系统和页面排版</b></a></nav>
+<nav class="pager"><a class="prev" href="10_CorelDRAW_dasturida_banner_va_reklama_maketi.html"><small>← 上一课</small><b>实践课 10. 横幅与广告版面设计（CorelDRAW）</b></a><a class="next" href="12_Adobe_InDesignda_grid_tizimi_va_sahifa_maketi.html"><small>下一课 →</small><b>实践课 12. 网格系统与页面版式设计（InDesign）</b></a></nav>
 <footer class="foot">基于Djuraboyev M.K.、Hakimov B.M.编写的《计算机图形学》教材 · 安集延国立大学 · 2026</footer>
 </main>
 </div>

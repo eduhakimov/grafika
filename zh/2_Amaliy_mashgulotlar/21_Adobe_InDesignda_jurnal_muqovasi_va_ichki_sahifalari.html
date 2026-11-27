@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>实践课 21：用 Adobe InDesign 制作杂志封面和内页——计算机图形学</title>
+<title>实践课 21：Adobe InDesign 中的杂志封面与内页：Master Pages 与信息图元素的整合——计算机图形学</title>
 <meta name="description" content="在报刊亭货架上 3 秒内抓住目光的封面，以及风格统一的内页：刊头、封面导语、跨页、引语框、信息图——全部基于 Parent 页面完成。作为附加主题，我们还将学习用生成式 AI 创建图像。">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
 <style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
@@ -442,7 +442,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
 <body data-prog="id">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "实践", "num": 21, "prog": "id", "title": "用 Adobe InDesign 制作杂志封面和内页", "lead": "在报刊亭货架上 3 秒内抓住目光的封面，以及风格统一的内页：刊头、封面导语、跨页、引语框、信息图——全部基于 Parent 页面完成。作为附加主题，我们还将学习用生成式 AI 创建图像。", "duration": "2 学时（80 分钟）+ 附加主题", "goals": ["区分杂志封面的固定元素和可变元素", "正确摆放封面导语并写得引人入胜", "排版目录、文章首页、续页、信息图和访谈页", "用 A/B-Parent、Facing Pages 和 Bleed 建立 5 页杂志文档", "用 Preflight、PDF/X-4 和 Package 准备杂志印刷文件", "在生成式 AI 工具中编写结构化提示词，并在设计软件中把结果当作素材进一步加工", "在使用 AI 时遵守伦理和版权规则"], "plan": ["杂志封面的结构与创意", "内页：目录、文章、信息图", "示例任务：杂志封面和 4 个内页", "杂志印刷准备", "附加主题：Q.1. 生成式人工智能与图像生成的概念", "Q.2. 常用的图像生成工具", "Q.3. 提示词写作的艺术：结构、技巧与建议", "Q.4. 图形软件内置的生成式工具", "Q.5. 示例任务：用 AI 制作广告活动视觉素材", "Q.6. 伦理、版权与责任"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 套件中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或数位板，以及课上提供的图片和字体文件。", "file": "21_Adobe_InDesignda_jurnal_muqovasi_va_ichki_sahifalari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "实践", "num": 21, "prog": "id", "title": "Adobe InDesign 中的杂志封面与内页：Master Pages 与信息图元素的整合", "lead": "在报刊亭货架上 3 秒内抓住目光的封面，以及风格统一的内页：刊头、封面导语、跨页、引语框、信息图——全部基于 Parent 页面完成。作为附加主题，我们还将学习用生成式 AI 创建图像。", "duration": "2 学时（80 分钟）+ 附加主题", "goals": ["区分杂志封面的固定元素和可变元素", "正确摆放封面导语并写得引人入胜", "排版目录、文章首页、续页、信息图和访谈页", "用 A/B-Parent、Facing Pages 和 Bleed 建立 5 页杂志文档", "用 Preflight、PDF/X-4 和 Package 准备杂志印刷文件", "在生成式 AI 工具中编写结构化提示词，并在设计软件中把结果当作素材进一步加工", "在使用 AI 时遵守伦理和版权规则"], "plan": ["杂志封面的结构与创意", "内页：目录、文章、信息图", "示例任务：杂志封面和 4 个内页", "杂志印刷准备", "附加主题：Q.1. 生成式人工智能与图像生成的概念", "Q.2. 常用的图像生成工具", "Q.3. 提示词写作的艺术：结构、技巧与建议", "Q.4. 图形软件内置的生成式工具", "Q.5. 示例任务：用 AI 制作广告活动视觉素材", "Q.6. 伦理、版权与责任"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 套件中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或数位板，以及课上提供的图片和字体文件。", "file": "21_Adobe_InDesignda_jurnal_muqovasi_va_ichki_sahifalari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">Id</span><span>计算机图形学</span></a>
@@ -463,7 +463,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Adobe InDesign</span>
-  <h1>用 Adobe InDesign 制作杂志封面和内页</h1>
+  <h1>Adobe InDesign 中的杂志封面与内页：Master Pages 与信息图元素的整合</h1>
   <p class="lead">在报刊亭货架上 3 秒内抓住目光的封面，以及风格统一的内页：刊头、封面导语、跨页、引语框、信息图——全部基于 Parent 页面完成。作为附加主题，我们还将学习用生成式 AI 创建图像。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 21</b></span>
@@ -1370,7 +1370,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="20_Adobe_InDesignda_gazeta_sahifalarini_maketlash.html"><small>← 上一课</small><b>实践课 20：在 Adobe InDesign 中排版报纸版面</b></a><span class="ph"></span></nav>
+<nav class="pager"><a class="prev" href="20_Adobe_InDesignda_gazeta_sahifalarini_maketlash.html"><small>← 上一课</small><b>实践课 20：在 Adobe InDesign 中专业排版报纸版面：标题、栏与模块化网格的运用</b></a><span class="ph"></span></nav>
 <footer class="foot">依据 Djuraboyev M.K.、Hakimov B.M. 编写的教材《计算机图形学》 · 安集延国立大学 · 2026</footer>
 </main>
 </div>

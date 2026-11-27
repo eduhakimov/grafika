@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лекция 5. Визуальная метафора и семиотика в Adobe Photoshop — Компьютерная графика</title>
+<meta name="description" content="Листок внутри лампочки без единого слова говорит «зелёная энергия». На этом занятии вы узнаете, как знаки несут смысл (семиотика), как из двух образов рождается новая идея (визуальная метафора) и как создать её в Photoshop с помощью фотомонтажа.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ps">
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ps", "title": "Визуальная метафора и семиотика в Adobe Photoshop", "lead": "Листок внутри лампочки без единого слова говорит «зелёная энергия». На этом занятии вы узнаете, как знаки несут смысл (семиотика), как из двух образов рождается новая идея (визуальная метафора) и как создать её в Photoshop с помощью фотомонтажа.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять понятие визуальной метафоры и её пять видов на примерах", "различать строение знака и уровни значения (денотация, коннотация, миф) на основе моделей Соссюра, Пирса и Барта", "разделять знаки на икону, индекс и символ", "объяснять синтаксический, семантический и прагматический уровни семиотики на примере дизайна", "системно разрабатывать идею визуальной метафоры с помощью карты ассоциаций", "применять этапы и инструменты создания гибридного образа в Photoshop"], "plan": ["Понятие визуальной метафоры и её виды", "Понятия знака, символа и семиотики", "Значение семиотики в графическом дизайне", "Выражение идеи и смысла с помощью изобразительных элементов", "Выбор семиотических знаков и создание визуальной метафоры в Photoshop"], "file": "05_Adobe_Photoshop_dasturida_vizual_metafora_va_semiotika.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ps</span><span>Компьютерная графика</span></a> <span class="crumb">/ Лекция / Лекция 5</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цвет темы" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Освоено: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Лекция · Adobe Photoshop</span>
+  <h1>Визуальная метафора и семиотика в Adobe Photoshop</h1>
+  <p class="lead">Листок внутри лампочки без единого слова говорит «зелёная энергия». На этом занятии вы узнаете, как знаки несут смысл (семиотика), как из двух образов рождается новая идея (визуальная метафора) и как создать её в Photoshop с помощью фотомонтажа.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Лекция 5</b></span> <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span> <span class="chip">🛠 <b>Adobe Photoshop</b></span> <span class="chip">🎓 60610100 – Информационные системы и технологии</span>
+  </div>
+  <div class="num">05</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Цель и план занятия</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу занятия вы сможете…</h4><ul class="clean"><li>объяснять понятие визуальной метафоры и её пять видов на примерах</li><li>различать строение знака и уровни значения (денотация, коннотация, миф) на основе моделей Соссюра, Пирса и Барта</li><li>разделять знаки на икону, индекс и символ</li><li>объяснять синтаксический, семантический и прагматический уровни семиотики на примере дизайна</li><li>системно разрабатывать идею визуальной метафоры с помощью карты ассоциаций</li><li>применять этапы и инструменты создания гибридного образа в Photoshop</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Понятие визуальной метафоры и её виды</li><li>Понятия знака, символа и семиотики</li><li>Значение семиотики в графическом дизайне</li><li>Выражение идеи и смысла с помощью изобразительных элементов</li><li>Выбор семиотических знаков и создание визуальной метафоры в Photoshop</li></ol></div></div></section>
+<style>
+.m05-verdict{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.9rem;line-height:1.45}
+.m05-verdict.ok{border-color:rgba(61,220,151,.5);background:rgba(61,220,151,.10)}
+.m05-verdict.no{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.10)}
+.m05-verdict.mid{border-color:rgba(255,193,69,.5);background:rgba(255,193,69,.10)}
+#m05-cls .card-sign{display:grid;place-items:center;padding:18px;width:100%}
+#m05-cls .card-sign svg{width:min(100%,220px);height:auto}
+#m05-cls .bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#m05-cls .bins button{padding:12px 6px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:700 .92rem var(--f-display);cursor:pointer;line-height:1.2}
+#m05-cls .bins button small{display:block;font:400 .72rem var(--f-body);color:var(--muted);margin-top:3px}
+#m05-cls .bins button:hover{border-color:var(--accent)}
+#m05-cls .prog{height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+#m05-cls .prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+#m05-meta .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#m05-meta .picks button{padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--text);font-size:.74rem}
+#m05-meta .picks button svg{width:100%;height:auto;display:block}
+#m05-meta .picks button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
+#m05-meta .stg{width:100%;padding:12px;display:grid;place-items:center}
+#m05-meta .stg svg{width:min(100%,340px);height:auto}
+#m05-lv .layers{display:grid;gap:8px}
+#m05-lv .lvl{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);opacity:.35;transition:all .35s}
+#m05-lv .lvl.on{opacity:1;border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.08)}
+#m05-lv .lvl b{display:block;font-family:var(--f-display);color:var(--accent);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+#m05-lv .stg{width:100%;padding:14px;display:grid;place-items:center}
+#m05-lv .stg svg{width:min(100%,260px);height:auto}
+#m05-sem .stg{width:100%;padding:14px;display:grid;place-items:center}
+#m05-sem .stg svg{width:min(100%,300px);height:auto}
+#m05-sem .tags{display:flex;flex-wrap:wrap;gap:6px}
+#m05-sem .tags span{padding:4px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.14);color:var(--text);font-size:.82rem}
+#m05-map .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#m05-map .col h4{margin:0 0 8px;font-size:.92rem}
+#m05-map .chips{display:flex;flex-wrap:wrap;gap:6px}
+#m05-map .chips button{padding:6px 11px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:.84rem;cursor:pointer}
+#m05-map .chips button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
+#m05-map .res{margin-top:14px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+@media (max-width:520px){#m05-map .res{grid-template-columns:1fr}#m05-map .cols{grid-template-columns:1fr}}
+#m05-map .res svg{width:120px;height:120px}
+#m05-map .score{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#m05-map .score span{font-size:.78rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Ключевые термины</h2>
+  <p class="lead-p">Семиотика — это «грамматика» дизайнера. Когда вы хорошо знаете термины, вы можете «прочитать» любой плакат. Нажмите на карточку — на обороте её определение.</p>
+  <div class="w-flip" data-title="Термины семиотики и метафоры"><script type="application/json">
+  [
+   {"t":"Визуальная метафора","d":"Изобразительный приём, который показывает свойство одного понятия через другой, схожий с ним образ."},
+   {"t":"Semiotika","d":"Наука о знаках и знаковых системах, о том, как они создают смысл и как он воспринимается (греч. <i>semeion</i> — знак)."},
+   {"t":"Belgi","d":"Любая форма, обозначающая нечто иное, чем она сама: слово, изображение, цвет, звук, жест."},
+   {"t":"Символ","d":"Знак, значение которого закреплено в обществе договорённостью и традицией: сердце — любовь, голубь — мир."},
+   {"t":"Denotatsiya","d":"Прямое значение изображения, одинаково понятное всем («красная роза»)."},
+   {"t":"Konnotatsiya","d":"Дополнительное, эмоциональное значение, которое культура, опыт и контекст добавляют к изображению («любовь», «праздник»)."},
+   {"t":"Означающее (signifiant)","d":"Видимая или слышимая форма знака: слово «дерево» или рисунок дерева."},
+   {"t":"Означаемое (signifié)","d":"Понятие, которое форма вызывает в сознании: представление о дереве."},
+   {"t":"Икона / Индекс","d":"Икона внешне похожа на предмет (пиктограмма); индекс связан с ним причинно-следственной или физической связью (дым → огонь)."},
+   {"t":"Миф (по Барту)","d":"Общее представление, сложившееся в обществе; реклама работает именно на этом уровне."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Vizual metafora" data-sub="5.1-mavzu">
+  <h2>Понятие визуальной метафоры и её виды</h2>
+  <p class="lead-p">В языке <strong>метафорой</strong> называют перенос свойства одного предмета на другой: <em>«золотые руки»</em>, <em>«железная воля»</em>. Визуальная метафора работает так же, только вместо слов используются <strong>изображения</strong>.</p>
+  <p>Дизайнер соединяет два или более знакомых образа и создаёт в сознании зрителя <strong>новый смысл</strong>. При этом зритель <strong>сам разгадывает «загадку»</strong>, и поэтому сообщение запоминается гораздо лучше, чем обычное изображение. В психологии это называют «ага-эффектом»: то, что мы открыли сами, надолго остаётся в памяти.</p>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Визуальная метафора</strong> — изобразительный приём, который показывает свойство одного понятия через другой, схожий с ним образ.</p></div>
+  <p>Например, <strong>лампочка</strong> обычно означает «идею» и «энергию», а <strong>зелёный лист</strong> — «природу» и «экологию». Если поместить лист внутрь лампочки, одно изображение без слов выразит сложное понятие <strong>«зелёная энергия»</strong> или <strong>«экологическая идея»</strong> (рис. 5.1).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 340" role="img" aria-label="Лампочка + лист = зелёная энергия">
+      <defs>
+        <radialGradient id="m05-f1glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".6" stop-color="#FFD84D" stop-opacity=".55"/><stop offset="1" stop-color="#FFD84D" stop-opacity="0"/></radialGradient>
+        <linearGradient id="m05-f1leaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1F9D55"/><stop offset="1" stop-color="#7EE081"/></linearGradient>
+        <g id="m05-bulb"><path d="M0 -70 a52 52 0 0 1 32 93 c-8 7 -10 14 -10 24 h-44 c0 -10 -2 -17 -10 -24 a52 52 0 0 1 32 -93z" fill="none" stroke-width="5"/><rect x="-22" y="52" width="44" height="10" rx="3"/><rect x="-19" y="66" width="38" height="9" rx="3"/><path d="M-10 80 h20 l-4 8 h-12z"/></g>
+        <g id="m05-leaf"><path d="M0 46 C -44 10 -38 -46 0 -66 C 38 -46 44 10 0 46z" fill="url(#m05-f1leaf)"/><path d="M0 44 V-58 M0 -10 L-20 -28 M0 6 L20 -14 M0 22 L-16 8" stroke="#E9FBEF" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>
+      </defs>
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <g transform="translate(120,140)"><circle r="90" class="svg-surface"/><g class="svg-text" style="stroke:var(--text);fill:var(--text)"><use href="#m05-bulb"/></g></g>
+        <text x="120" y="268" font-size="17" font-weight="700" class="svg-text">Лампочка</text><text x="120" y="290" font-size="14" class="svg-muted">идея · энергия</text>
+        <text x="245" y="152" font-size="44" font-weight="300" style="fill:var(--accent)">+</text>
+        <g transform="translate(370,140)"><circle r="90" class="svg-surface"/><use href="#m05-leaf"/></g>
+        <text x="370" y="268" font-size="17" font-weight="700" class="svg-text">Зелёный лист</text><text x="370" y="290" font-size="14" class="svg-muted">природа · экология</text>
+        <text x="495" y="152" font-size="44" font-weight="300" style="fill:var(--accent)">=</text>
+        <g transform="translate(650,140)"><circle r="110" fill="url(#m05-f1glow)"/><g transform="scale(.62) translate(0,-6)"><use href="#m05-leaf"/></g><g style="stroke:var(--text);fill:var(--text)"><use href="#m05-bulb"/></g></g>
+        <text x="650" y="268" font-size="17" font-weight="800" style="fill:var(--accent)">«Зелёная энергия»</text><text x="650" y="290" font-size="14" class="svg-muted">новый смысл — без слов</text>
+        <text x="400" y="326" font-size="14" class="svg-muted">Зритель сам разгадывает «загадку» → сообщение запоминается лучше</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 5.1.</b> Как возникает визуальная метафора: новый смысл из двух образов</figcaption>
+  </figure>
+
+  <h3>Виды визуальной метафоры</h3>
+  <p>Исследователи рекламы и социального дизайна выделяют несколько видов визуальной метафоры. Они различаются тем, <strong>насколько глубоко соединены образы</strong> — от самого «мягкого» расположения рядом до самого «глубокого» слияния:</p>
+  <div class="table-wrap"><div class="cap">Таблица 5.1. Виды визуальной метафоры</div>
+  <table><thead><tr><th>Вид</th><th>Суть</th><th>Пример</th></tr></thead><tbody>
+    <tr><td>Расположение рядом (juxtaposition)</td><td>Два образа показаны рядом, и зрителю предлагается их сравнить</td><td>Сигарета и пуля рядом — «курение — выстрел»</td></tr>
+    <tr><td>Слияние (fusion, гибрид)</td><td>Два образа соединены в одну цельную форму</td><td>Лампочка в форме листа; лёгкие в форме дерева</td></tr>
+    <tr><td>Замена (replacement)</td><td>Вместо ожидаемого образа ставится другой</td><td>Зуб внутри обёртки от конфеты — вред сладкого</td></tr>
+    <tr><td>Смена контекста</td><td>Знакомый образ переносится в необычную среду</td><td>Одинокое офисное кресло посреди океана</td></tr>
+    <tr><td>Визуальная гипербола</td><td>Свойство чрезмерно преувеличивается</td><td>Человек, «поглощённый» экраном смартфона</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m05-meta">
+    <div class="w-head"><span class="w-badge">Конструктор</span><span class="w-title">Конструктор визуальных метафор</span></div>
+    <p class="w-desc">Выберите два образа (A и B), затем меняйте вид метафоры. Сцена соединяет образы выбранным способом, а ниже показано, какой смысл «разгадает» зритель и насколько сильна метафора. Пробуйте разные пары и почувствуйте, какие из них читаются однозначно.</p>
+    <div class="demo">
+      <div class="stage"><div class="stg"><svg id="m05-m-svg" viewBox="0 0 340 300" aria-label="Сцена метафоры"></svg></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Образ A (основная форма)</label><div class="picks" id="m05-m-a"></div></div>
+        <div class="ctrl"><label>Образ B (добавляемый смысл)</label><div class="picks" id="m05-m-b"></div></div>
+        <div class="ctrl"><label>Вид метафоры</label><div class="seg" id="m05-m-t"><button class="on" data-v="jux">Рядом</button><button data-v="fus">Слияние</button><button data-v="rep">Замена</button><button data-v="ctx">Контекст</button><button data-v="hyp">Гипербола</button></div></div>
+        <div class="m05-verdict" id="m05-m-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var I={
+      bulb:{n:'Lampochka',m:'идея, энергия',d:'<path d="M0 -40 a30 30 0 0 1 18 54 c-4 4 -6 8 -6 14 h-24 c0 -6 -2 -10 -6 -14 a30 30 0 0 1 18 -54z" fill="#FFE27A" stroke="#C9A227" stroke-width="3"/><rect x="-12" y="30" width="24" height="6" rx="2" fill="#8A8F99"/><rect x="-10" y="38" width="20" height="6" rx="2" fill="#8A8F99"/>'},
+      leaf:{n:'Barg',m:'природа, экология',d:'<path d="M0 34 C -30 8 -26 -32 0 -46 C 26 -32 30 8 0 34z" fill="#2EB868"/><path d="M0 32 V-40 M0 -6 L-14 -18 M0 8 L14 -6" stroke="#E9FBEF" stroke-width="2" fill="none"/>'},
+      lung:{n:'Oʻpka',m:'дыхание, здоровье',d:'<path d="M-4 -30 v20 c-4 -8 -30 -10 -32 20 c-2 24 10 40 28 34 c6 -2 6 -10 6 -18z" fill="#F08A8A"/><path d="M4 -30 v20 c4 -8 30 -10 32 20 c2 24 -10 40 -28 34 c-6 -2 -6 -10 -6 -18z" fill="#F08A8A"/><path d="M0 -46 v18" stroke="#D96A6A" stroke-width="6" stroke-linecap="round"/>'},
+      tree:{n:'Дерево',m:'рост, жизнь',d:'<circle cx="-14" cy="-12" r="20" fill="#3BAA5C"/><circle cx="14" cy="-14" r="22" fill="#2E9A50"/><circle cx="0" cy="-30" r="20" fill="#47BC69"/><rect x="-5" y="2" width="10" height="38" rx="3" fill="#7A4E2D"/>'},
+      cig:{n:'Sigaret',m:'курение, вред',d:'<rect x="-44" y="-6" width="76" height="12" rx="2" fill="#F4F1EA"/><rect x="-44" y="-6" width="22" height="12" rx="2" fill="#E0A458"/><rect x="30" y="-6" width="6" height="12" fill="#E2552C"/><path d="M40 -10 q8 -10 0 -20 q-8 -10 2 -20" stroke="#9AA0A6" stroke-width="2.5" fill="none"/>'},
+      bullet:{n:'Oʻq',m:'смерть, опасность',d:'<path d="M-30 -9 h44 q22 0 30 9 q-8 9 -30 9 h-44z" fill="#C9A227"/><rect x="-36" y="-9" width="8" height="18" fill="#A5841C"/>'},
+      candy:{n:'Konfet',m:'сладость, удовольствие',d:'<path d="M-46 -14 l16 14 l-16 14z M46 -14 l-16 14 l16 14z" fill="#FF7AB6"/><rect x="-30" y="-16" width="60" height="32" rx="14" fill="#FF4F98"/><path d="M-20 -16 l10 32 M0 -16 l10 32" stroke="#FFC2DD" stroke-width="4"/>'},
+      tooth:{n:'Tish',m:'здоровье, рот',d:'<path d="M-24 -26 c8 -10 18 -6 24 -2 c6 -4 16 -8 24 2 c8 12 2 26 -4 40 c-4 12 -6 24 -12 24 c-6 0 -4 -18 -8 -18 c-4 0 -2 18 -8 18 c-6 0 -8 -12 -12 -24 c-6 -14 -12 -28 -4 -40z" fill="#FFFFFF" stroke="#BFC6D1" stroke-width="2.5"/>'},
+      chair:{n:'Офисное кресло',m:'работа, офис',d:'<rect x="-20" y="-40" width="40" height="34" rx="8" fill="#2D3A4B"/><rect x="-24" y="-4" width="48" height="10" rx="4" fill="#3E4E63"/><rect x="-3" y="6" width="6" height="18" fill="#8A93A6"/><path d="M-22 30 L0 24 L22 30" stroke="#8A93A6" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+      phone:{n:'Смартфон',m:'raqamli dunyo',d:'<rect x="-22" y="-42" width="44" height="84" rx="8" fill="#1B1F27"/><rect x="-18" y="-34" width="36" height="66" rx="3" fill="#3B82F6"/><circle cy="37" r="2.5" fill="#556"/>'},
+      drop:{n:'Капля воды',m:'вода, жизнь',d:'<path d="M0 -42 C -16 -14 -26 2 -26 16 a26 26 0 0 0 52 0 c0 -14 -10 -30 -26 -58z" fill="#3FA9F5"/><path d="M-12 14 a12 12 0 0 0 10 14" stroke="#CDEBFF" stroke-width="3" fill="none"/>'},
+      clock:{n:'Часы',m:'время, спешка',d:'<circle r="36" fill="#F4F1EA" stroke="#2D3A4B" stroke-width="5"/><path d="M0 0 V-24 M0 0 L16 8" stroke="#2D3A4B" stroke-width="4" stroke-linecap="round"/><circle r="3" fill="#E2552C"/>'}
+    };
+    var keys=Object.keys(I), A='bulb', B='leaf', T='jux';
+    var GOOD={'bulb|leaf':'«Зелёная энергия», «экологическая идея»','lung|tree':'«Деревья — лёгкие нашей планеты»: берегите лес','tree|lung':'«Деревья — лёгкие нашей планеты»','cig|bullet':'«Курение — выстрел в себя»','bullet|cig':'«Курение — выстрел»','candy|tooth':'«Сладкое вредит зубам»','tooth|candy':'«Сладкое вредит зубам»','phone|clock':'«Смартфон поглощает ваше время»','clock|phone':'«Время утекает на экране»','drop|clock':'«Вода заканчивается — времени не осталось»','clock|drop':'«Каждая минута — капля: берегите воду»','bulb|drop':'«Вода — энергия жизни»','drop|leaf':'«Вода — жизнь природы»','leaf|drop':'«Вода — жизнь природы»','phone|chair':'«Офис — в вашем кармане»','chair|phone':'«Офис — в вашем кармане»','lung|cig':'«Курение сжигает лёгкие»','cig|lung':'«Курение сжигает лёгкие»'};
+    var TD={jux:['Расположение рядом','Образы расположены рядом — зритель сравнивает их. Самое понятное, но самое «мягкое» соединение.'],fus:['Слияние (гибрид)','Два образа превращаются в одну цельную форму — самый сильный и запоминающийся вид, но в Photoshop он требует больше всего труда.'],rep:['Замена','Там, где ожидаешь одно, стоит другой образ: «содержимое» A заменено на B. Неожиданность привлекает внимание.'],ctx:['Kontekstni oʻzgartirish','Образ A перенесён в необычную среду — в мир B. Возникает ощущение одиночества и отчуждения.'],hyp:['Визуальная гипербола','Одно свойство чрезмерно преувеличено: B огромно, а A рядом с ним совсем крошечное.']};
+    function pick(id,cur,cb){var box=document.getElementById(id);box.innerHTML='';keys.forEach(function(k){var b=document.createElement('button');b.type='button';b.className=k===cur?'on':'';b.title=I[k].n;b.innerHTML='<svg viewBox="-50 -50 100 100">'+I[k].d+'</svg>'+I[k].n;b.onclick=function(){cb(k);};box.appendChild(b);});}
+    function g(k,x,y,s,extra){return '<g transform="translate('+x+','+y+') scale('+s+')"'+(extra||'')+'>'+I[k].d+'</g>';}
+    function render(){
+      pick('m05-m-a',A,function(k){A=k;render();});pick('m05-m-b',B,function(k){B=k;render();});
+      var s='<defs><clipPath id="m05-m-clip"><circle r="40"/></clipPath><radialGradient id="m05-m-gl"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="m05-m-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BD3F2"/><stop offset=".55" stop-color="#5BA8D6"/><stop offset="1" stop-color="#1F5E8C"/></linearGradient></defs>';
+      s+='<rect width="340" height="300" rx="14" fill="#141B26"/>';
+      if(T==='jux'){s+=g(A,105,140,1.35)+g(B,235,140,1.35)+'<text x="170" y="148" text-anchor="middle" fill="#7FD0FF" font-size="30" font-family="Segoe UI,sans-serif">=</text>';}
+      else if(T==='fus'){s+='<circle cx="170" cy="140" r="90" fill="url(#m05-m-gl)"/>'+g(A,170,140,2.1)+g(B,170,140,1.05,' opacity=".95"');}
+      else if(T==='rep'){s+=g(A,170,140,2.1,' opacity=".25"')+'<g transform="translate(170,140)"><circle r="44" fill="#141B26" stroke="#7FD0FF" stroke-dasharray="5 4" stroke-width="2"/></g>'+g(B,170,140,0.95);}
+      else if(T==='ctx'){s+='<rect x="0" y="0" width="340" height="300" rx="14" fill="url(#m05-m-sea)"/><path d="M0 170 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#E8F6FF" stroke-width="2" fill="none" opacity=".7"/>'+g(B,280,60,0.7,' opacity=".85"')+g(A,170,160,1.2);}
+      else if(T==='hyp'){s+=g(B,170,150,3.0)+g(A,226,226,0.55);}
+      s+='<text x="170" y="285" text-anchor="middle" fill="'+(T==='ctx'?'#0B2A44':'#9FB3C8')+'" font-size="13" font-family="Segoe UI,sans-serif">'+I[A].n+' + '+I[B].n+' · '+TD[T][0]+'</text>';
+      document.getElementById('m05-m-svg').innerHTML=s;
+      var v=document.getElementById('m05-m-v'),key=A+'|'+B;
+      if(A===B){v.className='m05-verdict no';v.innerHTML='<b>Один и тот же образ.</b> Для метафоры нужны <i>два разных</i> понятия: одно задаёт форму, другое добавляет новый смысл.';return;}
+      var html='<b>'+TD[T][0]+':</b> '+TD[T][1]+'<br>A: <i>'+I[A].m+'</i> + B: <i>'+I[B].m+'</i>';
+      if(GOOD[key]){v.className='m05-verdict ok';html+='<br>→ Зритель читает: <b>'+GOOD[key]+'</b>. Однозначно, понятно за 3 секунды.';}
+      else{v.className='m05-verdict mid';html+='<br>→ Связь неясна: зритель может не найти чёткой связи между «'+I[A].m.split(',')[0]+'» и «'+I[B].m.split(',')[0]+'». Метафора должна читаться <b>однозначно</b> — попробуйте другую пару (например, Лёгкие + Дерево).';}
+      v.innerHTML=html;
+    }
+    document.querySelectorAll('#m05-m-t button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#m05-m-t button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');T=b.dataset.v;render();};});
+    render();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Плакат <strong>«Victory 1945»</strong> японского дизайнера <strong>Сигэо Фукуды (1932–2009)</strong>, созданный <strong>в 1975 году</strong>, считается классическим образцом визуальной метафоры. На нём снаряд летит назад и возвращается в ствол самого орудия: без слов выражено, что война в итоге бьёт по тому, кто её начал. Плакат получил <strong>главный приз Варшавской международной биеннале плаката</strong>.</p></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 260" role="img" aria-label="Схематичная трактовка в стиле Фукуды: снаряд возвращается в ствол">
+      <rect x="40" y="20" width="720" height="200" rx="14" fill="#F2C318"/>
+      <g transform="translate(300,150)">
+        <rect x="-150" y="-26" width="230" height="52" rx="6" fill="#111"/>
+        <rect x="70" y="-36" width="22" height="72" rx="4" fill="#111"/>
+        <circle cx="-60" cy="48" r="34" fill="#111"/><circle cx="-60" cy="48" r="12" fill="#F2C318"/>
+      </g>
+      <g transform="translate(560,150)"><path d="M-40 -18 h50 q34 0 46 18 q-12 18 -46 18 h-50z" fill="#111"/></g>
+      <path d="M520 150 H470" stroke="#111" stroke-width="3" stroke-dasharray="6 6"/><path d="M470 150 l12 -8 v16z" fill="#111"/>
+      <text x="80" y="66" fill="#111" font-size="30" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif">VICTORY 1945</text>
+      <text x="400" y="248" text-anchor="middle" font-size="14" class="svg-muted" font-family="Segoe UI,sans-serif">Схематичная трактовка: снаряд летит назад — в собственный ствол (оригинал плаката: С. Фукуда, 1975)</text>
+    </svg>
+    <figcaption><b>Дополнительный рисунок.</b> Схематичная трактовка идеи плаката «Victory 1945»</figcaption>
+  </figure>
+
+  <div class="w-tf" data-title="Быстрая проверка: визуальная метафора"><script type="application/json">
+  [{"s":"В визуальной метафоре сообщение запоминается лучше, потому что зритель сам разгадывает «загадку».","a":true,"e":"В этом главная сила визуальной метафоры."},
+   {"s":"«Лампочка в форме листа» — пример расположения рядом.","a":false,"e":"Это слияние (fusion, гибрид): два образа соединены в одну цельную форму."},
+   {"s":"Одинокое офисное кресло посреди океана — это смена контекста.","a":true,"e":"Знакомый образ перенесён в необычную среду."},
+   {"s":"В визуальной гиперболе свойство чрезмерно преувеличивается.","a":true,"e":"Например, человек, «поглощённый» экраном смартфона."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Belgi va semiotika" data-sub="5.2-mavzu">
+  <h2>Понятия знака, символа и семиотики</h2>
+  <p class="lead-p"><strong>Семиотика</strong> (греч. <em>semeion</em> — знак) — наука, изучающая знаки, их виды и закономерности создания смысла. Графическому дизайнеру необходимо знать семиотику, ведь каждая его работа — это <strong>система знаков из цвета, формы, шрифта и изображений</strong>.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">ФС</div><h4>Фердинанд де Соссюр</h4><p>(1857–1913) швейцарский лингвист, один из основателей семиотики. Создал <strong>двустороннюю</strong> модель знака.</p></div>
+    <div class="feature"><div class="ic">ЧП</div><h4>Чарльз Сандерс Пирс</h4><p>(1839–1914) американский философ, один из основателей семиотики. Разделил знаки на <strong>икону, индекс и символ</strong>.</p></div>
+    <div class="feature"><div class="ic">РБ</div><h4>Ролан Барт</h4><p>(1915–1980) французский учёный. Применил модель Соссюра <strong>к изображениям</strong> и выделил несколько уровней значения.</p></div>
+  </div>
+
+  <h3>Соссюр: две стороны знака</h3>
+  <p>По Соссюру, каждый знак состоит из двух сторон: <strong>означающего</strong> (<em>signifiant</em> — видимая или слышимая форма) и <strong>означаемого</strong> (<em>signifié</em> — понятие, которое эта форма вызывает). Например, слово «дерево» или рисунок дерева — означающее, а понятие дерева в нашем сознании — означаемое. Они как две стороны монеты: одно нельзя отделить от другого.</p>
+  <p>Французский учёный <strong>Ролан Барт</strong> применил эту модель к изображениям и выделил несколько уровней значения (рис. 5.2).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 420" role="img" aria-label="Строение знака и уровни значения: означающее, означаемое, денотация, коннотация, миф">
+      <defs><marker id="m05-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>
+      <g font-family="Segoe UI,sans-serif">
+        <!-- Saussure -->
+        <g transform="translate(40,30)">
+          <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted" letter-spacing="1.5">МОДЕЛЬ СОССЮРА</text>
+          <ellipse cx="140" cy="140" rx="128" ry="112" class="svg-surface svg-stroke" stroke-width="2"/>
+          <path d="M18 140 H262" class="svg-stroke" stroke-width="2"/>
+          <g transform="translate(80,96)"><circle cx="-10" cy="-10" r="12" fill="#3BAA5C"/><circle cx="10" cy="-12" r="13" fill="#2E9A50"/><circle cx="0" cy="-24" r="12" fill="#47BC69"/><rect x="-3" y="0" width="6" height="18" rx="2" fill="#7A4E2D"/></g>
+          <text x="178" y="88" text-anchor="middle" font-size="16" class="svg-text" font-weight="700">«дерево»</text>
+          <text x="140" y="70" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--accent)" transform="translate(0,-26)">Означающее</text>
+          <text x="140" y="124" text-anchor="middle" font-size="13" class="svg-muted">(signifiant) — форма</text>
+          <text x="140" y="172" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--accent)">Означаемое</text>
+          <text x="140" y="192" text-anchor="middle" font-size="13" class="svg-muted">(signifié) — понятие:</text>
+          <text x="140" y="212" text-anchor="middle" font-size="13" class="svg-muted">представление о «дереве» в сознании</text>
+          <text x="140" y="290" text-anchor="middle" font-size="14" class="svg-text">Две стороны — одна монета:</text>
+          <text x="140" y="310" text-anchor="middle" font-size="13" class="svg-muted">одно не существует без другого</text>
+        </g>
+        <path d="M330 170 H392" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#m05-ar2)"/>
+        <!-- Barthes -->
+        <g transform="translate(410,30)">
+          <text x="175" y="0" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted" letter-spacing="1.5">БАРТ: УРОВНИ ЗНАЧЕНИЯ</text>
+          <rect x="0" y="230" width="350" height="96" rx="12" style="fill:var(--accent)" opacity=".18"/>
+          <rect x="30" y="130" width="290" height="92" rx="12" style="fill:var(--accent)" opacity=".32"/>
+          <rect x="60" y="30" width="230" height="92" rx="12" style="fill:var(--accent)" opacity=".55"/>
+          <g transform="translate(110,76)"><path d="M0 -20 c-12 -2 -18 8 -14 16 c-10 4 -8 18 4 18 c2 10 18 10 20 0 c12 0 14 -14 4 -18 c4 -8 -2 -18 -14 -16z" fill="#E23A4E"/><path d="M0 14 q-3 10 2 22" stroke="#2E9A50" stroke-width="3" fill="none"/></g>
+          <text x="140" y="70" font-size="16" font-weight="800" class="svg-text">Денотация</text><text x="140" y="92" font-size="13" class="svg-text">«красная роза»</text><text x="140" y="110" font-size="12" class="svg-muted">что показано</text>
+          <text x="60" y="168" font-size="16" font-weight="800" class="svg-text">Коннотация</text><text x="60" y="190" font-size="13" class="svg-text">«любовь», «праздник»</text><text x="60" y="208" font-size="12" class="svg-muted">значение, добавленное культурой и опытом</text>
+          <text x="24" y="268" font-size="16" font-weight="800" class="svg-text">Миф</text><text x="24" y="290" font-size="13" class="svg-text">«настоящая любовь — дарить цветы»</text><text x="24" y="308" font-size="12" class="svg-muted">общее представление в обществе — здесь работает реклама</text>
+        </g>
+        <text x="400" y="400" text-anchor="middle" font-size="14" class="svg-muted">Чем ниже, тем сильнее значение зависит от культуры, контекста и аудитории</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 5.2.</b> Строение знака и уровни значения в изображении</figcaption>
+  </figure>
+
+  <div class="grid c3">
+    <div class="card"><h4>Денотация</h4><p><strong>Что показано на изображении</strong>, то есть прямое значение, одинаково понятное всем: <em>«красная роза»</em>.</p></div>
+    <div class="card"><h4>Коннотация</h4><p>Дополнительное значение, которое изображение вызывает через <strong>культуру и опыт</strong>: <em>«любовь», «праздник»</em>.</p></div>
+    <div class="card"><h4>Миф</h4><p><strong>Общее представление</strong>, сложившееся в обществе; <strong>реклама работает именно на этом уровне</strong>.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Важно</span><p>Дизайнер должен <strong>заранее знать коннотацию изображения</strong>: неудачно выбранный образ может придать неожиданный, даже <strong>негативный смысл</strong>. Например, если на плакат «мир» поместить чёрного ворона, денотация — «птица», а коннотация — «горе, беда».</p></div>
+
+  <div class="widget" id="m05-lv">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Раскрываем слои значения: денотация → коннотация → миф</span></div>
+    <p class="w-desc">Выберите изображение и нажимайте кнопку «Следующий слой», чтобы раскрывать значение глубже. В конце смените контекст — посмотрите, как меняется коннотация того же изображения.</p>
+    <div class="demo">
+      <div class="stage"><div class="stg"><svg id="m05-lv-svg" viewBox="-100 -100 200 200" aria-label="Выбранное изображение"></svg></div></div>
+      <div class="controls">
+        <div class="seg" id="m05-lv-pick"><button class="on" data-v="0">Роза</button><button data-v="1">Гранат</button><button data-v="2">Глаз</button><button data-v="3">Сухое дерево</button></div>
+        <div class="layers" id="m05-lv-l"></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm primary" id="m05-lv-next">Следующий слой ↓</button><button class="btn sm" id="m05-lv-ctx">Сменить контекст ⟳</button><button class="btn sm" id="m05-lv-rst">Сначала</button></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var D=[
+      {svg:'<circle r="92" fill="#2A1520"/><path d="M0 -40 c-26 -4 -38 16 -30 34 c-20 8 -16 38 8 38 c4 20 40 20 44 0 c24 0 28 -30 8 -38 c8 -18 -4 -38 -30 -34z" fill="#E23A4E"/><path d="M0 -40 c10 10 6 26 -6 30 c14 4 20 20 6 30" stroke="#A3162B" stroke-width="3" fill="none"/><path d="M4 32 q-8 30 4 62" stroke="#2E9A50" stroke-width="5" fill="none"/><path d="M2 60 q-24 -10 -30 4 q16 8 30 -4z" fill="#3BAA5C"/>',den:'Красная роза с зелёным стеблем.',con:'Любовь, страсть, праздник, изящество.',myth:'«Настоящая любовь доказывается подаренными цветами» — на этом мифе строится реклама 14 февраля и 8 марта.',ctx:['Рядом с надгробием','Траур, память, уважение — положительное значение «праздник» полностью исчезает.']},
+      {svg:'<circle r="92" fill="#2A1A14"/><circle cx="0" cy="10" r="58" fill="#C8243A"/><path d="M-14 -46 l6 -16 l8 10 l8 -10 l6 16z" fill="#8E1426"/><path d="M-30 -10 q30 -20 60 0" stroke="#E86A7A" stroke-width="4" fill="none" opacity=".6"/><g fill="#FFD6DC" opacity=".55"><circle cx="-20" cy="20" r="5"/><circle cx="0" cy="30" r="5"/><circle cx="20" cy="18" r="5"/><circle cx="-6" cy="8" r="5"/></g>',den:'Спелый красный гранат.',con:'Изобилие, благополучие, единство семьи (много зёрен — одна кожура), Узбекистан.',myth:'«Узбекский дастархан — символ гостеприимства и изобилия» — национальные бренды и туристические плакаты используют этот миф.',ctx:['На дешёвом флаере со скидкой','Национальный символ в смешном или коммерческом контексте — риск недовольства аудитории. Символы используют с уважением.']},
+      {svg:'<circle r="92" fill="#111A24"/><path d="M-70 0 q70 -60 140 0 q-70 60 -140 0z" fill="#F4F1EA"/><circle r="30" fill="#2E86C1"/><circle r="14" fill="#0B0F18"/><circle cx="8" cy="-8" r="6" fill="#fff"/>',den:'Открытый человеческий глаз.',con:'Наблюдение, внимание, истина, знание.',myth:'«Кто-то всегда наблюдает» — миф о безопасности и контроле.',ctx:['В логотипе банковского приложения','Может вызвать ощущение контроля и угрозы — клиент решит, что это «слежка». Глаз — символ, который выбирают осторожно.']},
+      {svg:'<circle r="92" fill="#1E1A16"/><path d="M-80 70 H80" stroke="#6B5B4B" stroke-width="4"/><path d="M0 70 V-10 M0 10 L-30 -30 M-30 -30 L-44 -40 M-30 -30 L-32 -50 M0 -10 L26 -46 M26 -46 L40 -54 M26 -46 L22 -66 M0 30 L32 6" stroke="#7A5A3A" stroke-width="7" stroke-linecap="round" fill="none"/>',den:'Сухое дерево без листьев.',con:'Смерть, кризис, засуха, одиночество.',myth:'«Природа на грани катастрофы» — главный образ экологических социальных плакатов.',ctx:['На открытке с зимним пейзажем','Смена сезонов, тишина — негативное значение смягчается. Контекст управляет коннотацией.']}
+    ];
+    var cur=0, step=0, ctx=false;
+    function render(){
+      var d=D[cur]; document.getElementById('m05-lv-svg').innerHTML=d.svg;
+      var L=[['Denotatsiya','Что показано? '+d.den],['Konnotatsiya','Какое чувство/значение вызывает? '+d.con],['Mif','Общее представление в обществе: '+d.myth]];
+      if(ctx)L.push(['Новый контекст: '+d.ctx[0],d.ctx[1]]);
+      var h='';L.forEach(function(l,i){h+='<div class="lvl'+(i<=step?' on':'')+'"><b>'+(i+1)+'. '+l[0]+'</b>'+(i<=step?l[1]:'…')+'</div>';});
+      document.getElementById('m05-lv-l').innerHTML=h;
+      document.getElementById('m05-lv-next').disabled=step>=2&&!ctx||step>=3;
+    }
+    document.querySelectorAll('#m05-lv-pick button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#m05-lv-pick button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');cur=+b.dataset.v;step=0;ctx=false;render();};});
+    document.getElementById('m05-lv-next').onclick=function(){step++;render();};
+    document.getElementById('m05-lv-ctx').onclick=function(){ctx=true;step=3;render();};
+    document.getElementById('m05-lv-rst').onclick=function(){step=0;ctx=false;render();};
+    render();
+  })();
+  </script>
+
+  <h3>Пирс: три вида знаков</h3>
+  <p>Пирс разделил знаки на три группы по <strong>виду связи между означающим и означаемым</strong> (рис. 5.3):</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 360" role="img" aria-label="Икона, индекс и символ по Пирсу">
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <g transform="translate(140,40)">
+          <rect x="-110" y="0" width="220" height="200" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <rect x="-46" y="30" width="92" height="92" rx="12" fill="#1F6FB2"/>
+          <g fill="#fff"><path d="M-8 52 h16 v14 l30 18 v8 l-30 -8 v18 l8 6 v6 l-12 -4 l-12 4 v-6 l8 -6 v-18 l-30 8 v-8 l30 -18z"/></g>
+          <text y="152" font-size="13" class="svg-muted">пиктограмма аэропорта</text>
+          <text y="178" font-size="13" class="svg-muted">= похожа на самолёт</text>
+          <text y="236" font-size="20" font-weight="800" style="fill:var(--accent)">ИКОНА</text>
+          <text y="262" font-size="14" class="svg-text">сходство</text>
+          <text y="284" font-size="13" class="svg-muted">портрет, карта,</text><text y="302" font-size="13" class="svg-muted">пиктограмма</text>
+        </g>
+        <g transform="translate(400,40)">
+          <rect x="-110" y="0" width="220" height="200" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <path d="M-40 112 q-10 -30 10 -46 q-6 22 14 26 q-4 -30 22 -48 q-4 30 18 44 q8 -10 4 -22 q20 22 6 46z" fill="#FF8A3D"/>
+          <path d="M-10 60 q-20 -20 0 -34 q20 -14 0 -28" stroke="#9AA0A6" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+          <path d="M20 54 q-16 -16 0 -28" stroke="#9AA0A6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+          <text y="152" font-size="13" class="svg-muted">дым → есть огонь</text>
+          <text y="178" font-size="13" class="svg-muted">= причинно-следственная связь</text>
+          <text y="236" font-size="20" font-weight="800" style="fill:var(--accent)">ИНДЕКС</text>
+          <text y="262" font-size="14" class="svg-text">причина-следствие / физическая связь</text>
+          <text y="284" font-size="13" class="svg-muted">дым, след ноги,</text><text y="302" font-size="13" class="svg-muted">полоса загрузки</text>
+        </g>
+        <g transform="translate(660,40)">
+          <rect x="-110" y="0" width="220" height="200" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <g transform="translate(-36,76)"><path d="M0 26 C -30 4 -30 -22 -12 -26 C -4 -28 0 -20 0 -16 C 0 -20 4 -28 12 -26 C 30 -22 30 4 0 26z" fill="#E23A4E"/></g>
+          <g transform="translate(36,76)"><rect x="-26" y="-8" width="52" height="16" fill="#E23A4E"/><rect x="-8" y="-26" width="16" height="52" fill="#E23A4E"/></g>
+          <text y="152" font-size="13" class="svg-muted">сердце — любовь; красный крест —</text>
+          <text y="178" font-size="13" class="svg-muted">медицинская помощь = договорённость</text>
+          <text y="236" font-size="20" font-weight="800" style="fill:var(--accent)">СИМВОЛ</text>
+          <text y="262" font-size="14" class="svg-text">договорённость и традиция</text>
+          <text y="284" font-size="13" class="svg-muted">буквы, цифры,</text><text y="302" font-size="13" class="svg-muted">голубь — мир</text>
+        </g>
+        <text x="400" y="348" font-size="14" class="svg-muted">← для понимания нужно меньше знаний · · · · · · · · · · нужно больше культурных договорённостей →</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 5.3.</b> Три вида знаков по Пирсу</figcaption>
+  </figure>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">◉</div><h4>Икона</h4><p>Она <strong>внешне похожа</strong> на то, что обозначает: портрет, карта, пиктограмма. Иконы понятны <strong>даже человеку, не знающему языка</strong>, поэтому их широко используют <strong>в навигации аэропортов и вокзалов</strong>.</p></div>
+    <div class="feature"><div class="ic">➹</div><h4>Индекс</h4><p>Он находится с обозначаемым в <strong>причинно-следственной или физической связи</strong>: дым — признак огня, след ноги — признак того, что прошёл человек, полоса загрузки — признак того, что идёт процесс.</p></div>
+    <div class="feature"><div class="ic">♥</div><h4>Символ</h4><p>Между его формой и значением <strong>нет естественной связи</strong>, он понимается <strong>на основе договорённости и традиции</strong>: буквы, цифры, сердце — любовь, голубь — мир, красный крест — медицинская помощь.</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Примечание</span><p>Одно изображение может быть <strong>знаком сразу нескольких видов</strong>. Например, фигура пешехода на дорожном знаке — <strong>икона</strong> (похожа на человека), а её треугольная красная рамка — <strong>символ</strong> (договорённость «предупреждение»).</p></div>
+
+  <div class="widget" id="m05-cls">
+    <div class="w-head"><span class="w-badge">Классификатор</span><span class="w-title">Какой это вид знака: икона, индекс или символ?</span></div>
+    <p class="w-desc">Посмотрите на каждый знак и выберите его вид по классификации Пирса. После ответа появится пояснение. 12 знаков — сможете ли вы определить все верно?</p>
+    <div class="demo">
+      <div class="stage"><div class="card-sign"><svg id="m05-cls-svg" viewBox="-100 -100 200 200" aria-label="Знак"></svg><div id="m05-cls-name" style="margin-top:10px;font-weight:700;text-align:center"></div></div></div>
+      <div class="controls">
+        <div class="row" style="justify-content:space-between"><span id="m05-cls-n" style="font-size:.86rem;color:var(--muted)"></span><span id="m05-cls-s" style="font:700 .9rem var(--f-mono);color:var(--accent)"></span></div>
+        <div class="prog"><i id="m05-cls-p" style="width:0"></i></div>
+        <div class="bins"><button data-v="i">Икона<small>сходство</small></button><button data-v="x">Индекс<small>причина / след</small></button><button data-v="s">Символ<small>договорённость</small></button></div>
+        <div class="m05-verdict" id="m05-cls-v">Выберите знак…</div>
+        <button class="btn sm" id="m05-cls-next" disabled>Следующий знак →</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S=[
+      {n:'Пиктограмма туалета',a:'i',e:'Похожа на фигуру человека — икона. Её поймёт даже турист, не знающий языка.',svg:'<rect x="-70" y="-70" width="140" height="140" rx="16" fill="#1F6FB2"/><g fill="#fff"><circle cx="-26" cy="-38" r="11"/><rect x="-38" y="-24" width="24" height="44" rx="6"/><rect x="-36" y="18" width="8" height="34"/><rect x="-24" y="18" width="8" height="34"/><circle cx="26" cy="-38" r="11"/><path d="M14 -24 h24 l10 48 h-44z"/><rect x="18" y="22" width="7" height="30"/><rect x="28" y="22" width="7" height="30"/></g>'},
+      {n:'Следы ног (на песке)',a:'x',e:'След ноги — физический результат того, что прошёл человек, — индекс.',svg:'<rect x="-80" y="-80" width="160" height="160" rx="16" fill="#E9D3A6"/><g fill="#B8956A"><ellipse cx="-24" cy="40" rx="12" ry="22"/><ellipse cx="22" cy="-10" rx="12" ry="22"/><ellipse cx="-20" cy="-56" rx="12" ry="22"/></g>'},
+      {n:'Kaptar',a:'s',e:'Между голубем и «миром» нет естественной связи — это культурная договорённость, то есть символ.',svg:'<circle r="80" fill="#1D3557"/><path d="M-50 10 q20 -40 60 -30 q20 -24 40 -10 q-14 4 -18 16 q10 20 -10 40 q-30 20 -72 -16z" fill="#fff"/><path d="M42 -26 l14 -2 l-10 8z" fill="#FFC145"/><path d="M48 -14 q20 6 26 -4" stroke="#3BAA5C" stroke-width="4" fill="none"/><circle cx="36" cy="-22" r="2.5" fill="#1D3557"/>'},
+      {n:'Полоса загрузки',a:'x',e:'Показывает, что идёт процесс, — след, напрямую связанный с процессом, индекс.',svg:'<rect x="-86" y="-30" width="172" height="60" rx="14" fill="#1B1F27"/><rect x="-74" y="-8" width="148" height="16" rx="8" fill="#2E3542"/><rect x="-74" y="-8" width="96" height="16" rx="8" fill="#31A8FF"/><text x="0" y="56" text-anchor="middle" fill="#9AA0A6" font-size="16" font-family="Segoe UI,sans-serif">65 %</text>'},
+      {n:'Красный крест',a:'s',e:'Связь между красным крестом и «медицинской помощью» основана на договорённости — символ.',svg:'<rect x="-70" y="-70" width="140" height="140" rx="16" fill="#fff"/><rect x="-46" y="-15" width="92" height="30" fill="#E23A4E"/><rect x="-15" y="-46" width="30" height="92" fill="#E23A4E"/>'},
+      {n:'Портрет (фотография)',a:'i',e:'Портрет похож на внешность человека — икона.',svg:'<rect x="-66" y="-80" width="132" height="160" rx="10" fill="#F4F1EA" stroke="#8A7A66" stroke-width="5"/><circle cx="0" cy="-18" r="30" fill="#E9B98F"/><path d="M-30 -24 q4 -36 34 -32 q30 4 26 34 q-8 -20 -30 -20 q-22 0 -30 18z" fill="#2B1B12"/><path d="M-48 76 q0 -44 48 -44 q48 0 48 44z" fill="#2E86C1"/>'},
+      {n:'Tutun',a:'x',e:'Дым — следствие огня — классический индекс.',svg:'<rect x="-80" y="-80" width="160" height="160" rx="16" fill="#2A2F38"/><g fill="#9AA0A6" opacity=".8"><circle cx="-10" cy="30" r="22"/><circle cx="10" cy="0" r="26"/><circle cx="-6" cy="-34" r="24"/><circle cx="20" cy="-56" r="18"/></g><path d="M-30 74 q10 -20 30 -10 q20 -10 30 10z" fill="#FF8A3D"/>'},
+      {n:'Знак «@»',a:'s',e:'Буквы и специальные знаки — символы, основанные на договорённости.',svg:'<circle r="80" fill="#151826"/><text x="0" y="34" text-anchor="middle" fill="#7FD0FF" font-size="110" font-weight="700" font-family="Segoe UI,sans-serif">@</text>'},
+      {n:'Карта города',a:'i',e:'Карта похожа на структуру местности (улицы, река) — икона.',svg:'<rect x="-80" y="-80" width="160" height="160" rx="12" fill="#EDE7DA"/><path d="M-80 20 q40 -30 80 0 t80 -10" stroke="#5BA8D6" stroke-width="14" fill="none"/><g stroke="#fff" stroke-width="8"><path d="M-40 -80 V80"/><path d="M30 -80 V80"/><path d="M-80 -30 H80"/></g><rect x="-30" y="-70" width="50" height="30" fill="#BFD8A8"/><path d="M38 44 a10 10 0 1 1 20 0 c0 10 -10 20 -10 20 s-10 -10 -10 -20z" fill="#E23A4E"/>'},
+      {n:'Yurak',a:'s',e:'Форма сердца означает «любовь» по договорённости — символ (она даже не похожа на настоящее сердце!).',svg:'<circle r="80" fill="#2A1520"/><path d="M0 50 C -64 6 -60 -50 -22 -54 C -8 -56 0 -40 0 -32 C 0 -40 8 -56 22 -54 C 60 -50 64 6 0 50z" fill="#E23A4E"/>'},
+      {n:'Показание термометра (39°)',a:'x',e:'Ртутный столбик физически зависит от температуры — индекс (признак жара).',svg:'<rect x="-80" y="-80" width="160" height="160" rx="16" fill="#151826"/><rect x="-10" y="-64" width="20" height="104" rx="10" fill="#F4F1EA"/><rect x="-5" y="-30" width="10" height="70" fill="#E23A4E"/><circle cx="0" cy="48" r="18" fill="#E23A4E"/><text x="24" y="-24" fill="#FFC145" font-size="22" font-weight="700" font-family="Segoe UI,sans-serif">39°</text>'},
+      {n:'Дорожный знак «Пешеходы»',a:'i',e:'Каверзный вопрос! Фигура пешехода — икона, а красная треугольная рамка — символ. По основному изображению — икона; но знак смешанный.',svg:'<path d="M0 -76 L78 60 H-78z" fill="#fff" stroke="#E23A4E" stroke-width="14" stroke-linejoin="round"/><g fill="#111"><circle cx="4" cy="-22" r="9"/><path d="M-2 -10 h10 l8 26 l12 26 h-10 l-12 -22 l-6 22 h-10 l8 -30 l-12 8 l-4 -6z"/></g>'}
+    ];
+    var i=0, sc=0, ans=false, names={i:'Ikona',x:'Индекс',s:'Simvol'};
+    function show(){
+      var s=S[i]; document.getElementById('m05-cls-svg').innerHTML=s.svg; document.getElementById('m05-cls-name').textContent=s.n;
+      document.getElementById('m05-cls-n').textContent=(i+1)+' / '+S.length; document.getElementById('m05-cls-s').textContent='Баллы: '+sc;
+      document.getElementById('m05-cls-p').style.width=(i/S.length*100)+'%';
+      var v=document.getElementById('m05-cls-v'); v.className='m05-verdict'; v.textContent='Выберите вид знака…'; ans=false;
+      document.getElementById('m05-cls-next').disabled=true;
+    }
+    document.querySelectorAll('#m05-cls .bins button').forEach(function(b){b.onclick=function(){
+      if(ans)return; ans=true; var s=S[i], ok=b.dataset.v===s.a; if(ok)sc++;
+      var v=document.getElementById('m05-cls-v'); v.className='m05-verdict '+(ok?'ok':'no');
+      v.innerHTML=(ok?'<b>Верно!</b> ':'<b>Нет — это '+names[s.a]+'.</b> ')+s.e;
+      document.getElementById('m05-cls-s').textContent='Баллы: '+sc;
+      var nx=document.getElementById('m05-cls-next'); nx.disabled=false; nx.textContent=i===S.length-1?'Результат ↺':'Следующий знак →';
+    };});
+    var finished=false;
+    document.getElementById('m05-cls-next').onclick=function(){
+      if(finished){finished=false;i=0;sc=0;show();return;}
+      if(i===S.length-1){finished=true;var v=document.getElementById('m05-cls-v');document.getElementById('m05-cls-p').style.width='100%';v.className='m05-verdict '+(sc>=10?'ok':sc>=7?'mid':'no');v.innerHTML='<b>Результат: '+sc+' / '+S.length+'.</b> '+(sc>=10?'Отлично! Вы уверенно различаете знаки по Пирсу.':'Попробуйте ещё раз: икона — похожа, индекс — след/следствие, символ — договорённость.');this.textContent='Начать заново ↺';return;}
+      i++; show();
+    };
+    show();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Быстрая проверка: основы семиотики"><script type="application/json">
+  [{"q":"Что такое «означающее» (signifiant) в модели Соссюра?","o":["Видимая или слышимая форма","Понятие в сознании","Миф в обществе","Цвет знака"],"a":0,"e":"Означающее — форма (слово, изображение); означаемое — понятие, которое она вызывает."},
+   {"q":"На каком уровне модели Барта работает реклама?","o":["Mif","Denotatsiya","Ifodalovchi","Sintaktika"],"a":0,"e":"Миф — общее представление, сложившееся в обществе; реклама работает именно на этом уровне."},
+   {"q":"Почему иконы широко используют в навигации аэропортов?","o":["Они понятны даже человеку, не знающему языка","Они самые дешёвые","Они состоят только из цвета","Они основаны на договорённости"],"a":0,"e":"Икона внешне похожа на то, что обозначает."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Dizayndagi semiotika" data-sub="5.3-mavzu">
+  <h2>Значение семиотики в графическом дизайне</h2>
+  <p class="lead-p">В графическом дизайне семиотика проявляется <strong>на трёх уровнях</strong>. Их можно сравнить с построением предложения: порядок слов (синтактика), значение слов (семантика) и воздействие предложения на слушателя (прагматика).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 260" role="img" aria-label="Три уровня семиотики: синтактика, семантика, прагматика">
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(40,30)">
+          <rect width="220" height="180" rx="16" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <rect x="24" y="22" width="120" height="18" rx="4" style="fill:var(--accent)"/><rect x="24" y="50" width="80" height="60" rx="6" class="svg-muted" opacity=".6"/><rect x="114" y="50" width="80" height="10" rx="3" class="svg-muted" opacity=".5"/><rect x="114" y="66" width="60" height="10" rx="3" class="svg-muted" opacity=".5"/>
+          <text x="110" y="142" text-anchor="middle" font-size="18" font-weight="800" class="svg-text">1 · Синтактика</text>
+          <text x="110" y="164" text-anchor="middle" font-size="13" class="svg-muted">расположение и отношения</text>
+        </g>
+        <g transform="translate(290,30)">
+          <rect width="220" height="180" rx="16" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <g transform="translate(110,72)"><path d="M0 -40 a26 26 0 0 1 16 46 c-4 4 -5 7 -5 12 h-22 c0 -5 -1 -8 -5 -12 a26 26 0 0 1 16 -46z" fill="#FFE27A"/><path d="M0 -10 C -12 -20 -10 -34 0 -38 C 10 -34 12 -20 0 -10z" fill="#2EB868"/></g>
+          <text x="110" y="142" text-anchor="middle" font-size="18" font-weight="800" class="svg-text">2 · Семантика</text>
+          <text x="110" y="164" text-anchor="middle" font-size="13" class="svg-muted">значение знака</text>
+        </g>
+        <g transform="translate(540,30)">
+          <rect width="220" height="180" rx="16" class="svg-surface svg-stroke" stroke-width="1.5"/>
+          <g transform="translate(110,70)"><circle r="34" fill="#FFC145"/><circle cx="-12" cy="-6" r="4" fill="#151826"/><circle cx="12" cy="-6" r="4" fill="#151826"/><path d="M-14 10 q14 14 28 0" stroke="#151826" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <text x="110" y="142" text-anchor="middle" font-size="18" font-weight="800" class="svg-text">3 · Прагматика</text>
+          <text x="110" y="164" text-anchor="middle" font-size="13" class="svg-muted">воздействие на зрителя</text>
+        </g>
+        <g style="fill:var(--accent)"><path d="M266 120 l14 0 l-6 -6 M280 120 l-6 6" style="stroke:var(--accent)" stroke-width="3" fill="none"/><path d="M516 120 l14 0 l-6 -6 M530 120 l-6 6" style="stroke:var(--accent)" stroke-width="3" fill="none"/></g>
+        <text x="150" y="240" text-anchor="middle" font-size="14" class="svg-muted">композиция, иерархия</text>
+        <text x="400" y="240" text-anchor="middle" font-size="14" class="svg-muted">идея, метафора</text>
+        <text x="650" y="240" text-anchor="middle" font-size="14" class="svg-muted">аудитория, контекст</text>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительный рисунок.</b> Три уровня семиотики в графическом дизайне</figcaption>
+  </figure>
+  <ol class="num-list">
+    <li><strong>Синтактика</strong> — расположение знаков и их отношения: какой элемент крупнее, какой рядом с каким, в каком порядке читается. Это вопрос <strong>композиции и иерархии</strong> (визуальный центр и Z-схема из лекции 4).</li>
+    <li><strong>Семантика</strong> — значение знака: что означает изображение, цвет или шрифт. Это вопрос <strong>идеи и метафоры</strong>.</li>
+    <li><strong>Прагматика</strong> — воздействие знака на зрителя: какое чувство он вызывает и к какому действию побуждает. Это вопрос <strong>аудитории и контекста</strong>.</li>
+  </ol>
+
+  <h3>Каждый элемент — знак</h3>
+  <p>Почти все элементы в дизайне выполняют роль знаков:</p>
+  <div class="grid c2">
+    <div class="card"><h4>◐ Цвет</h4><p>Богат коннотациями: <strong>зелёный</strong> — природа и безопасность, <strong>красный</strong> — опасность или праздник.</p></div>
+    <div class="card"><h4>△ Форма</h4><p>Тоже несёт смысл: <strong>круг</strong> — целостность и единство, <strong>треугольник</strong> — движение или опасность, <strong>квадрат</strong> — устойчивость.</p></div>
+    <div class="card"><h4>Aa Шрифт</h4><p>Придаёт тексту <strong>голос</strong>: <strong>рукописный</strong> шрифт — личный и тёплый, <strong>строгий рубленый</strong> шрифт — технологичный и официальный.</p></div>
+    <div class="card"><h4>▦ Композиция</h4><p>Превращает элементы в <strong>«предложение»</strong>: отдельные знаки вместе образуют сообщение.</p></div>
+  </div>
+
+  <div class="widget" id="m05-sem">
+    <div class="w-head"><span class="w-badge">Лаборатория</span><span class="w-title">Как «говорят» форма, цвет и шрифт?</span></div>
+    <p class="w-desc">Для одного слова — «ПАРТНЁР» — выберите форму, цвет и шрифт. Справа собирается общая коннотация знака и появляется предупреждение о подходящих или противоречащих сочетаниях. Например, что «говорят» красный треугольник и строгий шрифт для детского сада?</p>
+    <div class="demo">
+      <div class="stage"><div class="stg"><svg id="m05-sem-svg" viewBox="0 0 300 300" aria-label="Образец знака"></svg></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Форма</label><div class="seg" id="m05-sem-sh"><button class="on" data-v="c">Круг</button><button data-v="t">Треугольник</button><button data-v="s">Квадрат</button></div></div>
+        <div class="ctrl"><label>Цвет</label><div class="seg" id="m05-sem-co"><button class="on" data-v="g">Зелёный</button><button data-v="r">Красный</button><button data-v="b">Синий</button><button data-v="y">Жёлтый</button><button data-v="k">Чёрный</button></div></div>
+        <div class="ctrl"><label>Шрифт</label><div class="seg" id="m05-sem-fo"><button class="on" data-v="sans">Рубленый</button><button data-v="hand">Рукописный</button><button data-v="serif">С засечками</button></div></div>
+        <div class="ctrl"><label>Аудитория / контекст (прагматика)</label><select id="m05-sem-au"><option value="eco">Экологическая организация</option><option value="kids">Детский сад</option><option value="bank">Банк</option><option value="it">IT-стартап</option><option value="warn">Предупреждение о безопасности</option></select></div>
+        <div class="tags" id="m05-sem-tags"></div>
+        <div class="m05-verdict" id="m05-sem-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var st={sh:'c',co:'g',fo:'sans'};
+    var SH={c:['yaxlitlik','hamjihatlik'],t:['движение','xavf'],s:['barqarorlik','ishonch']};
+    var CO={g:['#2EB868',['tabiat','безопасность']],r:['#E23A4E',['xavf','bayram','ehtiros']],b:['#2E86C1',['ishonch','osoyishtalik','texnologiya']],y:['#FFC145',['quvonch','внимание','iliqlik']],k:['#1B1F27',['jiddiylik','hashamat','motam']]};
+    var FO={sans:['Segoe UI, sans-serif',800,['texnologik','официальность']],hand:['Segoe Print, Comic Sans MS, cursive',700,['личное','iliq']],serif:['Georgia, Times New Roman, serif',700,['традиционность','obroʻli']]};
+    var AU={eco:{want:['tabiat','yaxlitlik','hamjihatlik','iliq','личное'],bad:['xavf','motam','hashamat']},kids:{want:['quvonch','iliq','личное','yaxlitlik','hamjihatlik'],bad:['xavf','jiddiylik','motam','официальность']},bank:{want:['ishonch','barqarorlik','obroʻli','официальность','osoyishtalik'],bad:['xavf','ehtiros','личное']},it:{want:['texnologiya','texnologik','движение','ishonch'],bad:['motam','традиционность']},warn:{want:['xavf','внимание','движение'],bad:['osoyishtalik','iliq','личное','quvonch']}};
+    function seg(id,k){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');st[k]=b.dataset.v;render();};});}
+    function render(){
+      var c=CO[st.co][0], f=FO[st.fo], s='<rect width="300" height="300" rx="16" fill="#F4F1EA"/>';
+      if(st.sh==='c')s+='<circle cx="150" cy="128" r="80" fill="'+c+'"/>';
+      if(st.sh==='t')s+='<path d="M150 40 L236 192 H64z" fill="'+c+'" stroke-linejoin="round"/>';
+      if(st.sh==='s')s+='<rect x="74" y="52" width="152" height="152" rx="6" fill="'+c+'"/>';
+      s+='<text x="150" y="258" text-anchor="middle" font-size="38" font-weight="'+f[1]+'" fill="#151826" font-family="'+f[0]+'" letter-spacing="2">HAMKOR</text>';
+      document.getElementById('m05-sem-svg').innerHTML=s;
+      var tags=SH[st.sh].concat(CO[st.co][1]).concat(f[2]).filter(function(t,i,a){return a.indexOf(t)===i;});
+      document.getElementById('m05-sem-tags').innerHTML=tags.map(function(t){return '<span>'+t+'</span>';}).join('');
+      var a=AU[document.getElementById('m05-sem-au').value], good=tags.filter(function(t){return a.want.indexOf(t)>=0;}), bad=tags.filter(function(t){return a.bad.indexOf(t)>=0;});
+      var v=document.getElementById('m05-sem-v');
+      if(bad.length){v.className='m05-verdict no';v.innerHTML='<b>Противоречивая коннотация:</b> «'+bad.join('», «')+'» даёт для этой аудитории неверный смысл. На прагматическом уровне знак может подействовать противоположно.'+(good.length?' Подходящие стороны: '+good.join(', ')+'.':'');}
+      else if(good.length>=2){v.className='m05-verdict ok';v.innerHTML='<b>Гармоничный знак!</b> Форма, цвет и шрифт говорят в один голос: '+good.join(', ')+'. Sintaktika, semantika va pragmatika mos.';}
+      else{v.className='m05-verdict mid';v.innerHTML='<b>Нейтрально.</b> Ошибки нет, но подходящих аудитории коннотаций мало ('+(good.join(', ')||'yoʻq')+'). Попробуйте заменить один из элементов.';}
+    }
+    seg('m05-sem-sh','sh');seg('m05-sem-co','co');seg('m05-sem-fo','fo');
+    document.getElementById('m05-sem-au').onchange=render; render();
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">Таблица 5.2. Часто встречающиеся в дизайне символы и их коннотация</div>
+  <table><thead><tr><th>Символ</th><th>Основная коннотация</th><th>Ситуация, требующая осторожности</th></tr></thead><tbody>
+    <tr><td>Лампочка</td><td>Идея, изобретение, энергия</td><td>Использована так часто, что стала клише</td></tr>
+    <tr><td>Рукопожатие</td><td>Сотрудничество, договорённость</td><td>Слишком часто встречается в бизнес-стоках</td></tr>
+    <tr><td>Ключ и замок</td><td>Безопасность, решение, возможность</td><td>Без контекста создаёт ощущение «закрытости»</td></tr>
+    <tr><td>Дерево и лист</td><td>Рост, природа, жизнь</td><td>Сухое дерево — смерть, кризис</td></tr>
+    <tr><td>Глаз</td><td>Наблюдение, внимание, истина</td><td>Может вызвать ощущение контроля и угрозы</td></tr>
+    <tr><td>Цветок хлопка, гранат, хлеб</td><td>Узбекская национальная идентичность, изобилие</td><td>Священные символы используют осторожно и с уважением</td></tr>
+  </tbody></table></div>
+
+  <h3>Работа с национальными символами</h3>
+  <p>Использование национальных символов требует <strong>особой ответственности</strong>. Такие образы, как <strong>узоры ислими и гирих, орнаменты атласа и адраса, синий купол, хлеб и чайник</strong>, имеют для узбекской аудитории сильную положительную коннотацию. Упрощённые в современном стиле, они придают бренду национальный дух. Но использование <strong>священных символов в смешном или коммерческом контексте</strong> может вызвать недовольство аудитории.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 220" role="img" aria-label="Упрощённые национальные мотивы: гирих, атлас, купол, хлеб, чайник">
+      <defs><pattern id="m05-atlas" width="40" height="80" patternUnits="userSpaceOnUse"><rect width="40" height="80" fill="#2E86C1"/><path d="M0 0 Q20 20 0 40 Q20 60 0 80 H14 Q34 60 14 40 Q34 20 14 0z" fill="#E23A4E"/><path d="M20 0 Q40 20 20 40 Q40 60 20 80 H28 Q48 60 28 40 Q48 20 28 0z" fill="#FFC145"/></pattern></defs>
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <g transform="translate(90,90)"><rect x="-60" y="-60" width="120" height="120" rx="14" fill="#123B5C"/><g fill="none" stroke="#7FD0FF" stroke-width="3"><path d="M0 -44 L13 -13 L44 0 L13 13 L0 44 L-13 13 L-44 0 L-13 -13z"/><path d="M-31 -31 L0 -18 L31 -31 L18 0 L31 31 L0 18 L-31 31 L-18 0z"/></g><circle r="8" fill="#FFC145"/></g>
+        <g transform="translate(245,90)"><rect x="-60" y="-60" width="120" height="120" rx="14" fill="url(#m05-atlas)"/></g>
+        <g transform="translate(400,90)"><rect x="-60" y="-60" width="120" height="120" rx="14" fill="#F4F1EA"/><path d="M-36 40 V0 A36 40 0 0 1 36 0 V40z" fill="#1E9BD7"/><path d="M-36 0 A36 40 0 0 1 36 0" fill="none" stroke="#0E6FA0" stroke-width="3"/><path d="M0 -40 v-12" stroke="#C9A227" stroke-width="3"/><rect x="-42" y="40" width="84" height="10" fill="#C2A36B"/></g>
+        <g transform="translate(555,90)"><rect x="-60" y="-60" width="120" height="120" rx="14" fill="#3B2A1E"/><circle r="44" fill="#D9A45B"/><circle r="26" fill="#C88A3F"/><g fill="#8A5A2B"><circle cx="0" cy="0" r="3"/><circle cx="-10" cy="-8" r="2.5"/><circle cx="10" cy="-8" r="2.5"/><circle cx="-10" cy="8" r="2.5"/><circle cx="10" cy="8" r="2.5"/></g><circle r="36" fill="none" stroke="#B9783A" stroke-width="2" stroke-dasharray="3 5"/></g>
+        <g transform="translate(710,90)"><rect x="-60" y="-60" width="120" height="120" rx="14" fill="#F4F1EA"/><path d="M-30 -6 q0 40 30 40 q30 0 30 -40z" fill="#1E5FA8"/><path d="M-30 -6 h60" stroke="#1E5FA8" stroke-width="4"/><path d="M30 6 q20 -6 22 -24" stroke="#1E5FA8" stroke-width="5" fill="none"/><path d="M-30 4 q-16 2 -16 18 q0 10 12 10" stroke="#1E5FA8" stroke-width="5" fill="none"/><ellipse cx="0" cy="-12" rx="12" ry="5" fill="#1E5FA8"/><path d="M-22 14 q22 -10 44 0" stroke="#fff" stroke-width="2.5" fill="none"/></g>
+        <g font-size="14" class="svg-text"><text x="90" y="182">Узор гирих</text><text x="245" y="182">Атлас / адрас</text><text x="400" y="182">Синий купол</text><text x="555" y="182">Хлеб</text><text x="710" y="182">Чайник</text></g>
+        <text x="400" y="208" font-size="13" class="svg-muted">современная упрощённая трактовка — придаёт бренду национальный дух</text>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительный рисунок.</b> Упрощённая трактовка национальных мотивов</figcaption>
+  </figure>
+
+  <div class="w-tf" data-title="Быстрая проверка: уровни семиотики"><script type="application/json">
+  [{"s":"Синтактика — уровень, описывающий воздействие знака на зрителя.","a":false,"e":"Это прагматика. Синтактика — расположение знаков и их отношения (композиция, иерархия)."},
+   {"s":"Семантика занимается вопросами идеи и метафоры.","a":true,"e":"Семантика — значение знака."},
+   {"s":"Треугольник обычно выражает устойчивость и спокойствие.","a":false,"e":"Треугольник — движение или опасность; устойчивость — это квадрат."},
+   {"s":"Рукописный шрифт придаёт тексту личный и тёплый голос.","a":true,"e":"Строгий рубленый шрифт — технологичный и официальный."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Gʻoyani ifodalash" data-sub="5.4-mavzu">
+  <h2>Выражение идеи и смысла с помощью изобразительных элементов</h2>
+  <p class="lead-p">Создание визуальной метафоры — <strong>творческий, но системный</strong> процесс. Не нужно «ждать вдохновения»: шесть шагов ниже помогут почти наверняка найти идею.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Карта ассоциаций: океан и пластик">
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <rect x="250" y="16" width="300" height="44" rx="22" style="fill:var(--accent)"/>
+        <text x="400" y="44" font-size="15" font-weight="700" fill="#fff">«Пластиковая тара убивает океан»</text>
+        <g class="svg-stroke" stroke-width="2" fill="none"><path d="M330 60 L200 110"/><path d="M470 60 L600 110"/></g>
+        <g transform="translate(200,130)"><circle r="34" fill="#2E86C1"/><text y="6" font-size="16" font-weight="700" fill="#fff">океан</text></g>
+        <g transform="translate(600,130)"><circle r="34" fill="#8A93A6"/><text y="6" font-size="16" font-weight="700" fill="#fff">пластик</text></g>
+        <g class="svg-stroke" stroke-width="1.5"><path d="M180 160 L80 214"/><path d="M190 164 L150 236"/><path d="M210 164 L240 236"/><path d="M222 158 L320 214"/><path d="M580 160 L480 214"/><path d="M590 164 L560 236"/><path d="M610 164 L650 236"/><path d="M622 158 L720 214"/></g>
+        <g font-size="14">
+          <g transform="translate(80,226)"><rect x="-44" y="-16" width="88" height="30" rx="15" class="svg-surface svg-stroke"/><text y="5" class="svg-text">волна</text></g>
+          <g transform="translate(150,252)"><rect x="-40" y="-16" width="80" height="30" rx="15" style="fill:var(--accent)" opacity=".85"/><text y="5" fill="#fff" font-weight="700">рыба</text></g>
+          <g transform="translate(240,252)"><rect x="-30" y="-16" width="60" height="30" rx="15" class="svg-surface svg-stroke"/><text y="5" class="svg-text">кит</text></g>
+          <g transform="translate(320,226)"><rect x="-34" y="-16" width="68" height="30" rx="15" class="svg-surface svg-stroke"/><text y="5" class="svg-text">горизонт</text></g>
+          <g transform="translate(480,226)"><rect x="-40" y="-16" width="80" height="30" rx="15" style="fill:var(--accent)" opacity=".85"/><text y="5" fill="#fff" font-weight="700">бутылка</text></g>
+          <g transform="translate(560,252)"><rect x="-36" y="-16" width="72" height="30" rx="15" class="svg-surface svg-stroke"/><text y="5" class="svg-text">пакет</text></g>
+          <g transform="translate(650,252)"><rect x="-40" y="-16" width="80" height="30" rx="15" class="svg-surface svg-stroke"/><text y="5" class="svg-text">крышка</text></g>
+          <g transform="translate(720,226)"><rect x="-46" y="-16" width="92" height="30" rx="15" class="svg-surface svg-stroke"/><text y="5" class="svg-text">мусор</text></g>
+        </g>
+        <path d="M190 252 Q315 310 440 226" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <text x="315" y="316" font-size="14" font-weight="700" style="fill:var(--accent)">→ «пластиковая бутылка в форме рыбы»</text>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительный рисунок.</b> Карта ассоциаций: составление пар образов из разных столбцов</figcaption>
+  </figure>
+  <ol class="num-list">
+    <li><strong>Свести сообщение к одному предложению.</strong> Например: <em>«Пластиковая тара убивает океан»</em>.</li>
+    <li><strong>Выделить ключевые слова.</strong> Записать основные понятия сообщения: <em>пластик, океан, смерть, жизнь</em>.</li>
+    <li><strong>Карта ассоциаций.</strong> Для каждого слова записать <strong>10–15 образов</strong>: океан — волна, рыба, кит, горизонт; пластик — бутылка, пакет, крышка, мусор.</li>
+    <li><strong>Соединить образы.</strong> Образы из разных столбцов рассматриваются парами: пластиковая бутылка в форме рыбы; кит, обёрнутый в пластиковый пакет; пакеты вместо волн.</li>
+    <li><strong>Выбрать самый чёткий вариант.</strong> Критерий — можно ли понять метафору <strong>за 3 секунды</strong> и читается ли она <strong>однозначно</strong>.</li>
+    <li><strong>Упростить.</strong> Убрать лишние детали, подобрать фон и цвет так, чтобы они работали на метафору, текст оставить минимальным.</li>
+  </ol>
+
+  <div class="widget" id="m05-map">
+    <div class="w-head"><span class="w-badge">Мастерская</span><span class="w-title">Выбор метафоры по карте ассоциаций</span></div>
+    <p class="w-desc">Сообщение: <b>«Пластиковая тара убивает океан»</b>. Выберите по одному образу из каждого столбца — появится эскиз пары и её оценка (понятно ли за 3 секунды, однозначно ли, не клише ли). Найдите самую сильную пару.</p>
+    <div class="cols">
+      <div class="col"><h4>🌊 Столбец «Океан»</h4><div class="chips" id="m05-map-a"></div></div>
+      <div class="col"><h4>🧴 Столбец «Пластик»</h4><div class="chips" id="m05-map-b"></div></div>
+    </div>
+    <div class="res"><svg id="m05-map-svg" viewBox="-60 -60 120 120" aria-label="Эскиз"></svg><div><div class="m05-verdict" id="m05-map-v">Выберите по одному образу из каждого столбца.</div><div class="score" id="m05-map-sc"></div></div></div>
+  </div>
+  <script>
+  (function(){
+    var A=['baliq','kit','toʻlqin','ufq','toshbaqa'], B=['shisha','paket','qopqoq','chiqindi','somon naycha'];
+    var R={
+     'baliq|shisha':[3,3,2,'Пластиковая бутылка в форме рыбы (слияние) — сильный пример из книги: с первого взгляда ясно, что «пластик занимает место рыбы».','<path d="M-40 0 q20 -26 50 -16 l18 -14 v60 l-18 -14 q-30 10 -50 -16z" fill="#7FD0FF" opacity=".55" stroke="#2E86C1" stroke-width="2"/><rect x="26" y="-8" width="10" height="16" rx="2" fill="#E23A4E"/><circle cx="-26" cy="-4" r="3" fill="#1B1F27"/><path d="M-10 -12 v24 M2 -14 v28" stroke="#fff" stroke-width="2" opacity=".7"/>'],
+     'kit|paket':[3,3,3,'Кит, обёрнутый в пластиковый пакет, — вызывает контраст и сочувствие, читается однозначно.','<path d="M-46 4 q10 -30 50 -26 q30 4 34 22 l12 -10 v24 l-12 -8 q-10 18 -44 18 q-34 0 -40 -20z" fill="#2E5D87"/><path d="M-30 -24 q10 30 0 50 M0 -26 q12 26 0 52 M24 -20 q10 20 0 40" stroke="#E8EEF5" stroke-width="5" fill="none" opacity=".8"/>'],
+     'toʻlqin|paket':[2,3,3,'Пакеты вместо волн (замена) — неожиданно и сильно, но требует небольшого размышления.','<path d="M-56 10 q14 -20 28 0 q14 -20 28 0 q14 -20 28 0 q14 -20 28 0" stroke="#E8EEF5" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-56 26 q14 -16 28 0 q14 -16 28 0 q14 -16 28 0 q14 -16 28 0" stroke="#C9D3DF" stroke-width="8" fill="none"/><rect x="-60" y="34" width="120" height="20" fill="#2E86C1"/>'],
+     'toshbaqa|somon naycha':[3,2,2,'Черепаха, поедающая соломинку, — сочувствие сильное, но денотация (поедание) немного неясна.','<ellipse cx="0" cy="6" rx="34" ry="22" fill="#3BAA5C"/><circle cx="40" cy="0" r="10" fill="#6CC77E"/><path d="M48 0 h20" stroke="#E23A4E" stroke-width="4"/>'],
+     'ufq|chiqindi':[2,2,3,'Куча мусора вместо солнца на горизонте (замена) — концептуально, но трудно понять в малом формате.','<rect x="-60" y="10" width="120" height="50" fill="#2E86C1"/><path d="M-30 10 q30 -50 60 0z" fill="#8A93A6"/><circle cx="-10" cy="-6" r="5" fill="#E23A4E"/><rect x="6" y="-10" width="8" height="12" fill="#FFC145"/>'],
+     'baliq|qopqoq':[2,2,3,'Крышка от бутылки вместо рыбьего глаза — тонко и оригинально, но деталь слишком мелкая: издалека не видно.','<path d="M-40 0 q20 -26 50 -16 l18 -14 v60 l-18 -14 q-30 10 -50 -16z" fill="#2E86C1"/><circle cx="-22" cy="-4" r="8" fill="#E23A4E"/>']
+    };
+    var a='baliq',b='shisha';
+    function chips(id,arr,get,set){var box=document.getElementById(id);box.innerHTML='';arr.forEach(function(t){var x=document.createElement('button');x.type='button';x.textContent=t;x.className=get()===t?'on':'';x.onclick=function(){set(t);render();};box.appendChild(x);});}
+    function render(){
+      chips('m05-map-a',A,function(){return a;},function(t){a=t;});chips('m05-map-b',B,function(){return b;},function(t){b=t;});
+      if(!a||!b)return;
+      var r=R[a+'|'+b], v=document.getElementById('m05-map-v'), sv=document.getElementById('m05-map-svg'), sc=document.getElementById('m05-map-sc');
+      if(!r){r=[1,1,2,'«'+a+'» + «'+b+'» — связь слабая: зритель не сможет прочитать её однозначно за 3 секунды. Уберите эту пару из списка и попробуйте другую.','<text y="10" text-anchor="middle" font-size="40" fill="#8A93A6">?</text>'];}
+      sv.innerHTML='<rect x="-60" y="-60" width="120" height="120" rx="14" fill="#141B26"/>'+r[4];
+      var tot=r[0]+r[1]+r[2]; v.className='m05-verdict '+(tot>=8?'ok':tot>=6?'mid':'no'); v.innerHTML='<b>'+(tot>=8?'Сильная метафора':tot>=6?'Можно использовать':'Слабая')+' ('+tot+'/9).</b> '+r[3];
+      function st(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
+      sc.innerHTML='<span>3 секунды: '+st(r[0])+'</span><span>Однозначность: '+st(r[1])+'</span><span>Оригинальность: '+st(r[2])+'</span>';
+    }
+    render();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Практический совет</span><p>Ассоциативную карту эффективнее составлять не на бумаге, а <strong>командой</strong> на доске или в онлайн-досках вроде <strong>Miro, FigJam</strong>. <strong>Первая пришедшая идея чаще всего оказывается самым заезженным клише</strong>: не делайте выбор, пока не запишете <strong>хотя бы 20 вариантов</strong>.</p></div>
+
+  <h3>Метафора и аудитория</h3>
+  <p>Успех метафоры <strong>зависит от аудитории</strong>:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🧒</div><h4>Для детей</h4><p>Прямые, весёлые образы: зубная щётка — герой, сахар — «злой» персонаж.</p></div>
+    <div class="feature"><div class="ic">🧑</div><h4>Для взрослых</h4><p>Тонкие, многослойные метафоры — зритель находит новый смысл при втором взгляде.</p></div>
+    <div class="feature"><div class="ic">🌍</div><h4>Международная аудитория</h4><p>Универсальные образы, не зависящие от культуры: человеческое тело, природные явления, предметы быта.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Photoshop’da metafora" data-sub="5.5-mavzu">
+  <h2>Выбор семиотических знаков и создание визуальной метафоры в Photoshop</h2>
+  <p class="lead-p">Создание гибридного образа в Photoshop основано на методе <strong>фотомонтажа</strong>. Его качество зависит от того, насколько образы согласуются по <strong>свету, цвету, перспективе и фактуре</strong>. Если к снимку со светом слева добавить объект, освещённый справа, зритель сразу почувствует «фальшь» — вместо метафоры получится «плохой коллаж».</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 380" role="img" aria-label="Структура слоёв фотомонтажа">
+      <defs><linearGradient id="m05-ly-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3B66"/><stop offset="1" stop-color="#1A6A8F"/></linearGradient></defs>
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(40,30)">
+          <rect width="300" height="320" rx="10" fill="#1E1E1E"/>
+          <rect width="300" height="32" rx="10" fill="#2B2B2B"/><rect y="20" width="300" height="12" fill="#2B2B2B"/><text x="14" y="21" fill="#E6E6E6" font-size="13">Layers</text>
+          <g font-size="12" fill="#ddd">
+            <rect y="40" width="300" height="40" fill="#2C2C2C"/><rect x="40" y="46" width="28" height="28" fill="#999"/><text x="78" y="64">Noise (Add Noise)</text><text x="230" y="64" fill="#9a9a9a">Overlay</text>
+            <rect y="82" width="300" height="40" fill="#2C2C2C"/><rect x="40" y="88" width="28" height="28" fill="#555"/><text x="78" y="106">Тень</text><text x="230" y="106" fill="#9a9a9a">Multiply</text>
+            <rect y="124" width="300" height="40" fill="#2C2C2C"/><text x="20" y="148" fill="#7FD0FF">↳</text><rect x="40" y="130" width="28" height="28" fill="#333" stroke="#7FD0FF"/><text x="78" y="148">Curves (clip)</text>
+            <rect y="166" width="300" height="40" fill="#2C2C2C"/><text x="20" y="190" fill="#7FD0FF">↳</text><rect x="40" y="172" width="28" height="28" fill="#333" stroke="#7FD0FF"/><text x="78" y="190">Hue/Saturation (clip)</text>
+            <rect y="208" width="300" height="40" fill="#3D5A80"/><rect x="40" y="214" width="28" height="28" fill="#2EB868"/><rect x="74" y="214" width="28" height="28" fill="#fff"/><path d="M80 238 q8 -22 16 0z" fill="#000"/><text x="110" y="232" fill="#fff">Лист (Smart Obj.)</text>
+            <rect y="250" width="300" height="40" fill="#2C2C2C"/><rect x="40" y="256" width="28" height="28" fill="#FFE27A"/><rect x="74" y="256" width="28" height="28" fill="#fff"/><text x="110" y="274">Лампочка + Mask</text>
+            <rect y="292" width="300" height="28" fill="#2C2C2C"/><rect x="40" y="295" width="28" height="22" fill="url(#m05-ly-bg)"/><text x="78" y="310">Фон</text><text x="270" y="310">🔒</text>
+          </g>
+        </g>
+        <g transform="translate(380,30)">
+          <rect width="380" height="320" rx="10" fill="url(#m05-ly-bg)"/>
+          <ellipse cx="190" cy="282" rx="80" ry="12" fill="#000" opacity=".35"/>
+          <g transform="translate(190,150)"><path d="M0 -100 a66 66 0 0 1 40 118 c-10 9 -12 18 -12 30 h-56 c0 -12 -2 -21 -12 -30 a66 66 0 0 1 40 -118z" fill="#FFF7D1" opacity=".25" stroke="#FFE27A" stroke-width="4"/><rect x="-28" y="52" width="56" height="12" rx="4" fill="#9AA3B2"/><rect x="-24" y="68" width="48" height="12" rx="4" fill="#9AA3B2"/>
+          <path d="M0 40 C -40 10 -34 -50 0 -70 C 34 -50 40 10 0 40z" fill="#2EB868"/><path d="M0 38 V-62 M0 -14 L-18 -30 M0 4 L18 -14" stroke="#DFF7E7" stroke-width="2.5" fill="none"/></g>
+          <g font-size="13" fill="#fff"><text x="14" y="24">Результат: гибридный образ</text></g>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительный рисунок.</b> Типичная структура слоёв фотомонтажа гибридного образа</figcaption>
+  </figure>
+
+  <h3>Основные технические шаги</h3>
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">1. Выбор исходников</div><p>Подберите фотографии высокого разрешения, снятые под одним углом при похожем освещении. Используйте источники с понятной лицензией (<strong>Adobe Stock, Unsplash, Pexels</strong>, собственный снимок). <em>Проверьте:</em> падают ли тени в одну сторону? Сняты ли оба фото примерно с одной высоты?</p></div></li>
+    <li><div class="st-card"><div class="st-title">2. Выделение</div><p>Выделите объект с помощью <span class="menu">Select → Subject</span>, <strong>Object Selection</strong> (<kbd>W</kbd>) или инструмента <strong>Pen</strong> (<kbd>P</kbd>) и превратите выделение в <strong>маску слоя</strong> (кнопка «Add Layer Mask» внизу панели Layers). Волосы и мелкие края дорабатываются в среде <span class="menu">Select → Select and Mask</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>).</p></div></li>
+    <li><div class="st-card"><div class="st-title">3. Объединение</div><p>Подгоните образы друг к другу с помощью <strong>Free Transform</strong> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) и <strong>Warp</strong> (<span class="menu">Edit → Transform → Warp</span>). Границу соединения «растворяют» в маске <strong>мягкой кистью</strong> (<kbd>B</kbd>, Hardness 0 %): чёрный скрывает, белый показывает.</p></div></li>
+    <li><div class="st-card"><div class="st-title">4. Согласование света и цвета</div><p>К каждому слою добавьте корректирующие слои <strong>Curves</strong> и <strong>Hue/Saturation</strong> с <strong>обтравочной маской</strong> (Clipping Mask, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>) — они влияют только на один слой под ними. Функция <strong>Harmonize</strong> в Photoshop 2026 автоматически согласует объект с фоном по свету, цвету и тени.</p></div></li>
+    <li><div class="st-card"><div class="st-title">5. Тень и фактура</div><p>На новом слое нарисуйте мягкую тень в режиме <strong>Multiply</strong>; добавьте единую фактуру или шум (<span class="menu">Filter → Noise → Add Noise</span>), чтобы монтаж выглядел как «одна фотография». У снимков с разных камер разное «зерно» — общий шум объединяет их.</p></div></li>
+    <li><div class="st-card"><div class="st-title">6. Генеративная помощь</div><p>Недостающую часть (например, переход в месте стыка двух образов) можно выделить и заполнить с помощью <strong>Generative Fill</strong> коротким запросом <strong>на английском языке</strong> (например: <code>glass texture blending into green leaf</code>). Создайте несколько вариантов и выберите самый подходящий.</p></div></li>
+  </ol>
+
+  <div class="widget" id="m05-harm">
+    <div class="w-head"><span class="w-badge">Симулятор</span><span class="w-title">Превращаем монтаж в «одну фотографию»</span></div>
+    <p class="w-desc">Объект, добавленный на фон (яблоко), сейчас выглядит «приклеенным». Согласуйте его с фоном с помощью Curves (яркость), Hue/Saturation (цветовая температура), тени Multiply, смягчения границы и шума. Кнопка «Harmonize» имитирует автоматическое согласование в Photoshop 2026.</p>
+    <div class="demo">
+      <div class="stage" style="padding:12px"><svg id="m05-h-svg" viewBox="0 0 320 260" style="width:100%;max-width:360px;height:auto" aria-label="Сцена монтажа">
+        <defs>
+          <linearGradient id="m05-h-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset=".6" stop-color="#B85C38"/><stop offset="1" stop-color="#4A2A1E"/></linearGradient>
+          <radialGradient id="m05-h-sun" cx=".2" cy=".25" r=".5"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
+          <filter id="m05-h-f" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix id="m05-h-hue" type="hueRotate" values="0"/><feComponentTransfer><feFuncR id="m05-h-r" type="linear" slope="1"/><feFuncG id="m05-h-g" type="linear" slope="1"/><feFuncB id="m05-h-b" type="linear" slope="1"/></feComponentTransfer><feGaussianBlur id="m05-h-bl" stdDeviation="0"/></filter>
+          <filter id="m05-h-sh"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="m05-h-n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter>
+        </defs>
+        <rect width="320" height="260" fill="url(#m05-h-bg)"/><rect width="320" height="260" fill="url(#m05-h-sun)"/>
+        <rect y="190" width="320" height="70" fill="#3B2218"/>
+        <ellipse id="m05-h-shadow" cx="196" cy="196" rx="44" ry="8" fill="#000" opacity="0" filter="url(#m05-h-sh)"/>
+        <g id="m05-h-obj" filter="url(#m05-h-f)"><circle cx="170" cy="150" r="46" fill="#7AD14B"/><circle cx="154" cy="134" r="14" fill="#E8FFD6" opacity=".7"/><path d="M170 104 q4 -16 14 -20" stroke="#5A3A1E" stroke-width="5" fill="none"/><path d="M178 96 q18 -10 26 2 q-14 10 -26 -2z" fill="#3BAA5C"/></g>
+        <rect id="m05-h-noise" width="320" height="260" filter="url(#m05-h-n)" opacity="0" style="mix-blend-mode:overlay"/>
+      </svg></div>
+      <div class="controls">
+        <div class="ctrl"><label>Curves: яркость <output id="m05-h-o1">100%</output></label><input type="range" id="m05-h-s1" min="50" max="130" value="100"></div>
+        <div class="ctrl"><label>Hue/Saturation: цветовая температура <output id="m05-h-o2">0°</output></label><input type="range" id="m05-h-s2" min="-60" max="20" value="0"></div>
+        <div class="ctrl"><label>Тень (Multiply) <output id="m05-h-o3">0%</output></label><input type="range" id="m05-h-s3" min="0" max="80" value="0"></div>
+        <div class="ctrl"><label>Смягчение границы маски <output id="m05-h-o4">0</output></label><input type="range" id="m05-h-s4" min="0" max="1.5" step=".1" value="0"></div>
+        <div class="ctrl"><label>Add Noise <output id="m05-h-o5">0%</output></label><input type="range" id="m05-h-s5" min="0" max="40" value="0"></div>
+        <div class="row" style="gap:6px"><button class="btn sm primary" id="m05-h-auto">✦ Harmonize</button><button class="btn sm" id="m05-h-rst">Исходное состояние</button></div>
+        <div class="m05-verdict" id="m05-h-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S=[1,2,3,4,5].map(function(i){return document.getElementById('m05-h-s'+i);});
+    var T=[{v:72,t:12},{v:-38,t:10},{v:45,t:15},{v:.6,t:.3},{v:14,t:9}];
+    function render(){
+      var v=S.map(function(s){return +s.value;});
+      document.getElementById('m05-h-o1').textContent=v[0]+'%';document.getElementById('m05-h-o2').textContent=v[1]+'°';document.getElementById('m05-h-o3').textContent=v[2]+'%';document.getElementById('m05-h-o4').textContent=v[3];document.getElementById('m05-h-o5').textContent=v[4]+'%';
+      var k=v[0]/100, warm=Math.max(0,-v[1])/60;
+      document.getElementById('m05-h-hue').setAttribute('values',v[1]);
+      document.getElementById('m05-h-r').setAttribute('slope',(k*(1+warm*0.25)).toFixed(3));
+      document.getElementById('m05-h-g').setAttribute('slope',(k*(1-warm*0.1)).toFixed(3));
+      document.getElementById('m05-h-b').setAttribute('slope',(k*(1-warm*0.35)).toFixed(3));
+      document.getElementById('m05-h-bl').setAttribute('stdDeviation',v[3]);
+      document.getElementById('m05-h-shadow').setAttribute('opacity',(v[2]/100).toFixed(2));
+      document.getElementById('m05-h-noise').setAttribute('opacity',(v[4]/100).toFixed(2));
+      var ok=v.map(function(x,i){return Math.abs(x-T[i].v)<=T[i].t;}), n=ok.filter(Boolean).length;
+      var names=['яркость (фон темнее — понизьте и объект)','цветовая температура (фон тёплый оранжевый — сместите объект в тёплую сторону)','тень (объект «висит в воздухе»)','граница (края слишком резкие, «вырезаны ножницами»)','шум (объект слишком «гладкий» по сравнению с фоном)'];
+      var miss=names.filter(function(_,i){return !ok[i];});
+      var el=document.getElementById('m05-h-v');
+      if(n===5){el.className='m05-verdict ok';el.innerHTML='<b>Убедительный монтаж!</b> Свет, цвет, тень, край и фактура согласованы — объект стал частью сцены.';}
+      else{el.className='m05-verdict '+(n>=3?'mid':'no');el.innerHTML='<b>'+n+'/5 moslik.</b> Hali tuzatish kerak: '+miss.join('; ')+'.';}
+    }
+    S.forEach(function(s){s.oninput=render;});
+    function anim(to){var from=S.map(function(s){return +s.value;}),t0=performance.now();function f(t){var p=Math.min(1,(t-t0)/700);S.forEach(function(s,i){s.value=from[i]+(to[i]-from[i])*p;});render();if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+    document.getElementById('m05-h-auto').onclick=function(){anim(T.map(function(t){return t.v;}));};
+    document.getElementById('m05-h-rst').onclick=function(){anim([100,0,0,0,0]);};
+    render();
+  })();
+  </script>
+
+  <div class="w-hotspot" data-title="Photoshop: основные места для фотомонтажа">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Макет окна Photoshop">
+      <rect width="1000" height="600" fill="#1E1E1E"/>
+      <rect width="1000" height="30" fill="#2B2B2B"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#D0D0D0"><text x="40" y="20">Ps</text><text x="80" y="20">File</text><text x="120" y="20">Edit</text><text x="160" y="20">Image</text><text x="212" y="20">Layer</text><text x="260" y="20">Type</text><text x="302" y="20" fill="#fff">Select</text><text x="356" y="20" fill="#fff">Filter</text><text x="404" y="20">3D</text><text x="434" y="20">View</text><text x="478" y="20">Window</text><text x="540" y="20">Help</text></g>
+      <rect y="30" width="1000" height="36" fill="#323232"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#ccc"><rect x="50" y="38" width="110" height="22" rx="4" fill="#1B1B1B"/><text x="58" y="53">Select Subject</text><rect x="168" y="38" width="120" height="22" rx="4" fill="#1B1B1B"/><text x="176" y="53">Select and Mask…</text></g>
+      <rect y="66" width="44" height="534" fill="#2B2B2B"/>
+      <g fill="#BDBDBD" font-family="Segoe UI,sans-serif" font-size="15" text-anchor="middle"><text x="22" y="96">↖</text><text x="22" y="130">⬚</text><text x="22" y="164" fill="#31A8FF">◎</text><text x="22" y="198">⌗</text><text x="22" y="232">✎</text><text x="22" y="266">🖌</text><text x="22" y="300">✒</text><text x="22" y="334">T</text></g>
+      <rect x="60" y="80" width="640" height="480" fill="#282828"/>
+      <rect x="110" y="110" width="540" height="420" fill="#1A6A8F"/>
+      <g transform="translate(380,320)"><path d="M0 -150 a96 96 0 0 1 58 172 c-14 13 -18 26 -18 44 h-80 c0 -18 -4 -31 -18 -44 a96 96 0 0 1 58 -172z" fill="#FFF7D1" opacity=".3" stroke="#FFE27A" stroke-width="5"/><path d="M0 58 C -58 14 -50 -72 0 -100 C 50 -72 58 14 0 58z" fill="#2EB868"/></g>
+      <path d="M318 214 l6 -6 l6 6 l-6 6z M432 214 l6 -6 l6 6 l-6 6z" fill="#fff"/><rect x="320" y="210" width="120" height="226" fill="none" stroke="#fff" stroke-dasharray="4 3"/>
+      <rect x="716" y="66" width="284" height="534" fill="#262626"/>
+      <rect x="716" y="66" width="284" height="28" fill="#323232"/><text x="728" y="85" fill="#E6E6E6" font-size="13" font-family="Segoe UI,sans-serif">Properties · Adjustments</text>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#ccc"><text x="728" y="118">Curves</text><path d="M740 210 Q800 150 880 130" stroke="#fff" fill="none"/><rect x="740" y="128" width="140" height="84" fill="none" stroke="#555"/><text x="728" y="240">Hue/Saturation</text><rect x="740" y="250" width="140" height="6" fill="#555"/><circle cx="800" cy="253" r="6" fill="#ddd"/></g>
+      <rect x="716" y="300" width="284" height="28" fill="#323232"/><text x="728" y="319" fill="#E6E6E6" font-size="13" font-family="Segoe UI,sans-serif">Layers</text>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#ddd"><rect x="716" y="336" width="284" height="36" fill="#2C2C2C"/><text x="770" y="358">Тень · Multiply</text><rect x="716" y="374" width="284" height="36" fill="#2C2C2C"/><text x="752" y="396" fill="#7FD0FF">↳</text><text x="770" y="396">Curves 1</text><rect x="716" y="412" width="284" height="36" fill="#3D5A80"/><rect x="740" y="418" width="24" height="24" fill="#2EB868"/><rect x="770" y="418" width="24" height="24" fill="#fff"/><text x="802" y="434">Лист</text><rect x="716" y="450" width="284" height="36" fill="#2C2C2C"/><text x="770" y="472">Лампочка</text><rect x="716" y="488" width="284" height="36" fill="#2C2C2C"/><text x="770" y="510">Фон</text></g>
+      <rect x="716" y="560" width="284" height="40" fill="#323232"/><text x="760" y="585" fill="#BDBDBD" font-size="14" font-family="Segoe UI,sans-serif">🔗 fx ◐ ◑ ▢ ＋ 🗑</text>
+      <rect x="200" y="545" width="360" height="36" rx="18" fill="#3A3A3A"/><text x="220" y="568" fill="#ddd" font-size="12" font-family="Segoe UI,sans-serif">✦ Generative Fill   |   Harmonize   |   ⋯</text>
+    </svg>
+    <script type="application/json">
+    [{"x":31,"y":3,"t":"Меню Select","d":"<b>Select → Subject</b> — автоматически выделяет главный объект; <b>Select and Mask</b> (Ctrl+Alt+R) — дорабатывает волосы и мелкие края."},
+     {"x":38,"y":3,"t":"Меню Filter","d":"<b>Filter → Noise → Add Noise</b> — объединяет монтаж единой фактурой."},
+     {"x":2,"y":27,"t":"Object Selection (W)","d":"Нарисуйте прямоугольник вокруг объекта, и Photoshop сам определит и выделит его."},
+     {"x":2,"y":50,"t":"Инструмент Pen (P)","d":"Для обводки и выделения объектов с чёткими геометрическими краями (стекло лампочки)."},
+     {"x":38,"y":36,"t":"Free Transform / Warp","d":"Масштабирование и поворот — <b>Ctrl+T</b>; <b>Edit → Transform → Warp</b> изгибает форму, подгоняя её ко второму образу."},
+     {"x":85,"y":30,"t":"Curves и Hue/Saturation","d":"Корректирующие слои: с обтравочной маской влияют только на один слой."},
+     {"x":75,"y":72,"t":"Маска слоя","d":"Белый — виден, чёрный — скрыт. Границу соединения здесь «растворяют» мягкой кистью."},
+     {"x":75,"y":63,"t":"Обтравочная маска (↳)","d":"Ctrl+Alt+G: корректирующий слой влияет только на слой под ним."},
+     {"x":38,"y":94,"t":"Contextual Task Bar","d":"<b>Generative Fill</b> (запрос на английском) и <b>Harmonize</b> — автоматическое согласование объекта с фоном."}]
+    </script>
+  </div>
+
+  <div class="w-kbd" data-title="Тренажёр горячих клавиш фотомонтажа"><script type="application/json">
+  [{"k":"Ctrl+T","d":"Free Transform — масштабирование и поворот образа"},
+   {"k":"Ctrl+Alt+R","d":"Select and Mask — доработка краёв"},
+   {"k":"Ctrl+Alt+G","d":"Clipping Mask — привязка корректирующего слоя к одному слою"},
+   {"k":"Ctrl+M","d":"Curves — яркость и контраст"},
+   {"k":"Ctrl+U","d":"Hue/Saturation — цветовой тон и насыщенность"},
+   {"k":"W","d":"Инструмент Object Selection"},
+   {"k":"P","d":"Инструмент Pen"},
+   {"k":"B","d":"Brush — смягчение границы в маске"},
+   {"k":"X","d":"Поменять основной и фоновый цвета (белый ↔ чёрный в маске)"},
+   {"k":"Ctrl+J","d":"Скопировать слой (сохранив исходное фото)"}]
+  </script></div>
+
+  <div class="callout warn"><span class="ct">Важно</span><p>Изображения, созданные генеративным искусственным интеллектом, <strong>нельзя выдавать за реальный документ или событие</strong>. К изображениям, созданным или изменённым с помощью Adobe Firefly, добавляются метаданные <strong>Content Credentials</strong> (сведения о контенте); рекомендуется включить их в окне <strong>Export As</strong>.</p></div>
+
+  <div class="dodont">
+    <div class="do"><h4>Правильно</h4><ul><li>Выбирать снимки с одним углом и освещением.</li><li>Работать в маске — не удалять пиксели.</li><li>Корректировать каждый образ отдельно с помощью Clipping Mask.</li><li>Добавить тень Multiply и общий шум.</li><li>Открыто указывать использование ИИ с помощью Content Credentials.</li></ul></div>
+    <div class="dont"><h4>Неправильно</h4><ul><li>Объединять снимки, у которых тени падают в противоположные стороны.</li><li>«Вырезать» края ластиком (Eraser).</li><li>Ставить корректирующий слой без обтравочной маски и портить всю сцену.</li><li>Оставлять объект «в воздухе» без тени.</li><li>Выдавать сгенерированное изображение за реальное событие.</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Закрепление</h2>
+  <div class="w-match" data-title="Термин и значение"><script type="application/json">
+  [["Ikona","Внешнее сходство: пиктограмма, портрет"],["Индекс","Причинно-следственная связь: дым — огонь"],["Simvol","Договорённость и традиция: голубь — мир"],["Denotatsiya","«Красная роза» — прямое значение"],["Konnotatsiya","«Любовь, праздник» — дополнительное культурное значение"],["Sintaktika","Расположение и иерархия знаков"],["Pragmatika","Воздействие знака на зрителя"],["Слияние (fusion)","Лёгкие в форме дерева"]]
+  </script></div>
+  <div class="w-order" data-title="Разработка идеи визуальной метафоры"><script type="application/json">
+  ["Сведение сообщения к одному предложению","Выделение ключевых слов","Карта ассоциаций из 10–15 образов для каждого слова","Соединение образов из разных столбцов парами","Выбор варианта, который однозначно читается за 3 секунды","Упрощение: удаление лишних деталей"]
+  </script></div>
+  <div class="w-order" data-title="Создание гибридного образа в Photoshop"><script type="application/json">
+  ["Выбор исходников с одним углом и освещением","Выделение с помощью Select Subject / Pen и превращение в маску слоя","Подгонка образов с помощью Free Transform и Warp, растворение границы в маске","Применение Curves и Hue/Saturation (или Harmonize) с Clipping Mask","Тень Multiply и единая фактура с помощью Add Noise","Заполнение недостающего перехода с помощью Generative Fill"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+  <h2>Итоговый тест</h2>
+  <div class="w-quiz" data-title="Итоговый тест: визуальная метафора и семиотика"><script type="application/json">
+  [{"q":"Что такое визуальная метафора?","o":["Изобразительный приём, показывающий свойство одного понятия через другой, схожий образ","Способ пояснения изображения текстом","Создание настроения только с помощью цвета","Упрощение логотипа"],"a":0,"e":"Это как метафора в языке, только вместо слов используются изображения."},
+   {"q":"К какому виду метафоры относится «зуб внутри обёртки от конфеты»?","o":["Замена (replacement)","Расположение рядом","Kontekstni oʻzgartirish","Визуальная гипербола"],"a":0,"e":"Вместо ожидаемого образа (конфеты) поставлен другой (зуб)."},
+   {"q":"Какой это вид — «сигарета и пуля рядом»?","o":["Расположение рядом (juxtaposition)","Слияние","Замена","Giperbola"],"a":0,"e":"Два образа показаны рядом, и зрителю предлагается их сравнить."},
+   {"q":"Что изображено на плакате Сигэо Фукуды «Victory 1945»?","o":["Снаряд, возвращающийся в собственный ствол","Белый голубь и оливковая ветвь","Горящий город","Рукопожатие двух рук"],"a":0,"e":"Без слов выражено, что война в итоге бьёт по тому, кто её начал; плакат получил главный приз Варшавской биеннале."},
+   {"q":"Кто основатели науки семиотики?","o":["Фердинанд де Соссюр и Чарльз Сандерс Пирс","Ролан Барт и Сигэо Фукуда","Jyul Sheré va Pirs","Соссюр и Фукуда"],"a":0,"e":"Соссюр (1857–1913) — швейцарский лингвист, Пирс (1839–1914) — американский философ."},
+   {"q":"Что такое «означаемое» (signifié) в модели Соссюра?","o":["Понятие, которое вызывает форма","Видимая форма","Миф в обществе","Цвет знака"],"a":0,"e":"Слово/рисунок «дерево» — означающее; понятие дерева в сознании — означаемое."},
+   {"q":"Каким уровнем значения по Барту являются «любовь, праздник» для красной розы?","o":["Konnotatsiya","Denotatsiya","Sintaktika","Индекс"],"a":0,"e":"Денотация — «красная роза», коннотация — «любовь, праздник», добавленные культурой."},
+   {"q":"К какому виду знаков относится след ноги в классификации Пирса?","o":["Индекс","Ikona","Simvol","Mif"],"a":0,"e":"След ноги — физический результат того, что прошёл человек, — причинно-следственная связь."},
+   {"q":"Каким знаком является красная треугольная рамка дорожного знака?","o":["Символ (договорённость «предупреждение»)","Ikona","Индекс","Denotatsiya"],"a":0,"e":"Изображение пешехода — икона: один знак может быть сразу несколькими видами."},
+   {"q":"Какой уровень семиотики связан с аудиторией и контекстом?","o":["Pragmatika","Sintaktika","Semantika","Denotatsiya"],"a":0,"e":"Прагматика — воздействие знака на зрителя: какое чувство он вызывает и к чему побуждает."},
+   {"q":"Какой главный критерий выбора варианта метафоры?","o":["Понятно ли за 3 секунды и читается ли однозначно","Больше ли в нём всего деталей","Самое ли это дорогое стоковое фото","Первая ли это пришедшая идея"],"a":0,"e":"Первая идея часто оказывается клише — рекомендуется записать не менее 20 вариантов."},
+   {"q":"Что делает функция Harmonize в Photoshop 2026?","o":["Автоматически согласует объект с фоном по свету, цвету и тени","Автоматически выделяет объект","Расширяет холст","Преобразует файл в CMYK"],"a":0,"e":"Вручную используются Curves и Hue/Saturation с Clipping Mask."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1. Что такое визуальная метафора? Какие её виды вы знаете?</summary><p>Визуальная метафора — изобразительный приём, показывающий свойство одного понятия через другой, схожий образ. Она работает как метафора в языке («золотые руки», «железная воля»), только вместо слов используются изображения: дизайнер соединяет два знакомых образа и создаёт новый смысл, зритель сам разгадывает «загадку», и сообщение запоминается лучше (лампочка + лист = «зелёная энергия»). Виды различаются глубиной соединения образов: <b>расположение рядом</b> (сигарета и пуля), <b>слияние/гибрид</b> (лампочка в форме листа, лёгкие в форме дерева), <b>замена</b> (зуб внутри обёртки от конфеты), <b>смена контекста</b> (офисное кресло посреди океана), <b>визуальная гипербола</b> (человек, «поглощённый» экраном смартфона). Классический пример — плакат С. Фукуды «Victory 1945» (1975).</p></details>
+    <details class="qa"><summary>2. Кто основатели науки семиотики и как они объясняли знак?</summary><p>Основатели семиотики (греч. <i>semeion</i> — знак) — швейцарский лингвист <b>Фердинанд де Соссюр</b> (1857–1913) и американский философ <b>Чарльз Сандерс Пирс</b> (1839–1914). Соссюр объяснял знак как двусторонний: <b>означающее</b> (signifiant — видимая/слышимая форма, например слово или рисунок «дерево») и <b>означаемое</b> (signifié — понятие, которое вызывает эта форма). Пирс разделил знаки по виду связи между означающим и означаемым на <b>икону, индекс и символ</b>. Позже Ролан Барт применил модель Соссюра к изображениям и выделил уровни значения.</p></details>
+    <details class="qa"><summary>3. Объясните понятия денотации, коннотации и мифа на примере.</summary><p>Это уровни значения, выделенные Роланом Бартом (1915–1980). <b>Денотация</b> — то, что показано на изображении, прямое значение, одинаково понятное всем: «красная роза». <b>Коннотация</b> — дополнительное значение, которое изображение вызывает через культуру и опыт: «любовь», «праздник». <b>Миф</b> — общее представление, сложившееся в обществе (например, «настоящая любовь доказывается подаренными цветами»); реклама работает именно на этом уровне. Дизайнер должен заранее знать коннотацию, иначе образ даст неожиданное, даже негативное значение (сухое дерево — смерть, кризис).</p></details>
+    <details class="qa"><summary>4. Чем различаются икона, индекс и символ по Пирсу?</summary><p><b>Икона</b> внешне похожа на то, что обозначает (портрет, карта, пиктограмма); она понятна даже человеку, не знающему языка, поэтому применяется в навигации аэропортов и вокзалов. <b>Индекс</b> связан с обозначаемым причинно-следственной или физической связью (дым — огонь, след ноги — прошёл человек, полоса загрузки — идёт процесс). <b>Символ</b> — знак, у которого нет естественной связи между формой и значением; он понимается на основе договорённости и традиции (буквы, цифры, сердце — любовь, голубь — мир, красный крест — медицинская помощь). Одно изображение может быть сразу несколькими видами: пешеход на дорожном знаке — икона, красная треугольная рамка — символ.</p></details>
+    <details class="qa"><summary>5. Назовите этапы создания гибридного образа в Photoshop и основные используемые инструменты.</summary><p>Гибридный образ основан на фотомонтаже; его качество зависит от согласованности света, цвета, перспективы и фактуры. Этапы: 1) <b>Выбор исходников</b> — снимки с одним углом и освещением, высокого разрешения, с понятной лицензией (Adobe Stock, Unsplash, Pexels, собственный снимок). 2) <b>Выделение</b> — Select → Subject, Object Selection или Pen; маска слоя; волосы и края — в Select and Mask. 3) <b>Объединение</b> — Free Transform (Ctrl+T) и Warp (Edit → Transform → Warp); границу растворяют в маске мягкой кистью. 4) <b>Согласование света и цвета</b> — Curves и Hue/Saturation с обтравочной маской; Harmonize в Photoshop 2026 согласует автоматически. 5) <b>Тень и фактура</b> — мягкая тень в режиме Multiply, Filter → Noise → Add Noise. 6) <b>Генеративная помощь</b> — заполнение недостающего перехода с помощью Generative Fill коротким английским запросом, выбор лучшего из нескольких вариантов. Участие ИИ обозначается с помощью Content Credentials.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>Итоги</h2>
+  <div class="takeaways">
+    <div><b>Метафора = 1 + 1 = 3</b>Два знакомых образа соединяются, и рождается третий — новый смысл; зритель сам «разгадывает» его и запоминает.</div>
+    <div><b>Пять видов</b>Рядом, слияние, замена, контекст, гипербола — по глубине соединения.</div>
+    <div><b>Знак двусторонен</b>Соссюр: означающее (форма) + означаемое (понятие).</div>
+    <div><b>Слои значения</b>Барт: денотация → коннотация → миф; реклама работает на уровне мифа.</div>
+    <div><b>Икона · индекс · символ</b>Сходство, причина и следствие, договорённость — классификация Пирса.</div>
+    <div><b>Синтактика · семантика · прагматика</b>Расположение, значение и воздействие — каждый цвет, форма и шрифт в дизайне — знак.</div>
+    <div><b>Системное творчество</b>Одно предложение → ключевые слова → карта ассоциаций (20+ вариантов) → составление пар → тест на 3 секунды → упрощение.</div>
+    <div><b>Убедительный монтаж</b>Mask, Clipping Mask + Curves/Hue, Harmonize, тень Multiply, Add Noise; открыто указывайте использование ИИ.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваш результат на этом занятии</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы и выполните упражнения.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои личные заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Печать / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Очистить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="04_Adobe_Photoshop_dasturida_poster_dizayni.html"><small>← Предыдущее занятие</small><b>Лекция 4. Дизайн плаката в Adobe Photoshop</b></a><a class="next" href="06_Adobe_Photoshop_dasturida_animatsiyalar_bilan_ishlash.html"><small>Следующее занятие →</small><b>Лекция 6. Работа с анимацией в Adobe Photoshop</b></a></nav>
+<footer class="foot">По учебнику «Компьютерная графика» Djuraboyev M.K., Hakimov B.M. · Андижанский государственный университет · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' раздел'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Тест','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Тест'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо освоили тему.':p>=71?'Хороший результат. Просмотрите вопросы, в которых вы ошиблись.':p>=56?'Удовлетворительно. Прочитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов (из '+data.length+' )</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Заново'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Соответствие','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите на элемент в левом столбце, затем на подходящий элемент в правом столбце.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Молодец!</b> Всё сопоставлено. Количество ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Соответствие'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расположите в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Расположите элементы в правильном порядке, перетаскивая их или кнопками ↑ ↓, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> элементов на своих местах. Переставьте те, что отмечены красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые термины','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Открыть все'), b=el('button','btn sm','Закрыть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Список всех горячих клавиш</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиши</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какие клавиши?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Изучайте, нажимая на точки');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на рисунке — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш порядковый номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите номер');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш номер — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — при циклическом повторе списка это вариант '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('вариант',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('вариант',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' баллов'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Старт</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Старт';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Старт'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитано разделов</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполнено упражнений</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат в упражнениях</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполнено практических шагов</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки в этом занятии?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполняйте каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Открыть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верные предсказания: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Предсказания по опытам'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Закрыть все':'Открыть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Понаблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробовать ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Обучение эффективнее, если сначала предсказать. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

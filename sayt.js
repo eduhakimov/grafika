@@ -31,7 +31,8 @@
     ichkiRe: /\/[12]_[^\/]+\/\d{2}_/,
     chuqurRe: /\/[12]_[^\/]+\/[^\/]*$/,
     blok: { sel: ".widget", teg: ".w-badge", sarl: ".w-title", joy: ".w-head" },
-    testSel: 'section.sec[data-toc*="zini tekshirish"], section.sec[data-toc="Yakuniy test"], section.sec[data-toc="Mustahkamlash"]'
+    // tarjima sahifalarida data-toc -> data-tocuz (mundarija tarjima sarlavhadan olinadi)
+    testSel: 'section.sec[data-toc*="zini tekshirish"], section.sec[data-toc="Yakuniy test"], section.sec[data-toc="Mustahkamlash"], section.sec[data-tocuz*="zini tekshirish"], section.sec[data-tocuz="Yakuniy test"], section.sec[data-tocuz="Mustahkamlash"]'
   };
 
   // ===== Tillar: uz / en / ru / zh (sahifa manzilidagi /en/, /ru/, /zh/ papkasidan aniqlanadi) =====
@@ -349,6 +350,16 @@
     });
     try { if (localStorage.getItem("ks-yopiq")) { p.classList.add("ks-yopiq"); } } catch (x) { }
     document.body.appendChild(p);
+    // Sahifaning o'z "yuqoriga" (↑) tugmasi va boshqa o'ng-past suzuvchi tugmalar panel ostida qolmasin:
+    // ularni panel balandligi qadar yuqoriga ko'taramiz (panel yig'ilganda/yoyilganda ham kuzatiladi).
+    try {
+      var ust = document.createElement("style");
+      ust.textContent = ".to-top,#toTop,.back-to-top,.scroll-top{bottom:calc(var(--ks-ph,48px) + 24px)!important}";
+      document.head.appendChild(ust);
+      var balandlik = function () { document.documentElement.style.setProperty("--ks-ph", Math.ceil(p.getBoundingClientRect().height) + "px"); };
+      balandlik();
+      if (window.ResizeObserver) { new ResizeObserver(balandlik).observe(p); } else { window.addEventListener("resize", balandlik); }
+    } catch (x) { }
     try { vazifaTugmalari(); } catch (x) { }
     if (darsRaqam && dasturTili() === "ru") { dasturRu(); }
   }
@@ -365,6 +376,7 @@
       var qoch = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
       var re = new RegExp("(^|[^A-Za-z0-9_])(" + kalit.map(qoch).join("|") + ")(?![A-Za-z0-9_])", "g");
       var tegma = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|KBD|CODE|SAMP|NOSCRIPT)$/;
+      var MAHSULOT = /\b(?:Adobe\s+)?(?:After Effects|Premiere Pro|Media Encoder|Photoshop|Illustrator|InDesign|Animate|Lightroom|Audition|Character Animator|Substance Painter|CorelDRAW|Corel PHOTO-PAINT|Blender|Autodesk Maya|Maya|3ds Max|Cinema 4D|Unity|Unreal Engine|DaVinci Resolve|Microsoft (?:Word|Excel|PowerPoint|Edge|Teams|Outlook)|Visual Studio Code|Google (?:Chrome|Docs|Drive|Sheets|Slides|Meet)|Windows (?:Explorer|Defender|Security))\b/g;
       var qilingan = new WeakSet();
       function tugun(n) {
         if (qilingan.has(n)) { return; }
@@ -375,11 +387,14 @@
         }
         var v = n.nodeValue;
         if (!/[A-Za-z]{2}/.test(v)) { return; }
-        var y = v.replace(re, function (m, a, k, o, str) {
+        // Dastur (mahsulot) nomlari hech qachon tarjima qilinmaydi: "After Effects" -> "After Эффекты" bo'lmasin
+        var asr = [];
+        var vq = v.replace(MAHSULOT, function (m) { asr.push(m); return "\u0001" + (asr.length - 1) + "\u0002"; });
+        var y = vq.replace(re, function (m, a, k, o, str) {
           // uzun gap boshidagi bitta so'zni (masalan, "Open the file") almashtirmaymiz
           if (k.indexOf(" ") < 0 && str.length > 40 && /(^|[.!?]\s*)$/.test(str.slice(0, o + a.length))) { return m; }
           return a + L[k];
-        });
+        }).replace(/\u0001(\d+)\u0002/g, function (m, i) { return asr[+i]; });
         qilingan.add(n);
         if (y !== v) { n.nodeValue = y; }
       }

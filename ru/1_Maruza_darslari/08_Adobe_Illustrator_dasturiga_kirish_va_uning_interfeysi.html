@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лекция 8. Знакомство с Adobe Illustrator и его интерфейсом — Компьютерная графика</title>
+<meta name="description" content="Первый шаг в мир векторной графики: почему логотип одинаково чёткий и в 2 см, и в 5 метров, как «живёт» кривая Безье и что где находится в окне Illustrator 2026 — всё это вы попробуете своими руками.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ai">
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "ai", "title": "Знакомство с Adobe Illustrator и его интерфейсом", "lead": "Первый шаг в мир векторной графики: почему логотип одинаково чёткий и в 2 см, и в 5 метров, как «живёт» кривая Безье и что где находится в окне Illustrator 2026 — всё это вы попробуете своими руками.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить преимущества векторной графики перед растровой и что создаётся в Illustrator", "вы сможете различать понятия контур, опорная точка, сегмент, направляющая, Fill и Stroke", "вы сможете назвать 8 основных частей рабочего окна Illustrator 2026 и роль панели Properties", "вы будете знать, какие действия выполняются с артбордами, слоями и основными панелями", "вы сможете правильно настроить новый документ для печати и для экрана", "вы сможете применять самые часто используемые сочетания клавиш"], "plan": ["Возможности Adobe Illustrator при работе с векторной графикой", "Основные понятия векторной графики: контур, опорная точка, заливка и обводка", "Интерфейс программы и рабочая область", "Назначение артборда, слоёв и основных панелей управления", "Принципы создания и настройки векторных документов"], "file": "08_Adobe_Illustrator_dasturiga_kirish_va_uning_interfeysi.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ai</span><span>Компьютерная графика</span></a>
+  <span class="crumb">/ Лекция / Лекция 8</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цвет темы" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Освоено: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Лекция · Adobe Illustrator</span>
+  <h1>Знакомство с Adobe Illustrator и его интерфейсом</h1>
+  <p class="lead">Первый шаг в мир векторной графики: почему логотип одинаково чёткий и в 2 см, и в 5 метров, как «живёт» кривая Безье и что где находится в окне Illustrator 2026 — всё это вы попробуете своими руками.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Лекция 8</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">🛠 <b>Adobe Illustrator</b></span>
+    <span class="chip">🎓 60610100 – Axborot tizimlari va texnologiyalari</span>
+  </div>
+  <div class="num">08</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Цель и план занятия</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу занятия вы…</h4><ul class="clean"><li>вы сможете объяснить преимущества векторной графики перед растровой и что создаётся в Illustrator</li><li>вы сможете различать понятия контур, опорная точка, сегмент, направляющая, Fill и Stroke</li><li>вы сможете назвать 8 основных частей рабочего окна Illustrator 2026 и роль панели Properties</li><li>вы будете знать, какие действия выполняются с артбордами, слоями и основными панелями</li><li>вы сможете правильно настроить новый документ для печати и для экрана</li><li>вы сможете применять самые часто используемые сочетания клавиш</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Возможности Adobe Illustrator при работе с векторной графикой</li><li>Основные понятия векторной графики: контур, опорная точка, заливка и обводка</li><li>Интерфейс программы и рабочая область</li><li>Назначение артборда, слоёв и основных панелей управления</li><li>Принципы создания и настройки векторных документов</li></ol></div></div></section>
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Ключевые термины</h2>
+  <p class="lead-p">Сначала познакомьтесь с «алфавитом» темы. Нажмите на карточку — на обороте определение. Первые шесть — термины из учебника, остальные — дополнительные термины, важные для понимания темы.</p>
+  <div class="w-flip" data-title="10 ключевых терминов"><script type="application/json">
+  [
+   {"t":"Векторная графика","d":"Способ представления изображения точками, линиями и кривыми, заданными математическими формулами. При масштабировании качество не теряется."},
+   {"t":"Контур (path)","d":"Векторная линия из опорных точек и соединяющих их сегментов. Бывает открытой или замкнутой."},
+   {"t":"Опорная точка (anchor point)","d":"Точка, в которой меняется направление или форма контура. Бывает угловой (corner) или сглаженной (smooth)."},
+   {"t":"Кривая Безье","d":"Гладкая кривая, определяемая двумя опорными точками и направляющими (Bézier curve)."},
+   {"t":"Artboard","d":"Область документа Illustrator, которая печатается или экспортируется. В одном файле их может быть до 1000."},
+   {"t":"Fill и Stroke","d":"Fill — заливка внутри объекта; Stroke — линия вдоль его контура (толщина измеряется в pt)."},
+   {"t":"Segment","d":"Прямой или изогнутый участок между двумя соседними опорными точками. Контур — это цепочка сегментов."},
+   {"t":"Направляющая (direction handle)","d":"«Усик», выходящий из опорной точки. Его длина и угол определяют, насколько и в какую сторону изгибается кривая."},
+   {"t":"Вылет (bleed)","d":"Запасная область, выходящая за линию реза. В печати обычно по 3 мм с каждой стороны."},
+   {"t":"Рабочая среда (Workspace)","d":"Сохранённое расположение панелей: Essentials, Essentials Classic, Typography и т. д. Выбирается через Window → Workspace."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Illustrator imkoniyatlari" data-sub="8.1-mavzu">
+  <h2>Возможности Adobe Illustrator</h2>
+  <p><strong>Adobe Illustrator</strong> — профессиональная программа для работы с векторной графикой. Её первая версия вышла в <strong>1987 году для компьютеров Apple Macintosh</strong> и работала на основе языка описания страниц <strong>PostScript</strong> компании Adobe. С тех пор Illustrator остаётся <strong>стандартом</strong> в дизайне логотипов, фирменного стиля, иконок, иллюстраций, инфографики, упаковки и шрифтов. В учебнике работа рассматривается на примере версии <strong>Illustrator 2026 (30.x)</strong>.</p>
+
+  <div class="timeline">
+    <div class="tl"><span class="yr">1987</span><h4>Illustrator 1.0 — для Apple Macintosh</h4><p>Первая версия, работавшая на языке PostScript. PostScript описывает страницу не пикселями, а командами («проведи кривую от этой точки») — в этом и суть векторной графики.</p></div>
+    <div class="tl"><span class="yr">1990–2000-е годы</span><h4>Становление отраслевым стандартом</h4><p>Стал основным инструментом профессиональных дизайнеров в области логотипов, фирменного стиля, упаковки и шрифтов.</p></div>
+    <div class="tl"><span class="yr">2013</span><h4>Эпоха Creative Cloud</h4><p>Программа перешла на подписку с регулярными обновлениями: версии называются по годам.</p></div>
+    <div class="tl"><span class="yr">2026</span><h4>Illustrator 2026 (30.x)</h4><p>Все занятия в учебнике основаны на этой версии. Добавлены генеративные инструменты (Firefly) и новинки, ускоряющие работу.</p></div>
+  </div>
+
+  <h3>Главное преимущество — масштабируемость</h3>
+  <p>Нужно ли показать логотип на визитке в <strong>2 см</strong> или на фасаде здания в <strong>5 метров</strong> — векторный файл не теряет качества, потому что программа каждый раз <strong>перерисовывает изображение по формулам</strong>. Растровое (пиксельное) изображение состоит из определённого числа «квадратиков»: при увеличении они тоже растут, и картинка превращается в «лесенку». Кроме того, векторные файлы обычно <strong>небольшого размера</strong>, каждый объект <strong>редактируется отдельно</strong>, а цвета <strong>меняются мгновенно</strong>.</p>
+
+  <div class="grid c4">
+    <div class="feature"><div class="ic">⤢</div><h4>Масштабируемость</h4><p>От 2 см до 5 м — одинаковая чёткость. Формулы каждый раз пересчитываются.</p></div>
+    <div class="feature"><div class="ic">Кб</div><h4>Малый размер</h4><p>Файл хранит несколько десятков координат и команд, а не миллионы пикселей.</p></div>
+    <div class="feature"><div class="ic">◇</div><h4>Раздельное редактирование</h4><p>Каждая фигура — самостоятельный объект: её легко сдвигать, поворачивать и менять её форму.</p></div>
+    <div class="feature"><div class="ic">●</div><h4>Смена цвета</h4><p>Цвета всего логотипа можно обновить одним щелчком (глобальные цвета, Recolor).</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">Дополнительная таблица. Сравнение векторной и растровой графики</div>
+  <table><thead><tr><th>Критерий</th><th>Вектор (Illustrator)</th><th>Растр (Photoshop)</th></tr></thead><tbody>
+    <tr><td>Из чего состоит изображение</td><td>Контуры, опорные точки, формулы</td><td>Сетка пикселей (в каждом один цвет)</td></tr>
+    <tr><td>Увеличение</td><td>Качество не теряется</td><td>Пиксели становятся видны, изображение размывается</td></tr>
+    <tr><td>Размер файла</td><td>Обычно небольшой</td><td>Зависит от размера и разрешения, часто большой</td></tr>
+    <tr><td>Лучше всего подходит для</td><td>Логотипов, иконок, шрифтов, инфографики, упаковки</td><td>Фотографий, ретуши, сложных текстур, коллажей</td></tr>
+    <tr><td>Типичные форматы</td><td>AI, SVG, EPS, PDF</td><td>PSD, JPEG, PNG, TIFF</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m08-zoom">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Вектор и растр: сравните с помощью лупы</span></div>
+    <p class="w-desc">Один и тот же логотип слева в виде <b>растра</b> (пиксели), справа — <b>вектора</b> (формула). Увеличьте масштаб и посмотрите на разницу. Если нажать на картинку, лупа переместится в эту точку. Меняя размер растра, проверьте, насколько «выдерживает» разрешение.</p>
+    <div class="demo">
+      <div class="stage" style="padding:14px">
+        <div id="m08-zoom-views" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%">
+          <div><div class="m08-vt">Растр · <span id="m08-zoom-rl">256×256 px</span></div><canvas id="m08-zoom-cv" width="512" height="512" style="width:100%;aspect-ratio:1;border-radius:10px;display:block;cursor:crosshair;image-rendering:pixelated"></canvas></div>
+          <div><div class="m08-vt">Вектор · формула</div>
+            <svg id="m08-zoom-svg" viewBox="0 0 256 256" style="width:100%;aspect-ratio:1;border-radius:10px;display:block;cursor:crosshair;background:#FFF7EC" preserveAspectRatio="xMidYMid slice">
+              <rect x="-2000" y="-2000" width="4256" height="4256" fill="#FFF7EC"/>
+              <circle cx="128" cy="128" r="116" fill="none" stroke="#2B2B2B" stroke-width="6"/>
+              <path id="m08-zoom-p" fill="#FF9A00" fill-rule="evenodd"/>
+              <circle id="m08-zoom-f" r="3" fill="none" stroke="#31A8FF" stroke-width="1"/>
+            </svg></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label>Масштаб (Zoom) <output id="m08-zoom-zo">1×</output></label><input id="m08-zoom-z" type="range" min="0" max="5" step="0.01" value="0"></div>
+        <div class="ctrl"><label>Размер растрового изображения</label><div class="seg" id="m08-zoom-res"><button type="button" data-r="64">64 px</button><button type="button" data-r="128">128 px</button><button type="button" class="on" data-r="256">256 px</button></div></div>
+        <div class="ctrl"><label>Способ увеличения растра</label><div class="seg" id="m08-zoom-sm"><button type="button" class="on" data-s="0">Пиксели (резко)</button><button type="button" data-s="1">Сглаживание (размыто)</button></div></div>
+        <div class="card" style="padding:14px;font-size:.9rem" id="m08-zoom-info"></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #m08-zoom .m08-vt{font:600 .8rem var(--f-display);color:var(--text-2);margin-bottom:6px;letter-spacing:.04em}
+  </style>
+  <script>
+  (function(){
+    var D='M128 30 L224 222 H182 L164 182 H92 L74 222 H32 Z M104 150 H152 L128 98 Z';
+    var cv=document.getElementById('m08-zoom-cv'), ctx=cv.getContext('2d'), svg=document.getElementById('m08-zoom-svg');
+    var zr=document.getElementById('m08-zoom-z'), zo=document.getElementById('m08-zoom-zo'), info=document.getElementById('m08-zoom-info');
+    var fmark=document.getElementById('m08-zoom-f'), rl=document.getElementById('m08-zoom-rl');
+    document.getElementById('m08-zoom-p').setAttribute('d',D);
+    var res=256, smooth=false, fx=80, fy=126, off=document.createElement('canvas');
+    function build(){ off.width=off.height=res; var o=off.getContext('2d'), k=res/256; o.setTransform(k,0,0,k,0,0);
+      o.fillStyle='#FFF7EC'; o.fillRect(0,0,256,256);
+      o.strokeStyle='#2B2B2B'; o.lineWidth=6; o.beginPath(); o.arc(128,128,116,0,Math.PI*2); o.stroke();
+      o.fillStyle='#FF9A00'; o.fill(new Path2D(D),'evenodd'); rl.textContent=res+'×'+res+' px'; }
+    function z(){ return Math.pow(2,+zr.value); }
+    function draw(){ var zz=z(), w=256/zz, sx=fx-w/2, sy=fy-w/2;
+      if(zz<1.01){sx=0;sy=0;w=256;}
+      sx=Math.max(0,Math.min(256-w,sx)); sy=Math.max(0,Math.min(256-w,sy));
+      ctx.imageSmoothingEnabled=smooth; ctx.fillStyle='#FFF7EC'; ctx.fillRect(0,0,512,512);
+      var k=res/256; ctx.drawImage(off,sx*k,sy*k,w*k,w*k,0,0,512,512);
+      svg.setAttribute('viewBox',sx+' '+sy+' '+w+' '+w);
+      fmark.setAttribute('cx',fx); fmark.setAttribute('cy',fy); fmark.setAttribute('r',Math.max(.4,6/zz)); fmark.setAttribute('stroke-width',Math.max(.1,1.2/zz)); fmark.style.display=zz<1.01?'':'none';
+      zo.textContent=(zz<10?zz.toFixed(1):Math.round(zz))+'×';
+      var px=res*zz, raw=Math.round(res*res*3/1024);
+      var pxPer=(512/(res/zz)/ (512/256)).toFixed(1);
+      info.innerHTML='<b>Растр:</b> '+res+'×'+res+' = '+(res*res).toLocaleString('ru-RU')+' пикселей, без сжатия ≈ <b>'+raw+' КБ</b>. Сейчас один пиксель растянут на экране примерно на <b>'+(zz*256/res).toFixed(1)+'</b> точек.<br><b>Вектор:</b> формула, описывающая контур, занимает всего ≈ <b>'+(D.length+60)+' байт</b>. Она пересчитывается при любом масштабе, поэтому граница всегда чёткая.';
+      if(zz*256/res>3) info.innerHTML+='<br><span style="color:var(--bad)">⚠ В растре отчётливо видна «лесенка» (пикселизация).</span>';
+    }
+    function pick(e,el){ var r=el.getBoundingClientRect(); var vb=svg.viewBox.baseVal; fx=vb.x+(e.clientX-r.left)/r.width*vb.width; fy=vb.y+(e.clientY-r.top)/r.height*vb.height; draw(); }
+    cv.addEventListener('click',function(e){pick(e,cv);}); svg.addEventListener('click',function(e){pick(e,svg);});
+    zr.addEventListener('input',draw);
+    document.querySelectorAll('#m08-zoom-res button').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('#m08-zoom-res button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); res=+b.dataset.r; build(); draw(); }); });
+    document.querySelectorAll('#m08-zoom-sm button').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('#m08-zoom-sm button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); smooth=b.dataset.s==='1'; draw(); }); });
+    build(); draw();
+  })();
+  </script>
+
+  <h3>Что создаётся в Illustrator</h3>
+  <div class="table-wrap"><div class="cap">Таблица 8.1. Продукты, создаваемые в Adobe Illustrator</div>
+  <table><thead><tr><th>Направление</th><th>Продукты</th><th>Пример из жизни</th></tr></thead><tbody>
+    <tr><td>Брендинг</td><td>Логотип, фирменный знак, брендбук, визитка, бланк</td><td>Логотип и визитка для нового кафе в Андижане</td></tr>
+    <tr><td>Иллюстрация</td><td>Иллюстрации для книг и журналов, персонажи, стикеры, узоры</td><td>Персонажи для детской книги сказок, узор атласа</td></tr>
+    <tr><td>Иконография</td><td>Иконки приложений и сайтов, пиктограммы, навигационные знаки</td><td>Иконки «Библиотека» и «Расписание занятий» для сайта университета</td></tr>
+    <tr><td>Инфографика</td><td>Диаграммы, схемы, карты</td><td>Диаграмма хлопкового урожая области, карта кампуса</td></tr>
+    <tr><td>Упаковка и полиграфия</td><td>Развёртки коробок и этикеток, этикетки, флаеры</td><td>Развёртка упаковки чая, этикетка сока</td></tr>
+    <tr><td>Типографика</td><td>Леттеринг, эскизы шрифтов, типографические плакаты</td><td>Рукописная надпись для праздника Навруз</td></tr>
+    <tr><td>Цифровые продукты</td><td>Элементы веб- и мобильных интерфейсов, SVG-графика, объекты для анимации</td><td>Кнопки мобильного приложения, части персонажа для After Effects</td></tr>
+  </tbody></table></div>
+
+  <h3>Новое в Illustrator 2026</h3>
+  <p>В Illustrator 2026 добавлен ряд новинок, ускоряющих работу. Эти инструменты подробно рассматриваются в следующих темах.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">Aa</div><h4>Обновлённый браузер шрифтов</h4><p>Удобное окно для просмотра, сравнения и выбора шрифтов.</p></div>
+    <div class="feature"><div class="ic">▤</div><h4>Gradient dithering</h4><p>Предотвращает «ступенчатость» (banding) градиентов — цветовые переходы получаются плавными.</p></div>
+    <div class="feature"><div class="ic">🔒</div><h4>Блокировка артбордов и цветовые метки</h4><p>Артборд не сдвинется случайно, а в файле со многими артбордами нужный легко найти по цвету.</p></div>
+    <div class="feature"><div class="ic">⟲</div><h4>Turntable</h4><p>Инструмент, показывающий векторный объект (например, персонажа) под разными углами.</p></div>
+    <div class="feature"><div class="ic">✦</div><h4>Text to Vector Graphic</h4><p>Создаёт <b>редактируемую</b> векторную графику по текстовому запросу (на основе моделей Firefly Vector).</p></div>
+    <div class="feature"><div class="ic">30</div><h4>Версия 30.x</h4><p>Все пути по меню и кнопки в учебнике соответствуют этой версии.</p></div>
+  </div>
+
+  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Гладкие кривые в векторной графике названы в честь французского инженера <strong>Пьера Безье (Pierre Bézier)</strong>. В 1960-х годах он использовал эти кривые на автомобильном заводе <strong>Renault</strong> для компьютерного проектирования форм кузова. Сегодня кривые Безье лежат в основе Illustrator, CorelDRAW, Figma, шрифтов и даже инструмента Pen в Photoshop.</p></div>
+
+  <div class="w-tf" data-title="Быстрая проверка"><script type="application/json">
+  [{"s":"Первая версия Illustrator вышла в 1987 году для компьютеров с Windows.","a":false,"e":"Первая версия вышла в 1987 году для <b>Apple Macintosh</b> и была основана на языке PostScript."},
+   {"s":"Векторный логотип не теряет качества, даже если увеличить его до баннера в 5 метров.","a":true,"e":"Программа каждый раз перерисовывает изображение по формулам."},
+   {"s":"Illustrator — лучшая программа для ретуши фотографий.","a":false,"e":"Фотография — растровое изображение; ретушь выполняется в Photoshop. Illustrator предназначен для логотипов, иконок, иллюстраций."},
+   {"s":"Результат Text to Vector Graphic — редактируемые векторные объекты.","a":true,"e":"Она создаёт редактируемую векторную графику на основе моделей Firefly Vector."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Vektor tushunchalari" data-sub="8.2-mavzu">
+  <h2>Основные понятия векторной графики</h2>
+  <p>Любая фигура в Illustrator — прямоугольник, буква или сложная иллюстрация — состоит из <strong>контуров (path)</strong>. Контур состоит из <strong>опорных точек (anchor points)</strong> и соединяющих их <strong>сегментов</strong> (рис. 8.1). Контур, у которого начало и конец не соединены, называется <strong>открытым</strong>, а соединённый — <strong>замкнутым</strong>.</p>
+  <p>Простая аналогия: представьте контур как <em>нить и гвозди</em>. Гвозди — это опорные точки, а натянутая между ними нить — сегменты. Направляющие подобны магнитам, показывающим, в какую сторону и насколько «выгнуть» нить.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 420" role="img" aria-label="Строение векторного контура: опорные точки, сегменты, направляющие, открытый и замкнутый контур">
+      <defs>
+        <linearGradient id="m08-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC766"/><stop offset="1" stop-color="#FF9A00"/></linearGradient>
+      </defs>
+      <rect x="20" y="20" width="510" height="380" rx="18" class="svg-surface svg-stroke" stroke-width="1"/>
+      <path d="M90 330 L90 190 C90 110 210 80 270 140 C330 200 430 110 480 180 L480 330 Z" fill="url(#m08-g1)" opacity=".85"/>
+      <path d="M90 330 L90 190 C90 110 210 80 270 140 C330 200 430 110 480 180 L480 330 Z" fill="none" stroke="#31A8FF" stroke-width="2.5"/>
+      <g stroke="#31A8FF" stroke-width="1.5"><line x1="90" y1="190" x2="90" y2="110"/><line x1="210" y1="80" x2="330" y2="200"/><line x1="480" y1="180" x2="430" y2="110"/></g>
+      <g fill="#31A8FF"><circle cx="90" cy="110" r="6"/><circle cx="210" cy="80" r="6"/><circle cx="330" cy="200" r="6"/><circle cx="430" cy="110" r="6"/></g>
+      <g fill="#fff" stroke="#31A8FF" stroke-width="2.5"><rect x="83" y="323" width="14" height="14"/><rect x="83" y="183" width="14" height="14"/><rect x="473" y="173" width="14" height="14"/><rect x="473" y="323" width="14" height="14"/></g>
+      <rect x="263" y="133" width="14" height="14" fill="#31A8FF"/>
+      <g font-size="15">
+        <path d="M277 147 L330 270" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <rect x="270" y="268" width="200" height="50" rx="10" style="fill:var(--bg-2);stroke:var(--line-2)"/>
+        <text x="282" y="290" class="svg-text" font-weight="700">Сглаженная точка</text><text x="282" y="309" class="svg-muted" font-size="13">направляющие на одной линии</text>
+        <text x="48" y="60" class="svg-text" font-weight="700">Угловая точка</text>
+        <path d="M100 66 L92 180" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <text x="186" y="66" class="svg-text" font-weight="700">Направляющая</text>
+        <path d="M230 72 L212 82" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <text x="372" y="72" class="svg-muted" font-size="13">конец направляющей</text>
+        <path d="M400 78 L428 104" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <text x="200" y="360" class="svg-text" font-weight="700">Сегмент</text><text x="200" y="380" class="svg-muted" font-size="13">(прямой)</text>
+        <path d="M230 345 L230 333" class="svg-stroke" stroke-width="1.2" fill="none"/>
+        <text x="380" y="248" fill="#1E1E1E" font-weight="700">Fill</text>
+        <text x="492" y="262" class="svg-text" font-weight="700" font-size="14">Stroke</text>
+      </g>
+      <g transform="translate(560,20)">
+        <rect width="220" height="180" rx="18" class="svg-surface svg-stroke" stroke-width="1"/>
+        <text x="20" y="34" class="svg-text" font-weight="700" font-size="16">Открытый контур</text>
+        <path d="M30 130 C70 60 110 60 130 110 S180 150 195 80" fill="none" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#31A8FF" stroke-width="2"><rect x="24" y="124" width="12" height="12"/><rect x="124" y="104" width="12" height="12"/><rect x="189" y="74" width="12" height="12"/></g>
+        <text x="20" y="166" class="svg-muted" font-size="13">начало и конец не соединены</text>
+      </g>
+      <g transform="translate(560,220)">
+        <rect width="220" height="180" rx="18" class="svg-surface svg-stroke" stroke-width="1"/>
+        <text x="20" y="34" class="svg-text" font-weight="700" font-size="16">Замкнутый контур</text>
+        <path d="M110 52 C160 52 185 85 175 118 C165 150 125 152 105 140 C80 155 45 140 45 108 C45 75 70 52 110 52 Z" style="fill:var(--accent);stroke:var(--accent)" fill-opacity=".35" stroke-width="4"/>
+        <g fill="#fff" stroke="#31A8FF" stroke-width="2"><rect x="104" y="46" width="12" height="12"/><rect x="169" y="112" width="12" height="12"/><rect x="99" y="134" width="12" height="12"/><rect x="39" y="102" width="12" height="12"/></g>
+        <text x="20" y="170" class="svg-muted" font-size="13">конец соединён с началом</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 8.1.</b> Строение векторного контура</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">◣</div><h4>Угловая точка (corner point)</h4><p>Точка, в которой направление сегментов меняется <b>резко</b>. У неё нет направляющих или они не связаны друг с другом. Примеры: углы квадрата, вершины звезды.</p></div>
+    <div class="feature"><div class="ic">◠</div><h4>Сглаженная точка (smooth point)</h4><p>Точка, в которой кривая продолжается <b>непрерывно</b>. Две её направляющие (direction handles) лежат <b>на одной прямой</b>; длина и угол направляющей задают кривизну. Примеры: окружность, буква «S».</p></div>
+    <div class="feature"><div class="ic">■</div><h4>Fill (заливка)</h4><p>Закраска внутренней области замкнутого или открытого контура: <b>один цвет, градиент или узор</b>. У открытого контура заливка строится так, будто начальная и конечная точки мысленно соединены.</p></div>
+    <div class="feature"><div class="ic">□</div><h4>Stroke (обводка)</h4><p>Линия вдоль контура: настраиваются её <b>толщина (pt), цвет, концы, тип углов и штриховка</b>.</p></div>
+  </div>
+
+  <div class="widget" id="m08-bez">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Редактор кривой Безье</span></div>
+    <p class="w-desc">Перетаскивайте квадратные опорные точки и круглые концы направляющих мышью (или пальцем). Нажмите на точку, чтобы выбрать её, и меняйте её тип кнопкой <b>Угловая ↔ Сглаженная</b>. Если сдвинуть одну направляющую сглаженной точки, вторая останется на одной линии с ней; если двигать с зажатой клавишей <kbd>Alt</kbd>, направляющая «ломается» и точка становится угловой.</p>
+    <div class="demo">
+      <div class="stage" style="background:repeating-conic-gradient(rgba(127,127,127,.07) 0 25%,transparent 0 50%) 0 0/24px 24px,var(--bg-2)">
+        <svg id="m08-bez-svg" viewBox="0 0 600 380" style="width:100%;height:auto;touch-action:none;display:block;user-select:none"></svg>
+      </div>
+      <div class="controls">
+        <div class="row"><button class="btn sm primary" type="button" id="m08-bez-conv">Угловая ↔ Сглаженная</button><button class="btn sm" type="button" id="m08-bez-close">Замкнутый контур</button></div>
+        <div class="row"><button class="btn sm" type="button" id="m08-bez-out">Outline (Ctrl+Y)</button><button class="btn sm" type="button" id="m08-bez-fill">Fill: вкл.</button><button class="btn sm" type="button" id="m08-bez-reset">↻ Сбросить</button></div>
+        <div class="card" style="padding:14px;font-size:.9rem" id="m08-bez-info"></div>
+        <p style="font-size:.86rem;color:var(--text-2);margin:0">Обратите внимание: чем <b>длиннее</b> направляющая, тем сильнее кривая «тянется» в эту сторону. Если направляющая равна нулю, сегмент — прямая линия.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var NS='http://www.w3.org/2000/svg', svg=document.getElementById('m08-bez-svg'), info=document.getElementById('m08-bez-info');
+    var P0=[{x:70,y:300,s:false,hi:[70,300],ho:[70,300]},{x:190,y:120,s:true,hi:[120,190],ho:[260,50]},{x:380,y:240,s:true,hi:[310,170],ho:[450,310]},{x:530,y:90,s:false,hi:[470,90],ho:[530,90]}];
+    var pts, closed=false, outline=false, fill=true, sel=1, drag=null;
+    function clone(){ pts=P0.map(function(p){return {x:p.x,y:p.y,s:p.s,hi:p.hi.slice(),ho:p.ho.slice()};}); }
+    function pathD(){ var d='M'+pts[0].x+' '+pts[0].y; for(var i=1;i<pts.length;i++){ var a=pts[i-1],b=pts[i]; d+=' C'+a.ho[0]+' '+a.ho[1]+' '+b.hi[0]+' '+b.hi[1]+' '+b.x+' '+b.y; }
+      if(closed){ var a=pts[pts.length-1], b=pts[0]; d+=' C'+a.ho[0]+' '+a.ho[1]+' '+b.hi[0]+' '+b.hi[1]+' '+b.x+' '+b.y+' Z'; } return d; }
+    function mk(t,at){ var e=document.createElementNS(NS,t); for(var k in at) e.setAttribute(k,at[k]); svg.appendChild(e); return e; }
+    function hasH(p,h){ return Math.abs(p[h][0]-p.x)>0.5||Math.abs(p[h][1]-p.y)>0.5; }
+    function render(){ svg.innerHTML='';
+      var acc=getComputedStyle(svg).getPropertyValue('--accent').trim()||'#FF9A00';
+      mk('path',{d:pathD(),fill:(closed&&fill&&!outline)?acc:(fill&&!outline?acc:'none'),'fill-opacity':outline?0:.28,stroke:outline?'#888':acc,'stroke-width':outline?1.2:5,'stroke-linejoin':'round','stroke-linecap':'round'});
+      pts.forEach(function(p,i){ ['hi','ho'].forEach(function(h){ if(!hasH(p,h)) return; mk('line',{x1:p.x,y1:p.y,x2:p[h][0],y2:p[h][1],stroke:'#31A8FF','stroke-width':1.5});
+          var c=mk('circle',{cx:p[h][0],cy:p[h][1],r:8,fill:'#31A8FF',stroke:'#fff','stroke-width':2,style:'cursor:grab'}); c.dataset.i=i; c.dataset.h=h; }); });
+      pts.forEach(function(p,i){ var r=mk('rect',{x:p.x-8,y:p.y-8,width:16,height:16,fill:i===sel?'#31A8FF':'#fff',stroke:'#31A8FF','stroke-width':2.5,style:'cursor:move'}); r.dataset.i=i; r.dataset.h='a'; });
+      var t=mk('text',{x:14,y:28,fill:'#888','font-size':15}); t.textContent=(outline?'Режим Outline':'Режим Preview')+' · '+(closed?'yopiq kontur':'ochiq kontur');
+      var p=pts[sel];
+      info.innerHTML='Опорные точки: <b>'+pts.length+'</b> · Сегменты: <b>'+(closed?pts.length:pts.length-1)+'</b><br>Выбрана: точка <b>'+(sel+1)+'</b> — '+(p.s?'<span style="color:var(--ok)">сглаженная (smooth)</span>: направляющие на одной линии':'<span style="color:var(--warn)">угловая (corner)</span>: '+(hasH(p,'hi')||hasH(p,'ho')?'направляющие независимы':'dastaklarsiz'));
+      document.getElementById('m08-bez-close').textContent=closed?'Открытый контур':'Замкнутый контур';
+      document.getElementById('m08-bez-out').classList.toggle('primary',outline);
+      document.getElementById('m08-bez-fill').textContent='Fill: '+(fill?'yoq':'None');
+    }
+    function loc(e){ var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var m=svg.getScreenCTM(); if(!m) return {x:0,y:0}; var r=pt.matrixTransform(m.inverse()); return {x:Math.max(5,Math.min(595,r.x)),y:Math.max(5,Math.min(375,r.y))}; }
+    svg.addEventListener('pointerdown',function(e){ var t=e.target; if(!t.dataset||t.dataset.i==null) return; e.preventDefault(); var i=+t.dataset.i; sel=i; drag={i:i,h:t.dataset.h}; try{svg.setPointerCapture(e.pointerId);}catch(_){} render(); });
+    svg.addEventListener('pointermove',function(e){ if(!drag) return; var q=loc(e), p=pts[drag.i];
+      if(drag.h==='a'){ var dx=q.x-p.x, dy=q.y-p.y; p.x=q.x; p.y=q.y; p.hi[0]+=dx; p.hi[1]+=dy; p.ho[0]+=dx; p.ho[1]+=dy; }
+      else { var h=drag.h, o=h==='hi'?'ho':'hi'; p[h]=[q.x,q.y]; if(e.altKey) p.s=false;
+        if(p.s){ var L=Math.hypot(p[o][0]-p.x,p[o][1]-p.y), vx=p.x-q.x, vy=p.y-q.y, n=Math.hypot(vx,vy)||1; p[o]=[p.x+vx/n*L,p.y+vy/n*L]; } }
+      render(); });
+    function up(){ drag=null; } svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
+    document.getElementById('m08-bez-conv').onclick=function(){ var p=pts[sel], n=pts.length;
+      if(p.s){ p.s=false; p.hi=[p.x,p.y]; p.ho=[p.x,p.y]; }
+      else { var a=pts[(sel-1+n)%n], b=pts[(sel+1)%n]; if(!closed&&sel===0) a={x:2*p.x-b.x,y:2*p.y-b.y}; if(!closed&&sel===n-1) b={x:2*p.x-a.x,y:2*p.y-a.y};
+        var vx=b.x-a.x, vy=b.y-a.y, L=Math.hypot(vx,vy)||1, k=Math.min(Math.hypot(b.x-p.x,b.y-p.y),Math.hypot(a.x-p.x,a.y-p.y))/3;
+        p.s=true; p.hi=[p.x-vx/L*k,p.y-vy/L*k]; p.ho=[p.x+vx/L*k,p.y+vy/L*k]; }
+      render(); };
+    document.getElementById('m08-bez-close').onclick=function(){ closed=!closed; render(); };
+    document.getElementById('m08-bez-out').onclick=function(){ outline=!outline; render(); };
+    document.getElementById('m08-bez-fill').onclick=function(){ fill=!fill; render(); };
+    document.getElementById('m08-bez-reset').onclick=function(){ clone(); closed=false; outline=false; fill=true; sel=1; render(); };
+    clone(); render();
+  })();
+  </script>
+
+  <h3>Индикаторы Fill и Stroke</h3>
+  <p><strong>Два квадрата</strong> в нижней части панели Toolbar — индикаторы Fill и Stroke. Выбранный цвет применяется к тому из них, <strong>который находится впереди</strong>. Сплошной квадрат — Fill, пустой квадрат-«рамка» — Stroke.</p>
+  <div class="table-wrap"><div class="cap">Дополнительная таблица. Клавиши управления Fill и Stroke</div>
+  <table><thead><tr><th>Клавиша</th><th>Действие</th></tr></thead><tbody>
+    <tr><td><kbd>X</kbd></td><td>Переключает активный индикатор (Fill ↔ Stroke выходит вперёд)</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>X</kbd></td><td>Меняет <b>цвета</b> Fill и Stroke местами</td></tr>
+    <tr><td><kbd>D</kbd></td><td>Состояние по умолчанию: белая заливка, чёрная обводка 1 pt</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Делает выбранный (активный) индикатор «бесцветным» (None)</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m08-fs">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Управление Fill и Stroke</span></div>
+    <p class="w-desc">Два квадрата слева — индикаторы Fill/Stroke из Illustrator. Сначала выберите, какой из них активен, затем нажмите на образец цвета. Попробуйте кнопки или нажмите на виджет и используйте на клавиатуре <kbd>X</kbd>, <kbd>Shift</kbd>+<kbd>X</kbd>, <kbd>D</kbd>, <kbd>/</kbd>.</p>
+    <div class="demo" tabindex="0" id="m08-fs-focus" style="outline:none">
+      <div class="stage" style="min-height:300px;background:#F4F4F4">
+        <svg viewBox="0 0 420 300" style="width:100%;height:auto;display:block">
+          <path id="m08-fs-star" d="M150 40 L178 112 L254 116 L195 164 L215 238 L150 196 L85 238 L105 164 L46 116 L122 112 Z"/>
+          <path id="m08-fs-line" d="M290 70 L380 70 M290 150 L380 150" fill="none"/>
+          <polyline id="m08-fs-join" points="290 260 335 205 380 260" fill="none"/>
+          <text x="335" y="110" text-anchor="middle" font-size="13" fill="#888">концы (Cap)</text>
+          <text x="335" y="290" text-anchor="middle" font-size="13" fill="#888">углы (Join)</text>
+        </svg>
+      </div>
+      <div class="controls">
+        <div style="display:flex;gap:18px;align-items:center">
+          <div id="m08-fs-icon" style="position:relative;width:86px;height:86px;flex:none">
+            <button type="button" id="m08-fs-sq-s" aria-label="Индикатор Stroke" style="position:absolute;right:0;bottom:0;width:54px;height:54px;border-radius:4px;cursor:pointer;padding:0;background:transparent"></button>
+            <button type="button" id="m08-fs-sq-f" aria-label="Индикатор Fill" style="position:absolute;left:0;top:0;width:54px;height:54px;border-radius:4px;cursor:pointer;padding:0;border:2px solid #888"></button>
+          </div>
+          <div style="font-size:.9rem;color:var(--text-2)">Активен: <b id="m08-fs-act" style="color:var(--accent)">Fill</b><br><span id="m08-fs-vals"></span></div>
+        </div>
+        <div id="m08-fs-sw" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        <div class="row"><button class="btn sm" type="button" data-k="x">X</button><button class="btn sm" type="button" data-k="X">Shift+X</button><button class="btn sm" type="button" data-k="d">D</button><button class="btn sm" type="button" data-k="/">/ (None)</button></div>
+        <div class="ctrl"><label>Толщина Stroke (Weight) <output id="m08-fs-wo">4 pt</output></label><input id="m08-fs-w" type="range" min="0.1" max="16" step="0.1" value="4"></div>
+        <div class="ctrl"><label>Концы (Cap)</label><div class="seg" id="m08-fs-cap"><button type="button" class="on" data-v="butt">Butt</button><button type="button" data-v="round">Round</button><button type="button" data-v="square">Projecting</button></div></div>
+        <div class="ctrl"><label>Углы (Join)</label><div class="seg" id="m08-fs-joinb"><button type="button" class="on" data-v="miter">Miter</button><button type="button" data-v="round">Round</button><button type="button" data-v="bevel">Bevel</button></div></div>
+        <label style="font-size:.88rem;display:flex;gap:8px;align-items:center"><input type="checkbox" id="m08-fs-dash"> Dashed Line (штриховая линия)</label>
+        <div id="m08-fs-warn" style="font-size:.86rem"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S={f:'#FF9A00',s:'#1E1E1E',a:'f',w:4,cap:'butt',join:'miter',dash:false};
+    var cols=['#FF9A00','#FFC145','#FF3D7F','#31A8FF','#3DDC97','#7B5CFF','#1E1E1E','#FFFFFF','none'];
+    var star=document.getElementById('m08-fs-star'), line=document.getElementById('m08-fs-line'), jn=document.getElementById('m08-fs-join');
+    var sf=document.getElementById('m08-fs-sq-f'), ss=document.getElementById('m08-fs-sq-s'), sw=document.getElementById('m08-fs-sw');
+    var noneBg='linear-gradient(to top left,transparent calc(50% - 2px),#E5484D calc(50% - 1px),#E5484D calc(50% + 1px),transparent calc(50% + 2px)),#fff';
+    cols.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.title=c==='none'?'None (без цвета)':c; b.style.cssText='width:30px;height:30px;border-radius:7px;border:1px solid var(--line-2);cursor:pointer;padding:0;background:'+(c==='none'?noneBg:c); b.onclick=function(){ S[S.a]=c; r(); }; sw.appendChild(b); });
+    function act(k){ if(k==='x') S.a=S.a==='f'?'s':'f'; else if(k==='X'){ var t=S.f; S.f=S.s; S.s=t; } else if(k==='d'){ S.f='#FFFFFF'; S.s='#000000'; S.w=1; } else if(k==='/'){ S[S.a]='none'; } r(); }
+    function r(){
+      var sc=S.s==='none'?'none':S.s, k=1.6, dash=S.dash?(S.w*k*2.2)+' '+(S.w*k*1.6):'none';
+      star.setAttribute('fill',S.f==='none'?'none':S.f); star.setAttribute('stroke',sc); star.setAttribute('stroke-width',S.w*k); star.setAttribute('stroke-linejoin',S.join); star.setAttribute('stroke-dasharray',dash);
+      [line,jn].forEach(function(e){ e.setAttribute('stroke',sc==='none'?'#888':sc); e.setAttribute('stroke-width',Math.max(S.w*k,1)); e.setAttribute('stroke-linecap',S.cap); e.setAttribute('stroke-linejoin',S.join); e.setAttribute('stroke-dasharray',dash); e.setAttribute('stroke-opacity',sc==='none'?.25:1); });
+      sf.style.background=S.f==='none'?noneBg:S.f; ss.style.background='transparent';
+      ss.style.border=S.s==='none'?'10px solid #fff':'10px solid '+S.s; ss.style.boxShadow='inset 0 0 0 1px #888,0 0 0 1px #888';
+      if(S.s==='none') ss.style.borderImage='';
+      sf.style.zIndex=S.a==='f'?2:1; ss.style.zIndex=S.a==='s'?2:1;
+      sf.style.outline=S.a==='f'?'2px solid var(--accent)':'none'; ss.style.outline=S.a==='s'?'2px solid var(--accent)':'none'; sf.style.outlineOffset=ss.style.outlineOffset='2px';
+      document.getElementById('m08-fs-act').textContent=S.a==='f'?'Fill':'Stroke';
+      document.getElementById('m08-fs-vals').innerHTML='Fill: <b>'+(S.f==='none'?'None':S.f)+'</b><br>Stroke: <b>'+(S.s==='none'?'None':S.s)+'</b>, '+S.w+' pt';
+      var mm=(S.w*25.4/72).toFixed(3).replace('.',',');
+      document.getElementById('m08-fs-w').value=S.w; document.getElementById('m08-fs-wo').textContent=S.w+' pt ≈ '+mm+' mm';
+      document.getElementById('m08-fs-warn').innerHTML=S.w<0.3?'<span style="color:var(--bad)">⚠ '+S.w+' pt — такая тонкая линия может не пропечататься. Делайте не менее 0,3–0,5 pt.</span>':'<span style="color:var(--text-2)">1 pt = 1/72 дюйма ≈ 0,353 мм</span>';
+      seg('m08-fs-cap',S.cap); seg('m08-fs-joinb',S.join);
+    }
+    function seg(id,v){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); }); }
+    sf.onclick=function(){S.a='f';r();}; ss.onclick=function(){S.a='s';r();};
+    document.querySelectorAll('#m08-fs [data-k]').forEach(function(b){ b.onclick=function(){ act(b.dataset.k); }; });
+    document.getElementById('m08-fs-w').oninput=function(){ S.w=+this.value; r(); };
+    document.querySelectorAll('#m08-fs-cap button').forEach(function(b){ b.onclick=function(){S.cap=b.dataset.v;r();}; });
+    document.querySelectorAll('#m08-fs-joinb button').forEach(function(b){ b.onclick=function(){S.join=b.dataset.v;r();}; });
+    document.getElementById('m08-fs-dash').onchange=function(){ S.dash=this.checked; r(); };
+    document.getElementById('m08-fs').addEventListener('keydown',function(e){ var t=e.target.tagName; if(t==='INPUT'||t==='SELECT') return; var k=e.key;
+      if(k==='x'||k==='X'||k==='ч'||k==='Ч'){ act(e.shiftKey?'X':'x'); e.preventDefault(); } else if(k==='d'||k==='D'){ act('d'); e.preventDefault(); } else if(k==='/'){ act('/'); e.preventDefault(); } });
+    r();
+  })();
+  </script>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 250" role="img" aria-label="Параметры Stroke: концы, углы, штрих">
+      <g font-size="15">
+        <text x="30" y="34" class="svg-text" font-weight="700">Концы (Cap)</text>
+        <g transform="translate(30,60)"><line x1="10" y1="10" x2="150" y2="10" style="stroke:var(--accent)" stroke-width="22" stroke-linecap="butt"/><line x1="10" y1="10" x2="150" y2="10" stroke="#31A8FF" stroke-width="1.5"/><text x="170" y="15" class="svg-muted">Butt</text></g>
+        <g transform="translate(30,115)"><line x1="10" y1="10" x2="150" y2="10" style="stroke:var(--accent)" stroke-width="22" stroke-linecap="round"/><line x1="10" y1="10" x2="150" y2="10" stroke="#31A8FF" stroke-width="1.5"/><text x="170" y="15" class="svg-muted">Round</text></g>
+        <g transform="translate(30,170)"><line x1="10" y1="10" x2="150" y2="10" style="stroke:var(--accent)" stroke-width="22" stroke-linecap="square"/><line x1="10" y1="10" x2="150" y2="10" stroke="#31A8FF" stroke-width="1.5"/><text x="170" y="15" class="svg-muted">Projecting</text></g>
+        <text x="300" y="34" class="svg-text" font-weight="700">Углы (Join)</text>
+        <g transform="translate(300,70)" fill="none" style="stroke:var(--accent)" stroke-width="20">
+          <polyline points="0 130 40 30 80 130" stroke-linejoin="miter"/><polyline points="110 130 150 30 190 130" stroke-linejoin="round"/><polyline points="220 130 260 30 300 130" stroke-linejoin="bevel"/>
+        </g>
+        <g class="svg-muted" font-size="14"><text x="318" y="230">Miter</text><text x="425" y="230">Round</text><text x="535" y="230">Bevel</text></g>
+        <text x="640" y="34" class="svg-text" font-weight="700">Штрих</text>
+        <line x1="645" y1="80" x2="770" y2="80" style="stroke:var(--accent)" stroke-width="8" stroke-dasharray="16 10"/>
+        <line x1="645" y1="125" x2="770" y2="125" style="stroke:var(--accent)" stroke-width="8" stroke-dasharray="1 14" stroke-linecap="round"/>
+        <line x1="645" y1="170" x2="770" y2="170" style="stroke:var(--accent)" stroke-width="8"/>
+        <g class="svg-muted" font-size="13"><text x="645" y="104">штрих 16 / пробел 10</text><text x="645" y="149">пунктир из точек (Round cap)</text><text x="645" y="194">сплошная</text></g>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительная схема.</b> Основные параметры панели Stroke: концы, тип углов и штрих (синяя линия — сам контур)</figcaption>
+  </figure>
+
+  <div class="callout note"><span class="ct">Заметка</span><p>В Illustrator толщина линии измеряется в <strong>пунктах (pt)</strong>: <strong>1 pt = 1/72 дюйма ≈ 0,353 мм</strong>. В печати линии тоньше <strong>0,25 pt</strong> могут не пропечататься, поэтому в печатной продукции не делайте самую тонкую линию тоньше <strong>0,3–0,5 pt</strong>.</p></div>
+
+  <div class="w-quiz" data-title="Проверка раздела"><script type="application/json">
+  [{"q":"Какой главный признак сглаженной (smooth) точки?","o":["Две её направляющие лежат на одной прямой","У неё вообще нет направляющих","Бывает только на замкнутом контуре","Всегда стоит в начале контура"],"a":0,"e":"В сглаженной точке кривая продолжается непрерывно, потому что направляющие лежат на одной линии."},
+   {"q":"Что делает <kbd>Shift</kbd>+<kbd>X</kbd>?","o":["Меняет местами цвета Fill и Stroke","Переключает активный индикатор","Возвращает цвета по умолчанию","Устанавливает цвет None"],"a":0,"e":"X переключает активный индикатор, Shift+X меняет местами сами цвета."},
+   {"q":"Сколько примерно миллиметров в 1 pt?","o":["0,353 мм","1 mm","0,1 мм","2,54 мм"],"a":0,"e":"1 pt = 1/72 дюйма; 25,4 / 72 ≈ 0,353 мм."}]
+  </script></div>
+</section>
+<section class="sec" data-tocuz="Interfeys va ishchi maydon" data-sub="8.3-mavzu">
+  <h2>Интерфейс программы и рабочая область</h2>
+  <p>Интерфейс Illustrator устроен так же, как у других программ Adobe, поэтому <strong>тот, кто знает Photoshop, освоит его быстро</strong>: сверху меню, слева инструменты, справа панели, в центре документ. Основные части рабочего окна показаны на рис. 8.2 — нажимайте на пронумерованные точки и читайте, для чего служит каждая часть.</p>
+
+  <div class="w-hotspot" data-title="Рис. 8.2. Рабочее окно Adobe Illustrator 2026">
+    <svg viewBox="0 0 1000 620" role="img" aria-label="Макет рабочего окна Adobe Illustrator 2026" font-family="Segoe UI, sans-serif">
+      <defs>
+        <pattern id="m08-ui-chk" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#535353"/></pattern>
+        <linearGradient id="m08-ui-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3B8"/><stop offset="1" stop-color="#FFB45C"/></linearGradient>
+      </defs>
+      <rect width="1000" height="620" fill="#1E1E1E"/>
+      <!-- menu bar -->
+      <rect width="1000" height="30" fill="#2B2B2B"/>
+      <rect x="8" y="5" width="22" height="20" rx="4" fill="#FF9A00"/><text x="12" y="20" font-size="12" font-weight="800" fill="#330000">Ai</text>
+      <g font-size="12.5" fill="#D6D6D6"><text x="44" y="20">File</text><text x="80" y="20">Edit</text><text x="116" y="20">Object</text><text x="166" y="20">Type</text><text x="206" y="20">Select</text><text x="254" y="20">Effect</text><text x="302" y="20">View</text><text x="344" y="20">Window</text><text x="402" y="20">Help</text></g>
+      <rect x="760" y="6" width="96" height="18" rx="9" fill="#3A3A3A"/><text x="772" y="19" font-size="11" fill="#BDBDBD">Essentials ▾</text>
+      <rect x="866" y="6" width="56" height="18" rx="9" fill="#1473E6"/><text x="878" y="19" font-size="11" fill="#fff">Share</text>
+      <!-- control bar -->
+      <rect y="30" width="1000" height="30" fill="#323232"/>
+      <g font-size="11.5" fill="#C8C8C8">
+        <text x="10" y="50">Path</text>
+        <rect x="46" y="38" width="16" height="14" fill="#FF9A00" stroke="#888"/><text x="66" y="50">▾</text>
+        <rect x="82" y="38" width="16" height="14" fill="none" stroke="#1E1E1E" stroke-width="4"/><rect x="82" y="38" width="16" height="14" fill="none" stroke="#888"/><text x="102" y="50">▾</text>
+        <text x="122" y="50">Stroke:</text><rect x="164" y="38" width="44" height="16" rx="2" fill="#1E1E1E"/><text x="170" y="50">1 pt ▾</text>
+        <text x="222" y="50">— Uniform ▾</text><text x="300" y="50">● 5 pt Round ▾</text>
+        <text x="400" y="50">Opacity:</text><rect x="448" y="38" width="44" height="16" rx="2" fill="#1E1E1E"/><text x="454" y="50">100%</text>
+        <text x="510" y="50">Style: ▢ ▾</text><text x="590" y="50">X: 120 mm   Y: 85 mm   W: 60 mm   H: 40 mm</text>
+      </g>
+      <!-- tabs -->
+      <rect x="44" y="60" width="716" height="26" fill="#262626"/>
+      <rect x="44" y="60" width="230" height="26" fill="#323232"/><text x="56" y="77" font-size="11.5" fill="#E6E6E6">Festival_logo.ai @ 100% (CMYK/Preview)  ✕</text>
+      <!-- tools -->
+      <rect x="0" y="60" width="44" height="530" fill="#2B2B2B"/>
+      <g fill="none" stroke="#CFCFCF" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M16 74 L16 92 L21 87 L25 95 L28 94 L24 86 L30 86 Z" fill="#CFCFCF"/>
+        <path d="M16 106 L16 124 L21 119 L25 127 L28 126 L24 118 L30 118 Z" fill="#2B2B2B"/>
+        <path d="M14 152 L22 140 L30 152 L22 160 Z M22 160 L22 166"/>
+        <path d="M14 196 C18 180 28 180 30 192"/><path d="M12 198 L16 196"/>
+        <text x="16" y="236" font-size="16" fill="#CFCFCF" stroke="none" font-family="Georgia,serif">T</text>
+        <line x1="14" y1="262" x2="30" y2="250"/>
+        <rect x="14" y="276" width="16" height="13"/>
+        <path d="M14 316 L28 302 M28 302 l-2 6 M28 302 l-6 2"/>
+        <circle cx="22" cy="340" r="7"/><path d="M22 333 L22 347"/>
+        <path d="M14 372 L18 362 L26 362 L30 372 Z"/>
+        <path d="M16 398 l12 0 M22 392 l0 12"/>
+        <path d="M15 424 L29 424 M22 418 L22 432 M17 419 L27 429"/>
+        <path d="M17 450 l5 -6 l5 6 l-5 6 z"/>
+      </g>
+      <rect x="6" y="64" width="32" height="32" rx="5" fill="#FF9A00" fill-opacity=".22"/>
+      <g transform="translate(9,478)"><rect x="0" y="0" width="18" height="18" fill="#FF9A00" stroke="#999"/><rect x="9" y="9" width="18" height="18" fill="#2B2B2B" stroke="#1E1E1E" stroke-width="5"/><rect x="9" y="9" width="18" height="18" fill="none" stroke="#999"/></g>
+      <g font-size="10" fill="#9A9A9A"><text x="9" y="525">⇄ ⬓</text><text x="11" y="548">● □ ⊘</text><text x="13" y="572">···</text></g>
+      <!-- canvas -->
+      <rect x="44" y="86" width="716" height="504" fill="#535353"/>
+      <g opacity=".9"><rect x="94" y="112" width="380" height="270" fill="#fff"/><rect x="88" y="106" width="392" height="282" fill="none" stroke="#E5484D" stroke-width="1"/>
+        <text x="94" y="104" font-size="10.5" fill="#E6E6E6">01 - Логотип</text>
+        <rect x="94" y="112" width="380" height="270" fill="url(#m08-ui-sky)"/>
+        <circle cx="284" cy="230" r="70" fill="#FF9A00"/>
+        <path d="M200 300 C240 240 330 240 370 300 Z" fill="#1E3A5F"/>
+        <text x="284" y="350" font-size="22" font-weight="800" text-anchor="middle" fill="#1E3A5F" letter-spacing="3">СТУДЕНЧЕСКАЯ ВЕСНА</text>
+        <rect x="214" y="160" width="140" height="140" fill="none" stroke="#31A8FF" stroke-width="1"/>
+        <g fill="#fff" stroke="#31A8FF"><rect x="210" y="156" width="8" height="8"/><rect x="350" y="156" width="8" height="8"/><rect x="210" y="296" width="8" height="8"/><rect x="350" y="296" width="8" height="8"/><rect x="280" y="156" width="8" height="8"/><rect x="280" y="296" width="8" height="8"/></g>
+      </g>
+      <g><rect x="508" y="112" width="210" height="120" fill="#fff"/><text x="508" y="104" font-size="10.5" fill="#E6E6E6">02 - Визитка</text>
+        <circle cx="548" cy="160" r="22" fill="#FF9A00"/><rect x="584" y="148" width="110" height="9" rx="2" fill="#1E3A5F"/><rect x="584" y="164" width="80" height="6" rx="2" fill="#9AA6B8"/><rect x="530" y="200" width="160" height="5" rx="2" fill="#C9CED8"/><rect x="530" y="212" width="120" height="5" rx="2" fill="#C9CED8"/></g>
+      <g><rect x="508" y="262" width="120" height="120" fill="#fff"/><text x="508" y="254" font-size="10.5" fill="#E6E6E6">03 - Пост</text><circle cx="568" cy="322" r="34" fill="#FF9A00"/><path d="M540 352 C556 330 580 330 596 352 Z" fill="#1E3A5F"/></g>
+      <rect x="610" y="420" width="70" height="44" rx="4" fill="#7EC8FF" opacity=".75"/><text x="610" y="480" font-size="10" fill="#cfcfcf">за пределами артборда</text>
+      <!-- contextual task bar -->
+      <g transform="translate(200,404)"><rect width="250" height="34" rx="17" fill="#2F2F2F" stroke="#4A4A4A"/><text x="16" y="22" font-size="12" fill="#E6E6E6">⟲ Recolor   ⧉ Duplicate   ▢ Mockup   ···</text></g>
+      <!-- right panels -->
+      <rect x="760" y="60" width="240" height="530" fill="#262626"/>
+      <rect x="760" y="60" width="240" height="26" fill="#2B2B2B"/>
+      <g font-size="11.5"><text x="772" y="77" fill="#fff" font-weight="700">Properties</text><text x="852" y="77" fill="#8F8F8F">Layers</text><text x="906" y="77" fill="#8F8F8F">Libraries</text></g>
+      <rect x="772" y="84" width="66" height="2" fill="#FF9A00"/>
+      <g font-size="11" fill="#BDBDBD">
+        <text x="772" y="106" fill="#8F8F8F">Path</text>
+        <text x="772" y="128" fill="#E6E6E6" font-weight="700">Transform</text>
+        <text x="772" y="148">X: 120 mm</text><text x="870" y="148">Y: 85 mm</text>
+        <text x="772" y="166">W: 60 mm</text><text x="870" y="166">H: 40 mm</text>
+        <text x="772" y="192" fill="#E6E6E6" font-weight="700">Appearance</text>
+        <rect x="772" y="202" width="14" height="14" fill="#FF9A00"/><text x="794" y="213">Fill</text>
+        <rect x="772" y="222" width="14" height="14" fill="none" stroke="#ddd" stroke-width="3"/><text x="794" y="233">Stroke   1 pt</text>
+        <text x="772" y="256">Opacity   100%</text>
+        <text x="772" y="282" fill="#E6E6E6" font-weight="700">Quick Actions</text>
+        <rect x="772" y="290" width="104" height="22" rx="4" fill="#3A3A3A"/><text x="782" y="305">Offset Path</text>
+        <rect x="882" y="290" width="104" height="22" rx="4" fill="#3A3A3A"/><text x="892" y="305">Recolor</text>
+      </g>
+      <rect x="760" y="326" width="240" height="1" fill="#3A3A3A"/>
+      <rect x="760" y="327" width="240" height="26" fill="#2B2B2B"/>
+      <g font-size="11.5"><text x="772" y="344" fill="#fff" font-weight="700">Layers</text><text x="830" y="344" fill="#8F8F8F">Artboards</text></g>
+      <g font-size="11" fill="#D0D0D0">
+        <rect x="760" y="356" width="240" height="26" fill="#2F3B4C"/><text x="770" y="373">👁</text><text x="792" y="373">🔓</text><text x="812" y="373">▾ Текст</text><rect x="986" y="364" width="8" height="8" fill="#31A8FF"/>
+        <rect x="760" y="384" width="240" height="26" fill="#2B2B2B"/><text x="770" y="401">👁</text><text x="792" y="401">🔓</text><text x="812" y="401">▸ Логотип</text><rect x="986" y="392" width="8" height="8" fill="#E5484D"/>
+        <rect x="760" y="412" width="240" height="26" fill="#2B2B2B"/><text x="770" y="429">👁</text><text x="792" y="429">🔒</text><text x="812" y="429">▸ Фон</text><rect x="986" y="420" width="8" height="8" fill="#3DDC97"/>
+        <rect x="760" y="440" width="240" height="26" fill="#262626"/><text x="770" y="457" fill="#777">▫</text><text x="792" y="457">🔒</text><text x="812" y="457" fill="#9A9A9A" font-style="italic">Эскиз (Template)</text>
+        <text x="772" y="492" fill="#8F8F8F">4 Layers</text><text x="880" y="492" fill="#8F8F8F">⊕  ▣  ＋  🗑</text>
+      </g>
+      <g font-size="11" fill="#8F8F8F"><rect x="760" y="506" width="240" height="84" fill="#232323"/><text x="772" y="528">Color · Swatches · Stroke</text><text x="772" y="548">Gradient · Align · Pathfinder</text><text x="772" y="568">Character · Paragraph</text></g>
+      <!-- status bar -->
+      <rect y="590" width="1000" height="30" fill="#2B2B2B"/>
+      <g font-size="11.5" fill="#BDBDBD"><text x="12" y="609">100% ▾</text><text x="70" y="609">0°  ▾</text><text x="120" y="609">◂  1  ▸  ▾</text><text x="210" y="609">Selection</text><text x="760" y="609">CMYK · Preview</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":22,"y":3.4,"t":"Строка меню","d":"Меню <b>File, Edit, Object, Type, Select, Effect, View, Window, Help</b>. Здесь есть почти любая команда; остальные панели открываются из меню <span class=\"menu\">Window</span>. Справа — выбор рабочей среды (Workspace)."},
+     {"x":32,"y":8.1,"t":"Панель Control","d":"Настройки выбранного объекта: <b>заливка, обводка, прозрачность и стиль</b>, а также координаты X, Y, W, H. Если панели не видно, включите её через <span class=\"menu\">Window → Control</span> (в рабочей среде Essentials Classic она видна всегда)."},
+     {"x":2.2,"y":40,"t":"Панель Toolbar","d":"Инструменты выделения (V, A), рисования (P — Pen, Pencil), фигур (M, L), текста (T) и трансформации (R, S). Если нажать и удерживать инструмент с маленьким треугольником в углу, появятся другие инструменты группы."},
+     {"x":2.2,"y":80,"t":"Индикаторы Fill и Stroke","d":"Два квадрата внизу: тот, что впереди, — активный. <kbd>X</kbd> — переключить активный, <kbd>Shift</kbd>+<kbd>X</kbd> — поменять цвета местами, <kbd>D</kbd> — по умолчанию (белая заливка, чёрная обводка 1 pt), <kbd>/</kbd> — None."},
+     {"x":30,"y":38,"t":"Холст и артборды","d":"<b>Бесконечная</b> рабочая область (серый фон), на которой расположены артборды. Белые прямоугольники — артборды. Красная рамка — граница вылета (bleed). <b>Объекты за пределами артборда не экспортируются</b> (см. синий прямоугольник внизу)."},
+     {"x":88,"y":13,"t":"Панель Properties","d":"Самая полезная панель. Если ничего не выбрано, она показывает настройки документа (единицы измерения, артборды, вспомогательные линии); если выбран объект — его <b>размер, положение, внешний вид и подходящие быстрые действия (Quick Actions)</b>."},
+     {"x":88,"y":66,"t":"Панели Layers / Artboards","d":"Список слоёв и артбордов, их порядок, блокировка (🔒) и видимость (👁). Цветной квадратик — цвет слоя: когда выбраны объекты этого слоя, их рамка отображается этим цветом. Нижний слой — Template (затемнён, блокируется автоматически)."},
+     {"x":12,"y":97.5,"t":"Строка состояния","d":"<b>Масштаб</b> (100%), угол поворота, <b>номер текущего артборда</b> (переход между артбордами — ◂ 1 ▸) и <b>название активного инструмента</b> (Selection)."},
+     {"x":32.5,"y":67.8,"t":"Contextual Task Bar","d":"Плавающая панель рядом с выбранным объектом: предлагает следующие логичные действия (например, <b>Recolor</b>, Duplicate, Mockup). Если она не нужна, её можно скрыть или закрепить через «···»."},
+     {"x":40,"y":12.5,"t":"Вкладка документа","d":"Имя файла, масштаб, цветовой режим и тип просмотра: <b>(CMYK/Preview)</b>. Нажатие <kbd>Ctrl</kbd>+<kbd>Y</kbd> переключает в режим <b>Outline</b> — видны только контуры."}]
+    </script>
+  </div>
+
+  <div class="table-wrap"><div class="cap">Таблица 8.2. Составные части рабочего окна Illustrator</div>
+  <table><thead><tr><th>№</th><th>Часть</th><th>Назначение</th></tr></thead><tbody>
+    <tr><td>1</td><td>Строка меню</td><td>Меню File, Edit, Object, Type, Select, Effect, View, Window, Help</td></tr>
+    <tr><td>2</td><td>Панель Control</td><td>Настройки заливки, обводки, прозрачности и стиля выбранного объекта (включается через <span class="menu">Window → Control</span>)</td></tr>
+    <tr><td>3</td><td>Панель Toolbar</td><td>Инструменты выделения, рисования, фигур, текста и трансформации; индикаторы Fill и Stroke</td></tr>
+    <tr><td>4</td><td>Холст и артборды</td><td>Бесконечная рабочая область, на которой расположены артборды; объекты за пределами артборда не экспортируются</td></tr>
+    <tr><td>5</td><td>Панель Properties</td><td>Настройки и быстрые действия (Quick Actions), соответствующие выбранному объекту или документу</td></tr>
+    <tr><td>6</td><td>Панели Layers / Artboards</td><td>Список слоёв и артбордов, их порядок, блокировка и видимость</td></tr>
+    <tr><td>7</td><td>Строка состояния</td><td>Масштаб, номер текущего артборда, название активного инструмента</td></tr>
+    <tr><td>8</td><td>Contextual Task Bar</td><td>Плавающая панель, предлагающая следующие действия для выбранного объекта (например, Recolor)</td></tr>
+  </tbody></table></div>
+
+  <h3>Properties — самая полезная панель</h3>
+  <p>Самая полезная панель Illustrator — <strong>Properties</strong>. Она «умная»: её содержимое меняется в зависимости от того, что вы выбрали. Остальные панели (<strong>Color, Swatches, Stroke, Gradient, Pathfinder, Align, Character, Paragraph</strong> и другие) открываются из меню <span class="menu">Window</span>.</p>
+  <div class="tabs">
+    <div class="tab" data-label="Hech narsa tanlanmagan">
+      <p>Если ничего не выбрано, Properties показывает <strong>настройки документа</strong>:</p>
+      <ul class="clean"><li>единицы измерения (Units: mm, px, pt…);</li><li>артборды (размер, ориентация, кнопка «Edit Artboards»);</li><li>вспомогательные линии: линейка, сетка, направляющие (guides), настройки Snap;</li><li>быстрые действия: Document Setup, Preferences.</li></ul>
+    </div>
+    <div class="tab" data-label="Obyekt tanlangan">
+      <p>Для выбранного объекта Properties показывает:</p>
+      <ul class="clean"><li><strong>размер и положение</strong> (Transform: X, Y, W, H, угол);</li><li><strong>внешний вид</strong> (Appearance: Fill, Stroke, Opacity, эффекты);</li><li><strong>подходящие быстрые действия</strong> (Quick Actions): например, для прямоугольника — Offset Path, Recolor; для текста — Create Outlines.</li></ul>
+    </div>
+    <div class="tab" data-label="Matn tanlangan">
+      <p>Если выбран текстовый объект, в Properties появляются настройки <strong>Character</strong> (шрифт, размер, интерлиньяж, трекинг) и <strong>Paragraph</strong> (выравнивание), а в качестве быстрого действия — <b>Create Outlines</b>.</p>
+    </div>
+  </div>
+
+  <h3>Рабочие среды (Workspace)</h3>
+  <p>Готовые расположения панелей называются <strong>рабочими средами</strong> и выбираются через <span class="menu">Window → Workspace</span>. Начинающему удобна среда <strong>Essentials Classic</strong>, потому что в ней панель Control и основные панели всегда на виду.</p>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">E</div><h4>Essentials</h4><p>Стандартная, минимальная: Properties, Layers, Libraries.</p></div>
+    <div class="feature"><div class="ic">EC</div><h4>Essentials Classic</h4><p>Панель Control и основные панели всегда видны — рекомендуется новичкам.</p></div>
+    <div class="feature"><div class="ic">L</div><h4>Layout</h4><p>Макет: панели Align, Transform, Artboards.</p></div>
+    <div class="feature"><div class="ic">P</div><h4>Painting</h4><p>Работа с цветом: Color, Swatches, Brushes, Color Guide.</p></div>
+    <div class="feature"><div class="ic">PP</div><h4>Printing and Proofing</h4><p>Подготовка к печати: Separations Preview, Attributes.</p></div>
+    <div class="feature"><div class="ic">Tr</div><h4>Tracing</h4><p>Преобразование растра в вектор: панель Image Trace.</p></div>
+    <div class="feature"><div class="ic">Ty</div><h4>Typography</h4><p>Текст: Character, Paragraph, Glyphs, OpenType.</p></div>
+    <div class="feature"><div class="ic">W</div><h4>Web</h4><p>Экранная графика: Asset Export, CSS Properties, SVG Interactivity.</p></div>
+  </div>
+
+  <div class="callout tip"><span class="ct">Практический совет</span><p>Самые часто используемые клавиши в Illustrator: <kbd>V</kbd> – Selection, <kbd>A</kbd> – Direct Selection, <kbd>P</kbd> – Pen, <kbd>M</kbd> – Rectangle, <kbd>L</kbd> – Ellipse, <kbd>T</kbd> – Type, <kbd>Shift</kbd>+<kbd>O</kbd> – Artboard, <kbd>Ctrl</kbd>+<kbd>Y</kbd> – режим Outline (контуры), <kbd>Ctrl</kbd>+<kbd>0</kbd> – вписать артборд в экран, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> – показать все артборды, <kbd>Space</kbd> – временный инструмент Hand.</p></div>
+
+  <div class="w-kbd" data-title="Тренажёр сочетаний клавиш Illustrator"><script type="application/json">
+  [{"k":"V","d":"Selection — выделение объекта целиком"},
+   {"k":"A","d":"Direct Selection — выделение отдельной опорной точки или сегмента"},
+   {"k":"P","d":"Pen — рисование контура"},
+   {"k":"M","d":"Rectangle — прямоугольник"},
+   {"k":"L","d":"Ellipse — эллипс, окружность"},
+   {"k":"T","d":"Type — текст"},
+   {"k":"Shift+O","d":"Инструмент Artboard"},
+   {"k":"Ctrl+Y","d":"Режим Outline (контуры)"},
+   {"k":"Ctrl+0","d":"Вписать артборд в экран"},
+   {"k":"Ctrl+Alt+0","d":"Показать все артборды"},
+   {"k":"Space","d":"Временный инструмент Hand"},
+   {"k":"F7","d":"Открыть панель Layers"},
+   {"k":"Shift+X","d":"Поменять местами цвета Fill и Stroke"},
+   {"k":"D","d":"Цвета по умолчанию: белая заливка, чёрная обводка 1 pt"},
+   {"k":"Ctrl+N","d":"Новый документ"},
+   {"k":"Alt+Ctrl+P","d":"Окно Document Setup"}]
+  </script></div>
+
+  <div class="w-tf" data-title="Быстрая проверка"><script type="application/json">
+  [{"s":"Объекты, оставшиеся за пределами артборда, не экспортируются.","a":true,"e":"Холст бесконечен, но при экспорте и печати берётся только часть внутри границ артборда."},
+   {"s":"Если панель Control не видна, включите её через Window → Control.","a":true,"e":"В рабочей среде Essentials Classic она видна всегда."},
+   {"s":"Ctrl+Y вписывает артборд в экран.","a":false,"e":"Ctrl+Y — режим Outline. Вписать артборд в экран — Ctrl+0."},
+   {"s":"Панель Properties остаётся пустой, если ничего не выбрано.","a":false,"e":"В этом случае она показывает настройки документа (единицы измерения, артборды, вспомогательные линии)."}]
+  </script></div>
+</section>
+<section class="sec" data-tocuz="Artboard, qatlam, panellar" data-sub="8.4-mavzu">
+  <h2>Артборд, слои и основные панели управления</h2>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Артборд (Artboard)</strong> — область документа, которая печатается или экспортируется. В одном документе Illustrator может быть <strong>до 1000</strong> артбордов, у каждого из которых <strong>свой размер и имя</strong>.</p></div>
+  <p>Например, в одном файле <strong>логотип, лицевая и оборотная стороны визитки, бланк и аватар для соцсетей</strong> хранятся на отдельных артбордах. Это намного удобнее подхода Photoshop «каждый макет — отдельный файл»: изменив логотип, вы видите все материалы в одном месте.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Несколько артбордов в одном документе">
+      <rect x="10" y="10" width="780" height="310" rx="16" fill="#535353"/>
+      <g font-size="13" fill="#EDEDED">
+        <text x="40" y="44">01 Логотип</text><rect x="40" y="52" width="160" height="160" fill="#fff"/>
+        <circle cx="120" cy="120" r="44" fill="#FF9A00"/><path d="M84 160 C100 136 140 136 156 160 Z" fill="#1E3A5F"/><text x="120" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A5F">ВЕСНА</text>
+        <text x="230" y="44">02 Визитка — лицевая сторона</text><rect x="230" y="52" width="180" height="100" fill="#fff"/>
+        <circle cx="262" cy="86" r="18" fill="#FF9A00"/><rect x="290" y="76" width="100" height="8" rx="2" fill="#1E3A5F"/><rect x="290" y="90" width="70" height="5" rx="2" fill="#9AA6B8"/><rect x="250" y="122" width="140" height="4" rx="2" fill="#C9CED8"/><rect x="250" y="132" width="100" height="4" rx="2" fill="#C9CED8"/>
+        <text x="230" y="182">03 Визитка — оборотная сторона</text><rect x="230" y="190" width="180" height="100" fill="#1E3A5F"/><circle cx="320" cy="240" r="26" fill="#FF9A00"/>
+        <text x="440" y="44">04 Бланк (A4)</text><rect x="440" y="52" width="150" height="212" fill="#fff"/>
+        <circle cx="462" cy="74" r="10" fill="#FF9A00"/><rect x="478" y="68" width="70" height="6" rx="2" fill="#1E3A5F"/><g fill="#DDE1E8"><rect x="458" y="104" width="114" height="4"/><rect x="458" y="114" width="114" height="4"/><rect x="458" y="124" width="90" height="4"/><rect x="458" y="140" width="114" height="4"/><rect x="458" y="150" width="70" height="4"/></g><rect x="440" y="250" width="150" height="14" fill="#FF9A00"/>
+        <text x="620" y="44">05 Аватар</text><rect x="620" y="52" width="140" height="140" fill="#FFE3B8"/><circle cx="690" cy="122" r="50" fill="#FF9A00"/><path d="M652 160 C668 136 712 136 728 160 Z" fill="#1E3A5F"/>
+        <rect x="620" y="220" width="140" height="70" rx="8" fill="#3A3A3A"/><text x="632" y="244" font-size="12">Артбордов: 5</text><text x="632" y="264" font-size="12" fill="#BDBDBD">один файл .ai</text><text x="632" y="282" font-size="12" fill="#BDBDBD">возможно до 1000</text>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительная схема.</b> Материалы фирменного стиля на отдельных артбордах в одном документе Illustrator</figcaption>
+  </figure>
+
+  <h3>Действия с артбордами</h3>
+  <ol class="num-list">
+    <li>Инструментом <strong>Artboard (<kbd>Shift</kbd>+<kbd>O</kbd>)</strong> рисуют новый артборд, меняют размер и положение существующего; если тянуть с зажатой клавишей <kbd>Alt</kbd>, артборд копируется <b>вместе с содержимым</b>.</li>
+    <li>В <strong>панели Artboards</strong> (<span class="menu">Window → Artboards</span>) артборды именуют, упорядочивают и удаляют. <b>Порядок определяет последовательность экспорта и страниц PDF.</b></li>
+    <li><span class="menu" style="white-space:normal">Object → Artboards → Fit to Artwork Bounds</span> подгоняет артборд под размер находящихся на нём объектов — очень удобно при экспорте иконок и логотипов.</li>
+    <li>Команда <strong>Rearrange All Artboards</strong> аккуратно расставляет все артборды по столбцам и строкам.</li>
+    <li>В Illustrator 2026 артборд можно <b>заблокировать</b> (чтобы он не сдвинулся случайно) и <b>пометить цветом</b>.</li>
+  </ol>
+
+  <div class="widget" id="m08-ab">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Лаборатория артбордов</span></div>
+    <p class="w-desc">Поработайте с артбордами на холсте: добавьте артборд готового размера, измените его порядок в списке (это порядок страниц PDF!), расставьте по столбцам кнопкой <b>Rearrange All</b>, подгоните артборд под логотип с помощью <b>Fit to Artwork Bounds</b>. Артборд можно выбрать щелчком.</p>
+    <div class="demo">
+      <div class="stage" style="background:#535353;min-height:320px;padding:10px">
+        <svg id="m08-ab-svg" viewBox="0 0 600 400" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label>Добавить новый артборд</label>
+          <div class="row"><select id="m08-ab-pre"><option value="Vizitka|90|50|mm">Визитка 90×50 мм</option><option value="A5|148|210|mm">A5 148×210 мм</option><option value="A4|210|297|mm">A4 210×297 мм</option><option value="Post|1080|1080|px">Пост 1080×1080 px</option><option value="Story|1080|1920|px">Сторис 1080×1920 px</option><option value="Ikona|512|512|px">Иконка 512×512 px</option></select><button class="btn sm primary" type="button" id="m08-ab-add">＋ Добавить</button></div></div>
+        <div class="ctrl"><label>Rearrange All: столбцы <output id="m08-ab-co">2</output></label><input type="range" id="m08-ab-cols" min="1" max="5" value="2"></div>
+        <div class="ctrl"><label>Интервал (Spacing) <output id="m08-ab-so">20 mm</output></label><input type="range" id="m08-ab-sp" min="5" max="60" value="20"></div>
+        <div class="row"><button class="btn sm" type="button" id="m08-ab-re">⊞ Rearrange All</button><button class="btn sm" type="button" id="m08-ab-fit">⤡ Fit to Artwork</button><button class="btn sm" type="button" id="m08-ab-lock">🔒 Заблокировать</button><button class="btn sm" type="button" id="m08-ab-del">🗑</button></div>
+        <div id="m08-ab-list" style="display:grid;gap:5px"></div>
+        <div style="font-size:.84rem;color:var(--text-2)" id="m08-ab-pdf"></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #m08-ab-list .r{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;cursor:pointer}
+    #m08-ab-list .r.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+    #m08-ab-list .r .n{flex:1}
+    #m08-ab-list .r button{border:0;background:var(--surface-2);color:var(--text);border-radius:6px;width:26px;height:24px;cursor:pointer;padding:0}
+    #m08-ab-list .r i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  </style>
+  <script>
+  (function(){
+    var NS='http://www.w3.org/2000/svg', svg=document.getElementById('m08-ab-svg');
+    var COLS=['#FF9A00','#31A8FF','#3DDC97','#FF3D7F','#7B5CFF','#FFC145'];
+    var ab=[{n:'Логотип',w:200,h:200,u:'mm',art:true},{n:'Vizitka',w:90,h:50,u:'mm'},{n:'Flayer A5',w:148,h:210,u:'mm'}];
+    var cols=2, sp=20, sel=0, nid=0;
+    ab.forEach(function(a,i){ a.c=COLS[i%COLS.length]; a.lock=false; a.x=0; a.y=0; });
+    function mmW(a){ return a.u==='px'?a.w*25.4/72:a.w; } function mmH(a){ return a.u==='px'?a.h*25.4/72:a.h; }
+    function rearr(){ var colW=[], rowH=[]; ab.forEach(function(a,i){ var c=i%cols, r=Math.floor(i/cols); colW[c]=Math.max(colW[c]||0,mmW(a)); rowH[r]=Math.max(rowH[r]||0,mmH(a)); });
+      ab.forEach(function(a,i){ var c=i%cols, r=Math.floor(i/cols), x=0, y=0; for(var k=0;k<c;k++) x+=colW[k]+sp; for(k=0;k<r;k++) y+=rowH[k]+sp; a.x=x; a.y=y; }); }
+    function mk(t,at,p){ var e=document.createElementNS(NS,t); for(var k in at) e.setAttribute(k,at[k]); (p||svg).appendChild(e); return e; }
+    function render(){ svg.innerHTML=''; var maxX=1,maxY=1; ab.forEach(function(a){ maxX=Math.max(maxX,a.x+mmW(a)); maxY=Math.max(maxY,a.y+mmH(a)); });
+      var pad=24, k=Math.min((600-2*pad)/maxX,(400-2*pad-14)/maxY), ox=(600-maxX*k)/2, oy=pad+14;
+      ab.forEach(function(a,i){ var x=ox+a.x*k, y=oy+a.y*k, w=mmW(a)*k, h=mmH(a)*k, g=mk('g',{style:'cursor:pointer'});
+        mk('rect',{x:x,y:y,width:w,height:h,fill:'#fff'},g);
+        if(a.art){ var s=Math.min(w,h); if(!a.fit){ mk('circle',{cx:x+w/2,cy:y+h/2-s*.05,r:s*.22,fill:'#FF9A00'},g); mk('path',{d:'M'+(x+w/2-s*.28)+' '+(y+h/2+s*.22)+' Q'+(x+w/2)+' '+(y+h/2-s*.05)+' '+(x+w/2+s*.28)+' '+(y+h/2+s*.22)+' Z',fill:'#1E3A5F'},g); }
+          else { mk('circle',{cx:x+w/2,cy:y+h*.42,r:Math.min(w,h)*.42,fill:'#FF9A00'},g); mk('path',{d:'M'+x+' '+(y+h)+' Q'+(x+w/2)+' '+(y+h*.3)+' '+(x+w)+' '+(y+h)+' Z',fill:'#1E3A5F'},g); } }
+        else { mk('rect',{x:x+w*.1,y:y+h*.12,width:w*.5,height:Math.max(2,h*.07),rx:1,fill:a.c},g); mk('rect',{x:x+w*.1,y:y+h*.28,width:w*.75,height:Math.max(1,h*.04),fill:'#DDE1E8'},g); mk('rect',{x:x+w*.1,y:y+h*.36,width:w*.6,height:Math.max(1,h*.04),fill:'#DDE1E8'},g); }
+        mk('rect',{x:x,y:y,width:w,height:h,fill:'none',stroke:i===sel?'#31A8FF':'#2a2a2a','stroke-width':i===sel?2.5:1},g);
+        var t=mk('text',{x:x,y:y-5,fill:'#EDEDED','font-size':11,'font-family':'Segoe UI,sans-serif'},g); t.textContent=(i+1<10?'0':'')+(i+1)+' - '+a.n+(a.lock?' 🔒':'');
+        mk('rect',{x:x+w-9,y:y-13,width:8,height:8,rx:2,fill:a.c},g);
+        g.addEventListener('click',function(){ sel=i; render(); }); });
+      var L=document.getElementById('m08-ab-list'); L.innerHTML='';
+      ab.forEach(function(a,i){ var r=document.createElement('div'); r.className='r'+(i===sel?' sel':''); r.innerHTML='<i style="background:'+a.c+'"></i><span class="n">'+(i+1)+'. '+a.n+' <span style="color:var(--muted)">'+a.w+'×'+a.h+' '+a.u+'</span>'+(a.lock?' 🔒':'')+'</span><button type="button" title="Yuqoriga">↑</button><button type="button" title="Pastga">↓</button>';
+        var b=r.querySelectorAll('button'); r.onclick=function(){sel=i;render();};
+        b[0].onclick=function(e){e.stopPropagation(); if(i>0){ ab.splice(i-1,0,ab.splice(i,1)[0]); sel=i-1; rearr(); render(); }};
+        b[1].onclick=function(e){e.stopPropagation(); if(i<ab.length-1){ ab.splice(i+1,0,ab.splice(i,1)[0]); sel=i+1; rearr(); render(); }};
+        L.appendChild(r); });
+      document.getElementById('m08-ab-pdf').innerHTML='📄 Порядок страниц PDF: '+ab.map(function(a,i){return '<b>'+(i+1)+'</b> '+a.n;}).join(' → ');
+      document.getElementById('m08-ab-lock').textContent=ab[sel]&&ab[sel].lock?'🔓 Разблокировать':'🔒 Заблокировать';
+    }
+    document.getElementById('m08-ab-add').onclick=function(){ if(ab.length>=12){ if(window.KG) KG.toast('В демонстрации хватит 12 — а в Illustrator их может быть до 1000!'); return; }
+      var v=document.getElementById('m08-ab-pre').value.split('|'); nid++; ab.push({n:v[0]+(nid>1?' '+nid:''),w:+v[1],h:+v[2],u:v[3],c:COLS[ab.length%COLS.length],lock:false,x:0,y:0}); sel=ab.length-1; rearr(); render(); };
+    document.getElementById('m08-ab-re').onclick=function(){ rearr(); render(); };
+    document.getElementById('m08-ab-cols').oninput=function(){ cols=+this.value; document.getElementById('m08-ab-co').textContent=cols; rearr(); render(); };
+    document.getElementById('m08-ab-sp').oninput=function(){ sp=+this.value; document.getElementById('m08-ab-so').textContent=sp+' mm'; rearr(); render(); };
+    document.getElementById('m08-ab-fit').onclick=function(){ var a=ab[sel]; if(!a) return; if(a.lock){ if(window.KG) KG.toast('Артборд заблокирован — сначала разблокируйте его'); return; }
+      if(!a.art){ if(window.KG) KG.toast('На этом артборде нет логотипа — выберите артборд «Логотип»'); return; }
+      if(!a.fit){ a.w=110; a.h=96; a.fit=true; } rearr(); render(); if(window.KG) KG.toast('Артборд подогнан под границы объекта: 110×96 мм'); };
+    document.getElementById('m08-ab-lock').onclick=function(){ var a=ab[sel]; if(a){ a.lock=!a.lock; render(); } };
+    document.getElementById('m08-ab-del').onclick=function(){ if(ab.length<2) return; if(ab[sel].lock){ if(window.KG) KG.toast('Заблокированный артборд нельзя удалить'); return; } ab.splice(sel,1); sel=Math.max(0,sel-1); rearr(); render(); };
+    rearr(); render();
+  })();
+  </script>
+
+  <h3>Слои (панель Layers, <kbd>F7</kbd>)</h3>
+  <p>Слои служат для <strong>упорядочивания</strong> сложной иллюстрации. В отличие от Photoshop, в Illustrator внутри каждого слоя видны <strong>подслои (sublayers)</strong> и <strong>отдельные объекты</strong> — то есть слой — это «папка», а внутри неё каждая фигура занимает отдельную строку.</p>
+  <div class="grid c2">
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Панель Layers в Illustrator: слой, подслой, объекты, шаблон" font-family="Segoe UI, sans-serif">
+        <rect width="400" height="300" rx="10" fill="#262626"/>
+        <rect width="400" height="30" rx="10" fill="#323232"/><rect y="20" width="400" height="10" fill="#323232"/><text x="14" y="20" font-size="13" fill="#eee" font-weight="700">Layers</text>
+        <g font-size="13" fill="#D6D6D6">
+          <rect y="34" width="400" height="30" fill="#2F3B4C"/><text x="12" y="54">👁</text><text x="38" y="54">🔓</text><rect x="62" y="40" width="3" height="18" fill="#31A8FF"/><text x="74" y="54">▾ Персонаж</text><circle cx="378" cy="49" r="6" fill="none" stroke="#31A8FF" stroke-width="2"/>
+          <rect y="66" width="400" height="28" fill="#2B2B2B"/><text x="12" y="85">👁</text><text x="38" y="85">🔓</text><text x="96" y="85">▾ Голова (sublayer)</text>
+          <rect y="96" width="400" height="26" fill="#282828"/><text x="12" y="114">👁</text><text x="124" y="114" fill="#BDBDBD">&lt;Ellipse&gt;</text>
+          <rect y="124" width="400" height="26" fill="#282828"/><text x="12" y="142">👁</text><text x="124" y="142" fill="#BDBDBD">&lt;Path&gt; глаз</text>
+          <rect y="152" width="400" height="28" fill="#2B2B2B"/><text x="12" y="171">👁</text><text x="38" y="171">🔓</text><text x="96" y="171">▸ Туловище (sublayer)</text>
+          <rect y="184" width="400" height="30" fill="#2B2B2B"/><text x="12" y="204">👁</text><text x="38" y="204">🔒</text><rect x="62" y="190" width="3" height="18" fill="#E5484D"/><text x="74" y="204">▸ Фон</text>
+          <rect y="216" width="400" height="30" fill="#262626"/><text x="12" y="236" fill="#888">▫</text><text x="38" y="236">🔒</text><rect x="62" y="222" width="3" height="18" fill="#3DDC97"/><text x="74" y="236" fill="#9A9A9A" font-style="italic">Эскиз (Template)</text>
+        </g>
+        <rect y="262" width="400" height="38" fill="#323232"/><text x="14" y="286" font-size="12" fill="#999">3 Layers</text><text x="250" y="286" font-size="14" fill="#BDBDBD">⊕  ▣  ＋  🗑</text>
+      </svg>
+      <figcaption><b>Дополнительная схема.</b> Иерархия «слой → подслой → объект» в панели Layers</figcaption>
+    </figure>
+    <div>
+      <ul class="clean">
+        <li><b>👁 Значок глаза</b> — скрывает слой (не удаляет его!).</li>
+        <li><b>🔒 Значок замка</b> — защищает от случайного выделения. Например, заблокировав фон, вы свободно выделяете детали поверх него.</li>
+        <li><b>Цветная полоска</b> — цвет слоя: когда выбран объект этого слоя, его рамка отображается этим цветом.</li>
+        <li><b>○ Кружок-мишень</b> — щелчок по нему выделяет все объекты слоя.</li>
+        <li><b>Template (шаблон)</b> — при обводке эскиза или фотографии удобно пометить нижний слой как Template: он <b>затемняется и блокируется автоматически</b>. (В параметрах слоя — двойной щелчок по имени слоя — поставьте галочку <i>Template</i>.)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Основные панели управления</h3>
+  <div class="table-wrap"><div class="cap">Таблица 8.3. Основные панели управления Illustrator</div>
+  <table><thead><tr><th>Панель</th><th>Назначение</th><th>Когда нужна (пример)</th></tr></thead><tbody>
+    <tr><td>Color, Swatches</td><td>Выбор цвета, образцы и библиотека глобальных цветов</td><td>Сохранить цвета бренда в Swatches и применять их во всём макете</td></tr>
+    <tr><td>Stroke</td><td>Толщина линии, концы, углы, штрих и стрелки</td><td>Пунктирная дорога на карте, схема со стрелками</td></tr>
+    <tr><td>Gradient</td><td>Линейные, радиальные и произвольные градиенты</td><td>Фон заката, объёмная кнопка</td></tr>
+    <tr><td>Align</td><td>Выравнивание и равномерное распределение объектов</td><td>Расставить иконки меню в один ряд с равными интервалами</td></tr>
+    <tr><td>Pathfinder</td><td>Объединение, вычитание, пересечение и разделение фигур</td><td>Сделать облако из кругов, вырезать отверстие в букве</td></tr>
+    <tr><td>Transform</td><td>Ввод точного размера, координат и угла</td><td>Сделать визитку ровно 90×50 мм</td></tr>
+    <tr><td>Appearance</td><td>Назначение объекту нескольких заливок, обводок и эффектов послойно</td><td>Надпись с двойной обводкой (эффект стикера)</td></tr>
+    <tr><td>Character, Paragraph</td><td>Настройки шрифта и абзаца</td><td>Шрифт, размер и интерлиньяж для заголовка афиши</td></tr>
+    <tr><td>Libraries (CC Libraries)</td><td>Обмен цветами, логотипами и стилями между программами и участниками команды</td><td>Использовать логотип также в Photoshop и InDesign</td></tr>
+  </tbody></table></div>
+
+  <div class="w-quiz" data-title="Проверка раздела"><script type="application/json">
+  [{"q":"Что определяет порядок артбордов в панели Artboards?","o":["Последовательность экспорта и страниц PDF","Цвет артбордов","Порядок слоёв","Цветовой режим документа"],"a":0,"e":"Порядок в панели Artboards становится порядком страниц PDF и последовательностью экспорта."},
+   {"q":"Какая команда подгоняет артборд под размер находящихся на нём объектов?","o":["Object → Artboards → Fit to Artwork Bounds","Rearrange All Artboards","File → Document Setup","View → Fit Artboard in Window"],"a":0,"e":"Fit to Artwork Bounds очень удобна при экспорте иконок и логотипов."},
+   {"q":"Что происходит со слоем, помеченным как Template?","o":["Затемняется и блокируется автоматически","Исчезает","Идёт первым при экспорте","Преобразуется в растр"],"a":0,"e":"Слой Template предназначен для обводки по эскизу: затемнён и заблокирован."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Hujjat yaratish va sozlash" data-sub="8.5-mavzu">
+  <h2>Принципы создания и настройки векторных документов</h2>
+  <p>Новый документ создаётся в окне <span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>). В верхней части окна шаблоны сгруппированы по назначению: <strong>Mobile, Web, Print, Film &amp; Video, Art &amp; Illustration</strong>. При выборе шаблона <strong>единицы измерения, цветовой режим и разрешение растровых эффектов настраиваются автоматически</strong>. Справа (Preset Details) параметры настраиваются вручную.</p>
+
+  <div class="table-wrap"><div class="cap">Таблица 8.4. Параметры нового документа</div>
+  <table><thead><tr><th>Параметр</th><th>Значение</th><th>Рекомендация</th></tr></thead><tbody>
+    <tr><td>Width, Height</td><td>Размер артборда</td><td>мм для печати, px для экрана</td></tr>
+    <tr><td>Orientation</td><td>Вертикальная или горизонтальная</td><td>В зависимости от формы изделия</td></tr>
+    <tr><td>Artboards</td><td>Количество артбордов</td><td>Можно добавить и позже</td></tr>
+    <tr><td>Bleed</td><td>Область за линией реза</td><td>Для печати по 3 мм с каждой стороны</td></tr>
+    <tr><td>Color Mode</td><td>RGB или CMYK</td><td>Экран – RGB, печать – CMYK</td></tr>
+    <tr><td>Raster Effects</td><td>Разрешение таких эффектов, как тень и размытие</td><td>Экран – 72 ppi, печать – 300 ppi</td></tr>
+    <tr><td>Preview Mode</td><td>Default, Pixel, Overprint</td><td>Для экранных иконок проверьте режим Pixel</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m08-nd">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Симулятор New Document</span></div>
+    <p class="w-desc">Выберите группу назначения и шаблон — параметры настроятся автоматически, как в Illustrator. Затем измените вылет (bleed), ориентацию и цветовой режим и посмотрите, что скажет проверка справа. Красная линия — вылет, синий пунктир — безопасная зона.</p>
+    <div class="seg" id="m08-nd-cat" style="margin-bottom:12px"><button type="button" class="on" data-c="Print">Print</button><button type="button" data-c="Web">Web</button><button type="button" data-c="Mobile">Mobile</button><button type="button" data-c="Film">Film &amp; Video</button><button type="button" data-c="Art">Art &amp; Illustration</button></div>
+    <div id="m08-nd-pre" class="row" style="margin-bottom:14px"></div>
+    <div class="demo">
+      <div class="stage" style="min-height:320px;background:#535353;padding:16px"><svg id="m08-nd-svg" viewBox="0 0 400 320" style="width:100%;height:auto;display:block"></svg></div>
+      <div class="controls" style="font-size:.9rem">
+        <div class="card" style="padding:14px" id="m08-nd-det"></div>
+        <div class="ctrl"><label>Bleed <output id="m08-nd-bo">3 mm</output></label><input type="range" id="m08-nd-b" min="0" max="10" step="1" value="3"></div>
+        <div class="row"><div class="seg" id="m08-nd-or"><button type="button" class="on" data-v="p">▯ Книжная</button><button type="button" data-v="l">▭ Альбомная</button></div><div class="seg" id="m08-nd-cm"><button type="button" data-v="RGB">RGB</button><button type="button" data-v="CMYK">CMYK</button></div></div>
+        <div id="m08-nd-chk" style="display:grid;gap:6px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var P={Print:[['A4',210,297,'mm'],['A5',148,210,'mm'],['A3',297,420,'mm'],['Vizitka',90,50,'mm'],['Letter',215.9,279.4,'mm']],
+      Web:[['Web (большой)',1920,1080,'px'],['Web (обычный)',1366,768,'px'],['Post',1080,1080,'px'],['Ikona',512,512,'px']],
+      Mobile:[['iPhone',393,852,'px'],['Android',360,800,'px'],['Story',1080,1920,'px']],
+      Film:[['HDV/HDTV 1080',1920,1080,'px'],['4K UHD',3840,2160,'px'],['720p',1280,720,'px']],
+      Art:[['Art 1000×1000',1000,1000,'px'],['Poster 18×24 in',457.2,609.6,'mm']]};
+    var st={cat:'Print',i:0,bleed:3,or:'p',cm:'CMYK'};
+    function pre(){ return P[st.cat][st.i]||P[st.cat][0]; }
+    function apply(){ var p=pre(); var print=p[3]==='mm'; st.cm=print?'CMYK':'RGB'; st.bleed=print?3:0; st.or=p[2]>=p[1]?'p':'l'; sync(); }
+    function sync(){ document.getElementById('m08-nd-b').value=st.bleed; seg('m08-nd-or',st.or); seg('m08-nd-cm',st.cm); draw(); }
+    function seg(id,v){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); }); }
+    function draw(){ var p=pre(), print=p[3]==='mm', W=p[1], H=p[2]; if((st.or==='l')!==(W>H)){ var t=W; W=H; H=t; }
+      var bu=print?st.bleed:st.bleed*72/25.4, safe=print?5:W*0.04;
+      var k=Math.min(330/(W+2*bu),250/(H+2*bu)), w=W*k, h=H*k, x=(400-w)/2, y=(300-h)/2+6, b=bu*k, s=safe*k;
+      var svg=document.getElementById('m08-nd-svg');
+      svg.innerHTML=(b>0?'<rect x="'+(x-b)+'" y="'+(y-b)+'" width="'+(w+2*b)+'" height="'+(h+2*b)+'" fill="#fff" opacity=".5"/>':'')+
+        '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff"/>'+
+        
+        '<rect x="'+(x-b)+'" y="'+(y-b)+'" width="'+(w+2*b)+'" height="'+(h*.38+b)+'" fill="#FF9A00"/>'+
+        '<circle cx="'+(x+w*.5)+'" cy="'+(y+h*.38)+'" r="'+Math.min(w,h)*.16+'" fill="#1E3A5F"/>'+
+        '<rect x="'+(x+s)+'" y="'+(y+h*.6)+'" width="'+(w*.6)+'" height="'+Math.max(3,h*.05)+'" rx="2" fill="#1E3A5F"/>'+
+        '<rect x="'+(x+s)+'" y="'+(y+h*.7)+'" width="'+(w*.45)+'" height="'+Math.max(2,h*.03)+'" rx="2" fill="#9AA6B8"/>'+
+        (b>0?'<rect x="'+(x-b)+'" y="'+(y-b)+'" width="'+(w+2*b)+'" height="'+(h+2*b)+'" fill="none" stroke="#E5484D" stroke-width="1.2"/>':'')+
+        '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none" stroke="#222" stroke-width="1"/>'+
+        '<rect x="'+(x+s)+'" y="'+(y+s)+'" width="'+(w-2*s)+'" height="'+(h-2*s)+'" fill="none" stroke="#31A8FF" stroke-dasharray="4 3" stroke-width="1"/>'+
+        '<text x="200" y="16" text-anchor="middle" fill="#EDEDED" font-size="12" font-family="Segoe UI,sans-serif">'+p[0]+' · '+(+W.toFixed(1))+'×'+(+H.toFixed(1))+' '+p[3]+'</text>';
+      var re=print?'High (300 ppi)':'Screen (72 ppi)', pm=print?'Default':'Pixel';
+      document.getElementById('m08-nd-det').innerHTML='<b>Preset Details</b><br>Units: <b>'+(print?'Millimeters':'Pixels')+'</b><br>Width × Height: <b>'+(+W.toFixed(1))+' × '+(+H.toFixed(1))+' '+p[3]+'</b><br>Orientation: <b>'+(st.or==='p'?'Portrait':'Landscape')+'</b> · Artboards: <b>1</b><br>Bleed: <b>'+st.bleed+' '+(print?'mm':'(mm)')+'</b> · Color Mode: <b>'+st.cm+'</b><br>Raster Effects: <b>'+re+'</b> · Preview Mode: <b>'+pm+'</b>';
+      document.getElementById('m08-nd-bo').textContent=st.bleed+' mm';
+      var ch=[];
+      if(print){ ch.push(st.cm==='CMYK'?['ok','CMYK для печати — правильно']:['no','Печатное изделие в RGB! Цвета при печати получатся другими — выберите CMYK']);
+        ch.push(st.bleed>=3?['ok','Bleed '+st.bleed+' мм — при резке не останется белой полосы']:['no','Bleed '+st.bleed+' мм — мало! Рекомендуется по 3 мм с каждой стороны']); }
+      else { ch.push(st.cm==='RGB'?['ok','RGB для экрана — правильно']:['no','Экранная графика в CMYK — цвета получатся тусклыми, выберите RGB']);
+        ch.push(st.bleed===0?['ok','Для экрана вылет не нужен (0)']:['warn','Для экранного макета вылет не обязателен']); }
+      ch.push(['ok','Raster Effects: '+re+' — '+(print?'качество для печати':'достаточно для экрана')]);
+      document.getElementById('m08-nd-chk').innerHTML=ch.map(function(c){ var col=c[0]==='ok'?'var(--ok)':c[0]==='no'?'var(--bad)':'var(--warn)'; return '<div style="padding:7px 10px;border-radius:9px;border:1px solid var(--line);border-left:3px solid '+col+';background:var(--surface)">'+(c[0]==='ok'?'✓ ':c[0]==='no'?'✕ ':'! ')+c[1]+'</div>'; }).join('');
+    }
+    function presets(){ var box=document.getElementById('m08-nd-pre'); box.innerHTML=''; P[st.cat].forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(i===st.i?' primary':''); b.textContent=p[0]; b.onclick=function(){ st.i=i; presets(); apply(); }; box.appendChild(b); }); }
+    document.querySelectorAll('#m08-nd-cat button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m08-nd-cat button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); st.cat=b.dataset.c; st.i=0; presets(); apply(); }; });
+    document.getElementById('m08-nd-b').oninput=function(){ st.bleed=+this.value; draw(); };
+    document.querySelectorAll('#m08-nd-or button').forEach(function(b){ b.onclick=function(){ st.or=b.dataset.v; sync(); }; });
+    document.querySelectorAll('#m08-nd-cm button').forEach(function(b){ b.onclick=function(){ st.cm=b.dataset.v; sync(); }; });
+    presets(); apply();
+  })();
+  </script>
+
+  <h3>Изменение настроек существующего документа</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">⚙</div><h4>Document Setup</h4><p><span class="menu">File → Document Setup</span> (<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>) — изменение настроек документа (вылет, единицы измерения и т. д.) после его создания.</p></div>
+    <div class="feature"><div class="ic">◐</div><h4>Document Color Mode</h4><p><span class="menu">File → Document Color Mode</span> — переключение цветового режима RGB ↔ CMYK.</p></div>
+    <div class="feature"><div class="ic">📏</div><h4>Единицы измерения</h4><p>Для быстрого переключения щёлкните <kbd>правой кнопкой</kbd> мыши по линейке (<kbd>Ctrl</kbd>+<b>R</b>) и выберите mm / px / pt.</p></div>
+    <div class="feature"><div class="ic">▦</div><h4>Пиксельная сетка</h4><p>Для экранной графики <span class="menu">View → Snap to Pixel</span> и <b>Align to Pixel Grid</b> в Properties не дают краям иконок стать размытыми.</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 260" role="img" aria-label="Край иконки, привязанный и не привязанный к пиксельной сетке">
+      <g transform="translate(40,30)">
+        <text x="0" y="0" class="svg-text" font-weight="700" font-size="16">Align to Pixel Grid: выкл.</text>
+        <g transform="translate(0,16)">
+          <rect width="300" height="180" class="svg-surface svg-stroke"/>
+          <g>
+            <rect x="0" y="0" width="30" height="180" fill="#fff" opacity="0"/>
+          </g>
+          <g id="m08-px1"></g>
+        </g>
+      </g>
+      <g transform="translate(440,30)">
+        <text x="0" y="0" class="svg-text" font-weight="700" font-size="16">Align to Pixel Grid: вкл.</text>
+        <g transform="translate(0,16)"><rect width="300" height="180" class="svg-surface svg-stroke"/><g id="m08-px2"></g></g>
+      </g>
+      <text x="40" y="250" class="svg-muted" font-size="14">Слева: граница попала на середину пикселя — полупрозрачные «размытые» пиксели. Справа: граница привязана к сетке — резкая.</text>
+    </svg>
+    <figcaption><b>Дополнительная схема.</b> Зачем экранным иконкам нужна привязка к пиксельной сетке (каждая клетка — 1 пиксель, увеличение 10×)</figcaption>
+  </figure>
+  <script>
+  (function(){
+    var NS='http://www.w3.org/2000/svg';
+    function fill(id,off){ var g=document.getElementById(id); if(!g) return;
+      for(var r=0;r<6;r++) for(var c=0;c<10;c++){ var x0=c, x1=c+1, y0=r, y1=r+1, L=2+off, T=1+off, R=8+off, B=5+off;
+        var cov=Math.max(0,Math.min(x1,R)-Math.max(x0,L))*Math.max(0,Math.min(y1,B)-Math.max(y0,T));
+        var e=document.createElementNS(NS,'rect'); e.setAttribute('x',c*30); e.setAttribute('y',r*30); e.setAttribute('width',30); e.setAttribute('height',30);
+        e.setAttribute('fill',cov>0?'#FF9A00':'none'); e.setAttribute('fill-opacity',cov); e.setAttribute('stroke','rgba(127,127,127,.35)'); g.appendChild(e); } }
+    fill('m08-px1',0.5); fill('m08-px2',0);
+  })();
+  </script>
+
+  <h3>Сохранение и передача</h3>
+  <p>Рабочий файл Illustrator сохраняется в формате <strong>AI</strong> (<span class="menu">File → Save</span>, <kbd>Ctrl</kbd>+<kbd>S</kbd>). Флажок <strong>Create PDF Compatible File</strong> в окне сохранения позволяет просматривать файл в других программах (например, в InDesign). Для совместной работы документ можно сохранить как <strong>облачный документ Creative Cloud</strong>: в нём <strong>история версий ведётся автоматически</strong>.</p>
+
+  <div class="callout warn"><span class="ct">Важно</span><p>Прежде чем отправлять файл Illustrator заказчику или в типографию, подготовьте копию с текстом, переведённым в кривые (<span class="menu">Type → Create Outlines</span>), или отправьте шрифты вместе с файлом (<span class="menu">File → Package</span>). Иначе на другом компьютере шрифт заменится и макет «поедет». А исходный файл с редактируемым текстом <strong>обязательно сохраните</strong>.</p></div>
+
+  <div class="dodont">
+    <div class="do"><h4>Правильно</h4><ul><li><code>Logo_asl.ai</code> — текст редактируемый (остаётся у вас)</li><li><code>Logo_outlines.ai</code> или PDF — текст в кривых (для типографии)</li><li>Или File → Package: AI + шрифты + связанные изображения в одной папке</li></ul></div>
+    <div class="dont"><h4>Неправильно</h4><ul><li>Сделать Create Outlines в единственном файле и не сохранить оригинал — потом текст исправить нельзя</li><li>Отправить файл AI без шрифтов — на другом компьютере шрифт заменится</li><li>Отправить печатный макет в RGB и без вылета</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Закрепление</h2>
+  <div class="w-match" data-title="Панель и задача"><script type="application/json">
+  [["Properties","Настройки и Quick Actions, соответствующие выбранному объекту"],["Pathfinder","Объединение, вычитание, пересечение и разделение фигур"],["Align","Выравнивание и равномерное распределение объектов"],["Appearance","Назначение нескольких заливок, обводок и эффектов послойно"],["Transform","Ввод точного размера, координат и угла"],["CC Libraries","Обмен цветами и логотипами между программами и командой"],["Swatches","Образцы цвета и глобальные цвета"]]
+  </script></div>
+  <div class="w-match" data-title="Векторные понятия"><script type="application/json">
+  [["Контур (path)","Линия из опорных точек и сегментов"],["Угловая точка","Направление меняется резко, направляющие не связаны"],["Сглаженная точка","Направляющие лежат на одной прямой"],["Fill","Закраска внутренней области контура цветом, градиентом или узором"],["Stroke","Линия вдоль контура"],["Замкнутый контур","Начало и конец соединены"]]
+  </script></div>
+  <div class="w-order" data-title="Последовательность подготовки документа к печати"><script type="application/json">
+  ["Открыть окно File → New (Ctrl+N)","Выбрать шаблон (например, A4) в группе Print","Задать Bleed 3 mm, Color Mode CMYK, Raster Effects 300 ppi","Создать макет на артбордах","Сохранить исходный файл в формате AI (Ctrl+S)","Подготовить копию Type → Create Outlines или File → Package","Отправить в типографию"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+  <h2>Итоговый тест</h2>
+  <div class="w-quiz" data-title="Итоговый тест — 12 вопросов"><script type="application/json">
+  [{"q":"Когда и для какого компьютера вышла первая версия Adobe Illustrator?","o":["1987 год, Apple Macintosh","1990 год, Windows","1987 год, IBM PC","2003 год, Creative Suite"],"a":0,"e":"Первая версия вышла в 1987 году для Apple Macintosh на основе языка PostScript."},
+   {"q":"В чём главное преимущество векторной графики?","o":["Масштабируемость — при увеличении качество не теряется","Точная передача фотографий","Всегда большой размер файла","Используется только в печати"],"a":0,"e":"Программа каждый раз перерисовывает изображение по формулам."},
+   {"q":"В честь кого названы кривые Безье и где он работал?","o":["Пьер Безье, завод Renault","Джон Уорнок, Adobe","Айвен Сазерленд, MIT","Пьер Безье, завод Peugeot"],"a":0,"e":"Пьер Безье использовал их в 1960-х годах на Renault для проектирования форм кузова."},
+   {"q":"Из чего состоит контур?","o":["Из опорных точек и соединяющих их сегментов","Из сетки пикселей","Только из направляющих","Из слоёв и артбордов"],"a":0,"e":"Контур (path) = опорные точки + сегменты."},
+   {"q":"Какое состояние по умолчанию возвращает клавиша <kbd>D</kbd>?","o":["Белая заливка, чёрная обводка 1 pt","Чёрная заливка, белая обводка","Fill и Stroke None","Белая заливка, без обводки"],"a":0,"e":"D — Default: белая заливка, чёрная обводка 1 pt."},
+   {"q":"Какой минимальной толщины рекомендуется делать линию в печатной продукции?","o":["0,3–0,5 pt","0,05 pt","0,1 pt","5 pt"],"a":0,"e":"Линии тоньше 0,25 pt могут не пропечататься."},
+   {"q":"Какая самая полезная панель Illustrator меняет содержимое в зависимости от выбора?","o":["Properties","Control","Swatches","Libraries"],"a":0,"e":"Properties показывает настройки документа или выбранного объекта и Quick Actions."},
+   {"q":"Какая рабочая среда рекомендуется начинающему?","o":["Essentials Classic","Tracing","Printing and Proofing","Web"],"a":0,"e":"В Essentials Classic панель Control и основные панели всегда видны."},
+   {"q":"Какое наибольшее количество артбордов может быть в одном документе Illustrator?","o":["1000","100","10","Cheksiz"],"a":0,"e":"В одном документе может быть до 1000 артбордов."},
+   {"q":"Что нужно сделать инструментом Artboard, чтобы скопировать артборд вместе с содержимым?","o":["Тянуть с зажатой клавишей Alt","Тянуть с зажатой клавишей Shift","Нажать Ctrl+D","Дважды щёлкнуть"],"a":0,"e":"Перетаскивание с Alt инструментом Artboard (Shift+O) создаёт копию с содержимым."},
+   {"q":"Каким должно быть значение Raster Effects в документе для экрана?","o":["72 ppi (Screen)","300 ppi (High)","150 ppi (Medium)","600 ppi"],"a":0,"e":"Экран – 72 ppi, печать – 300 ppi."},
+   {"q":"Какое окно и какое сочетание клавиш служат для изменения настроек документа позднее?","o":["File → Document Setup, Alt+Ctrl+P","File → New, Ctrl+N","Edit → Preferences, Ctrl+K","View → Outline, Ctrl+Y"],"a":0,"e":"Document Setup — Alt+Ctrl+P; цветовой режим меняется через File → Document Color Mode."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Контрольные вопросы</h2>
+  <p>Сначала попробуйте ответить сами, затем нажмите на вопрос и сравните с образцом ответа.</p>
+  <div class="qa-list">
+    <details class="qa"><summary>Какими преимуществами обладает векторная графика по сравнению с растровой? Какие продукты создаются в Illustrator?</summary><p>Главное преимущество векторной графики — <b>масштабируемость</b>: поскольку изображение задано математическими формулами, а не пикселями, программа каждый раз перерисовывает его, и логотип не теряет качества ни в 2 см, ни в 5 метров. Кроме того, векторные файлы обычно небольшого размера, каждый объект редактируется отдельно, цвета меняются мгновенно. В Illustrator создаются: <b>брендинг</b> (логотип, фирменный знак, брендбук, визитка, бланк), <b>иллюстрации</b> (иллюстрации для книг и журналов, персонажи, стикеры, узоры), <b>иконография</b> (иконки приложений и сайтов, пиктограммы, навигационные знаки), <b>инфографика</b> (диаграммы, схемы, карты), <b>упаковка и полиграфия</b> (развёртки коробок и этикеток, этикетки, флаеры), <b>типографика</b> (леттеринг, эскизы шрифтов, типографические плакаты) и <b>цифровые продукты</b> (элементы веб- и мобильных интерфейсов, SVG-графика, объекты для анимации).</p></details>
+    <details class="qa"><summary>Объясните понятия контур, опорная точка, сегмент и направляющая.</summary><p><b>Контур (path)</b> — векторная линия из опорных точек и соединяющих их сегментов; если начало и конец не соединены, контур открытый, если соединены — замкнутый. <b>Опорная точка (anchor point)</b> — точка, в которой меняется направление или форма контура; она бывает угловой (направление меняется резко, направляющих нет или они не связаны) или сглаженной (кривая продолжается непрерывно). <b>Сегмент</b> — прямой или изогнутый участок между двумя соседними опорными точками. <b>Направляющая (direction handle)</b> — линия, выходящая из опорной точки; в сглаженной точке две направляющие лежат на одной прямой, а их длина и угол задают кривизну.</p></details>
+    <details class="qa"><summary>Объясните основные части рабочего окна Illustrator и назначение панели Properties.</summary><p>Рабочее окно: 1) <b>строка меню</b> (File, Edit, Object, Type, Select, Effect, View, Window, Help); 2) <b>панель Control</b> — настройки заливки, обводки, прозрачности и стиля выбранного объекта (Window → Control); 3) <b>панель Toolbar</b> — инструменты выделения, рисования, фигур, текста, трансформации, индикаторы Fill/Stroke; 4) <b>холст и артборды</b> — бесконечная рабочая область, объекты за пределами артборда не экспортируются; 5) <b>панель Properties</b>; 6) <b>панели Layers/Artboards</b>; 7) <b>строка состояния</b> — масштаб, номер текущего артборда, активный инструмент; 8) <b>Contextual Task Bar</b> — плавающая панель, предлагающая следующие действия. <b>Properties</b> — самая полезная панель: если ничего не выбрано, она показывает настройки документа (единицы измерения, артборды, вспомогательные линии), а при выборе объекта — его размер, положение, внешний вид и подходящие быстрые действия (Quick Actions).</p></details>
+    <details class="qa"><summary>Что такое артборд? Какие действия выполняются с артбордами?</summary><p><b>Артборд (Artboard)</b> — область документа, которая печатается или экспортируется; в одном документе их может быть до 1000, у каждого свой размер и имя. Действия: рисование нового артборда инструментом Artboard (<kbd>Shift</kbd>+<kbd>O</kbd>), изменение его размера и положения, копирование с содержимым перетаскиванием с <kbd>Alt</kbd>; в панели Artboards (Window → Artboards) — именование, упорядочивание (порядок определяет последовательность страниц PDF и экспорта) и удаление; подгонка артборда под объекты командой Object → Artboards → <b>Fit to Artwork Bounds</b>; аккуратная расстановка по столбцам и строкам командой <b>Rearrange All Artboards</b>. В Illustrator 2026 артборды можно также блокировать и помечать цветом.</p></details>
+    <details class="qa"><summary>Какие параметры и как настраиваются при создании нового документа для печати и для экрана?</summary><p>В окне File → New (<kbd>Ctrl</kbd>+<kbd>N</kbd>) <b>для печати</b> выбирается шаблон из группы Print: единицы измерения — mm, Bleed — по 3 мм с каждой стороны, Color Mode — CMYK, Raster Effects — 300 ppi, Preview Mode — Default. <b>Для экрана</b> — группа Web или Mobile: единицы — px, Bleed — 0, Color Mode — RGB, Raster Effects — 72 ppi, для иконок проверяется режим Pixel Preview, включаются View → Snap to Pixel и Align to Pixel Grid. Orientation зависит от формы изделия, а количество Artboards можно увеличить и позже. Настройки можно изменить потом через File → Document Setup (<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>) и File → Document Color Mode.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>Итоги</h2>
+  <div class="takeaways">
+    <div><b>Вектор = формула</b>Illustrator с 1987 года работает на основе PostScript и кривых Безье: изображение чёткое в любом размере, файл лёгкий.</div>
+    <div><b>Всё — контур</b>Контур = опорные точки + сегменты; угловые и сглаженные точки, а направляющие управляют кривизной.</div>
+    <div><b>Fill и Stroke</b>Активен тот индикатор, что впереди: X, Shift+X, D, /. Stroke измеряется в pt: 1 pt ≈ 0,353 мм, в печати ≥ 0,3 pt.</div>
+    <div><b>Properties — главный помощник</b>Настройки документа или объекта в зависимости от выбора и Quick Actions. Остальные панели — в меню Window.</div>
+    <div><b>Артборды</b>До 1000 в одном файле; порядок = порядок страниц PDF; Fit to Artwork Bounds, Rearrange All.</div>
+    <div><b>Начинайте правильно</b>Печать: mm, CMYK, вылет 3 мм, 300 ppi. Экран: px, RGB, 72 ppi, Pixel Preview.</div>
+    <div><b>Передавайте безопасно</b>Копия Create Outlines или File → Package; сохраняйте исходный редактируемый файл.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваш результат на этом занятии</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы и выполните упражнения.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои личные заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Печать / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="07_Adobe_Photoshop_dasturida_banner_dizayni.html"><small>← Предыдущее занятие</small><b>Лекция 7. Дизайн баннера в Adobe Photoshop</b></a><a class="next" href="09_Adobe_Illustrator_dasturida_qurilmalar_qatori_hamda_ular_bil.html"><small>Следующее занятие →</small><b>Лекция 9. Панель инструментов Adobe Illustrator и работа с ней</b></a></nav>
+<footer class="foot">По учебнику «Компьютерная графика» Djuraboyev M.K., Hakimov B.M. · Андижанский государственный университет · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' разделов'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Тест','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Тест'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо усвоили тему.':p>=71?'Хороший результат. Повторите вопросы, в которых допустили ошибки.':p>=56?'Удовлетворительно. Прочитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' верных ответов (из '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Заново'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Сопоставление','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите на элемент в левом столбце, затем на соответствующий ему элемент в правом столбце.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Молодец!</b> Всё сопоставлено. Количество ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Сопоставление'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетащите элементы или используйте кнопки ↑ ↓, чтобы расставить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> элементов на своих местах. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые термины','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Открыть все'), b=el('button','btn sm','Закрыть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните сочетания клавиш');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Список всех сочетаний клавиш</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиши</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какая клавиша?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Сочетания клавиш'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Нажимайте на точки, чтобы изучить');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на картинке — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш порядковый номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш вариант — номер '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' (с учётом повторения списка с начала) соответствует варианту '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('вариант',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('вариант',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' баллов'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Старт</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Старт';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Старт'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитано разделов</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполнено упражнений</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат по упражнениям</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполнено практических шагов</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки на этом занятии?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Пробные задания</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Открыть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных предсказаний: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Предсказания опытов'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Закрыть все':'Открыть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Наблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — объяснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробуйте ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и объяснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Учиться эффективнее, если сначала сделать предсказание. Всё равно открыть объяснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

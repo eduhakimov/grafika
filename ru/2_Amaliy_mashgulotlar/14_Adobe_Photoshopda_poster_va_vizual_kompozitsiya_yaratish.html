@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практическое занятие 14. Создание постера и визуальной композиции в Adobe Photoshop — Компьютерная графика</title>
+<meta name="description" content="От идеи к миниатюрным эскизам (thumbnail), от эскиза к готовому социальному постеру формата A3: на этом занятии вы пройдёте весь рабочий цикл — концепция, сетка, визуальная иерархия и инструменты Photoshop 2026.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ps">
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "практическое", "num": 14, "prog": "ps", "title": "Создание постера и визуальной композиции в Adobe Photoshop", "lead": "От идеи к миниатюрным эскизам (thumbnail), от эскиза к готовому социальному постеру формата A3: на этом занятии вы пройдёте весь рабочий цикл — концепция, сетка, визуальная иерархия и инструменты Photoshop 2026.", "duration": "2 академических часа (80 минут)", "goals": ["разрабатывать концепцию постера с помощью вопросов и ассоциаций", "рисовать 6–8 миниатюрных эскизов (thumbnail) и выбирать самую сильную композицию", "строить 4-уровневую иерархию элементов постера и проверять её приёмом «прищуривания»", "подготавливать в Photoshop документ A3, 300 ppi с сеткой 3×3 и полями 10 мм", "вписывать основное изображение в фон с помощью Select Subject, Select and Mask, Harmonize и Generative Fill", "сохранять работу в форматах PSD и PDF и представлять её в мокапе"], "plan": ["Разработка концепции постера", "Построение композиции и визуальной иерархии", "Образец задания: создание социального постера", "Представление и оценка постера"], "equipment": "Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, файлы изображений и шрифтов, выданные для занятия.", "file": "14_Adobe_Photoshopda_poster_va_vizual_kompozitsiya_yaratish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ps</span><span>Компьютерная графика</span></a>
+  <span class="crumb">/ Практическое занятие / Практическое занятие 14</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цвет темы" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Освоено: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Практическое занятие · Adobe Photoshop</span>
+  <h1>Создание постера и визуальной композиции в Adobe Photoshop</h1>
+  <p class="lead">От идеи к миниатюрным эскизам (thumbnail), от эскиза к готовому социальному постеру формата A3: на этом занятии вы пройдёте весь рабочий цикл — концепция, сетка, визуальная иерархия и инструменты Photoshop 2026.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Практическое занятие 14</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">🛠 <b>Adobe Photoshop</b></span>
+    <span class="chip">🎓 60610100 – Информационные системы и технологии</span>
+  </div>
+  <div class="num">14</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Цель и план занятия</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу занятия вы сможете…</h4><ul class="clean"><li>разрабатывать концепцию постера с помощью вопросов и ассоциаций</li><li>рисовать 6–8 миниатюрных эскизов (thumbnail) и выбирать самую сильную композицию</li><li>строить 4-уровневую иерархию элементов постера и проверять её приёмом «прищуривания»</li><li>подготавливать в Photoshop документ A3, 300 ppi с сеткой 3×3 и полями 10 мм</li><li>вписывать основное изображение в фон с помощью Select Subject, Select and Mask, Harmonize и Generative Fill</li><li>сохранять работу в форматах PSD и PDF и представлять её в мокапе</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Разработка концепции постера</li><li>Построение композиции и визуальной иерархии</li><li>Образец задания: создание социального постера</li><li>Представление и оценка постера</li></ol></div></div><div class="callout note"><span class="ct">Необходимое оборудование и программы</span><p>Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, файлы изображений и шрифтов, выданные для занятия.</p></div></section>
+<style>
+.a14-verdict{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.9rem;line-height:1.45}
+.a14-verdict.ok{border-color:rgba(61,220,151,.5);background:rgba(61,220,151,.10)}
+.a14-verdict.no{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.10)}
+.a14-verdict.mid{border-color:rgba(255,193,69,.5);background:rgba(255,193,69,.10)}
+#a14-th .thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media (max-width:640px){#a14-th .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#a14-th .thumbs button{padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--text-2);font-size:.74rem}
+#a14-th .thumbs button svg{width:100%;height:auto;display:block;margin-bottom:4px}
+#a14-th .thumbs button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14);color:var(--text)}
+#a14-th .stg,#a14-gl .stg,#a14-sq .stg{width:100%;padding:14px;display:grid;place-items:center}
+#a14-th .stg svg,#a14-sq .stg svg{width:min(100%,300px);height:auto;transition:filter .25s}
+#a14-gl .stg svg{width:min(100%,320px);height:auto}
+.a14-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.a14-stats div{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.a14-stats b{display:block;font:700 1.02rem var(--f-mono);color:var(--accent)}
+.a14-stats span{font-size:.78rem;color:var(--muted)}
+.a14-crit{display:grid;gap:6px}
+.a14-crit div{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;padding:6px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.a14-crit div b{font-family:var(--f-mono);color:var(--accent)}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Ключевые понятия</h2>
+  <p class="lead-p">Перед началом работы повторите основные термины занятия. Нажмите на карточку — на обороте её определение.</p>
+  <div class="w-flip" data-title="Термины занятия"><script type="application/json">
+  [
+   {"t":"Kontseptsiya","d":"Основная идея постера и способ её визуального выражения."},
+   {"t":"Миниатюрный эскиз (thumbnail)","d":"Маленький (3–5 см) эскиз для быстрой пробы вариантов композиции: только пятна, место заголовка и визуальный центр."},
+   {"t":"Mockup","d":"Изображение, показывающее дизайн в реальной среде (на стене, в рамке) — для презентации."},
+   {"t":"Generative Fill","d":"Инструмент Photoshop для создания или изменения части изображения по текстовому запросу (<span class=\"menu\">Edit → Generative Fill</span>)."},
+   {"t":"Визуальная иерархия","d":"Уровни важности элементов: 1 — образ/заголовок, 2 — слоган, 3 — дополнительная информация, 4 — логотип и контакты."},
+   {"t":"Тест «прищуривания»","d":"Взгляд на постер прищурившись: в размытом виде чётко выделяться должен только элемент 1-го уровня."},
+   {"t":"Harmonize","d":"Функция Photoshop 2026: автоматически подгоняет вставленный объект под фон по свету, цвету и тени."},
+   {"t":"Gallery Walk","d":"Способ показать все работы и оставить к каждой комментарий по принципу «два достижения и одно предложение»."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Kontseptsiya" data-sub="14.1-mavzu">
+  <h2>Разработка концепции постера</h2>
+  <p class="lead-p">На лекции 4 были рассмотрены виды постеров, их структура и законы композиции. А практическая работа <strong>начинается с идеи</strong> — ещё до того, как вы откроете Photoshop. Компьютер лишь выполняет идею, а идею рождают бумага и вопросы.</p>
+
+  <h3>Шаг 1: письменные ответы на четыре вопроса</h3>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">?</div><h4>О чём?</h4><p>Одно предложение: «Берегите воду — каждая капля это жизнь».</p></div>
+    <div class="feature"><div class="ic">👥</div><h4>Для кого?</h4><p>Студенты, жители общежития, семьи…</p></div>
+    <div class="feature"><div class="ic">♥</div><h4>Какое чувство?</h4><p>Что должен почувствовать зритель: тревогу, сочувствие, гордость?</p></div>
+    <div class="feature"><div class="ic">→</div><h4>Что нужно сделать?</h4><p>Закрыть кран, взять книгу, пристегнуть ремень безопасности…</p></div>
+  </div>
+  <h3>Шаг 2: 15–20 ключевых слов и ассоциаций</h3>
+  <p>Запишите <strong>15–20 ключевых слов и ассоциаций</strong> по теме и найдите среди них <strong>неожиданные связи</strong>. Например, тема «вода»: капля, кран, песочные часы, пустыня, Арал, рыба, стакан, дождь, арык, хлопок, чай, лёд, монета, часы, дерево… «капля + песочные часы» → <em>«вода заканчивается, как время»</em> (приём визуальной метафоры из лекции 5).</p>
+
+  <h3>Шаг 3: 6–8 миниатюрных эскизов</h3>
+  <p>Когда идея найдена, рисуются <strong>6–8 миниатюрных эскизов (thumbnail)</strong>. Их размер всего <strong>3–5 см</strong>, <strong>без деталей</strong> — они показывают только основные пятна, место заголовка и визуальный центр. Маленькие эскизы позволяют <strong>быстро увидеть</strong>сильные и слабые стороны композиции: посмотреть 6 вариантов за 5 минут полезнее, чем час собирать один вариант в Photoshop.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 380" role="img" aria-label="От миниатюрных эскизов к итоговой композиции постера">
+      <defs>
+        <linearGradient id="a14-f1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3D63"/><stop offset="1" stop-color="#04182A"/></linearGradient>
+        <marker id="a14-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker>
+      </defs>
+      <g font-family="Segoe UI,sans-serif">
+        <text x="150" y="28" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted" letter-spacing="1.5">6 ЭСКИЗОВ (3–5 см)</text>
+        <g transform="translate(30,46)">
+          <g><rect width="70" height="98" rx="3" fill="#F4F1EA" stroke="#8A8F99"/><rect x="8" y="8" width="44" height="8" fill="#555"/><circle cx="35" cy="56" r="18" fill="#9AA0A6"/><rect x="8" y="84" width="24" height="5" fill="#999"/></g>
+          <g transform="translate(85,0)"><rect width="70" height="98" rx="3" fill="#F4F1EA" stroke="#8A8F99"/><circle cx="46" cy="62" r="16" fill="#9AA0A6"/><rect x="8" y="8" width="38" height="12" fill="#555"/><rect x="44" y="86" width="18" height="5" fill="#999"/></g>
+          <g transform="translate(170,0)"><rect width="70" height="98" rx="3" fill="#F4F1EA" stroke="#8A8F99"/><path d="M6 92 L64 6" stroke="#9AA0A6" stroke-width="10"/><rect x="8" y="8" width="26" height="8" fill="#555"/></g>
+          <g transform="translate(0,112)"><rect width="70" height="98" rx="3" fill="#F4F1EA" stroke="#8A8F99"/><rect x="8" y="8" width="54" height="40" fill="#9AA0A6"/><rect x="8" y="56" width="54" height="10" fill="#555"/><rect x="8" y="84" width="24" height="5" fill="#999"/></g>
+          <g transform="translate(85,112)"><rect width="70" height="98" rx="4" fill="#F4F1EA" style="stroke:var(--accent)" stroke-width="3"/><path d="M35 22 C 24 40 18 50 18 60 a17 17 0 0 0 34 0 c0 -10 -6 -20 -17 -38z" fill="#9AA0A6"/><rect x="8" y="8" width="54" height="8" fill="#555"/><rect x="8" y="84" width="30" height="5" fill="#999"/><rect x="44" y="84" width="18" height="6" fill="#555"/></g>
+          <g transform="translate(170,112)"><rect width="70" height="98" rx="3" fill="#F4F1EA" stroke="#8A8F99"/><circle cx="20" cy="22" r="12" fill="#9AA0A6"/><circle cx="50" cy="40" r="12" fill="#9AA0A6"/><circle cx="26" cy="64" r="12" fill="#9AA0A6"/><rect x="8" y="84" width="54" height="6" fill="#555"/></g>
+          <text x="120" y="232" text-anchor="middle" font-size="13" class="svg-muted">✓ № 5 — по центру, чёткая иерархия</text>
+          <text x="120" y="250" text-anchor="middle" font-size="13" class="svg-muted">✗ № 6 — три центра конкурируют</text>
+        </g>
+        <path d="M290 150 H360" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#a14-ar)"/>
+        <text x="325" y="138" text-anchor="middle" font-size="13" class="svg-text">выбор</text>
+        <text x="455" y="28" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted" letter-spacing="1.5">ЧИСТОВОЙ ЭСКИЗ</text>
+        <g transform="translate(385,46)">
+          <rect width="140" height="196" rx="4" fill="#F4F1EA" stroke="#8A8F99"/>
+          <g stroke="#B9C2CF" stroke-dasharray="3 3"><path d="M46.7 0 V196 M93.3 0 V196 M0 65.3 H140 M0 130.7 H140"/></g>
+          <rect x="10" y="10" width="120" height="176" fill="none" stroke="#E23A4E" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="16" y="34" font-size="15" font-weight="800" fill="#333">БЕРЕГИТЕ ВОДУ</text>
+          <path d="M70 60 C 50 92 40 110 40 126 a30 30 0 0 0 60 0 c0 -16 -10 -34 -30 -66z" fill="none" stroke="#333" stroke-width="2"/>
+          <path d="M60 112 h20 l-4 22 h-12z" fill="none" stroke="#333" stroke-width="1.5"/>
+          <rect x="16" y="166" width="54" height="6" fill="#999"/><rect x="90" y="162" width="36" height="14" rx="7" fill="none" stroke="#333"/>
+        </g>
+        <path d="M540 150 H600" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#a14-ar)"/>
+        <text x="570" y="138" text-anchor="middle" font-size="13" class="svg-text">Photoshop</text>
+        <text x="690" y="28" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted" letter-spacing="1.5">ИТОГОВЫЙ ПОСТЕР</text>
+        <g transform="translate(615,46)">
+          <rect width="150" height="210" rx="4" fill="url(#a14-f1bg)"/>
+          <text x="14" y="34" fill="#fff" font-size="17" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="1.5">БЕРЕГИТЕ ВОДУ</text>
+          <path d="M75 58 C 52 94 42 114 42 132 a33 33 0 0 0 66 0 c0 -18 -10 -38 -33 -74z" fill="#3FA9F5"/>
+          <path d="M64 118 h22 l-5 24 h-12z" fill="#E8F6FF" opacity=".85"/><path d="M66 120 h18 l-9 10z" fill="#F2C318"/><path d="M70 140 h10 l-5 -8z" fill="#F2C318"/>
+          <text x="14" y="172" fill="#8FB0CF" font-size="9">Каждая капля — жизнь</text>
+          <rect x="96" y="176" width="42" height="16" rx="8" fill="#F2C318"/><text x="117" y="187" text-anchor="middle" fill="#04182A" font-size="8" font-weight="700">Закройте кран</text>
+        </g>
+        <g font-size="13" text-anchor="middle" class="svg-muted"><text x="455" y="262">Сетка 3×3 · поля 10 мм</text><text x="690" y="280">капля + песочные часы = метафора</text></g>
+        <text x="400" y="330" text-anchor="middle" font-size="15" class="svg-text">Идея → 6–8 эскизов → выбор сильнейшего → чистовой эскиз → макет в Photoshop</text>
+        <text x="400" y="354" text-anchor="middle" font-size="13" class="svg-muted">В эскизе нет деталей: только пятна, место заголовка и визуальный центр</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 14.1.</b> От эскизов к итоговой композиции постера</figcaption>
+  </figure>
+
+  <div class="widget" id="a14-th">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Выбор эскиза: какой из них самый сильный?</span></div>
+    <p class="w-desc">Ниже 6 эскизов на тему «Чтение книг». Нажмите на каждый: слева он «увеличится» до постера, а справа появится разбор по визуальному центру, иерархии и свободному месту. Кнопкой «Прищуриться» проверьте, что остаётся в размытом виде.</p>
+    <div class="thumbs" id="a14-th-list"></div>
+    <div class="demo">
+      <div class="stage"><div class="stg"><svg id="a14-th-big" viewBox="0 0 300 420" aria-label="Увеличенный эскиз"></svg></div></div>
+      <div class="controls">
+        <button class="btn sm" id="a14-th-sq">👁 Прищуриться</button>
+        <div class="a14-crit" id="a14-th-c"></div>
+        <div class="a14-verdict" id="a14-th-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var BG='<rect width="300" height="420" fill="#F3EEE4"/>';
+    var T=[
+      {n:'Книга по центру',s:[3,3,3],v:'ok',t:'Один сильный образ в центре, заголовок сверху, призыв к действию справа внизу. Прищурившись, видишь только книгу и заголовок — иерархия верна. <b>Лучший выбор.</b>',d:'<text x="24" y="66" font-size="38" font-weight="800" fill="#1A1A1A" font-family="Bahnschrift,Segoe UI,sans-serif">ЧИТАЙ КНИГУ</text><g transform="translate(150,215)"><path d="M-90 -40 q90 -40 90 0 q0 -40 90 0 v100 q-90 -40 -90 0 q0 -40 -90 0z" fill="#E4572E"/><path d="M0 -40 v100" stroke="#F3EEE4" stroke-width="4"/></g><text x="24" y="350" font-size="14" fill="#5A5248" font-family="Segoe UI,sans-serif">23 апреля · Библиотека</text><rect x="196" y="374" width="84" height="26" rx="13" fill="#1A1A1A"/><text x="238" y="391" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Segoe UI,sans-serif">Приходите</text>'},
+      {n:'Правило третей',s:[3,3,2],v:'ok',t:'Образ стоит в сильной точке (правое нижнее пересечение) — композиция живая. Пустое место слева заполняет заголовок. Хороший вариант; дата немного мелкая.',d:'<text x="22" y="70" font-size="34" font-weight="800" fill="#1A1A1A" font-family="Bahnschrift,Segoe UI,sans-serif">КНИГА</text><text x="22" y="108" font-size="34" font-weight="800" fill="#E4572E" font-family="Bahnschrift,Segoe UI,sans-serif">ЧИТАЙ</text><g transform="translate(200,280)"><path d="M-60 -26 q60 -26 60 0 q0 -26 60 0 v66 q-60 -26 -60 0 q0 -26 -60 0z" fill="#E4572E"/></g><text x="22" y="396" font-size="11" fill="#5A5248" font-family="Segoe UI,sans-serif">23 апреля</text>'},
+      {n:'Диагональ',s:[2,2,2],v:'mid',t:'Книги расположены по диагонали — динамично, но для темы «чтение» это слишком много движения; заголовок и образ почти равны по силе. На спортивном постере это работало бы лучше.',d:'<g fill="#E4572E"><rect x="20" y="300" width="70" height="40" rx="4" transform="rotate(-30 55 320)"/><rect x="100" y="220" width="80" height="46" rx="4" transform="rotate(-30 140 243)"/><rect x="190" y="130" width="90" height="52" rx="4" transform="rotate(-30 235 156)"/></g><text x="22" y="60" font-size="30" font-weight="800" fill="#1A1A1A" font-family="Bahnschrift,Segoe UI,sans-serif">ЧИТАЙ КНИГУ</text><text x="22" y="400" font-size="12" fill="#5A5248" font-family="Segoe UI,sans-serif">23 апреля · Библиотека</text>'},
+      {n:'Стена текста',s:[1,1,1],v:'no',t:'Образ маленький, текста много, заголовок не выделяется. Если прищуриться, ничего не выделяется — это не постер, а листовка.',d:'<text x="22" y="40" font-size="16" font-weight="700" fill="#1A1A1A" font-family="Segoe UI,sans-serif">Неделя чтения</text><g fill="#8A8277">'+[60,78,96,114,132,150,168,186,204,222,240,258,276,294,312].map(function(y){return '<rect x="22" y="'+y+'" width="'+(200+((y*7)%56))+'" height="8" rx="2"/>';}).join('')+'</g><path d="M200 340 q20 -8 20 0 q0 -8 20 0 v22 q-20 -8 -20 0 q0 -8 -20 0z" fill="#E4572E"/><text x="22" y="400" font-size="11" fill="#5A5248" font-family="Segoe UI,sans-serif">23 апреля · Библиотека · запись в деканате</text>'},
+      {n:'Три центра',s:[1,2,2],v:'no',t:'Три образа одинакового размера конкурируют друг с другом — взгляд не знает, куда смотреть. Выберите один и увеличьте его.',d:'<text x="22" y="60" font-size="30" font-weight="800" fill="#1A1A1A" font-family="Bahnschrift,Segoe UI,sans-serif">ЧИТАЙ КНИГУ</text><circle cx="80" cy="160" r="48" fill="#E4572E"/><circle cx="220" cy="200" r="48" fill="#2A9D8F"/><circle cx="110" cy="290" r="48" fill="#E9C46A"/><text x="22" y="400" font-size="12" fill="#5A5248" font-family="Segoe UI,sans-serif">23 апреля · Библиотека</text>'},
+      {n:'Большой логотип',s:[1,2,2],v:'no',t:'Самый крупный элемент — логотип организации (4-й уровень). Иерархия перевёрнута: зритель сначала видит «кто», а не «что». Уменьшите логотип.',d:'<circle cx="150" cy="150" r="96" fill="#1A1A1A"/><text x="150" y="166" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Bahnschrift,Segoe UI,sans-serif">ADU</text><text x="150" y="300" text-anchor="middle" font-size="22" font-weight="800" fill="#1A1A1A" font-family="Bahnschrift,Segoe UI,sans-serif">читай книгу</text><path d="M130 330 q20 -8 20 0 q0 -8 20 0 v22 q-20 -8 -20 0 q0 -8 -20 0z" fill="#E4572E"/><text x="150" y="400" text-anchor="middle" font-size="12" fill="#5A5248" font-family="Segoe UI,sans-serif">23 апреля · Библиотека</text>'}
+    ];
+    var cur=0, sq=false, list=document.getElementById('a14-th-list'), big=document.getElementById('a14-th-big');
+    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="0 0 300 420">'+BG+t.d+'</svg>'+(i+1)+'. '+t.n;b.onclick=function(){cur=i;render();};list.appendChild(b);});
+    function st(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
+    function render(){
+      list.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===cur);});
+      var t=T[cur]; big.innerHTML=BG+t.d; big.style.filter=sq?'blur(6px)':'';
+      document.getElementById('a14-th-c').innerHTML='<div>Один визуальный центр <b>'+st(t.s[0])+'</b></div><div>Чёткая иерархия <b>'+st(t.s[1])+'</b></div><div>Свободное место и края <b>'+st(t.s[2])+'</b></div>';
+      var v=document.getElementById('a14-th-v'); v.className='a14-verdict '+t.v; v.innerHTML=t.t;
+    }
+    document.getElementById('a14-th-sq').onclick=function(){sq=!sq;this.classList.toggle('primary',sq);render();};
+    render();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-tocuz="Iyerarxiya" data-sub="14.2-mavzu">
+  <h2>Построение композиции и визуальной иерархии</h2>
+  <p class="lead-p">Превращая выбранный эскиз в постер, каждый элемент должен знать свой <strong>уровень</strong>. Иерархия — как дирижёр в оркестре: она определяет, кто солист, а кто аккомпаниатор.</p>
+
+  <div class="table-wrap"><div class="cap">Таблица 14.1. Иерархия элементов постера</div>
+  <table><thead><tr><th>Уровень</th><th>Элемент</th><th>Средство</th></tr></thead><tbody>
+    <tr><td>1</td><td>Основной образ или заголовок — визуальный центр</td><td>Самый большой размер, наивысший контраст, центр композиции или точка золотого сечения</td></tr>
+    <tr><td>2</td><td>Заголовок или слоган</td><td>Крупный жирный шрифт, акцентный цвет</td></tr>
+    <tr><td>3</td><td>Дополнительная информация</td><td>Дата, место, короткий текст — мельче, спокойного цвета</td></tr>
+    <tr><td>4</td><td>Логотипы, контакты</td><td>Самые мелкие, обычно внизу</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Пирамида иерархии: 4 уровня">
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(60,20)">
+          <path d="M160 0 L220 60 H100z" style="fill:var(--accent)"/>
+          <path d="M100 66 H220 L262 128 H58z" style="fill:var(--accent)" opacity=".7"/>
+          <path d="M58 134 H262 L300 196 H20z" style="fill:var(--accent)" opacity=".45"/>
+          <path d="M20 202 H300 L320 250 H0z" style="fill:var(--accent)" opacity=".25"/>
+          <g text-anchor="middle" font-weight="800" fill="#fff"><text x="160" y="48" font-size="20">1</text><text x="160" y="106" font-size="18">2</text><text x="160" y="174" font-size="16">3</text><text x="160" y="232" font-size="14" class="svg-text">4</text></g>
+        </g>
+        <g font-size="15">
+          <text x="420" y="50" class="svg-text" font-weight="700">1 · Основной образ / заголовок</text><text x="420" y="70" font-size="13" class="svg-muted">самый крупный, самый контрастный — виден даже при прищуривании</text>
+          <text x="420" y="110" class="svg-text" font-weight="700">2 · Слоган</text><text x="420" y="130" font-size="13" class="svg-muted">крупный жирный шрифт, акцентный цвет</text>
+          <text x="420" y="176" class="svg-text" font-weight="700">3 · Дополнительная информация</text><text x="420" y="196" font-size="13" class="svg-muted">дата, место, короткий текст — спокойный цвет</text>
+          <text x="420" y="236" class="svg-text" font-weight="700">4 · Логотип, контакты</text><text x="420" y="256" font-size="13" class="svg-muted">самые мелкие, внизу</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Доп. рисунок.</b> Иерархия: сверху вниз важность и размер уменьшаются</figcaption>
+  </figure>
+
+  <div class="callout tip"><span class="ct">Как проверить иерархию</span><p>Простой способ проверить иерархию — <strong>прищуриться</strong>: когда постер выглядит размытым, чётко выделяться должен <strong>только элемент первого уровня</strong>. Если несколько элементов <strong>«кричат»</strong> с одинаковой силой, иерархия нарушена. Чтобы смоделировать это в Photoshop, временно примените <span class="menu">Filter → Blur → Gaussian Blur</span> (к объединённой копии) или отойдите от экрана на 3–4 шага.</p></div>
+
+  <div class="widget" id="a14-sq">
+    <div class="w-head"><span class="w-badge">Проба</span><span class="w-title">Тест «прищуривания»: ползунок размытия</span></div>
+    <p class="w-desc">Увеличивайте размытие и наблюдайте, какой элемент остаётся «живым» до конца. Меняя силу каждого уровня (размер + контраст), добейтесь того, чтобы 1-й уровень побеждал в одиночку. Результат каждый раз рассчитывается заново.</p>
+    <div class="demo">
+      <div class="stage"><div class="stg"><svg id="a14-sq-svg" viewBox="0 0 300 420" aria-label="Тестовый постер для проверки иерархии"></svg></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Прищуривание (размытие) <output id="a14-sq-bo">0 px</output></label><input type="range" id="a14-sq-b" min="0" max="10" step=".5" value="0"></div>
+        <div class="ctrl"><label>1 · Сила образа <output id="a14-sq-o1"></output></label><input type="range" id="a14-sq-1" min="20" max="100" value="60"></div>
+        <div class="ctrl"><label>2 · Сила слогана <output id="a14-sq-o2"></output></label><input type="range" id="a14-sq-2" min="20" max="100" value="62"></div>
+        <div class="ctrl"><label>3 · Сила информации <output id="a14-sq-o3"></output></label><input type="range" id="a14-sq-3" min="20" max="100" value="58"></div>
+        <div class="ctrl"><label>4 · Сила логотипа <output id="a14-sq-o4"></output></label><input type="range" id="a14-sq-4" min="20" max="100" value="55"></div>
+        <div class="a14-verdict" id="a14-sq-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('a14-sq-svg'), B=document.getElementById('a14-sq-b');
+    var S=[1,2,3,4].map(function(i){return document.getElementById('a14-sq-'+i);});
+    function mix(a,b,t){var pa=[parseInt(a.slice(1,3),16),parseInt(a.slice(3,5),16),parseInt(a.slice(5,7),16)],pb=[parseInt(b.slice(1,3),16),parseInt(b.slice(3,5),16),parseInt(b.slice(5,7),16)];return 'rgb('+pa.map(function(x,i){return Math.round(x+(pb[i]-x)*t);}).join(',')+')';}
+    function render(){
+      var v=S.map(function(s){return +s.value/100;}), bl=+B.value;
+      [1,2,3,4].forEach(function(i){document.getElementById('a14-sq-o'+i).textContent=S[i-1].value;});
+      document.getElementById('a14-sq-bo').textContent=bl+' px';
+      var bg='#0F2C4A', s='<rect width="300" height="420" fill="'+bg+'"/><g style="filter:blur('+bl+'px)">';
+      var r=24+v[0]*62; s+='<path transform="translate(150,'+(200)+') scale('+(r/60).toFixed(2)+')" d="M0 -62 C -24 -24 -40 0 -40 22 a40 40 0 0 0 80 0 c0 -22 -16 -46 -40 -84z" fill="'+mix(bg,'#3FA9F5',.25+v[0]*.75)+'"/>';
+      var fs=12+v[1]*22; s+='<text x="150" y="'+(34+fs*0.8)+'" text-anchor="middle" font-size="'+fs.toFixed(1)+'" font-weight="800" fill="'+mix(bg,'#FFFFFF',.2+v[1]*.8)+'" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="2">БЕРЕГИТЕ ВОДУ</text>';
+      var f3=8+v[2]*12; s+='<text x="150" y="'+(330)+'" text-anchor="middle" font-size="'+f3.toFixed(1)+'" fill="'+mix(bg,'#BFD7EE',.2+v[2]*.8)+'" font-family="Segoe UI,sans-serif">Каждая капля — жизнь · 22 марта</text>';
+      var lr=6+v[3]*22; s+='<circle cx="'+(26+lr)+'" cy="'+(400-lr)+'" r="'+lr.toFixed(1)+'" fill="'+mix(bg,'#F2C318',.2+v[3]*.8)+'"/><text x="'+(26+lr)+'" y="'+(400-lr+lr*0.35)+'" text-anchor="middle" font-size="'+(lr*0.8).toFixed(1)+'" font-weight="800" fill="'+bg+'" font-family="Segoe UI,sans-serif">ADU</text>';
+      s+='</g>'; svg.innerHTML=s;
+      var w=[v[0]*1.1,v[1]*0.95,v[2]*0.7,v[3]*0.75], o=[0,1,2,3].sort(function(a,b){return w[b]-w[a];});
+      var el=document.getElementById('a14-sq-v'), names=['Obraz','Shior','Информация','Логотип'];
+      var gap=(w[o[0]]-w[o[1]])/w[o[0]];
+      if(o[0]!==0&&o[0]!==1){el.className='a14-verdict no';el.innerHTML='<b>Перевёрнутая иерархия:</b> самый сильный элемент — «'+names[o[0]]+'». Он должен быть 3–4-го уровня.';}
+      else if(gap<0.15){el.className='a14-verdict no';el.innerHTML='<b>«Кричат все».</b> «'+names[o[0]]+'» и «'+names[o[1]]+'» почти равны. Увеличьте размытие до 6 px — оба «растворяются» вместе. Усильте один из них.';}
+      else if(o.join('')==='0123'){el.className='a14-verdict ok';el.innerHTML='<b>Иерархия верна!</b> В размытом виде чётко остаётся только образ, затем слоган, потом информация и логотип. Полностью соответствует таблице 14.1.';}
+      else{el.className='a14-verdict mid';el.innerHTML='<b>Почти.</b> 1-й уровень ведёт, но порядок следующих уровней такой: '+o.map(function(i){return names[i];}).join(' → ')+'. Ideal: Obraz → Shior → Ma’lumot → Logotip.';}
+    }
+    S.concat([B]).forEach(function(s){s.oninput=render;}); render();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Быстрая проверка: иерархия"><script type="application/json">
+  [{"s":"Логотипы и контактные данные относятся к 4-му уровню иерархии и бывают самыми мелкими.","a":true,"e":"Обычно они размещаются внизу и имеют самый маленький размер."},
+   {"s":"Если при прищуривании несколько элементов выделяются с одинаковой силой, иерархия хорошая.","a":false,"e":"Наоборот, если несколько элементов «кричат» с одинаковой силой, иерархия нарушена."},
+   {"s":"Миниатюрные эскизы рисуют размером 3–5 см, без деталей.","a":true,"e":"Показывают только основные пятна, место заголовка и визуальный центр."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="14.3-mavzu">
+  <h2>Образец задания: создание социального постера</h2>
+  <div class="grid c2">
+    <div class="card"><h4>Тема (на выбор)</h4><p>Экономия воды, чтение книг, безопасность дорожного движения, здоровый образ жизни.</p></div>
+    <div class="card"><h4>Формат</h4><p><strong>A2</strong> (420×594 мм) или <strong>A3</strong> (297×420 мм). Шаги ниже даны на примере A3.</p></div>
+  </div>
+  <div class="timer" data-min="60" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Концепция и 6 эскизов (thumbnail)</div>
+      <p>Выберите тему и письменно ответьте на четыре вопроса из раздела 14.1. Запишите 15–20 ключевых слов и ассоциаций. Затем на бумаге нарисуйте <strong>6 миниатюрных эскизов</strong> (3–5 см). <strong>Обсудите их с преподавателем</strong> и выберите лучший. <em>Зачем:</em> ошибки композиции в эскизе исправляются за 1 минуту, а в Photoshop — за 30 минут.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Новый документ: A3, 300 ppi, CMYK</div>
+      <p><span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) → вкладка <strong>Print</strong> → A3. Параметры: Width <strong>297 мм</strong>, Height <strong>420 мм</strong>, Resolution <strong>300 Pixels/Inch</strong>, Color Mode <strong>CMYK Color</strong>, 8 bit. (Или работайте в RGB и в конце конвертируйте — в RGB некоторые фильтры и генеративные инструменты работают удобнее.) Если типография требует вылеты (bleed), добавьте по 3 мм с каждой стороны: 303×426 мм (лекция 4).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Линейка, сетка 3×3, поля 10 мм</div>
+      <p>Включите линейку клавишами <kbd>Ctrl</kbd>+<kbd>R</kbd> (чтобы переключить единицу на мм, щёлкните по линейке правой кнопкой → Millimeters). <span class="menu">View → Guides → New Guide Layout</span>: <strong>Columns 3</strong>, <strong>Rows 3</strong>, Gutter 0; включите флажок <strong>Margin</strong> и задайте Top/Left/Bottom/Right = <strong>10 мм</strong>. В итоге формат делится сеткой 3×3, а от края отделяется безопасная зона 10 мм. Показать/скрыть направляющие: <kbd>Ctrl</kbd>+<kbd>;</kbd>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Фон: градиент или фотография</div>
+      <p>Создайте фон с помощью <strong>Gradient Tool</strong> (<kbd>G</kbd>) или фотографии. Для социального постера выберите сдержанную, серьёзную палитру (2–3 цвета). При необходимости с помощью <strong>Generative Fill</strong> (<span class="menu">Edit → Generative Fill</span> или Contextual Task Bar) <strong>расширьте</strong> фон или уберите лишние детали: выделите область → оставьте запрос пустым (для удаления) или напишите короткий запрос на английском → Generate → выберите лучший из 3 вариантов.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Размещение и выделение основного образа</div>
+      <p>Поместите изображение через <span class="menu">File → Place Embedded</span>. Выделите объект командой <span class="menu">Select → Subject</span>, затем создайте <strong>Layer Mask</strong> кнопкой <strong>Add Layer Mask</strong> на панели Layers. Уточните края в рабочей среде <strong>Select and Mask</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>): Refine Edge Brush, Smooth, Feather 0.5–1 px, Shift Edge. Сохраните образ как <strong>Smart Object</strong> (<span class="menu">Layer → Smart Objects</span> → <span class="menu">Convert to Smart Object</span>) — при увеличении и уменьшении качество не теряется.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Согласование образа с фоном</div>
+      <p>Воспользуйтесь функцией <strong>Harmonize</strong> в Photoshop 2026 (в Contextual Task Bar при выбранном слое образа) — свет, цвет и тень автоматически подстроятся под фон. Или вручную: добавьте корректирующие слои <strong>Curves + Color Balance</strong> и свяжите их с образом через <strong>Clipping Mask</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>) — тогда они влияют только на образ.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Заголовок и дополнительный текст</div>
+      <p>Напишите заголовок инструментом <strong>Type Tool</strong> (<kbd>T</kbd>). Правила: <strong>1–2 гарнитуры</strong>, ширина заголовка — <strong>не менее 60 %</strong> ширины постера (на A3 — шире ≈ 178 мм). В заглавных буквах немного увеличьте трекинг (+25…+75). Дополнительную информацию (дата, место, слоган) разместите <strong>мелким шрифтом</strong> спокойного цвета; логотип поместите в нижний угол.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Проверка прищуриванием и чистка</div>
+      <p>Проверьте иерархию, прищурившись (или отойдя от экрана) — выделяться должен только элемент 1-го уровня. Выровняйте элементы по сетке: Move Tool (<kbd>V</kbd>) + включённый <span class="menu">View → Snap</span>. <strong>Уберите лишние детали</strong>: если элемент не проходит вопрос «если его не будет, пропадёт ли сообщение?» ответом «да» — удалите его.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Сохранение и мокап</div>
+      <p>Сохраните работу в форматах <strong>PSD</strong> (со слоями, <kbd>Ctrl</kbd>+<kbd>S</kbd>) и <strong>PDF</strong> (для печати: <span class="menu">File → Save a Copy</span> → Photoshop PDF → PDF/X-4). Для презентации поместите постер в <strong>мокап</strong>: дважды щёлкните по слою Smart Object в PSD-файле мокапа, вставьте свой постер и сохраните — вид на стене или в рамке обновится автоматически.</p></div></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 340" role="img" aria-label="Ожидаемая структура слоёв и результат">
+      <defs><linearGradient id="a14-r-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3D63"/><stop offset="1" stop-color="#04182A"/></linearGradient></defs>
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(30,20)">
+          <rect width="330" height="300" rx="10" fill="#1E1E1E"/><rect width="330" height="30" rx="10" fill="#2B2B2B"/><rect y="20" width="330" height="10" fill="#2B2B2B"/><text x="14" y="20" fill="#E6E6E6" font-size="13">Layers</text>
+          <g font-size="12" fill="#ddd">
+            <rect y="36" width="330" height="34" fill="#2C2C2C"/><text x="14" y="58">📁</text><text x="40" y="58">Текст (группа)</text><text x="250" y="58" fill="#999">T  T  T</text>
+            <rect y="72" width="330" height="34" fill="#2C2C2C"/><text x="14" y="94">🖼</text><text x="40" y="94">Логотип</text>
+            <rect y="108" width="330" height="34" fill="#2C2C2C"/><text x="24" y="130" fill="#7FD0FF">↳</text><text x="40" y="130">Color Balance 1 (clip)</text>
+            <rect y="144" width="330" height="34" fill="#2C2C2C"/><text x="24" y="166" fill="#7FD0FF">↳</text><text x="40" y="166">Curves 1 (clip)</text>
+            <rect y="180" width="330" height="40" fill="#3D5A80"/><rect x="14" y="186" width="28" height="28" fill="#3FA9F5"/><rect x="48" y="186" width="28" height="28" fill="#fff"/><path d="M62 190 C 54 202 52 206 52 210 a10 10 0 0 0 20 0 c0 -4 -2 -8 -10 -20z" fill="#000"/><text x="86" y="204" fill="#fff">Образ · Smart Object + Mask</text>
+            <rect y="222" width="330" height="34" fill="#2C2C2C"/><text x="40" y="244">Generative Layer (расширение фона)</text>
+            <rect y="258" width="330" height="34" fill="#2C2C2C"/><rect x="14" y="263" width="28" height="24" fill="url(#a14-r-bg)"/><text x="50" y="280">Фон (градиент)</text><text x="300" y="280">🔒</text>
+          </g>
+        </g>
+        <g transform="translate(400,20)">
+          <rect x="60" y="0" width="212" height="300" rx="4" fill="url(#a14-r-bg)"/>
+          <g stroke="#7FD0FF" stroke-dasharray="4 4" opacity=".55"><path d="M130.7 0 V300 M201.3 0 V300 M60 100 H272 M60 200 H272"/><rect x="67" y="7" width="198" height="286" fill="none" stroke="#3DDC97"/></g>
+          <text x="74" y="46" fill="#fff" font-size="24" font-weight="800" font-family="Bahnschrift,Segoe UI,sans-serif" letter-spacing="2">БЕРЕГИТЕ ВОДУ</text>
+          <path d="M74 54 H258" stroke="#F2C318" stroke-width="2"/>
+          <path d="M166 82 C 136 128 122 154 122 178 a44 44 0 0 0 88 0 c0 -24 -14 -50 -44 -96z" fill="#3FA9F5"/>
+          <path d="M152 160 h28 l-6 30 h-16z" fill="#E8F6FF" opacity=".85"/><path d="M155 162 h22 l-11 12z" fill="#F2C318"/><path d="M160 188 h12 l-6 -9z" fill="#F2C318"/>
+          <text x="74" y="256" fill="#BFD7EE" font-size="12">Каждая капля — жизнь · 22 марта</text>
+          <circle cx="84" cy="280" r="8" fill="none" stroke="#fff" stroke-width="1.5"/><text x="98" y="284" fill="#BFD7EE" font-size="9">ADU</text>
+          <rect x="196" y="268" width="62" height="20" rx="10" fill="#F2C318"/><text x="227" y="282" text-anchor="middle" fill="#04182A" font-size="9" font-weight="700">Закройте кран</text>
+          <text x="290" y="40" font-size="12" class="svg-muted">заголовок ≥ 60 %</text><text x="290" y="56" font-size="12" class="svg-muted">ширины</text>
+          <text x="290" y="150" font-size="12" class="svg-muted">образ: по центру</text><text x="290" y="166" font-size="12" class="svg-muted">композиция</text>
+          <text x="290" y="290" font-size="12" class="svg-muted">поля 10 мм</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Доп. рисунок.</b> Ожидаемая структура слоёв и макет результата (A3, сетка 3×3, поля 10 мм)</figcaption>
+  </figure>
+
+  <div class="widget" id="a14-gl">
+    <div class="w-head"><span class="w-badge">Калькулятор</span><span class="w-title">New Guide Layout и проверка «заголовок ≥ 60 %»</span></div>
+    <p class="w-desc">Введите формат, число столбцов/строк и значения полей — направляющие рисуются как в Photoshop, а размер каждой ячейки считается в миллиметрах. Ползунком ширины заголовка проверьте требование задания «не менее 60 %».</p>
+    <div class="demo">
+      <div class="stage"><div class="stg"><svg id="a14-gl-svg" viewBox="0 0 320 440" aria-label="Макет сетки"></svg></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Формат</label><div class="seg" id="a14-gl-f"><button class="on" data-v="A3">A3 · 297×420</button><button data-v="A2">A2 · 420×594</button></div></div>
+        <div class="ctrl"><label>Столбцы <output id="a14-gl-co">3</output></label><input type="range" id="a14-gl-c" min="1" max="6" value="3"></div>
+        <div class="ctrl"><label>Строки <output id="a14-gl-ro">3</output></label><input type="range" id="a14-gl-r" min="1" max="6" value="3"></div>
+        <div class="ctrl"><label>Поля (мм) <output id="a14-gl-mo">10</output></label><input type="range" id="a14-gl-m" min="0" max="30" value="10"></div>
+        <div class="ctrl"><label>Ширина заголовка <output id="a14-gl-to">70%</output></label><input type="range" id="a14-gl-t" min="20" max="100" value="70"></div>
+        <div class="a14-stats"><div><b id="a14-gl-cell">–</b><span>одна ячейка (мм)</span></div><div><b id="a14-gl-tw">–</b><span>ширина заголовка (мм)</span></div></div>
+        <div class="a14-verdict" id="a14-gl-v"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var F={A3:[297,420],A2:[420,594]}, f='A3';
+    var C=document.getElementById('a14-gl-c'),R=document.getElementById('a14-gl-r'),M=document.getElementById('a14-gl-m'),Tt=document.getElementById('a14-gl-t');
+    document.querySelectorAll('#a14-gl-f button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#a14-gl-f button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');f=b.dataset.v;render();};});
+    function render(){
+      var c=+C.value,r=+R.value,m=+M.value,t=+Tt.value/100,d=F[f];
+      document.getElementById('a14-gl-co').textContent=c;document.getElementById('a14-gl-ro').textContent=r;document.getElementById('a14-gl-mo').textContent=m;document.getElementById('a14-gl-to').textContent=Math.round(t*100)+'%';
+      var sc=Math.min(280/d[0],400/d[1]), W=d[0]*sc, H=d[1]*sc, x0=(320-W)/2, y0=(440-H)/2;
+      var s='<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="#0F2C4A"/>';
+      var mx=m*sc, iw=W-2*mx, ih=H-2*mx;
+      if(m>0)s+='<rect x="'+(x0+mx)+'" y="'+(y0+mx)+'" width="'+iw+'" height="'+ih+'" fill="none" stroke="#3DDC97" stroke-width="1.2" stroke-dasharray="5 4"/>';
+      for(var i=1;i<c;i++){var x=x0+mx+iw*i/c;s+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+(y0+H)+'" stroke="#31A8FF" stroke-width="1"/>';}
+      for(var j=1;j<r;j++){var y=y0+mx+ih*j/r;s+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x0+W)+'" y2="'+y+'" stroke="#31A8FF" stroke-width="1"/>';}
+      if(c===3&&r===3){[[1,1],[2,1],[1,2],[2,2]].forEach(function(p){s+='<circle cx="'+(x0+mx+iw*p[0]/3)+'" cy="'+(y0+mx+ih*p[1]/3)+'" r="4" fill="#F2C318"/>';});}
+      var tw=W*t, tx=x0+(W-tw)/2;
+      s+='<rect x="'+tx+'" y="'+(y0+mx+8)+'" width="'+tw+'" height="'+(H*0.07)+'" rx="3" fill="#fff" opacity=".9"/><text x="'+(x0+W/2)+'" y="'+(y0+mx+8+H*0.05)+'" text-anchor="middle" font-size="'+(H*0.04)+'" font-weight="800" fill="#0F2C4A" font-family="Bahnschrift,Segoe UI,sans-serif">ЗАГОЛОВОК</text>';
+      s+='<line x1="'+(x0+W*0.2)+'" y1="'+(y0+mx+H*0.09+10)+'" x2="'+(x0+W*0.8)+'" y2="'+(y0+mx+H*0.09+10)+'" stroke="#FF6B7A" stroke-width="2" stroke-dasharray="3 3"/><text x="'+(x0+W*0.8+4)+'" y="'+(y0+mx+H*0.09+14)+'" font-size="10" fill="#FF6B7A" font-family="Segoe UI,sans-serif">60%</text>';
+      s+='<text x="160" y="'+(y0+H+16)+'" text-anchor="middle" font-size="12" class="svg-muted" font-family="Segoe UI,sans-serif">'+f+' · '+d[0]+'×'+d[1]+' mm</text>';
+      document.getElementById('a14-gl-svg').innerHTML=s;
+      var cw=((d[0]-2*m)/c).toFixed(1), ch=((d[1]-2*m)/r).toFixed(1);
+      document.getElementById('a14-gl-cell').textContent=cw+' × '+ch;
+      document.getElementById('a14-gl-tw').textContent=Math.round(d[0]*t)+' mm';
+      var msgs=[],cls='ok';
+      if(c===3&&r===3&&m===10)msgs.push('<b>Соответствует требованию задания:</b> сетка 3×3, поля 10 мм. Жёлтые точки — сильные точки правила третей.');
+      else{cls='mid';msgs.push('В задании: Columns 3, Rows 3, Margin 10 мм. Текущие значения другие.');}
+      if(m<5){cls='no';msgs.push('Поля меньше 5 мм — текст слишком близко к линии реза.');}
+      if(t<0.6){cls='no';msgs.push('Ширина заголовка '+Math.round(t*100)+' % — должна быть не менее 60 % (≥ '+Math.round(d[0]*0.6)+' mm).');}
+      else if(d[0]*t>d[0]-2*m){cls='no';msgs.push('Заголовок вышел за границы полей — оставьте его внутри безопасной зоны.');}
+      else msgs.push('Заголовок '+Math.round(d[0]*t)+' мм — требование 60 % выполнено.');
+      var el=document.getElementById('a14-gl-v');el.className='a14-verdict '+cls;el.innerHTML=msgs.join('<br>');
+    }
+    [C,R,M,Tt].forEach(function(e){e.oninput=render;}); render();
+  })();
+  </script>
+
+  <div class="w-hotspot" data-title="Photoshop: окно New Guide Layout">
+    <svg viewBox="0 0 1000 560" role="img" aria-label="Макет окна New Guide Layout">
+      <rect width="1000" height="560" fill="#1A1A1A"/>
+      <rect x="40" y="40" width="460" height="480" rx="8" fill="#2B2B2B"/>
+      <rect x="40" y="40" width="460" height="36" rx="8" fill="#323232"/><rect x="40" y="64" width="460" height="12" fill="#323232"/>
+      <text x="58" y="64" fill="#E6E6E6" font-size="15" font-family="Segoe UI,sans-serif">New Guide Layout</text>
+      <g font-family="Segoe UI,sans-serif" font-size="14" fill="#D0D0D0">
+        <text x="60" y="110">Preset:</text><rect x="130" y="94" width="220" height="26" rx="3" fill="#1B1B1B"/><text x="140" y="112">Custom ▾</text>
+        <text x="60" y="152">Target:</text><rect x="130" y="136" width="220" height="26" rx="3" fill="#1B1B1B"/><text x="140" y="154">Canvas ▾</text>
+        <rect x="60" y="180" width="16" height="16" rx="3" fill="#31A8FF"/><text x="84" y="194" fill="#fff">Columns</text>
+        <text x="84" y="226">Number</text><rect x="170" y="210" width="70" height="26" rx="3" fill="#1B1B1B"/><text x="180" y="228" fill="#fff">3</text>
+        <text x="84" y="260">Gutter</text><rect x="170" y="244" width="70" height="26" rx="3" fill="#1B1B1B"/><text x="180" y="262" fill="#fff">0 мм</text>
+        <rect x="280" y="180" width="16" height="16" rx="3" fill="#31A8FF"/><text x="304" y="194" fill="#fff">Строки</text>
+        <text x="304" y="226">Number</text><rect x="390" y="210" width="70" height="26" rx="3" fill="#1B1B1B"/><text x="400" y="228" fill="#fff">3</text>
+        <text x="304" y="260">Gutter</text><rect x="390" y="244" width="70" height="26" rx="3" fill="#1B1B1B"/><text x="400" y="262" fill="#fff">0 мм</text>
+        <rect x="60" y="296" width="16" height="16" rx="3" fill="#31A8FF"/><text x="84" y="310" fill="#fff">Margin</text>
+        <text x="84" y="342">Top</text><text x="190" y="342">Left</text><text x="296" y="342">Bottom</text><text x="402" y="342">Right</text>
+        <rect x="84" y="350" width="80" height="26" rx="3" fill="#1B1B1B"/><text x="92" y="368" fill="#fff">10 mm</text>
+        <rect x="190" y="350" width="80" height="26" rx="3" fill="#1B1B1B"/><text x="198" y="368" fill="#fff">10 mm</text>
+        <rect x="296" y="350" width="80" height="26" rx="3" fill="#1B1B1B"/><text x="304" y="368" fill="#fff">10 mm</text>
+        <rect x="402" y="350" width="80" height="26" rx="3" fill="#1B1B1B"/><text x="410" y="368" fill="#fff">10 mm</text>
+        <rect x="60" y="400" width="16" height="16" rx="3" fill="#444"/><text x="84" y="414">Center Columns</text>
+        <rect x="60" y="430" width="16" height="16" rx="3" fill="#444"/><text x="84" y="444">Clear Existing Guides</text>
+        <rect x="290" y="470" width="90" height="32" rx="16" fill="#31A8FF"/><text x="335" y="491" text-anchor="middle" fill="#fff">OK</text>
+        <rect x="392" y="470" width="90" height="32" rx="16" fill="none" stroke="#777"/><text x="437" y="491" text-anchor="middle">Cancel</text>
+      </g>
+      <g transform="translate(580,40)">
+        <rect width="340" height="480" fill="#0F2C4A"/>
+        <rect x="11" y="11" width="318" height="458" fill="none" stroke="#31A8FF" stroke-width="1.5"/>
+        <g stroke="#31A8FF" stroke-width="1.2"><path d="M117 0 V480 M223 0 V480 M0 163.7 H340 M0 316.3 H340"/></g>
+        <g fill="#F2C318"><circle cx="117" cy="163.7" r="6"/><circle cx="223" cy="163.7" r="6"/><circle cx="117" cy="316.3" r="6"/><circle cx="223" cy="316.3" r="6"/></g>
+        <text x="170" y="250" text-anchor="middle" fill="#7FD0FF" font-size="15" font-family="Segoe UI,sans-serif">Preview</text>
+      </g>
+    </svg>
+    <script type="application/json">
+    [{"x":24,"y":20,"t":"Preset","d":"Сохранённые пресеты сетки. Custom — ваши собственные значения. Готовую сетку можно сохранить через <b>Save Preset</b> и использовать в следующих постерах."},
+     {"x":20,"y":41,"t":"Columns → Number","d":"Число столбцов: <b>3</b>. Gutter (промежуток между столбцами) = 0, так как эта сетка нужна для композиции, а не для текстовых колонок."},
+     {"x":42,"y":41,"t":"Rows → Number","d":"Число строк: <b>3</b>. Вместе со столбцами получается сетка 3×3 — правило третей."},
+     {"x":12,"y":55,"t":"Margin","d":"Поля: Top, Left, Bottom, Right = <b>10 мм</b>. Важный текст за эту линию не выходит."},
+     {"x":12,"y":79,"t":"Clear Existing Guides","d":"Удаляет старые направляющие и оставляет только новые."},
+     {"x":75,"y":36,"t":"Preview","d":"Направляющие сразу появляются в документе. Жёлтые точки — сильные точки (для визуального центра)."}]
+    </script>
+  </div>
+
+  <div class="callout warn"><span class="ct">Важно</span><p>Используя изображения, созданные генеративными инструментами ИИ, соблюдайте <strong>условия использования Adobe</strong> и в презентации <strong>указывайте, какие части созданы с помощью ИИ</strong>. <strong>Основная идея и композиция должны быть собственной работой автора</strong>.</p></div>
+
+  <div class="w-kbd" data-title="Тренажёр горячих клавиш к заданию"><script type="application/json">
+  [{"k":"Ctrl+N","d":"Новый документ (A3, 300 ppi)"},
+   {"k":"Ctrl+R","d":"Показать/скрыть линейку"},
+   {"k":"Ctrl+;","d":"Показать/скрыть направляющие (Guides)"},
+   {"k":"Ctrl+Alt+R","d":"Select and Mask — уточнение краёв"},
+   {"k":"Ctrl+Alt+G","d":"Clipping Mask — привязка корректирующего слоя к образу"},
+   {"k":"T","d":"Type Tool — написать заголовок"},
+   {"k":"G","d":"Gradient Tool — создать фон"},
+   {"k":"V","d":"Move Tool — выровнять элементы по сетке"},
+   {"k":"Ctrl+T","d":"Free Transform — изменить размер образа"},
+   {"k":"Ctrl+S","d":"Сохранить PSD-файл"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab ko'ring va izohlang">
+  <h2>Пробные задания</h2>
+  <p class="lead-p">В каждой пробе испытайте в Photoshop один инструмент или параметр. Сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b> и сравните с объяснением «Почему так?». Работайте с копией файла постера (<span class="menu">Image → Duplicate</span>), чтобы пробы с «намеренной ошибкой» не испортили основной файл.</p>
+  <div class="w-trials" data-title="10 проб с постером (Photoshop)"><script type="application/json">
+[
+ {
+  "t": "A3, 300 ppi: предскажите число пикселей",
+  "time": "3 мин",
+  "task": "<ol><li><span class=\"menu\">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) → Width <b>297 мм</b>, Height <b>420 мм</b>, Resolution <b>300 Pixels/Inch</b>.</li><li>Переключите единицу измерения на <b>Pixels</b> и запишите значения; посмотрите на размер файла справа.</li><li>Измените Resolution на <b>72</b> и сравните ещё раз.</li></ol>",
+  "observe": "Ширина/высота в пикселях и размер документа (МБ).",
+  "predict": {
+   "q": "Сколько примерно пикселей в документе A3, 300 ppi?",
+   "o": [
+    "842 × 1191 px",
+    "3508 × 4961 px",
+    "1080 × 1350 px"
+   ],
+   "a": 1
+  },
+  "result": "При 300 ppi это ≈ <b>3508 × 4961 px</b> (≈ 50 МБ в RGB 8 bit, ≈ 66 МБ в CMYK). При 72 ppi — всего ≈ 842 × 1191 px, то есть примерно в 17 раз меньше пикселей.",
+  "why": "Пиксели = мм ÷ 25,4 × ppi: 297 ÷ 25,4 × 300 ≈ 3508. Если разрешение уменьшается в 4 раза, каждая сторона уменьшается в 4 раза, а число пикселей — в <b>16 раз</b> (при переходе с 300 на 72 ppi — примерно в 17 раз). Поэтому постер для печати сразу открывают в 300 ppi — позже увеличение числа пикселей через «Image Size» не вернёт детали, а лишь размоет их.",
+  "more": "Рассчитайте то же для A2 (420×594 мм) и сравните со значением, которое показывает Photoshop."
+ },
+ {
+  "t": "New Guide Layout: проверьте поля и сетку",
+  "time": "3 мин",
+  "task": "<ol><li><kbd>Ctrl</kbd>+<kbd>R</kbd> → правый клик по линейке → <b>Millimeters</b>.</li><li><span class=\"menu\">View → Guides → New Guide Layout</span>: Columns 3, Rows 3, Gutter 0, ☑ Margin 10 мм → OK.</li><li>Move Tool (<kbd>V</kbd>) подведите текстовый слой к направляющей; затем отключите <span class=\"menu\">View → Snap</span> и снова подвигайте его.</li></ol>",
+  "observe": "Где расположены направляющие и как объект «прилипает» к направляющей при приближении.",
+  "predict": {
+   "q": "Если включены поля 10 мм, на какую ширину делятся 3 столбца?",
+   "o": [
+    "На всю ширину 297 мм — поля рисуются отдельно",
+    "Только на 277 мм внутри полей (≈ 92,3 мм каждый)",
+    "Каждый столбец становится уже на 10 мм: от 89 мм"
+   ],
+   "a": 1
+  },
+  "result": "Столбцы делят область внутри полей: (297 − 2×10) ÷ 3 ≈ <b>92,3 мм</b>. При включённом Snap края объекта «прилипают» к направляющей, при выключенном — двигаются свободно.",
+  "why": "Guide Layout сначала отделяет поля от краёв, потом делит оставшуюся безопасную область на столбцы и строки — поэтому сетка и поля согласованы. Snap (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>;</kbd>) обеспечивает выравнивание элементов с точностью до пикселя; выравнивание «на глаз» даёт ошибку 1–2 мм, а это заметно на печатном постере."
+ },
+ {
+  "t": "Generative Fill: расширьте фон с пустым запросом",
+  "time": "5 мин",
+  "task": "<ol><li>На слое фоновой фотографии расширьте холст вверх на 3–4 см инструментом Crop Tool (<kbd>C</kbd>) (Fill: <b>Generative Expand</b>) или выделите расширенную пустую область инструментом Rectangular Marquee (<kbd>M</kbd>).</li><li><span class=\"menu\">Edit → Generative Fill</span> (или Contextual Task Bar) → оставьте поле запроса <b>пустым</b> и нажмите Generate.</li><li>На панели Properties переключайтесь между 3 вариантами; посмотрите на новый слой на панели Layers. Затем выделите на фоне ненужный объект (например, столб) инструментом Lasso и снова нажмите Generate с пустым запросом.</li></ol>",
+  "observe": "Заполненная область, число вариантов и тип слоя на панели Layers.",
+  "predict": {
+   "q": "Что делает Generative Fill, если запрос оставлен пустым?",
+   "o": [
+    "Выдаёт ошибку — запрос обязателен",
+    "Дорисовывает продолжение, подходящее к окружающему изображению, или удаляет выделенный объект",
+    "Заполняет область белым цветом"
+   ],
+   "a": 1
+  },
+  "result": "В расширенной области небо/фон естественно продолжается, а выделенный объект исчезает. Каждый раз появляются <b>3 варианта</b>, а результат записывается в отдельный <b>Generative Layer</b> (с маской).",
+  "why": "При пустом запросе модель опирается только на контекст вокруг выделения и создаёт «логичное продолжение» — это самый надёжный способ расширения и очистки. Результат не портит исходный фоновый слой: он хранится на отдельном слое с маской в форме выделения, поэтому его можно удалить или выбрать другой вариант. Если выделение немного захватывает и контекст, граница получается плавнее. Не забудьте указать в презентации части, созданные с помощью ИИ.",
+  "more": "Теперь напишите короткий запрос на английском («soft morning clouds») и сравните варианты с результатом пустого запроса."
+ },
+ {
+  "t": "Select Subject + Layer Mask: проверьте край «On Black»",
+  "time": "5 мин",
+  "task": "<ol><li>На слое образа выполните <span class=\"menu\">Select → Subject</span> → <b>Add Layer Mask</b> на панели Layers.</li><li>Выберите маску и нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> (Select and Mask) → View: <b>On Black</b>, затем <b>On White</b>.Сдвиньте </li><li><b>Shift Edge</b> на <b>−20 %</b>, затем на <b>+20 %</b>; попробуйте ☑ Decontaminate Colors.</li></ol>",
+  "observe": "Тонкая «кайма» (halo) по краю образа и как она меняется со Shift Edge.",
+  "predict": {
+   "q": "Что произойдёт, если Shift Edge сделать отрицательным (−20 %)?",
+   "o": [
+    "Граница маски смещается внутрь — прежняя кайма фона срезается",
+    "Края размываются (feather)",
+    "Маска расширяется, и старого фона видно больше"
+   ],
+   "a": 0
+  },
+  "result": "На фонах On Black / On White чётко видна светлая или тёмная кайма, оставшаяся от исходного фона. Shift Edge −20 % срезает её, а +20 % увеличивает кайму.",
+  "why": "Select Subject берёт границу «с запасом» на 1–3 пикселя — там примешаны цвета прежнего фона. Контрастный фон (On Black/On White) выявляет эту ошибку, а Shift Edge сдвигает границу внутрь или наружу. Decontaminate Colors заменяет цвет старого фона в краевых пикселях собственным цветом образа. Поскольку всё делается в маске, пиксели не стираются — в любой момент можно вернуть всё назад."
+ },
+ {
+  "t": "Smart Object и обычный слой: уменьшите до 10 % и верните",
+  "time": "4 мин",
+  "task": "<ol><li>Сделайте копию слоя образа (<kbd>Ctrl</kbd>+<kbd>J</kbd>). Один из них превратите в Smart Object командой <span class=\"menu\">Layer → Smart Objects → Convert to Smart Object</span>, другой оставьте обычным пиксельным слоем.</li><li>Уменьшите оба до <b>10 %</b> клавишами <kbd>Ctrl</kbd>+<kbd>T</kbd> → Enter.</li><li>Снова увеличьте их клавишами <kbd>Ctrl</kbd>+<kbd>T</kbd> до <b>1000 %</b> (исходного размера) и сравните при масштабе 100 %.</li></ol>",
+  "observe": "Чёткость двух слоёв.",
+  "predict": {
+   "q": "Какой слой станет размытым после возврата к исходному размеру?",
+   "o": [
+    "Оба размываются одинаково",
+    "Обычный пиксельный слой — Smart Object остаётся чётким",
+    "Smart Object — потому что он хранится в сжатом виде"
+   ],
+   "a": 1
+  },
+  "result": "Обычный слой «мылится» и становится размытым, а Smart Object сохраняет исходное качество.",
+  "why": "Когда обычный слой уменьшают до 10 %, 99 % пикселей отбрасывается — при увеличении Photoshop лишь приблизительно «досочиняет» их. Smart Object хранит внутри исходный файл и пересчитывает каждую трансформацию от исходных данных. Поэтому в постере образ и логотип должны оставаться Smart Object, пока не определён их размер. Но если Smart Object увеличить больше пикселя исходного файла, качество тоже теряется.",
+  "more": "Примените к слою Smart Object фильтр (Filter → Blur → Gaussian Blur) — убедитесь, что он становится <b>Smart Filter</b>, который потом можно удалить или изменить."
+ },
+ {
+  "t": "Намеренная ошибка: примените Curves без Clipping Mask",
+  "time": "4 мин",
+  "task": "<ol><li>Выберите слой образа, добавьте корректирующий слой <b>Curves</b> на панели Layers и потяните кривую вниз, чтобы сильно затемнить изображение.</li><li>Посмотрите на весь постер.</li><li>Теперь на слое Curves нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> (или щёлкните с Alt между двумя слоями) — сделайте Clipping Mask.</li></ol>",
+  "observe": "Какие слои темнеют: только образ или фон тоже?",
+  "predict": {
+   "q": "На что влияет Curves без Clipping Mask?",
+   "o": [
+    "Только на выбранный слой образа",
+    "Ни на что — он ни с чем не связан",
+    "На все слои под ним: образ и фон"
+   ],
+   "a": 2
+  },
+  "result": "Без Clipping Mask темнеет весь постер, включая фон. После Clipping Mask слой Curves сдвигается со значком ↳ и влияет только на образ.",
+  "why": "Корректирующий слой — это «стеклянный фильтр»: он действует на все видимые пиксели под ним. Clipping Mask ограничивает область его действия непрозрачными пикселями (и маской) одного базового слоя. Именно это нужно при согласовании образа с фоном: мы меняем цвет образа, а фон не трогаем.",
+  "more": "Привяжите слой Color Balance к тому же образу и приблизьте Midtones к цвету фона."
+ },
+ {
+  "t": "RGB → CMYK: проверьте с помощью Gamut Warning",
+  "time": "4 мин",
+  "task": "<ol><li>В документе RGB (или его копии) нарисуйте два прямоугольника: насыщенный яркий синий (#0066FF) и неоново-зелёный (#00FF66).</li><li><span class=\"menu\">Включите </span>View → Gamut Warning<kbd> (</kbd>Shift<kbd>+</kbd>Ctrl<kbd>+</kbd>Y</li><li>).<span class=\"menu\">Затем переведите документ командой </span>Image → Mode → CMYK Color</li></ol> (если спросит про Flatten — Don't Flatten) и сравните цвета.",
+  "observe": "Области, отмеченные серым, и цвета после конвертации.",
+  "predict": {
+   "q": "Каким станет неоново-зелёный после перевода в CMYK?",
+   "o": [
+    "Превращается в более тусклый, «мутный» зелёный",
+    "Не меняется — Photoshop сохраняет цвет",
+    "Становится ещё ярче"
+   ],
+   "a": 0
+  },
+  "result": "Gamut Warning отмечает серым оба прямоугольника. После CMYK цвета заметно тускнеют, особенно неоново-зелёный.",
+  "why": "RGB — цвета светящегося экрана, CMYK — краски на бумаге; гамма CMYK (охват цветов) меньше. Цвета, которые нельзя напечатать красками, «сжимаются» до ближайшего печатаемого цвета. Поэтому цвета печатного постера нужно заранее проверять через <b>View → Proof Colors</b> (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) — иначе яркий на экране постер выйдет из типографии тусклым."
+ },
+ {
+  "t": "Увеличьте трекинг заголовка",
+  "time": "3 мин",
+  "task": "<ol><li>Инструментом Type Tool (<kbd>T</kbd>) напишите заголовок заглавными буквами (например, «БЕРЕГИТЕ ВОДУ»).</li><li><span class=\"menu\">Window → Character</span> → Tracking: 0 → <b>+50</b> → <b>+200</b>. Измерьте ширину заголовка на панели Info (<kbd>F8</kbd>) или линейкой.</li><li>Попробуйте +200 и на тексте строчными буквами.</li></ol>",
+  "observe": "Ширина заголовка и читаемость; разница между заглавными и строчными буквами.",
+  "predict": {
+   "q": "Как читается текст строчными буквами при трекинге +200?",
+   "o": [
+    "Так же хорошо, как заглавные",
+    "Плохо — форма слова разваливается, и буквы «рассыпаются» по отдельности",
+    "Ничего не меняется — трекинг работает только на заглавных буквах"
+   ],
+   "a": 1
+  },
+  "result": "В заглавных буквах +50 … +75 делает заголовок изящнее и шире (приближая к требованию 60 %). При +200 текст строчными буквами распадается и читается с трудом.",
+  "why": "Трекинг — расстояние между всеми буквами в единицах <b>1/1000 em</b> (+50 = 5 % от размера шрифта). Дизайнеры шрифтов делают заглавные буквы плотными, ориентируясь на строчные, поэтому добавить им немного «воздуха» полезно. А текст строчными буквами глаз читает по форме слова — широкий трекинг эту форму разрушает.",
+  "more": "Чтобы настроить расстояние только между двумя буквами, поставьте курсор между ними и выполните <b>кернинг</b> клавишами <kbd>Alt</kbd>+<kbd>←/→</kbd> (например, для пар «AV», «YO»)."
+ },
+ {
+  "t": "Намеренная ошибка: сделайте всё одного размера и проверьте прищуриванием",
+  "time": "5 мин",
+  "task": "<ol><li>В копии постера приведите тексты заголовка, слогана и даты к <b>одинаковому</b> размеру и начертанию.</li><li>Сверху нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> («отпечатать» все видимые слои в новый слой), затем <span class=\"menu\">Filter → Blur → Gaussian Blur</span>, Radius <b>15–20 px</b>.</li><li>Повторите тот же тест на исходном (с иерархией) постере и сравните оба.</li></ol>",
+  "observe": "Какой элемент первым «выделяется» на размытом изображении.",
+  "predict": {
+   "q": "Что видно в размытом виде, когда все тексты одинаковы?",
+   "o": [
+    "Заголовок всё равно выделяется, потому что он сверху",
+    "Все тексты превращаются в одинаковые серые пятна, и ни один не выделяется",
+    "Самый мелкий текст виден лучше всех"
+   ],
+   "a": 1
+  },
+  "result": "Тексты одинакового размера превращаются в одинаковые размытые «пятна» — глаз не знает, с чего начать. В постере с иерархией основной образ и заголовок остаются чёткими даже в размытии.",
+  "why": "Gaussian Blur имитирует прищуривание: мелкие детали пропадают, остаются только крупные пятна и контраст. Визуальная иерархия опирается на разницу размера, начертания и контраста — без разницы «кричат все», и никого не слышно. Постер читают одним взглядом с 3–5 метров, и тест размытия моделирует именно эту ситуацию.",
+  "more": "На «отпечатанном» слое выполните <span class=\"menu\">Image → Adjustments → Desaturate</span> и проверьте, сохраняется ли иерархия даже без цветов."
+ },
+ {
+  "t": "Обновите Smart Object в мокапе",
+  "time": "4 мин",
+  "task": "<ol><li>Откройте PSD-файл мокапа со стеной или рамкой; на панели Layers найдите слой Smart Object, например «Your Design».</li><li>Дважды щёлкните по его значку — откроется отдельное окно <b>.psb</b>. Заполните окно, поместив свой постер через <span class=\"menu\">File → Place Embedded</span>.</li><li><kbd>Нажмите </kbd>Ctrl<kbd>+</kbd>S</li></ol> и вернитесь в окно мокапа.",
+  "observe": "Перспектива, тень и освещение постера в мокапе.",
+  "predict": {
+   "q": "Как выглядит постер в мокапе после сохранения PSB?",
+   "o": [
+    "Как плоский прямоугольник — перспективу нужно задавать вручную",
+    "Мокап не меняется, его нужно открыть заново",
+    "Автоматически принимает перспективу рамки и попадает под тень и свет"
+   ],
+   "a": 2
+  },
+  "result": "Постер сразу «встаёт» в рамку мокапа с её перспективой, тенью и бликовыми слоями.",
+  "why": "К Smart Object мокапа уже применены трансформация перспективы и слои тени/света над ним (в режимах Multiply и Screen). Вы заменяете только то, что находится <b>внутри</b> Smart Object, — внешняя трансформация и эффекты сами заново применяются к новому содержимому. Благодаря этому один мокап можно использовать для десятков дизайнов.",
+  "more": "Сохраните постер для PDF: сравните, как <span class=\"menu\">File → Save a Copy</span> → Photoshop PDF → <b>PDF/X-4</b> и флажок «Preserve Photoshop Editing Capabilities» влияют на размер файла."
+ }
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Koʻp uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Частые ошибки</h2>
+  <div class="callout bad"><span class="ct">Ошибка 1 · Начать без эскизов</span><p><b>Причина:</b> чтобы «сэкономить время», сразу открывают Photoshop. <b>Последствие:</b> композиция случайная, её приходится собирать заново три раза. <b>Исправление:</b> сначала 6 эскизов (thumbnail) — 10 минут, потом макет.</p></div>
+  <div class="callout bad"><span class="ct">Ошибка 2 · Остаться в 72 ppi или RGB</span><p><b>Причина:</b> документ создан из пресета Web. <b>Последствие:</b> при печати видны пиксели, цвета получаются тусклыми. <b>Исправление:</b> Print → A3, 300 ppi; в конце — копия с <span class="menu">Image → Mode → CMYK Color</span>.</p></div>
+  <div class="callout bad"><span class="ct">Ошибка 3 · Края «вырезаны ножницами»</span><p><b>Причина:</b> после Select Subject не использовали Select and Mask или вытирали ластиком Eraser. <b>Последствие:</b> вокруг образа белая кайма («halo»). <b>Исправление:</b> Layer Mask + <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>, отрицательный Shift Edge, Decontaminate Colors.</p></div>
+  <div class="callout bad"><span class="ct">Ошибка 4 · Корректирующий слой изменил весь постер</span><p><b>Причина:</b> Curves/Color Balance размещены без Clipping Mask. <b>Исправление:</b> поместите корректирующий слой над образом и нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> (или щёлкните с Alt между двумя слоями).</p></div>
+  <div class="callout bad"><span class="ct">Ошибка 5 · Маленький заголовок и много текста</span><p><b>Причина:</b> попытка уместить всю информацию на постере. <b>Исправление:</b> заголовок ≥ 60 % ширины, текст в 1–3 строки, подробности — в QR-коде.</p></div>
+  <div class="dodont">
+    <div class="do"><h4>Правильно</h4><ul><li>Образ — Smart Object, качество сохраняется.</li><li>1–2 гарнитуры, элементы на сетке.</li><li>Использование ИИ указано в презентации.</li><li>PSD (со слоями) + PDF.</li></ul></div>
+    <div class="dont"><h4>Неправильно</h4><ul><li>Пятикратное уменьшение и увеличение растрового слоя.</li><li>4–5 разных шрифтов, «случайное» расположение.</li><li>Оставить результат Generative Fill без проверки (руки, ошибки в надписях).</li><li>Сохранить только JPEG — нет возможности редактировать.</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Taqdimot va baholash" data-sub="14.4-mavzu">
+  <h2>Представление и оценка постера</h2>
+  <p>В конце занятия проводится <strong>Gallery Walk</strong> («прогулка по галерее»): все постеры демонстрируются на экране или в печатном виде, а студенты оставляют к каждой работе комментарий по принципу <strong>«два достижения и одно предложение»</strong>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 250" role="img" aria-label="Gallery Walk: постеры на стене, стикеры с комментариями">
+      <g font-family="Segoe UI,sans-serif">
+        <rect x="20" y="20" width="760" height="170" rx="12" class="svg-surface"/>
+        <g>
+          <g transform="translate(70,40)"><rect width="90" height="126" rx="3" fill="#0F2C4A"/><path d="M45 34 C 34 52 28 62 28 72 a17 17 0 0 0 34 0 c0 -10 -6 -20 -17 -38z" fill="#3FA9F5"/><rect x="10" y="10" width="70" height="8" fill="#fff"/></g>
+          <g transform="translate(250,40)"><rect width="90" height="126" rx="3" fill="#F3EEE4"/><path d="M15 64 q30 -14 30 0 q0 -14 30 0 v30 q-30 -14 -30 0 q0 -14 -30 0z" fill="#E4572E"/><rect x="10" y="10" width="60" height="10" fill="#1A1A1A"/></g>
+          <g transform="translate(430,40)"><rect width="90" height="126" rx="3" fill="#1B1F27"/><circle cx="45" cy="52" r="10" fill="#E23A4E"/><circle cx="45" cy="76" r="10" fill="#F2C318"/><circle cx="45" cy="100" r="10" fill="#3DDC97"/><rect x="10" y="10" width="70" height="8" fill="#fff"/></g>
+          <g transform="translate(610,40)"><rect width="90" height="126" rx="3" fill="#E8F5E9"/><circle cx="45" cy="64" r="26" fill="#3BAA5C"/><rect x="10" y="10" width="50" height="8" fill="#1A1A1A"/></g>
+        </g>
+        <g font-size="10">
+          <g transform="translate(168,52) rotate(4)"><rect width="56" height="42" fill="#FFE27A"/><text x="5" y="16" fill="#333">+ метафора</text><text x="5" y="30" fill="#333">+ контраст</text></g>
+          <g transform="translate(170,104) rotate(-3)"><rect width="56" height="30" fill="#FFB3C1"/><text x="5" y="18" fill="#333">? дата мелкая</text></g>
+          <g transform="translate(348,60) rotate(-4)"><rect width="56" height="42" fill="#FFE27A"/><text x="5" y="16" fill="#333">+ иерархия</text><text x="5" y="30" fill="#333">+ свободное место</text></g>
+          <g transform="translate(528,70) rotate(3)"><rect width="56" height="30" fill="#FFB3C1"/><text x="5" y="18" fill="#333">? 3 центра</text></g>
+        </g>
+        <g fill="#8A93A6"><circle cx="210" cy="225" r="10"/><circle cx="390" cy="225" r="10"/><circle cx="570" cy="225" r="10"/></g>
+        <text x="400" y="246" text-anchor="middle" font-size="13" class="svg-muted">жёлтый — 2 достижения · розовый — 1 предложение</text>
+      </g>
+    </svg>
+    <figcaption><b>Доп. рисунок.</b> Gallery Walk: «два достижения и одно предложение»</figcaption>
+  </figure>
+
+  <p><strong>Критерии оценки</strong>: оригинальность идеи, чёткость иерархии, гармония цвета и типографики, техническое качество (разрешение, края, цвета). Проверьте свою работу по списку ниже:</p>
+  <ul class="checklist">
+    <li data-pts="15">Концепция сформулирована письменно (4 вопроса), есть 15–20 ассоциаций и 6 эскизов (thumbnail)</li>
+    <li data-pts="20">Оригинальность идеи: не клише; есть метафора или неожиданная связь</li>
+    <li data-pts="20">Иерархия чёткая: при прищуривании выделяется только элемент 1-го уровня; 4 уровня выстроены верно</li>
+    <li data-pts="15">Гармония цвета и типографики: 2–3 цвета, 1–2 гарнитуры, заголовок ≥ 60 % ширины</li>
+    <li data-pts="10">Композиция выровнена по сетке 3×3 и полям 10 мм</li>
+    <li data-pts="10">Техническое качество: 300 ppi, чистые края (Select and Mask), образ согласован с фоном (Harmonize или Curves + Color Balance)</li>
+    <li data-pts="5">PSD (со слоями) и PDF сохранены, презентация в мокапе готова</li>
+    <li data-pts="5">Части, созданные с помощью ИИ, указаны в презентации</li>
+  </ul>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>Варианты индивидуального задания</h2>
+  <p>Студент самостоятельно выполняет образец задания из занятия по теме варианта, <strong>соответствующего его порядковому номеру в журнале</strong> (<strong>начиная с варианта 11 список повторяется заново</strong>). Требования те же, что и в образце задания: концепция, 6 эскизов, постер A3/A2, иерархия, PSD + PDF + мокап.</p>
+  <div class="table-wrap"><div class="cap">Таблица 14.2. Варианты индивидуального задания</div>
+  <table><thead><tr><th>Вариант</th><th>Тема</th><th>Вариант</th><th>Тема</th></tr></thead><tbody>
+    <tr><td>1</td><td>Экономия воды</td><td>6</td><td>Цифровая гигиена</td></tr>
+    <tr><td>2</td><td>Чтение книг</td><td>7</td><td>Сортировка отходов</td></tr>
+    <tr><td>3</td><td>Безопасность дорожного движения</td><td>8</td><td>Донорство крови</td></tr>
+    <tr><td>4</td><td>Здоровый образ жизни</td><td>9</td><td>Забота о животных</td></tr>
+    <tr><td>5</td><td>Посадка деревьев</td><td>10</td><td>Экономия энергии</td></tr>
+  </tbody></table></div>
+  <div class="w-variant" data-title="Найдите свой вариант" data-desc="Jurnaldagi tartib raqamingizni kiriting — 11 dan katta boʻlsa, roʻyxat qaytadan takrorlanadi."><script type="application/json">
+  ["Экономия воды","Kitobxonlik","Безопасность дорожного движения","Здоровый образ жизни","Посадка деревьев","Цифровая гигиена","Сортировка отходов","Донорство крови","Забота о животных","Экономия энергии"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Fayllar">
+  <h2>Сохранение и сдача файла</h2>
+  <div class="table-wrap"><div class="cap">Сдаваемые файлы</div>
+  <table><thead><tr><th>Файл</th><th>Формат и настройки</th><th>Команда</th><th>Пример названия</th></tr></thead><tbody>
+    <tr><td>Рабочий файл</td><td>PSD, все слои названы и сгруппированы</td><td>File → Save As (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>S</kbd>)</td><td>A14_Familiya_V05.psd</td></tr>
+    <tr><td>Печатный файл</td><td>PDF/X-4, CMYK, 300 ppi</td><td>File → Save a Copy → Photoshop PDF</td><td>A14_Familiya_V05_print.pdf</td></tr>
+    <tr><td>Мокап</td><td>JPEG, sRGB, 1920 px</td><td>File → Export → Export As</td><td>A14_Familiya_V05_mockup.jpg</td></tr>
+    <tr><td>Эскизы</td><td>Фото эскизов (камерой телефона)</td><td>—</td><td>A14_Familiya_V05_eskiz.jpg</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Примечание</span><p>Помимо мокапа и PDF, в презентации укажите <strong>части, созданные с помощью ИИ</strong>, с короткой пометкой (например: «Фон расширен с помощью Generative Expand»). Content Credentials можно включить в окне Export As.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1. С каких вопросов начинается разработка концепции постера?</summary><p>С четырёх вопросов: <b>о чём постер?</b> <b>На кого он рассчитан?</b> <b>Какое чувство должен испытать зритель</b> и <b>что он должен сделать?</b> Ответы записываются. Затем по теме записывают 15–20 ключевых слов и ассоциаций и ищут среди них неожиданные связи — отсюда рождается концепция (идея и способ её визуального выражения).</p></details>
+    <details class="qa"><summary>2. Зачем нужны миниатюрные эскизы (thumbnail)?</summary><p>Thumbnail — маленький эскиз для быстрой пробы вариантов композиции (3–5 см, без деталей: только основные пятна, место заголовка и визуальный центр). Когда идея найдена, рисуют 6–8 таких эскизов. Они позволяют быстро выявить сильные и слабые стороны композиции, обсудить их с преподавателем, выбрать лучший и сэкономить время в Photoshop.</p></details>
+    <details class="qa"><summary>3. Из каких уровней состоит иерархия элементов постера? Как её проверить?</summary><p>По таблице 14.1: <b>1</b> — основной образ или заголовок (визуальный центр): самый большой размер, наивысший контраст, центр композиции или точка золотого сечения; <b>2</b> — заголовок или слоган: крупный жирный шрифт, акцентный цвет; <b>3</b> — дополнительная информация (дата, место, короткий текст): мельче, спокойного цвета; <b>4</b> — логотипы, контакты: самые мелкие, обычно внизу. Проверка — прищуривание: в размытом виде чётко выделяться должен только элемент 1-го уровня; если несколько элементов «кричат» с одинаковой силой, иерархия нарушена.</p></details>
+    <details class="qa"><summary>4. Какую задачу выполняют в постере функции Select and Mask и Harmonize?</summary><p><b>Select and Mask</b> (<span class="menu">Select → Select and Mask</span>, Ctrl+Alt+R) уточняет края (волосы, мелкие границы) объекта, выделенного через Select Subject, и выводит результат в Layer Mask; образ выглядит чисто вырезанным, а не «приклеенным» к фону. <b>Harmonize</b> — функция Photoshop 2026: автоматически подгоняет помещённый образ под фон по свету, цвету и тени. Её ручная альтернатива — корректирующие слои Curves + Color Balance, связанные через Clipping Mask.</p></details>
+    <details class="qa"><summary>5. Каких этических правил нужно придерживаться при использовании генеративных инструментов ИИ?</summary><p>Соблюдать условия использования Adobe; открыто указывать в презентации, какие части созданы с помощью ИИ; основная идея и композиция должны быть собственной работой автора. Кроме того, следует внимательно проверять результат генерации (руки, надписи, мелкие детали) и не выдавать изображения ИИ за реальные документы или события; рекомендуется включить метаданные Content Credentials.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Самопроверка</h2>
+  <div class="w-quiz" data-title="Самопроверка: 8 вопросов"><script type="application/json">
+  [{"q":"Что такое концепция?","o":["Основная идея постера и способ её визуального выражения","Формат файла постера","Список требований типографии","Набор шрифтов"],"a":0,"e":"Концепция — это идея + способ её показать."},
+   {"q":"Какого размера рисуют миниатюрные эскизы (thumbnail)?","o":["3–5 см, без деталей","A4, со всеми деталями","1:1, в Photoshop","10×15 см, цветные"],"a":0,"e":"Только пятна, место заголовка и визуальный центр."},
+   {"q":"Сколько эскизов (thumbnail) готовится в образце задания?","o":["6 ta","1 ta","2 ta","20 ta"],"a":0,"e":"Концепция и 6 эскизов — лучший выбирается после обсуждения с преподавателем (вообще рекомендуется 6–8)."},
+   {"q":"Какой командой задаются сетка 3×3 и поля 10 мм?","o":["View → Guides → New Guide Layout","Image → Canvas Size","Edit → Preferences → Grid","Layer → New Fill Layer"],"a":0,"e":"Columns 3, Rows 3, Margin 10 мм."},
+   {"q":"Какую долю постера, как минимум, должна занимать ширина заголовка?","o":["60 %","20 %","40 %","100 %"],"a":0,"e":"Требование задания: ширина заголовка не менее 60 % ширины постера; 1–2 гарнитуры."},
+   {"q":"Что относится к 3-му уровню иерархии?","o":["Дата, место, короткий текст","Основной образ","Logotiplar","Заголовок"],"a":0,"e":"Дополнительная информация — мельче, спокойного цвета."},
+   {"q":"Что делается, чтобы Curves и Color Balance влияли только на образ?","o":["Их привязывают к слою образа через Clipping Mask","Их помещают на фоновый слой","Выполняется Merge Visible","Opacity ставится на 0 %"],"a":0,"e":"Ctrl+Alt+G — корректирующий слой действует только на слой под ним."},
+   {"q":"По какому принципу оставляют комментарий в Gallery Walk?","o":["Два достижения и одно предложение","Только выставить балл","Только недостатки","Три предложения"],"a":0,"e":"Критерии оценки: оригинальность, иерархия, гармония цвета и типографики, техническое качество."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваш результат на занятии</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы и выполните упражнения.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои личные заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Печать / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Очистить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="13_Adobe_InDesignda_kop_sahifali_broshyura_yaratish.html"><small>← Предыдущее занятие</small><b>Практическое занятие 13. Создание многостраничной брошюры в Adobe InDesign</b></a><a class="next" href="15_Photoshopda_vizual_metafora_va_semiotik_belgilar_asosida_kom.html"><small>Следующее занятие →</small><b>Практическое занятие 15. Композиция на основе визуальной метафоры и семиотических знаков в Photoshop</b></a></nav>
+<footer class="foot">По учебнику «Компьютерная графика» Djuraboyev M.K., Hakimov B.M. · Андижанский государственный университет · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' разделов'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка'+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос'+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b>':'<b>Неверно.</b>')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо освоили тему.':p>=71?'Хороший результат. Просмотрите вопросы, в которых вы ошиблись.':p>=56?'Удовлетворительно. Прочитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов (из'+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат:'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Заново'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Соответствие','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Щёлкните элемент в левом столбце, затем соответствующий элемент в правом.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Молодец!</b> Всё сопоставлено. Количество ошибок:'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Соответствие'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетащите элементы или используйте кнопки ↑ ↓, чтобы расставить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверка'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> элементов на своих местах. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Открыть все'), b=el('button','btn sm','Закрыть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Список всех горячих клавиш</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какая клавиша?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Изучайте, нажимая на точки');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на рисунке — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш порядковый номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш вариант — номер'+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' по циклическому повторению списка соответствует варианту'+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('вариант',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('вариант',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' баллов'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Старт</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Старт';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Старт'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитанных разделов</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполненных упражнений</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат в упражнениях</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполнено практических шагов</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки в этом занятии?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Открыть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных предсказаний: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Предсказания опытов'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Закрыть все':'Открыть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт'+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Понаблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробовать ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Если сначала предскажете, обучение будет эффективнее. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

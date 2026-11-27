@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实践课 21：用 Adobe InDesign 制作杂志封面和内页——计算机图形学</title>
+<meta name="description" content="在报刊亭货架上 3 秒内抓住目光的封面，以及风格统一的内页：刊头、封面导语、跨页、引语框、信息图——全部基于 Parent 页面完成。作为附加主题，我们还将学习用生成式 AI 创建图像。">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="id">
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "实践", "num": 21, "prog": "id", "title": "用 Adobe InDesign 制作杂志封面和内页", "lead": "在报刊亭货架上 3 秒内抓住目光的封面，以及风格统一的内页：刊头、封面导语、跨页、引语框、信息图——全部基于 Parent 页面完成。作为附加主题，我们还将学习用生成式 AI 创建图像。", "duration": "2 学时（80 分钟）+ 附加主题", "goals": ["区分杂志封面的固定元素和可变元素", "正确摆放封面导语并写得引人入胜", "排版目录、文章首页、续页、信息图和访谈页", "用 A/B-Parent、Facing Pages 和 Bleed 建立 5 页杂志文档", "用 Preflight、PDF/X-4 和 Package 准备杂志印刷文件", "在生成式 AI 工具中编写结构化提示词，并在设计软件中把结果当作素材进一步加工", "在使用 AI 时遵守伦理和版权规则"], "plan": ["杂志封面的结构与创意", "内页：目录、文章、信息图", "示例任务：杂志封面和 4 个内页", "杂志印刷准备", "附加主题：Q.1. 生成式人工智能与图像生成的概念", "Q.2. 常用的图像生成工具", "Q.3. 提示词写作的艺术：结构、技巧与建议", "Q.4. 图形软件内置的生成式工具", "Q.5. 示例任务：用 AI 制作广告活动视觉素材", "Q.6. 伦理、版权与责任"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 套件中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或数位板，以及课上提供的图片和字体文件。", "file": "21_Adobe_InDesignda_jurnal_muqovasi_va_ichki_sahifalari.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Id</span><span>计算机图形学</span></a>
+  <span class="crumb">/ 实践课 / 实践课 21</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题颜色" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">掌握度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">实践课 · Adobe InDesign</span>
+  <h1>用 Adobe InDesign 制作杂志封面和内页</h1>
+  <p class="lead">在报刊亭货架上 3 秒内抓住目光的封面，以及风格统一的内页：刊头、封面导语、跨页、引语框、信息图——全部基于 Parent 页面完成。作为附加主题，我们还将学习用生成式 AI 创建图像。</p>
+  <div class="meta">
+    <span class="chip">📘 <b>实践课 21</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）+ 附加主题</b></span>
+    <span class="chip">🛠 <b>Adobe InDesign</b></span>
+    <span class="chip">🎓 60610100 – 信息系统与技术</span>
+  </div>
+  <div class="num">21</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够……</h4><ul class="clean"><li>区分杂志封面的固定元素和可变元素</li><li>正确摆放封面导语并写得引人入胜</li><li>排版目录、文章首页、续页、信息图和访谈页</li><li>用 A/B-Parent、Facing Pages 和 Bleed 建立 5 页杂志文档</li><li>用 Preflight、PDF/X-4 和 Package 准备杂志印刷文件</li><li>在生成式 AI 工具中编写结构化提示词，并在设计软件中把结果当作素材进一步加工</li><li>在使用 AI 时遵守伦理和版权规则</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>杂志封面的结构与创意</li><li>内页：目录、文章、信息图</li><li>示例任务：杂志封面和 4 个内页</li><li>杂志印刷准备</li><li>附加主题：Q.1. 生成式人工智能与图像生成的概念</li><li>Q.2. 常用的图像生成工具</li><li>Q.3. 提示词写作的艺术：结构、技巧与建议</li><li>Q.4. 图形软件内置的生成式工具</li><li>Q.5. 示例任务：用 AI 制作广告活动视觉素材</li><li>Q.6. 伦理、版权与责任</li></ol></div></div><div class="callout note"><span class="ct">所需设备与软件</span><p>个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 套件中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或数位板，以及课上提供的图片和字体文件。</p></div></section>
+<style>
+@media (max-width:640px){.sec p .menu,.sec li .menu,.sec td .menu{white-space:normal;word-break:break-word}}
+#a21-cover .shelf{position:relative;width:min(100%,330px);margin:12px auto;aspect-ratio:210/275}
+#a21-cover .cv{position:absolute;inset:0;border-radius:3px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);background:linear-gradient(160deg,#F6C9A8 0%,#E98A6B 45%,#7A2E4E 100%);container-type:inline-size;font-family:"Segoe UI",sans-serif}
+#a21-cover .el{transition:opacity .25s,outline .2s;outline:2px dashed transparent;outline-offset:2px}
+#a21-cover .el.hl{outline-color:#FFF35C}
+#a21-cover .el.off{opacity:0}
+#a21-cover .mast{position:absolute;left:5cqw;right:5cqw;top:3cqw;font:900 23cqw/0.9 Georgia,serif;letter-spacing:-.04em;color:#fff;text-align:center;z-index:1}
+#a21-cover .fig{position:absolute;left:24cqw;right:-24cqw;bottom:0;height:124cqw;z-index:2}
+#a21-cover .lines{position:absolute;left:5cqw;top:34cqw;width:48cqw;z-index:3;color:#fff}
+#a21-cover .lines b{display:block;font:900 5.5cqw/1 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+#a21-cover .lines span{display:block;font:500 3.2cqw/1.25 "Segoe UI",sans-serif;margin:1cqw 0 4.5cqw;opacity:.92}
+#a21-cover .lines .big{font-size:11cqw;color:#FFF35C}
+#a21-cover .date{position:absolute;left:5cqw;top:27cqw;font:700 3cqw "Segoe UI",sans-serif;color:#fff;letter-spacing:.12em;z-index:3}
+#a21-cover .bar{position:absolute;right:4cqw;bottom:4cqw;width:22cqw;padding:1.4cqw;background:#fff;border-radius:1cqw;z-index:4}
+#a21-cover .bar i{display:block;height:9cqw;background:repeating-linear-gradient(90deg,#000 0 1px,#fff 1px 2px,#000 2px 4px,#fff 4px 5px,#000 5px 6px,#fff 6px 8px)}
+#a21-cover .bar small{display:block;font:600 2cqw monospace;color:#000;text-align:center}
+#a21-cover .neighbor{position:absolute;top:-4%;bottom:-4%;left:38%;right:-30%;border-radius:3px;background:linear-gradient(135deg,#2D5D8A,#163049);box-shadow:-10px 0 24px rgba(0,0,0,.5);z-index:6;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform:translateX(120%);display:grid;place-items:start center;padding-top:6%}
+#a21-cover .neighbor b{font:900 1.8rem Georgia,serif;color:#fff}
+#a21-cover.shelf-on .neighbor{transform:translateX(0)}
+#a21-cover .elist{display:grid;gap:6px}
+#a21-cover .elist label{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.88rem;cursor:pointer}
+#a21-cover .elist label small{margin-left:auto;color:var(--muted);font-size:.75rem}
+#a21-cover .info{font-size:.88rem;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--text-2);min-height:4.5em}
+#a21-spread .sp{position:relative;background:#FFFFFF;width:100%;aspect-ratio:426/281;margin:8px 0}
+#a21-spread .bleed{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,61,127,.18) 0 6px,transparent 6px 12px);border:1px dashed #FF3D7F;border-radius:2px}
+#a21-spread .trim{position:absolute;left:1.4%;right:1.4%;top:2.1%;bottom:2.1%;background:#FBF8F1;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+#a21-spread .spine{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:1px dashed rgba(0,0,0,.35);z-index:5}
+#a21-spread .photo{position:absolute;background:linear-gradient(135deg,#0E4D64,#3BA3A0 50%,#F2C14E);transition:.35s}
+#a21-spread .photo::after{content:"";position:absolute;left:30%;top:30%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#FFE6A0,#F2994A)}
+#a21-spread .ttl{position:absolute;font:900 clamp(16px,3.6vw,30px)/1 Georgia,serif;color:#111;transition:.35s}
+#a21-spread .lid{position:absolute;font:italic 600 clamp(8px,1.3vw,11px)/1.3 Georgia,serif;color:#333}
+#a21-spread .txt{position:absolute;column-count:2;column-gap:8px;font:clamp(5px,.9vw,7.5px)/1.35 Georgia,serif;color:#444;text-align:justify;overflow:hidden}
+#a21-spread .txt::first-letter{float:left;font:900 3.2em/0.8 Georgia,serif;color:#E01F63;padding:2px 3px 0 0}
+#a21-spread .pq{position:absolute;font:800 clamp(9px,1.7vw,15px)/1.15 Georgia,serif;color:#E01F63;border-top:3px solid #E01F63;border-bottom:3px solid #E01F63;padding:4px 0}
+#a21-spread .cut{position:absolute;inset:0;pointer-events:none;transition:.5s}
+#a21-spread .cut.on{box-shadow:inset 0 0 0 999px rgba(11,13,20,.0)}
+#a21-spread .warnb{font-size:.88rem;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--text-2)}
+#a21-spread .zoom{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#a21-spread .zoom div{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;border:1px solid var(--line)}
+#a21-prompt .out{font:13.5px/1.55 var(--f-mono);padding:12px 14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);color:var(--text);word-break:break-word}
+#a21-prompt .out span{border-radius:4px;padding:0 2px}
+#a21-prompt .prev{width:100%;display:grid;place-items:center;padding:12px}
+#a21-prompt .prev svg{max-height:300px;width:auto;max-width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#a21-prompt .qual{font-size:.88rem;color:var(--text-2)}
+#a21-prompt .ctrl select{width:100%}
+#a21-diff canvas{width:100%;max-width:360px;aspect-ratio:1;border-radius:12px;display:block;margin:10px auto;image-rendering:auto}
+#a21-diff .stp{display:flex;justify-content:space-between;font:600 .8rem var(--f-mono);color:var(--muted)}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>核心术语</h2>
+  <p class="lead-p">本课分为两部分：<strong>杂志排版</strong>和<strong>附加主题——生成式 AI</strong>。请先熟悉这两部分的术语。</p>
+  <div class="w-flip" data-title="杂志设计术语"><script type="application/json">
+  [
+   {"t":"刊头（masthead）","d":"杂志封面上固定的刊名标志。每一期都在同一位置，形状也相同。"},
+   {"t":"封面导语（cover lines）","d":"封面上的简短标题，用来预告本期的主要内容。"},
+   {"t":"Infografika","d":"用图形形式清晰地展示数据和数字。"},
+   {"t":"Koreshok","d":"厚杂志或书籍封面包裹装订处的边缘（书脊）。"},
+   {"t":"跨页（spread）","d":"杂志翻开时并排可见的两页（左为偶数页，右为奇数页）。"},
+   {"t":"出血（bleed）","d":"超出裁切线 3 mm 的预留区域，防止裁切后留下白边。"},
+   {"t":"引语框（pull quote）","d":"从文章中摘出的醒目句子，用大号彩色字体排出；它能把读者“钩”进正文。"},
+   {"t":"首字下沉（drop cap）","d":"正文开头高度占数行的大号首字母。"},
+   {"t":"期刊信息行（dateline）","d":"期号、日期和价格——封面上的一行小字信息。"}
+  ]
+  </script></div>
+  <div class="w-flip" data-title="生成式 AI 术语（附加主题）"><script type="application/json">
+  [
+   {"t":"Generativ SI","d":"能生成文字、图像、声音或视频等新内容的人工智能模型。"},
+   {"t":"Prompt","d":"提供给生成式模型的文字指令（请求）。"},
+   {"t":"扩散模型","d":"一种神经网络，能从随机噪点中逐步“还原”出清晰的图像。"},
+   {"t":"Inpainting / Outpainting","d":"重新生成图像的一部分 / 把图像扩展到原有边界之外。"},
+   {"t":"Seed","d":"生成的初始随机值；相同的 seed 和提示词会得到相似的结果。"},
+   {"t":"Content Credentials","d":"记录图像来源和 AI 参与情况的数字元数据（C2PA 标准）。"},
+   {"t":"Style Reference","d":"作为风格样本上传的图像——可以让整个系列保持同一风格。"},
+   {"t":"Deepfake","d":"用 AI 伪造真实人物的形象或声音——未经许可制作是被禁止的。"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Jurnal muqovasi" data-sub="21.1-mavzu">
+  <h2>杂志封面的结构与创意</h2>
+  <p class="lead-p">杂志封面必须在报刊亭货架或网店里<strong>几秒钟内</strong>抓住目光，并“推销”本期内容。</p>
+  <p>每一期的封面都会变化，但为了让杂志<b>容易被认出</b>，有些元素保持<b>不变</b>：<b>刊头</b>（刊名标志）、它的位置、字体系统和构图方案。就像我们不光凭脸，也凭走路姿态认出熟人一样，读者远远就能认出自己喜爱的杂志——靠的是刊名的形状和构图。</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">固定元素</h4><ul class="clean"><li>刊头（刊名标志）及其位置</li><li>字体系统（标题和导语字体）</li><li>构图方案（网格、导语区）</li><li>条形码和期刊信息的位置</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">可变元素</h4><ul class="clean"><li>主图（每期更换）</li><li>封面导语文字</li><li>色彩点缀（随季节和主题而变）</li><li>期号、日期、价格</li></ul></div>
+  </div>
+
+  <p>杂志封面的主要元素见图 21.1。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 520" role="img" aria-label="杂志封面的元素">
+      <defs>
+        <linearGradient id="a21-bg" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#F6C9A8"/><stop offset=".45" stop-color="#E98A6B"/><stop offset="1" stop-color="#7A2E4E"/></linearGradient>
+        <linearGradient id="a21-sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A2A1E"/><stop offset="1" stop-color="#2A1220"/></linearGradient>
+        <clipPath id="a21-cp"><rect x="60" y="20" width="350" height="458"/></clipPath>
+      </defs>
+      <g clip-path="url(#a21-cp)">
+        <rect x="60" y="20" width="350" height="458" fill="url(#a21-bg)"/>
+        <text x="235" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="92" font-weight="900" fill="#fff" letter-spacing="-3">设计</text>
+        <g>
+          <ellipse cx="300" cy="200" rx="58" ry="70" fill="url(#a21-sk)"/>
+          <path d="M240 190c0-60 120-70 125 0 5 30-10 40-10 40-5-35-30-50-55-48-30 2-45 20-55 48 0 0-5-15-5-40z" fill="#1A0A12"/>
+          <path d="M200 478c10-110 60-170 100-170s95 60 110 170z" fill="#1F3B5C"/>
+          <rect x="285" y="262" width="30" height="50" fill="url(#a21-sk)"/>
+        </g>
+        <text x="78" y="148" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="2">第 11 期 · 2026 年 11 月</text>
+        <g font-family="Segoe UI,sans-serif" fill="#fff">
+          <text x="78" y="190" font-size="40" font-weight="900" fill="#FFF35C">10</text><text x="78" y="210" font-size="14" font-weight="900">条建议</text><text x="78" y="226" font-size="10">给设计新手</text>
+          <text x="78" y="266" font-size="16" font-weight="900">阿特拉斯</text><text x="78" y="284" font-size="16" font-weight="900">重获新生</text><text x="78" y="300" font-size="10">与马尔吉兰工匠对话</text>
+          <text x="78" y="340" font-size="16" font-weight="900">AI 会</text><text x="78" y="358" font-size="16" font-weight="900">取代设计师吗？</text>
+        </g>
+        <rect x="330" y="410" width="66" height="54" rx="3" fill="#fff"/>
+        <g fill="#000"><rect x="336" y="416" width="2" height="34"/><rect x="340" y="416" width="1" height="34"/><rect x="343" y="416" width="3" height="34"/><rect x="348" y="416" width="1" height="34"/><rect x="351" y="416" width="2" height="34"/><rect x="355" y="416" width="1" height="34"/><rect x="358" y="416" width="3" height="34"/><rect x="363" y="416" width="1" height="34"/><rect x="366" y="416" width="2" height="34"/><rect x="370" y="416" width="1" height="34"/><rect x="373" y="416" width="3" height="34"/><rect x="378" y="416" width="2" height="34"/><rect x="382" y="416" width="1" height="34"/><rect x="385" y="416" width="3" height="34"/></g>
+        <text x="363" y="459" text-anchor="middle" font-family="monospace" font-size="7" fill="#000">ISSN 2181-0000</text>
+        <text x="78" y="462" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#fff">25 000 苏姆</text>
+      </g>
+      <rect x="60" y="20" width="350" height="458" fill="none" class="svg-stroke"/>
+      <g font-family="Segoe UI,sans-serif" font-size="15">
+        <g style="stroke:var(--accent)" stroke-width="1.5" fill="none" stroke-dasharray="4 3">
+          <path d="M395 80H520"/><path d="M345 190C420 190 470 150 520 150"/><path d="M200 144C300 120 480 222 520 222"/><path d="M190 240C330 240 470 294 520 294"/><path d="M396 437C450 437 480 366 520 366"/><path d="M150 458C330 458 480 438 520 438"/>
+        </g>
+        <g class="svg-text" font-weight="700">
+          <text x="530" y="85">刊头（刊名标志）</text><text x="530" y="103" font-weight="400" font-size="13" class="svg-muted">固定不变；主图可以部分遮挡它</text>
+          <text x="530" y="155">主图</text><text x="530" y="173" font-weight="400" font-size="13" class="svg-muted">人像、产品、插画</text>
+          <text x="530" y="227">期刊信息（dateline）</text><text x="530" y="245" font-weight="400" font-size="13" class="svg-muted">期号、月份、年份</text>
+          <text x="530" y="299">封面导语</text><text x="530" y="317" font-weight="400" font-size="13" class="svg-muted">放在左侧，3–5 条</text>
+          <text x="530" y="371">条形码（ISSN）</text>
+          <text x="530" y="443">价格</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>图 21.1</b> 杂志封面的元素</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">M</div><h4>刊头</h4><p>它通常位于封面<b>上部</b>。主图<b>可以部分遮挡它</b>——这样能营造层次感，但刊名仍然<b>必须能被认出</b>（通常能看到字母的 2/3 左右）。</p></div>
+    <div class="feature"><div class="ic">◉</div><h4>主图</h4><p>人像、产品或概念插画；它常常<b>直视观众</b>——目光“接触”能让货架前的人停下脚步。</p></div>
+    <div class="feature"><div class="ic">≡</div><h4>封面导语</h4><p>它们放在<b>左侧</b>，因为货架上的杂志常常相互叠放，<b>只能看到左边部分</b>。</p></div>
+    <div class="feature"><div class="ic">▥</div><h4>期刊信息与条形码</h4><p>期号、日期、价格和<b>ISSN 条形码</b>。条形码通常放在底角的白色背景区域，方便扫描仪读取。</p></div>
+  </div>
+
+  <div class="widget" id="a21-cover">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">封面元素图与“货架测试”</span></div>
+    <p class="w-desc">点击列表中的元素——它会在封面上用黄色边框标出，并说明其作用。取消勾选后，可以看到没有它封面会损失什么。然后打开<b>“货架测试”</b>：相邻的杂志会遮住封面右侧。把导语移到右侧，再测试一次。</p>
+    <div class="demo">
+      <div class="stage" style="min-height:440px;padding:10px"><div class="shelf">
+        <div class="cv">
+          <div class="el mast" data-e="mast">设计</div>
+          <div class="el date" data-e="date">第 11 期 · 2026 年 11 月</div>
+          <svg class="el fig" data-e="fig" viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="a21-sk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A2A1E"/><stop offset="1" stop-color="#2A1220"/></linearGradient></defs><ellipse cx="100" cy="80" rx="48" ry="58" fill="url(#a21-sk2)"/><path d="M50 72c0-50 100-58 104 0 4 25-8 33-8 33-4-29-25-41-46-40-25 2-37 17-46 40 0 0-4-12-4-33z" fill="#1A0A12"/><circle cx="82" cy="82" r="4" fill="#FFF"/><circle cx="118" cy="82" r="4" fill="#FFF"/><circle cx="82" cy="82" r="2" fill="#111"/><circle cx="118" cy="82" r="2" fill="#111"/><rect x="88" y="132" width="24" height="34" fill="url(#a21-sk2)"/><path d="M10 260c8-90 50-104 90-104s82 14 90 104z" fill="#1F3B5C"/></svg>
+          <div class="el lines" data-e="lines"><b class="big">10</b><b>条建议</b><span>给设计新手</span><b>阿特拉斯重获新生</b><span>与马尔吉兰工匠对话</span><b>AI 会取代设计师吗？</b></div>
+          <div class="el bar" data-e="bar"><i></i><small>ISSN 2181-0000</small></div>
+        </div>
+        <div class="neighbor"><b>VOGUE?</b></div>
+      </div></div>
+      <div class="controls">
+        <div class="elist" id="a21-el">
+          <label data-e="mast"><input type="checkbox" checked> 刊头 <small>固定</small></label>
+          <label data-e="fig"><input type="checkbox" checked> 主图 <small>可变</small></label>
+          <label data-e="lines"><input type="checkbox" checked> 封面导语 <small>可变</small></label>
+          <label data-e="date"><input type="checkbox" checked> 期刊信息 <small>可变</small></label>
+          <label data-e="bar"><input type="checkbox" checked> 条形码（ISSN）<small>位置固定</small></label>
+        </div>
+        <div class="ctrl"><label>主图压在刊头上</label><div class="seg" id="a21-depth"><button type="button" class="on" data-d="front">主图在前</button><button type="button" data-d="back">主图在后</button></div></div>
+        <div class="ctrl"><label>导语位置</label><div class="seg" id="a21-side"><button type="button" class="on" data-s="l">左侧</button><button type="button" data-s="r">右侧</button></div></div>
+        <button type="button" class="btn primary" id="a21-shelf">货架测试</button>
+        <div class="info" id="a21-inf">请选择一个元素……</div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a21-cover'); if(!root) return;
+    var INFO={mast:'<b>刊头</b>——杂志的“脸面”。每期位置、字体和形状都相同。没有它，杂志在货架上就认不出来了。',fig:'<b>主图</b>——直视观众，与观众建立目光接触。如果主图遮住刊头的一部分，就会产生层次感。',lines:'<b>封面导语</b>——3–5 条，每条 2–6 个词。数字（“10 条建议”）、问题或出人意料的说法能激发好奇心。放在左侧。',date:'<b>期刊信息</b>——期号、月份和年份。字号小，但要看得清。',bar:'<b>条形码</b>——ISSN 编号和价格。放在白色区域，通常在底角，方便销售点的扫描仪读取。'};
+    var inf=document.getElementById('a21-inf'), side='l';
+    function el(e){ return root.querySelector('.cv [data-e="'+e+'"]'); }
+    root.querySelectorAll('#a21-el label').forEach(function(l){
+      var cb=l.querySelector('input'), e=l.dataset.e;
+      l.addEventListener('mouseenter',function(){ el(e).classList.add('hl'); });
+      l.addEventListener('mouseleave',function(){ el(e).classList.remove('hl'); });
+      l.addEventListener('click',function(){ root.querySelectorAll('.cv .el').forEach(function(x){x.classList.remove('hl');}); el(e).classList.add('hl'); setTimeout(function(){el(e).classList.remove('hl');},1400); });
+      cb.addEventListener('change',function(){ el(e).classList.toggle('off',!cb.checked); inf.innerHTML=INFO[e]+(cb.checked?'':'<br><b style="color:var(--bad)">元素已隐藏</b>——请判断封面因此损失了什么。'); });
+      l.addEventListener('click',function(){ inf.innerHTML=INFO[e]; });
+    });
+    root.querySelectorAll('#a21-depth button').forEach(function(b){ b.onclick=function(){ root.querySelectorAll('#a21-depth button').forEach(function(x){x.classList.toggle('on',x===b);}); el('mast').style.zIndex=b.dataset.d==='front'?1:3; el('fig').style.zIndex=2; inf.innerHTML=b.dataset.d==='front'?'主图部分遮住刊头——出现<b>层次感</b>（3D 效果）。刊名仍然必须能被认出！':'刊头压在主图上——刊名完整可读，但构图显得更“平”。'; }; });
+    root.querySelectorAll('#a21-side button').forEach(function(b){ b.onclick=function(){ root.querySelectorAll('#a21-side button').forEach(function(x){x.classList.toggle('on',x===b);}); side=b.dataset.s; var L=el('lines'), F=el('fig'); var Bc=el('bar'), Dt=el('date'); if(side==='r'){ Bc.style.right='auto'; Bc.style.left='4cqw'; Dt.style.left='auto'; Dt.style.right='5cqw'; } else { Bc.style.left='auto'; Bc.style.right='4cqw'; Dt.style.right='auto'; Dt.style.left='5cqw'; } if(side==='r'){ L.style.left='auto'; L.style.right='5cqw'; L.style.textAlign='right'; F.style.left='-24cqw'; F.style.right='24cqw'; } else { L.style.left='5cqw'; L.style.right='auto'; L.style.textAlign='left'; F.style.left='24cqw'; F.style.right='-24cqw'; } }; });
+    document.getElementById('a21-shelf').onclick=function(){ var on=root.classList.toggle('shelf-on'); this.textContent=on?'从货架上取下':'货架测试';
+      inf.innerHTML=on?(side==='l'?'<b style="color:var(--ok)">✓ 即使在货架上也能看到导语！</b> 相邻的杂志遮住了右侧，但刊头的开头和所有导语仍然看得清。':'<b style="color:var(--bad)">✗ 导语被遮住了！</b> 货架上的杂志相互叠放时，只能看到左半部分。请把导语放回左侧。'):'封面完整可见。'; };
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">实用提示</span><p>撰写封面导语时，数量<b>不要超过 3–5 条</b>。每条导语由<b> 2–6 个词</b>组成，并用<b>数字</b>（“10 条建议”）、<b>问题</b>或<b>出人意料的说法</b>来引发兴趣。</p></div>
+
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"封面导语放在左侧，因为在货架上通常只能看到左半部分。","a":true,"e":"杂志相互叠放时，右侧会被遮住。"},
+   {"s":"主图绝不能遮住刊头。","a":false,"e":"可以遮住——这样能营造层次感；唯一的要求是刊名仍然能被认出。"},
+   {"s":"刊头是每期都会变化的元素。","a":false,"e":"刊头是固定的；每期变化的是主图和封面导语。"},
+   {"s":"封面上有 ISSN 条形码、期号、日期和价格。","a":true,"e":"它们属于“期刊信息与条形码”这一组。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Ichki sahifalar" data-sub="21.2-mavzu">
+  <h2>内页：目录、文章、信息图</h2>
+  <p class="lead-p">封面负责“卖”杂志，内页则负责<strong>留住</strong>读者。每种页面都有自己的任务和版面方案。</p>
+
+  <div class="table-wrap"><div class="cap">表 21.1 杂志内页类型</div>
+  <table><thead><tr><th>页面类型</th><th>特点</th><th>版面方案</th></tr></thead><tbody>
+   <tr><td><b>目录</b></td><td>本期的导航</td><td>带图片的导读、栏目名称、页码</td></tr>
+   <tr><td><b>文章首页</b></td><td>文章的“门面”</td><td>横跨跨页的大幅照片、标题、导语、首字下沉</td></tr>
+   <tr><td><b>文章续页</b></td><td>正文</td><td>2–3 栏、引语框（pull quote）、辅助照片</td></tr>
+   <tr><td><b>信息图</b></td><td>数字与流程</td><td>图表、图标、地图——在 Illustrator 中制作</td></tr>
+   <tr><td><b>访谈</b></td><td>问答形式</td><td>问题用另一种颜色或粗体</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="杂志内页类型示意图">
+      <defs><linearGradient id="a21-ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E4D64"/><stop offset=".5" stop-color="#3BA3A0"/><stop offset="1" stop-color="#F2C14E"/></linearGradient></defs>
+      <g font-family="Segoe UI,sans-serif" font-size="13" text-anchor="middle">
+        <g transform="translate(20,30)"><rect width="140" height="182" fill="#FBF8F1"/><text x="12" y="24" text-anchor="start" font-family="Georgia,serif" font-weight="900" font-size="16" fill="#111">目录</text>
+          <rect x="12" y="36" width="52" height="38" fill="url(#a21-ph)"/><rect x="72" y="40" width="56" height="5" fill="#bbb"/><text x="128" y="66" text-anchor="end" font-weight="800" fill="#E01F63" font-size="12">12</text>
+          <rect x="12" y="84" width="52" height="38" fill="#E98A6B"/><rect x="72" y="88" width="56" height="5" fill="#bbb"/><text x="128" y="114" text-anchor="end" font-weight="800" fill="#E01F63" font-size="12">24</text>
+          <rect x="12" y="132" width="52" height="38" fill="#7A2E4E"/><rect x="72" y="136" width="56" height="5" fill="#bbb"/><text x="128" y="162" text-anchor="end" font-weight="800" fill="#E01F63" font-size="12">38</text>
+          <text x="70" y="208" class="svg-text" font-weight="700">目录</text></g>
+        <g transform="translate(180,30)"><rect width="280" height="182" fill="#FBF8F1"/><rect width="160" height="182" fill="url(#a21-ph)"/><path d="M140 0v182" stroke="#000" stroke-opacity=".25" stroke-dasharray="3 3"/>
+          <text x="172" y="44" text-anchor="start" font-family="Georgia,serif" font-weight="900" font-size="22" fill="#111">秘密</text><text x="172" y="68" text-anchor="start" font-family="Georgia,serif" font-weight="900" font-size="22" fill="#111">咸海的</text>
+          <rect x="172" y="80" width="96" height="4" fill="#666"/><rect x="172" y="88" width="80" height="4" fill="#666"/>
+          <text x="172" y="122" text-anchor="start" font-family="Georgia,serif" font-weight="900" font-size="26" fill="#E01F63">B</text>
+          <g fill="#ccc"><rect x="192" y="104" width="76" height="3"/><rect x="192" y="111" width="76" height="3"/><rect x="192" y="118" width="76" height="3"/><rect x="172" y="125" width="96" height="3"/><rect x="172" y="132" width="96" height="3"/><rect x="172" y="139" width="80" height="3"/></g>
+          <text x="140" y="208" class="svg-text" font-weight="700">文章首页（跨页）</text></g>
+        <g transform="translate(480,30)"><rect width="140" height="182" fill="#FBF8F1"/>
+          <g fill="#ccc"><rect x="12" y="14" width="54" height="3"/><rect x="12" y="21" width="54" height="3"/><rect x="12" y="28" width="54" height="3"/><rect x="12" y="35" width="54" height="3"/><rect x="74" y="14" width="54" height="3"/><rect x="74" y="21" width="54" height="3"/></g>
+          <path d="M74 50h54M74 92h54" stroke="#E01F63" stroke-width="2"/><text x="101" y="68" font-family="Georgia,serif" font-weight="800" font-size="11" fill="#E01F63">“设计</text><text x="101" y="84" font-family="Georgia,serif" font-weight="800" font-size="11" fill="#E01F63">就是思想”</text>
+          <g fill="#ccc"><rect x="12" y="45" width="54" height="3"/><rect x="12" y="52" width="54" height="3"/><rect x="12" y="59" width="54" height="3"/><rect x="12" y="66" width="54" height="3"/><rect x="12" y="73" width="54" height="3"/><rect x="74" y="100" width="54" height="3"/><rect x="74" y="107" width="54" height="3"/></g>
+          <rect x="12" y="100" width="54" height="60" fill="#E98A6B"/>
+          <text x="70" y="208" class="svg-text" font-weight="700">文章续页</text></g>
+        <g transform="translate(640,30)"><rect width="140" height="182" fill="#FBF8F1"/>
+          <text x="24" y="44" font-weight="900" font-size="22" fill="#E01F63">72%</text><text x="70" y="44" font-weight="900" font-size="22" fill="#0E4D64">3×</text><text x="116" y="44" font-weight="900" font-size="22" fill="#F2994A">15</text>
+          <g><rect x="20" y="130" width="16" height="30" fill="#0E4D64"/><rect x="44" y="110" width="16" height="50" fill="#3BA3A0"/><rect x="68" y="90" width="16" height="70" fill="#F2C14E"/><rect x="92" y="70" width="16" height="90" fill="#E01F63"/></g>
+          <path d="M14 160h114" stroke="#999"/>
+          <text x="70" y="208" class="svg-text" font-weight="700">信息图</text></g>
+        <text x="400" y="270" class="svg-muted">访谈页看起来也像“续页”，只是问题用另一种颜色或粗体加以区分</text>
+      </g>
+    </svg>
+    <figcaption>内页类型：目录、文章首页（跨页）、文章续页和信息图</figcaption>
+  </figure>
+
+  <h3>信息图：从 Illustrator 到 InDesign</h3>
+  <p>信息图能<b>让杂志页面活起来</b>，并<b>快速讲清复杂信息</b>。建议<b>在 Illustrator 中</b>制作（使用<b> Graph Tool</b>，快捷键<kbd> J</kbd>，或手绘图表），然后<b>以 AI 或 PDF 文件的形式 Place 到 InDesign</b>——这样它会<b>保持矢量格式</b>，在 Illustrator 中修改后，InDesign 里会<b>自动更新</b>。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 220" role="img" aria-label="把信息图从 Illustrator 放入 InDesign 的流程">
+      <g font-family="Segoe UI,sans-serif" font-size="14" text-anchor="middle">
+        <rect x="30" y="40" width="200" height="130" rx="14" fill="#2B1A00"/><text x="58" y="72" font-weight="800" font-size="22" fill="#FF9A00">Ai</text>
+        <g><rect x="70" y="120" width="18" height="30" fill="#FF9A00"/><rect x="96" y="100" width="18" height="50" fill="#FFC766"/><rect x="122" y="85" width="18" height="65" fill="#FF9A00"/><rect x="148" y="70" width="18" height="80" fill="#FFC766"/></g>
+        <text x="130" y="195" class="svg-text">Graph Tool (J) · 矢量</text>
+        <g style="stroke:var(--accent)" stroke-width="2.5" fill="none"><path d="M240 105h90"/><path d="M322 97l10 8-10 8"/></g>
+        <rect x="345" y="78" width="110" height="54" rx="10" class="svg-surface svg-stroke"/><text x="400" y="102" class="svg-text" font-weight="700">.ai / .pdf</text><text x="400" y="122" class="svg-muted" font-size="12">File → Place</text>
+        <g style="stroke:var(--accent)" stroke-width="2.5" fill="none"><path d="M465 105h90"/><path d="M547 97l10 8-10 8"/></g>
+        <rect x="570" y="40" width="200" height="130" rx="14" fill="#2A0A16"/><text x="598" y="72" font-weight="800" font-size="22" fill="#FF3D7F">Id</text>
+        <rect x="620" y="84" width="110" height="70" rx="4" fill="#FBF8F1"/><g><rect x="634" y="128" width="12" height="20" fill="#FF9A00"/><rect x="652" y="116" width="12" height="32" fill="#FFC766"/><rect x="670" y="106" width="12" height="42" fill="#FF9A00"/><rect x="688" y="96" width="12" height="52" fill="#FFC766"/></g>
+        <text x="670" y="195" class="svg-text">Links：在 Ai 中保存 → 自动更新</text>
+        <path d="M670 30C670 0 130 0 130 30" fill="none" style="stroke:var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M124 22l6 10 6-10" fill="none" style="stroke:var(--accent)" stroke-width="1.5"/>
+        <text x="400" y="16" style="fill:var(--accent)" font-size="13">Edit Original（Alt+双击）——在 Illustrator 中编辑</text>
+      </g>
+    </svg>
+    <figcaption>信息图工作流程：Illustrator → Place（AI/PDF）→ InDesign，链接（Link）保持有效</figcaption>
+  </figure>
+  <div class="callout warn"><span class="ct">重要</span><p>如果把信息图以<b> JPEG/PNG</b> 形式放入，它就变成了位图：放大会模糊，每次修改都得重新导出。<b>AI 或 PDF</b> 是矢量，清晰，并且是“活”的链接。</p></div>
+
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"文章首页使用横跨跨页的大幅照片、标题、导语和首字下沉。","a":true,"e":"这就是文章的“门面”（表 21.1）。"},
+   {"s":"建议把信息图以 JPEG 形式放入 InDesign。","a":false,"e":"应作为 AI 或 PDF 放入——保持矢量并自动更新。"},
+   {"s":"访谈中，问题用另一种颜色或粗体排出。","a":true,"e":"这样问题和回答一眼就能分开。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="21.3-mavzu">
+  <h2>示例任务：杂志封面和 4 个内页</h2>
+  <p class="lead-p">最终会得到一个 5 页的杂志片段：<strong>封面</strong>（第 1 页）、<strong>目录</strong>（第 2 页）、<strong>文章跨页</strong>（第 3–4 页）和<strong>信息图</strong>（第 5 页）。</p>
+  <div class="timer" data-min="45" data-label="Namunaviy topshiriq uchun"></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 250" role="img" aria-label="杂志文档 Pages 面板的结构">
+      <g font-family="Segoe UI,sans-serif" font-size="13" text-anchor="middle">
+        <rect x="20" y="20" width="250" height="210" rx="12" fill="#262626"/>
+        <text x="36" y="44" text-anchor="start" fill="#E6E6E6" font-size="14">Pages</text>
+        <rect x="36" y="56" width="34" height="44" fill="#ddd"/><text x="53" y="83" fill="#333" font-weight="700">A</text><text x="84" y="83" text-anchor="start" fill="#bbb">A-Parent（内页）</text>
+        <rect x="36" y="108" width="34" height="44" fill="#E98A6B"/><text x="53" y="135" fill="#fff" font-weight="700">B</text><text x="84" y="135" text-anchor="start" fill="#bbb">B-Parent（封面）</text>
+        <path d="M36 164h218" stroke="#444"/>
+        <rect x="130" y="172" width="30" height="40" fill="#E98A6B"/><text x="145" y="196" fill="#fff" font-size="11">B</text><text x="145" y="226" fill="#bbb" font-size="11">1</text>
+        <rect x="74" y="172" width="30" height="40" fill="#ddd"/><rect x="104" y="172" width="0" height="40"/>
+        <text x="89" y="196" fill="#333" font-size="11">A</text><text x="89" y="226" fill="#bbb" font-size="11">2</text>
+        <rect x="170" y="172" width="30" height="40" fill="#ddd"/><rect x="200" y="172" width="30" height="40" fill="#ddd"/><text x="185" y="196" fill="#333" font-size="11">A</text><text x="215" y="196" fill="#333" font-size="11">A</text><text x="200" y="226" fill="#bbb" font-size="11">3–4</text>
+        <g transform="translate(300,20)">
+          <rect width="480" height="210" rx="12" class="svg-surface svg-stroke"/>
+          <g class="svg-text" text-anchor="start" font-size="14">
+            <text x="20" y="34" font-weight="700">New Document</text>
+            <text x="20" y="62">Width × Height: <tspan font-weight="700">210 × 275 mm</tspan></text>
+            <text x="20" y="86">Pages: <tspan font-weight="700">5</tspan> · Start Page #: <tspan font-weight="700">1</tspan></text>
+            <text x="20" y="110">☑ <tspan font-weight="700">Facing Pages</tspan> （跨页）</text>
+            <text x="20" y="134">Columns: <tspan font-weight="700">3</tspan> · Gutter: <tspan font-weight="700">5 mm</tspan></text>
+            <text x="20" y="158">Bleed: <tspan font-weight="700">3 mm</tspan> （四边）</text>
+          </g>
+          <g class="svg-muted" text-anchor="start" font-size="12.5"><text x="20" y="190">Start Page # = 1 → 第 1 页单独在右侧，然后是 2–3、4–5 跨页</text></g>
+        </g>
+      </g>
+    </svg>
+    <figcaption>文档设置和 Pages 面板中的页面结构：B-Parent 为封面，A-Parent 为内页</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">创意与刊头</div>
+      <p>确定杂志的创意方案：<b>刊名</b>、<b>主题</b>（设计、旅行、科技、体育）、<b>受众</b>（例如 18–25 岁的大学生）和<b>风格</b>（极简、鲜艳、经典）。把这些写成一页纸的简报。</p>
+      <p><b>在 Illustrator 中制作刊头</b>：用大号字体输入刊名，用<span class="menu"> Type → Create Outlines</span>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>）转换为轮廓，再修改字母，让它拥有独特的形状。保存为<code> mastxed.ai</code>（同时保存白色和黑色版本）。</p></div></li>
+    <li><div class="st-card"><div class="st-title">InDesign 文档</div>
+      <p><span class="menu">File → New → Document</span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>），<b>Print</b>：Width <b>210 mm</b>，Height <b>275 mm</b>，<b>Pages: 5</b>，<b>Facing Pages</b>——勾选，<b>Start Page #: 1</b>，<b>Columns: 3</b>，<b>Gutter: 5 mm</b>，Bleed and Slug → <b>Bleed: 3 mm</b>（四边，锁链图标保持连接）。页边距（Margins）大致为 Inside 18 mm、Outside 14 mm、Top 16 mm、Bottom 20 mm。</p>
+      <p>由于开启了 Facing Pages，第 2–3 页和第 4–5 页构成跨页；因为 Start Page # = 1，第 1 页（封面）是单独的右页。</p></div></li>
+    <li><div class="st-card"><div class="st-title">B-Parent 与 A-Parent</div>
+      <p>Pages 面板菜单 → <b>New Parent</b>：Prefix <b>B</b>，Name 填“封面”。其中只放条形码和期刊信息的空框（没有页眉和页码）。把 B-Parent 拖到第 1 页上。</p>
+      <p><b>A-Parent</b>（内页）：<b>页眉</b>（杂志名称和期号）、<b>页码</b>（<span class="menu">Type → Insert Special Character → Markers → Current Page Number</span>，<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>）——左页放在左边，右页放在右边，以及用于<b>栏目标记</b>的框（例如彩色矩形 + “设计”二字）。</p></div></li>
+    <li><div class="st-card"><div class="st-title">封面</div>
+      <p><b>把主照片放到出血边界</b>：用 Rectangle Frame Tool（<kbd>F</kbd>）把框拉到红色出血线，然后<span class="menu"> File → Place</span>（<kbd>Ctrl</kbd>+<kbd>D</kbd>），再执行<span class="menu"> Object → Fitting → Fill Frame Proportionally</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>）。</p>
+      <p><b>Place 刊头</b>（<code>mastxed.ai</code>）——放在上部。要让主图压在刊头前面，就把照片的抠图版本（无背景 PSD）放到刊头上方。</p>
+      <p><b>在左侧写 3–4 条封面导语</b>，使用 Paragraph Style 中的<b>“导语标题”</b>和<b>“导语正文”</b>。在底角标出<b>条形码位置</b>（白色矩形，约 30×20 mm）。</p></div></li>
+    <li><div class="st-card"><div class="st-title">目录（第 2 页）</div>
+      <p>先给文章标题应用“文章标题”样式。<span class="menu">Layout → Table of Contents</span> → Include Paragraph Styles：“文章标题” → Entry Style：“目录条目”，Page Number：<b>After Entry</b> → OK，再把文本框放到第 2 页。这样就生成了<b>自动目录</b>。</p>
+      <p>给它加上<b>带图片的导读</b>：在每个条目旁放一张小照片、栏目名称和一个大号彩色页码。</p></div></li>
+    <li><div class="st-card"><div class="st-title">文章跨页（第 3–4 页）</div>
+      <p><b>横跨跨页的大幅照片</b>：可以占满整个左页（到出血线），也可以跨过两页——但重要的细节（人脸、文字）<b>不能落在书脊线上</b>。</p>
+      <p><b>标题</b>（36–60 pt）、<b>导语</b>（12–14 pt 斜体）、<b>带首字下沉的正文</b>：在“首段”样式中设置<span class="menu"> Drop Caps and Nested Styles → Drop Caps Lines: 3, Characters: 1</span>。<b>引语框（pull quote）</b>用彩色大号字体（18–24 pt），上下加线，放在文本框之间（Text Wrap——<span class="menu">Window → Text Wrap</span>，<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd>）。</p></div></li>
+    <li><div class="st-card"><div class="st-title">信息图（第 5 页）</div>
+      <p>在 Illustrator 中制作由<b> 3 个数字指标</b>（大号数字 + 图标 + 说明）和<b>一个图表</b>（Column Graph Tool，<kbd>J</kbd>）组成的信息图；颜色取自杂志色板。</p>
+      <p>把文件保存为<code> infografika.ai</code>，再<b> Place</b> 到 InDesign 中。如果在 Illustrator 里修改，Links 面板中会更新。</p></div></li>
+    <li><div class="st-card"><div class="st-title">检查一致性</div>
+      <p>在所有页面上检查<b>字体</b>（2 个字体家族：标题 + 正文）、<b>颜色</b>（Swatches 中的 4–5 种杂志色）和<b>网格</b>（3 栏，5 mm）是否一致。在<kbd> W</kbd>（Preview）模式下查看各个跨页：看起来像是同一本杂志吗？</p></div></li>
+  </ol>
+
+  <div class="callout tip"><span class="ct">实用提示</span><p>撰写封面导语时，数量不要超过 3–5 条。每条导语由 2–6 个词组成，并用数字（“10 条建议”）、问题或出人意料的说法来引发兴趣。</p></div>
+
+  <div class="widget" id="a21-spread">
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">跨页、出血与裁切演示</span></div>
+    <p class="w-desc">这是第 3–4 页的跨页（420×275 mm）及其周围的<b> 3 mm 出血</b>（粉色斜线；为了看得清楚而放大显示）。选择照片是延伸到出血线，还是只到裁切线，然后点击<b>“裁切”</b>：印刷厂的裁刀总会有 ±1 mm 的误差。也可以改变标题的位置，看看书脊（跨页中缝）带来的问题。</p>
+    <div class="sp" id="a21-sp">
+      <div class="bleed"></div>
+      <div class="trim" style="background:#FBF8F1"></div>
+      <div class="photo" id="a21-sphoto"></div>
+      <div class="ttl" id="a21-tt">咸海的秘密</div>
+      <div class="lid" id="a21-ld" style="left:54%;top:24%;width:40%">埋在沙中的船、咸咸的风和归来的鸟儿——与摄影师同行的穆伊纳克之旅。</div>
+      <div class="txt" id="a21-tx" style="left:54%;top:38%;width:40%;height:52%">曾几何时，海浪在这里拍打着海岸。如今，生锈的船只停在穆伊纳克的沙漠中。但故事并没有就此结束：近年来，回到岸边的鸟儿和新长出的梭梭林带来了希望。摄影师用三天时间与当地渔民交谈，把他们的回忆和对未来的信心定格在镜头里。这篇文章讲的就是这次旅程。每一张照片背后，都藏着人的命运和与自然的对话。穆伊纳克博物馆里保存的旧地图显示了海岸线退缩得有多快。</div>
+      <div class="pq" id="a21-pq" style="left:56%;top:72%;width:36%;display:none">“海走了，但人们留下了希望”</div>
+      <div class="spine"></div>
+      <div class="cut" id="a21-cut"></div>
+    </div>
+    <div class="row" style="margin:10px 0">
+      <div class="seg" id="a21-pb"><button type="button" class="on" data-b="1">照片延伸到出血线</button><button type="button" data-b="0">照片只到裁切线</button></div>
+      <div class="seg" id="a21-pl"><button type="button" class="on" data-l="left">照片在左页</button><button type="button" data-l="full">整个跨页</button></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <div class="seg" id="a21-tl"><button type="button" class="on" data-t="r">标题在右页</button><button type="button" data-t="c">标题在中间</button></div>
+      <label style="display:inline-flex;gap:6px;align-items:center;font-size:.88rem;color:var(--text-2)"><input type="checkbox" id="a21-pqc"> 引语框（pull quote）</label>
+      <button type="button" class="btn primary sm" id="a21-cutb">✂ 裁切</button>
+      <button type="button" class="btn sm" id="a21-reset">重置</button>
+    </div>
+    <div class="warnb" id="a21-sw">选好设置后点击“裁切”。</div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a21-spread'); if(!root) return;
+    var sp=document.getElementById('a21-sp'), ph=document.getElementById('a21-sphoto'), tt=document.getElementById('a21-tt'), cut=document.getElementById('a21-cut'), sw=document.getElementById('a21-sw'), pq=document.getElementById('a21-pq');
+    var bleed=1, lay='left', tl='r', cutDone=false;
+    var BX=1.4, BY=2.1;
+    function seg(id,fn){ root.querySelectorAll('#'+id+' button').forEach(function(b){ b.onclick=function(){ root.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b);}); fn(b); reset(); }; }); }
+    function layout(){
+      var e=bleed?0:null;
+      var L=bleed?0:BX, T=bleed?0:BY, B=bleed?0:BY;
+      ph.style.left=L+'%'; ph.style.top=T+'%'; ph.style.bottom=B+'%';
+      if(lay==='left'){ ph.style.right='50%'; } else { ph.style.right=(bleed?0:BX)+'%'; }
+      if(tl==='r'){ tt.style.left='54%'; tt.style.top='9%'; tt.style.width='40%'; tt.style.textAlign='left'; tt.style.color=lay==='full'?'#fff':'#111'; }
+      else { tt.style.left='30%'; tt.style.top='9%'; tt.style.width='40%'; tt.style.textAlign='center'; tt.style.color=lay==='full'?'#fff':'#111'; }
+      var dark=lay==='full'; ['a21-ld','a21-tx'].forEach(function(id){ document.getElementById(id).style.color=dark?'#fff':''; document.getElementById(id).style.textShadow=dark?'0 1px 3px rgba(0,0,0,.6)':''; });
+      pq.style.display=document.getElementById('a21-pqc').checked?'block':'none';
+      document.getElementById('a21-tx').style.height=document.getElementById('a21-pqc').checked?'32%':'52%';
+    }
+    function reset(){ cutDone=false; sp.style.clipPath='none'; sp.querySelector('.bleed').style.opacity=1; sp.style.transform='none'; layout(); var w=[];
+      if(tl==='c') w.push('<b style="color:var(--bad)">✗ 标题落在了书脊上</b>——杂志装订后，跨页中缝处的字母会被“吞掉”。重要文字要离书脊至少 10–15 mm。');
+      if(lay==='full') w.push('⚠ 照片横跨整个跨页：重要细节（人脸、太阳）不要落在中间，并检查文字对比度是否足够。');
+      if(!bleed) w.push('⚠ 照片只到裁切线。试着点击“裁切”……');
+      sw.innerHTML=w.join('<br>')||'照片已延伸到出血线——可以裁切了。点击“裁切”。'; }
+    seg('a21-pb',function(b){ bleed=+b.dataset.b; });
+    seg('a21-pl',function(b){ lay=b.dataset.l; });
+    seg('a21-tl',function(b){ tl=b.dataset.t; });
+    document.getElementById('a21-pqc').onchange=function(){ reset(); if(this.checked) sw.innerHTML='已添加引语框：文章中的精彩观点用大号彩色字体呈现——它能拦住“翻阅”页面的读者，打破正文的单调。'; };
+    document.getElementById('a21-cutb').onclick=function(){
+      var dx=(Math.random()<.5?-1:1)*(0.6+Math.random()*0.6), dy=(Math.random()<.5?-1:1)*(0.6+Math.random()*0.8);
+      var l=BX+dx, r=BX-dx, t=BY+dy, b=BY-dy;
+      sp.style.clipPath='inset('+t+'% '+r+'% '+b+'% '+l+'%)'; sp.querySelector('.bleed').style.opacity=0;
+      var white=!bleed && (dx<0||dy<0||dx>0||dy>0);
+      sw.innerHTML='刀片偏移：'+(dx>0?'oʻngga':'向左')+' '+Math.abs(dx/BX*3).toFixed(1)+' mm va '+(dy>0?'pastga':'向上')+' '+Math.abs(dy/BY*3).toFixed(1)+' mm。'+(bleed?'<b style="color:var(--ok)">✓ 因为有出血，照片边缘没有白线！</b>':'<b style="color:var(--bad)">✗ 照片边缘露出了白纸条！</b> 照片没有延伸到出血线（3 mm）。')+(tl==='c'?'<br><b style="color:var(--bad)">✗</b> 标题在书脊上——装订时会被吞掉。':'');
+    };
+    document.getElementById('a21-reset').onclick=reset;
+    reset();
+  })();
+  </script>
+
+  <div class="w-kbd" data-title="杂志排版快捷键"><script type="application/json">
+  [{"k":"Ctrl+D","d":"放置图片/刊头（File → Place）"},
+   {"k":"Ctrl+Alt+Shift+C","d":"Fill Frame Proportionally——按比例填充框"},
+   {"k":"Ctrl+Alt+W","d":"Text Wrap 面板（引语框、图片周围的文字绕排）"},
+   {"k":"Ctrl+Shift+O","d":"Illustrator：Create Outlines——把刊头文字转换为轮廓"},
+   {"k":"J","d":"Illustrator：Graph Tool（Column Graph）——图表"},
+   {"k":"Ctrl+Alt+Shift+N","d":"当前页码标记（A-Parent）"},
+   {"k":"W","d":"Preview / Normal 模式"},
+   {"k":"Ctrl+Shift+F","d":"Paragraph Formatting Controls（快速设置 Drop Caps）"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Nashrga tayyorlash" data-sub="21.4-mavzu">
+  <h2>杂志印刷准备</h2>
+  <p class="lead-p">杂志用<strong> Preflight</strong> 检查，图像在<strong> Links</strong> 面板中管理，并以带出血和裁切标记的<strong> PDF/X-4</strong> 格式导出。数字版则制作<strong>交互式 PDF</strong>（带目录链接）。所有文件通过<strong> File → Package</strong> 收集。</p>
+  <div class="timeline">
+    <div class="tl"><span class="yr">1</span><h4>Preflight</h4><p><span class="menu">Window → Output → Preflight</span>：能找出溢出文本（overset）、缺失的字体和图像、低分辨率图像。底部状态栏中应显示绿色圆点。</p></div>
+    <div class="tl"><span class="yr">2</span><h4>Links</h4><p><span class="menu">Window → Links</span>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>）：检查每张图像的状态（OK / Modified ⚠ / Missing ?）、Effective ppi（印刷需 ≥ 300）和色彩空间。</p></div>
+    <div class="tl"><span class="yr">3</span><h4>PDF/X-4（印刷）</h4><p><span class="menu">File → Export → Adobe PDF (Print)</span>，Preset <b>[PDF/X-4:2008]</b>；Marks and Bleeds：<b>Crop Marks</b> ☑，<b>Use Document Bleed Settings</b> ☑。PDF/X-4 会保留透明度和图层（与 PDF/X-1a 不同，它不会拼合）。</p></div>
+    <div class="tl"><span class="yr">4</span><h4>交互式 PDF（数字版）</h4><p><span class="menu">File → Export → Adobe PDF (Interactive)</span>：目录条目变成页面链接，Create PDF Bookmarks，144 ppi，RGB。</p></div>
+    <div class="tl"><span class="yr">5</span><h4>Package</h4><p><span class="menu">File → Package</span>：INDD、IDML、所有图像（Links）、字体（Document fonts）和 PDF 会被收集到同一个文件夹。</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">PDF 标准对比（补充）</div>
+  <table><thead><tr><th>标准</th><th>用途</th><th>特点</th></tr></thead><tbody>
+   <tr><td><b>PDF/X-1a</b></td><td>报纸（实践课 20）</td><td>仅 CMYK，透明度会被拼合——最“保险”的印刷标准</td></tr>
+   <tr><td><b>PDF/X-4</b></td><td>杂志（实践课 21）</td><td>保留透明度、图层和 ICC 色彩配置文件——适用于现代印刷</td></tr>
+   <tr><td><b>Interactive PDF</b></td><td>数字版（实践课 16）</td><td>RGB、链接、书签、按钮</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"杂志印刷时导出为 PDF/X-4，并带出血和裁切标记。","a":true,"e":"教材第 21.4 节要求这样做。"},
+   {"s":"示例杂志文档：210×275 mm，5 页，Facing Pages，3 栏，Bleed 3 mm。","a":true,"e":"另外 Gutter 为 5 mm，Start Page # 为 1。"},
+   {"s":"B-Parent 用于内页，A-Parent 用于封面。","a":false,"e":"恰恰相反：B-Parent 是封面，A-Parent 是内页（页眉、页码、栏目标记）。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Q.1. Generativ SI" data-sub="Qoʻshimcha mavzu · Q.1">
+  <h2>附加主题：Q.1. 生成式人工智能与图像生成的概念</h2>
+  <div class="callout def"><span class="ct">定义</span><p><b>生成式人工智能（AI）</b>——不仅分析现有数据，还能创造<b>新内容</b>（文字、图像、音乐、视频）的模型。</p></div>
+  <p><b>自 2022 年起</b>，图像生成模型开始向公众开放，到<b> 2025–2026 年</b>已成为平面设计师的日常工具：它们被广泛用于<b>寻找灵感</b>、制作<b>情绪板</b>、生成<b>背景和插画</b>，以及<b>编辑和扩展</b>照片。</p>
+  <h3>图像生成的主要类型</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">T→I</div><h4>Text-to-Image</h4><p>根据文字描述生成图像。</p></div>
+    <div class="feature"><div class="ic">I→I</div><h4>Image-to-Image</h4><p>以现有图像为样本（参考图），改变它的风格、构图或内容。</p></div>
+    <div class="feature"><div class="ic">◐</div><h4>Inpainting (Generative Fill)</h4><p>根据提示词重绘选中的区域，或移除某个对象。</p></div>
+    <div class="feature"><div class="ic">⤢</div><h4>Outpainting (Generative Expand)</h4><p>扩展画面，例如把竖版照片变成横版横幅。</p></div>
+    <div class="feature"><div class="ic">↑</div><h4>Upscaling</h4><p>借助 AI 提高图像分辨率。</p></div>
+    <div class="feature"><div class="ic">✒</div><h4>Text-to-Vector</h4><p>生成可编辑的矢量图形（图标、图案、插画）。</p></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 230" role="img" aria-label="Inpainting 与 Outpainting 的区别">
+      <defs><linearGradient id="a21-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C9A8"/><stop offset="1" stop-color="#E98A6B"/></linearGradient></defs>
+      <g font-family="Segoe UI,sans-serif" font-size="14" text-anchor="middle">
+        <g transform="translate(40,20)"><rect width="150" height="170" rx="6" fill="url(#a21-sky)"/><circle cx="100" cy="60" r="20" fill="#FFF3B0"/><path d="M0 130 Q40 100 80 125 T150 115 V170 H0Z" fill="#7A2E4E"/><rect x="30" y="80" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><text x="50" y="104" fill="#fff" font-size="12">?</text></g>
+        <text x="115" y="215" class="svg-text" font-weight="700">Inpainting</text>
+        <g transform="translate(240,20)"><rect width="150" height="170" rx="6" fill="url(#a21-sky)"/><circle cx="100" cy="60" r="20" fill="#FFF3B0"/><path d="M0 130 Q40 100 80 125 T150 115 V170 H0Z" fill="#7A2E4E"/><path d="M38 120 l12 -36 l12 36z" fill="#2D5D8A"/></g>
+        <text x="315" y="215" class="svg-muted">“蓝色塔楼，两座”</text>
+        <g style="stroke:var(--accent)" stroke-width="2" fill="none"><path d="M196 105h36"/><path d="M226 99l7 6-7 6"/></g>
+        <g transform="translate(440,20)"><rect x="70" width="110" height="170" rx="4" fill="url(#a21-sky)"/><path d="M70 130 Q110 105 140 125 T180 118 V170 H70Z" fill="#7A2E4E"/><rect width="320" height="170" rx="6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 5" class="svg-stroke"/>
+          <rect width="70" height="170" fill="url(#a21-sky)" opacity=".55"/><rect x="180" width="140" height="170" fill="url(#a21-sky)" opacity=".55"/><path d="M0 128 Q40 112 70 130 M180 118 Q240 100 320 126 V170 H180Z M0 128 V170 H70 V130" fill="#7A2E4E" opacity=".55"/><circle cx="260" cy="50" r="16" fill="#FFF3B0" opacity=".7"/>
+          <text x="160" y="200" class="svg-text" font-weight="700">Outpainting (9:16 → 16:9)</text></g>
+      </g>
+    </svg>
+    <figcaption>Inpainting 重绘选区内部；Outpainting 把画面扩展到边界之外</figcaption>
+  </figure>
+  <h3>扩散原理</h3>
+  <p>大多数现代图像模型基于<b>扩散</b>原理：模型在数百万个<b>“图像–描述”</b>对上训练，从<b>随机噪点</b>开始，<b>一步步“清理”</b>出与提示词相符的图像。因此<b>同一个提示词每次得到的结果都略有不同</b>——每次的初始噪点（seed）都不一样。</p>
+  <p>打个比方：这就像透过起雾的窗户看外面——每一步雾都散去一点，景色越来越清晰。而“这里的景色该是什么样”，模型从提示词里得到答案。</p>
+
+  <div class="widget" id="a21-diff">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">扩散：从噪点到图像</span></div>
+    <p class="w-desc">“提示词”：<i>里什坦陶罐，黄金时刻，蓝色和珊瑚色</i>。把步数滑块从 0 拖到 50——图像会从噪点中一步步“清理”出来。点击<b> New seed</b> 按钮：提示词相同，但初始噪点不同——结果会略有差别。锁定 seed 后，结果会重复出现。</p>
+    <div class="demo">
+      <div class="stage" style="padding:10px"><div style="width:100%"><canvas id="a21-cv" width="160" height="160"></canvas><div class="stp"><span>噪点</span><span id="a21-stl">第 0 / 50 步</span><span>图像</span></div></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>去噪步骤（denoising） <output id="a21-dso">0</output></label><input type="range" id="a21-ds" min="0" max="50" value="0"></div>
+        <div class="row"><button type="button" class="btn primary sm" id="a21-play">▶ 生成</button><button type="button" class="btn sm" id="a21-seed">🎲 新 seed</button></div>
+        <div class="ctrl"><label>Seed <output id="a21-sdo">—</output></label><label style="display:inline-flex;gap:6px;align-items:center;justify-content:flex-start"><input type="checkbox" id="a21-lock"> 锁定 seed（结果可重复）</label></div>
+        <div class="callout note" style="margin:0"><span class="ct">你看到了什么？</span><p>每个 seed 都会得到不同的罐子形状、太阳位置和图案。保存满意结果的 seed 值，就能让系列保持同一风格（Q.3，第 8 条建议）。</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a21-diff'); if(!root) return;
+    var cv=document.getElementById('a21-cv'), ctx=cv.getContext('2d'), N=160, seed=0, target=null, noise=null, timer=null;
+    function rng(s){ return function(){ s|=0; s=s+0x6D2B79F5|0; var t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+    function build(){
+      var r=rng(seed);
+      var c=document.createElement('canvas'); c.width=c.height=N; var g=c.getContext('2d');
+      var sky=g.createLinearGradient(0,0,0,N); sky.addColorStop(0,'#F6C9A8'); sky.addColorStop(1,'#E98A6B'); g.fillStyle=sky; g.fillRect(0,0,N,N);
+      g.fillStyle='#FFF3B0'; g.beginPath(); g.arc(20+r()*120,22+r()*25,10+r()*8,0,7); g.fill();
+      g.fillStyle='#7A2E4E'; g.beginPath(); g.moveTo(0,118); g.quadraticCurveTo(50,100+r()*20,100,116); g.quadraticCurveTo(130,124,160,110); g.lineTo(160,160); g.lineTo(0,160); g.fill();
+      var cx=60+r()*40, w=26+r()*14, h=40+r()*18, base=138;
+      g.fillStyle='#1F5C8A'; g.beginPath(); g.moveTo(cx-w*0.45,base); g.bezierCurveTo(cx-w*1.25,base-h*0.55,cx-w*0.6,base-h,cx-w*0.32,base-h); g.lineTo(cx+w*0.32,base-h); g.bezierCurveTo(cx+w*0.6,base-h,cx+w*1.25,base-h*0.55,cx+w*0.45,base); g.closePath(); g.fill();
+      g.fillStyle='#163F60'; g.fillRect(cx-w*0.38,base-h-6,w*0.76,7);
+      g.strokeStyle='#FF6F61'; g.lineWidth=2.5; for(var i=0;i<2+Math.floor(r()*2);i++){ var y=base-h*0.35-i*9; g.beginPath(); g.moveTo(cx-w*0.95,y); g.quadraticCurveTo(cx,y+5,cx+w*0.95,y); g.stroke(); }
+      g.fillStyle='#F2C14E'; for(var k=0;k<6;k++){ g.beginPath(); g.arc(cx-w*0.6+k*w*0.24,base-h*0.6,2,0,7); g.fill(); }
+      target=g.getImageData(0,0,N,N).data;
+      var rr=rng(seed*7+3); noise=new Float32Array(N*N*3); for(var j=0;j<noise.length;j++) noise[j]=rr()*255;
+      document.getElementById('a21-sdo').textContent=seed;
+    }
+    function draw(step){
+      var t=step/50, a=1-Math.pow(1-t,1.6), img=ctx.createImageData(N,N), d=img.data;
+      var blur=Math.round((1-t)*3);
+      for(var p=0,q=0;p<N*N;p++,q+=4){ for(var ch=0;ch<3;ch++){ d[q+ch]=target[q+ch]*a+noise[p*3+ch]*(1-a); } d[q+3]=255; }
+      ctx.putImageData(img,0,0);
+      document.getElementById('a21-stl').textContent='步骤'+step+' / 50'; document.getElementById('a21-dso').textContent=step;
+    }
+    var ds=document.getElementById('a21-ds');
+    ds.oninput=function(){ draw(+ds.value); };
+    function newSeed(){ if(document.getElementById('a21-lock').checked){ if(window.KG) KG.toast('Seed 已锁定——结果会重复'); } else seed=Math.floor(Math.random()*90000)+1000; build(); draw(+ds.value); }
+    document.getElementById('a21-seed').onclick=newSeed;
+    document.getElementById('a21-play').onclick=function(){ clearInterval(timer); if(!document.getElementById('a21-lock').checked) seed=Math.floor(Math.random()*90000)+1000; build(); var s=0; timer=setInterval(function(){ s+=1; ds.value=s; draw(s); if(s>=50) clearInterval(timer); },45); };
+    seed=4217; build(); draw(0);
+  })();
+  </script>
+</section>
+
+<section class="sec" data-tocuz="Q.2. Ommabop vositalar" data-sub="Qoʻshimcha mavzu · Q.2">
+  <h2>Q.2. 常用的图像生成工具</h2>
+  <p class="lead-p">生成式工具更新得非常快：每隔几个月就会出现新模型和新版本。下表列出了截至<strong> 2026 年</strong> 设计师中最常用的工具。</p>
+  <div class="table-wrap"><div class="cap">表 Q.1 常用的图像生成工具（2026）</div>
+  <table><thead><tr><th>工具</th><th>开发商</th><th>优势</th></tr></thead><tbody>
+   <tr><td><b>Adobe Firefly</b></td><td>Adobe</td><td>基于授权数据训练，可安全用于商业用途；与 Photoshop、Illustrator、InDesign 和 Express 集成；Firefly 应用中也提供其他公司的模型</td></tr>
+   <tr><td><b>Gemini (Nano Banana)</b></td><td>Google</td><td>用文字指令精确编辑图像，让角色和物体在不同画面中保持一致；也可在 Photoshop Generative Fill 中使用</td></tr>
+   <tr><td><b>ChatGPT (GPT Image)</b></td><td>OpenAI</td><td>通过对话逐步编辑，擅长在图像中写字</td></tr>
+   <tr><td><b>Midjourney</b></td><td>Midjourney</td><td>艺术质量高，电影感和插画风格，支持风格参考</td></tr>
+   <tr><td><b>FLUX</b></td><td>Black Forest Labs</td><td>照片级真实感、情境编辑（Kontext）、开源版和商业版</td></tr>
+   <tr><td><b>Ideogram</b></td><td>Ideogram</td><td>排版和文字构图（海报、标志创意）</td></tr>
+   <tr><td><b>Canva AI, Recraft</b></td><td>Canva, Recraft</td><td>基于模板快速制作；Recraft——生成矢量和品牌风格的图像</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">说明</span><p>工具的名称、价格和功能变化很快。开始之前，请在工具的<b>官方页面</b>上查看当前版本、免费额度（积分）和<b>商业使用条款</b>。Adobe Creative Cloud 订阅每月会提供生成式积分。</p></div>
+  <div class="w-match" data-title="工具及其优势"><script type="application/json">
+  [["Adobe Firefly","授权数据——商用安全"],["Gemini (Nano Banana)","让角色在不同画面中保持一致"],["ChatGPT (GPT Image)","通过对话编辑，擅长写字"],["Midjourney","电影感的艺术质量"],["FLUX","照片级真实感与 Kontext 编辑"],["Ideogram","排版构图、海报"],["Recraft","生成矢量和品牌风格的图像"]]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Q.3. Prompt yozish" data-sub="Qoʻshimcha mavzu · Q.3">
+  <h2>Q.3. 提示词写作的艺术：结构、技巧与建议</h2>
+  <p class="lead-p">生成结果的质量在很大程度上取决于提示词。<strong>好的提示词就是设计师的简报</strong>：它明确说明画的是什么、用什么风格、什么构图。可以按下面的结构来写提示词（图 Q.1）。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 400" role="img" aria-label="提示词结构与示例">
+      <g font-family="Segoe UI,sans-serif" font-size="14">
+        <g text-anchor="middle" font-weight="700">
+          <rect x="20" y="30" width="140" height="70" rx="12" fill="#FF3D7F"/><text x="90" y="60" fill="#fff">1. 主体</text><text x="90" y="82" fill="#fff" font-weight="400" font-size="12.5">什么 / 谁？</text>
+          <rect x="174" y="30" width="140" height="70" rx="12" fill="#FF9A00"/><text x="244" y="60" fill="#fff">2. 环境</text><text x="244" y="82" fill="#fff" font-weight="400" font-size="12.5">在哪里、什么时候？</text>
+          <rect x="328" y="30" width="140" height="70" rx="12" fill="#3DD68C"/><text x="398" y="60" fill="#0B0D14">3. 风格</text><text x="398" y="82" fill="#0B0D14" font-weight="400" font-size="12.5">照片、水彩……</text>
+          <rect x="482" y="30" width="140" height="70" rx="12" fill="#31A8FF"/><text x="552" y="60" fill="#0B0D14">4. 构图</text><text x="552" y="82" fill="#0B0D14" font-weight="400" font-size="12.5">景别、角度</text>
+          <rect x="636" y="30" width="144" height="70" rx="12" fill="#8B7CFF"/><text x="708" y="60" fill="#fff">5. 光线/色彩</text><text x="708" y="82" fill="#fff" font-weight="400" font-size="12.5">氛围、色板</text>
+        </g>
+        <rect x="20" y="118" width="760" height="40" rx="10" class="svg-surface svg-stroke"/>
+        <text x="400" y="144" text-anchor="middle" class="svg-text" font-weight="700">+ 6. 技术参数：画幅比例（4:5、9:16、16:9）、参考图、seed</text>
+        <text x="20" y="196" class="svg-muted" font-size="13">示例：</text>
+        <rect x="20" y="206" width="760" height="170" rx="12" fill="#11141F"/>
+        <g font-family="Consolas,monospace" font-size="15">
+          <text x="40" y="240"><tspan fill="#FF6F9A">里什坦陶罐，手绘蓝色花纹，</tspan></text>
+          <text x="40" y="266"><tspan fill="#FFB547">放在老工匠作坊的木桌上， </tspan><tspan fill="#5EE6A0">产品照片，</tspan></text>
+          <text x="40" y="292"><tspan fill="#6CC4FF">中景，85 mm 镜头，浅景深， </tspan><tspan fill="#B3A6FF">黄金时刻的光线，</tspan></text>
+          <text x="40" y="318"><tspan fill="#B3A6FF">靛蓝和珊瑚色，温暖的氛围</tspan></text>
+          <text x="40" y="350" fill="#9AA0B4">--ar 4:5   · 不含文字（标题之后在 InDesign 中添加）</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>图 Q.1</b> 提示词结构与示例</figcaption>
+  </figure>
+
+  <div class="widget" id="a21-prompt">
+    <div class="w-head"><span class="w-badge">构建器</span><span class="w-title">提示词构建器与草图预览</span></div>
+    <p class="w-desc">按图 Q.1 的结构选择各个模块——彩色提示词会自动拼好，右侧会按所选的比例、风格和色板画出草图。“质量”评分会告诉你缺少哪个模块。复制做好的提示词，在 Firefly 或其他工具中试一试。</p>
+    <div class="demo">
+      <div class="stage"><div class="prev" id="a21-pv"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>1. 主体</label><select id="a21-p1"><option value="">— 请选择 —</option><option>里什坦陶罐，手绘蓝色花纹</option><option>用马尔吉兰阿特拉斯绸缝制的连衣裙，伊卡特花纹</option><option>安集延甜瓜和石榴摆在餐布上</option><option>正在平板上画画的年轻女设计师</option></select></div>
+        <div class="ctrl"><label>2. 环境</label><select id="a21-p2"><option value="">— 请选择 —</option><option>放在老工匠作坊的木桌上，</option><option>极简风格的摄影棚背景</option><option>古老的庭院，门廊之下</option><option>夜晚的城市，雨后湿漉漉的柏油路</option></select></div>
+        <div class="ctrl"><label>3. 风格</label><select id="a21-p3"><option value="">— 请选择 —</option><option data-s="photo">产品照片，</option><option data-s="water">水彩插画</option><option data-s="flat">扁平矢量插画</option><option data-s="iso">等距 3D 渲染图</option><option data-s="bau">包豪斯风格海报</option></select></div>
+        <div class="ctrl"><label>4. 构图 / 镜头</label><select id="a21-p4"><option value="">— 请选择 —</option><option>中景，85 mm 镜头，浅景深</option><option>特写，仰视角度</option><option>远景，俯视角度</option><option>中心构图，对称</option></select></div>
+        <div class="ctrl"><label>5. 光线与色彩</label><select id="a21-p5"><option value="">— 请选择 —</option><option data-c="#E98A6B,#2D3A8C,#F6C9A8">黄金时刻的光线，靛蓝和珊瑚色</option><option data-c="#F2F2F2,#1E1E1E,#D9D9D9">摄影棚灯光，强对比阴影，单色</option><option data-c="#3BA3A0,#0E4D64,#F2C14E">柔和的自然光，青绿色和金色</option><option data-c="#FF3D7F,#18233F,#7B5CFF">霓虹反光，粉色和紫色</option></select></div>
+        <div class="ctrl"><label>6. 画幅比例</label><div class="seg" id="a21-ar"><button type="button" class="on" data-r="4:5">4:5 帖子</button><button type="button" data-r="9:16">9:16 快拍</button><button type="button" data-r="16:9">16:9 横幅</button><button type="button" data-r="3:1">3:1</button></div></div>
+        <div class="out" id="a21-po"></div>
+        <div class="qual" id="a21-pq2"></div>
+        <button type="button" class="btn sm" id="a21-copy">复制提示词</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a21-prompt'); if(!root) return;
+    var ar='4:5', COL=['#FF6F9A','#FFB547','#5EE6A0','#6CC4FF','#B3A6FF'];
+    function g(id){return document.getElementById(id);}
+    function opt(id){ var s=g(id); return s.options[s.selectedIndex]; }
+    function esc(t){ return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+    function sketch(){
+      var p=ar.split(':'), w=+p[0], h=+p[1], W=w>=h?320:Math.round(320*w/h), H=w>=h?Math.round(320*h/w):320;
+      var c=(opt('a21-p5').dataset.c||'#888,#444,#BBB').split(','), st=opt('a21-p3').dataset.s||'', obj=g('a21-p1').selectedIndex;
+      var cx=W/2, by=H*0.82, s=Math.min(W,H);
+      var bg='<rect width="'+W+'" height="'+H+'" fill="'+c[2]+'"/>';
+      if(st==='bau') bg+='<circle cx="'+(W*0.75)+'" cy="'+(H*0.25)+'" r="'+(s*0.22)+'" fill="'+c[0]+'"/><rect x="0" y="'+(H*0.6)+'" width="'+(W*0.5)+'" height="'+(H*0.4)+'" fill="'+c[1]+'"/>';
+      else bg+='<circle cx="'+(W*0.78)+'" cy="'+(H*0.2)+'" r="'+(s*0.09)+'" fill="#FFF3B0" opacity=".9"/><rect x="0" y="'+by+'" width="'+W+'" height="'+(H-by)+'" fill="'+c[1]+'" opacity=".85"/>';
+      var o='', k=s*0.32;
+      if(obj===1||obj===0) o='<path d="M'+(cx-k*0.45)+' '+by+' C'+(cx-k*1.2)+' '+(by-k*0.6)+' '+(cx-k*0.6)+' '+(by-k*1.2)+' '+(cx-k*0.3)+' '+(by-k*1.2)+' L'+(cx+k*0.3)+' '+(by-k*1.2)+' C'+(cx+k*0.6)+' '+(by-k*1.2)+' '+(cx+k*1.2)+' '+(by-k*0.6)+' '+(cx+k*0.45)+' '+by+'Z" fill="'+(obj===0?'#999':c[1])+'"/><path d="M'+(cx-k*0.9)+' '+(by-k*0.5)+' Q'+cx+' '+(by-k*0.4)+' '+(cx+k*0.9)+' '+(by-k*0.5)+'" stroke="'+c[0]+'" stroke-width="'+(k*0.08)+'" fill="none"/>';
+      else if(obj===2) o='<path d="M'+(cx-k*0.5)+' '+(by-k*1.6)+' L'+(cx+k*0.5)+' '+(by-k*1.6)+' L'+(cx+k*0.9)+' '+by+' L'+(cx-k*0.9)+' '+by+'Z" fill="'+c[0]+'"/><path d="M'+(cx-k*0.7)+' '+(by-k*1.0)+' l'+(k*0.25)+' '+(-k*0.2)+' l'+(k*0.25)+' '+(k*0.2)+' l'+(k*0.25)+' '+(-k*0.2)+' l'+(k*0.25)+' '+(k*0.2)+' l'+(k*0.25)+' '+(-k*0.2)+'" stroke="'+c[1]+'" stroke-width="'+(k*0.07)+'" fill="none"/><circle cx="'+cx+'" cy="'+(by-k*1.85)+'" r="'+(k*0.25)+'" fill="#C68B59"/>';
+      else if(obj===3) o='<ellipse cx="'+(cx-k*0.3)+'" cy="'+(by-k*0.35)+'" rx="'+(k*0.6)+'" ry="'+(k*0.38)+'" fill="#E8C35A"/><circle cx="'+(cx+k*0.55)+'" cy="'+(by-k*0.3)+'" r="'+(k*0.3)+'" fill="#B3243B"/>';
+      else if(obj===4) o='<circle cx="'+cx+'" cy="'+(by-k*1.5)+'" r="'+(k*0.3)+'" fill="#C68B59"/><path d="M'+(cx-k*0.6)+' '+by+' Q'+cx+' '+(by-k*1.4)+' '+(cx+k*0.6)+' '+by+'Z" fill="'+c[0]+'"/><rect x="'+(cx+k*0.1)+'" y="'+(by-k*0.8)+'" width="'+(k*0.6)+'" height="'+(k*0.42)+'" rx="3" fill="#222"/>';
+      var filt='';
+      if(st==='water') filt=' filter="url(#a21-wc)"'; 
+      var defs='<defs><filter id="a21-wc"><feTurbulence baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs>';
+      var extra=st==='iso'?'<g opacity=".25" stroke="'+c[1]+'">'+[1,2,3,4,5].map(function(i){return '<path d="M0 '+(H*i/6)+' L'+W+' '+(H*i/6-W*0.3)+'"/>';}).join('')+'</g>':'';
+      g('a21-pv').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+defs+'<g'+filt+'>'+bg+extra+o+'</g><text x="10" y="'+(H-10)+'" font-size="12" fill="#fff" font-family="Segoe UI,sans-serif" style="paint-order:stroke" stroke="#000" stroke-width="2.5">'+ar+'</text></svg>';
+    }
+    function upd(){
+      var parts=['a21-p1','a21-p2','a21-p3','a21-p4','a21-p5'].map(function(id){ return g(id).value; });
+      var html=parts.map(function(t,i){ return t?'<span style="color:'+COL[i]+'">'+esc(t)+'</span>':''; }).filter(Boolean).join(', ');
+      g('a21-po').innerHTML=(html||'<span style="color:var(--muted)">请选择各个模块……</span>')+(html?' <span style="color:var(--muted)">--ar '+ar+'</span>':'');
+      var miss=['主体','环境','风格','kompozitsiya','光线/色彩'].filter(function(n,i){ return !parts[i]; });
+      var n=5-miss.length;
+      g('a21-pq2').innerHTML='<b>提示词质量：'+n+' / 5</b> '+(n===5?'<span style="color:var(--ok)">——达到简报级别的精确！</span>':'<span style="color:var(--warn)">——缺少：'+miss.join(', ')+'</span>')+'<br>说明：不要把标题和乌兹别克语文字写进提示词——之后在 InDesign/Photoshop 中再添加。';
+      sketch();
+    }
+    root.querySelectorAll('select').forEach(function(s){ s.addEventListener('change',upd); });
+    root.querySelectorAll('#a21-ar button').forEach(function(b){ b.onclick=function(){ root.querySelectorAll('#a21-ar button').forEach(function(x){x.classList.toggle('on',x===b);}); ar=b.dataset.r; upd(); }; });
+    g('a21-copy').onclick=function(){ var t=g('a21-po').innerText; try{ navigator.clipboard.writeText(t).then(function(){ if(window.KG) KG.toast('提示词已复制'); },function(){ if(window.KG) KG.toast('复制失败——请手动选中文字'); }); }catch(e){ if(window.KG) KG.toast('复制失败——请手动选中文字'); } };
+    g('a21-p1').selectedIndex=1; g('a21-p3').selectedIndex=1; g('a21-p5').selectedIndex=1;
+    upd();
+  })();
+  </script>
+
+  <h3>经过实践检验的技巧与建议</h3>
+  <ol class="num-list">
+    <li><b>要具体。</b> 不要写“漂亮的城市”，而要写“塔什干电视塔，夜景，雨后湿漉漉的柏油路，霓虹反光”。</li>
+    <li><b>说出风格名称。</b> 照片、水彩、扁平矢量、等距、3D 渲染、麻胶版画、包豪斯海报、瑞士风格等。</li>
+    <li><b>使用镜头语言。</b> 景别（远景、中景、特写）、角度（俯拍、仰拍）、镜头（广角、85 mm 人像）、浅景深。</li>
+    <li><b>指明光线和色彩。</b> “黄金时刻”“摄影棚灯光”“强对比阴影”；色板：“靛蓝和珊瑚色”。</li>
+    <li><b>提前设定画幅比例。</b> Instagram 帖子 – 4:5，快拍 – 9:16，横幅 – 16:9 或 3:1。这样直接生成合适的格式，而不是事后裁剪。</li>
+    <li><b>提供参考图。</b> 风格或构图样本（Style/Structure Reference）比用文字描述图像更能得到精准的结果。</li>
+    <li><b>一次只改一处。</b> 不满意时，别把提示词整个重写——只改一个参数，观察有什么差别。</li>
+    <li><b>善用 seed 和变体。</b> 保存满意结果的 seed 值——稍作调整，就能让系列保持同一风格。</li>
+    <li><b>文字单独添加。</b> 图像里的文字（尤其是乌兹别克语字母 oʻ 和 gʻ）经常出错。标题和文字请在 Photoshop、Illustrator 或 InDesign 中添加。</li>
+    <li><b>检查手、手指和细小的细节。</b> 它们是生成中最容易出错的地方——必要时用 Generative Fill 重新生成。</li>
+    <li><b>建立提示词库。</b> 把成功的提示词连同结果一起保存——这就是你自己的“风格手册”。</li>
+    <li><b>用英文写往往更准确。</b> 许多模型能理解乌兹别克语，但英文术语（比如摄影和艺术风格的名称）能带来更稳定的结果。</li>
+  </ol>
+  <div class="dodont">
+    <div class="do"><h4>好的提示词</h4><ul><li>“用马尔吉兰阿特拉斯绸缝制的连衣裙，伊卡特花纹，极简摄影棚背景，时装照片，全身，柔和的侧光，青绿色和金色，--ar 4:5”</li></ul></div>
+    <div class="dont"><h4>差的提示词</h4><ul><li>“一张漂亮的阿特拉斯绸连衣裙的图片，质量好，带有“ATLAS 2026”字样”</li><li>（没有风格、光线和画幅比例；还要求把文字放进图像里）</li></ul></div>
+  </div>
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"用于 Instagram 快拍时，需要按 9:16 的比例生成。","a":true,"e":"帖子 — 4:5，快拍 — 9:16，横幅 — 16:9 或 3:1。"},
+   {"s":"如果不满意结果，最有效的办法是把提示词整个重写。","a":false,"e":"一次只改一个参数，观察差别。"},
+   {"s":"在图像里直接生成乌兹别克语标题是可靠的。","a":false,"e":"字母 oʻ 和 gʻ 经常出错——请在设计软件中添加文字。"},
+   {"s":"相同的 seed 和提示词会得到相似的结果。","a":true,"e":"Seed 是生成的初始随机值。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Q.4. Dasturlardagi SI" data-sub="Qoʻshimcha mavzu · Q.4">
+  <h2>Q.4. 图形软件内置的生成式工具</h2>
+  <div class="table-wrap"><div class="cap">表 Q.2 设计软件中的生成式 AI 功能（2026）</div>
+  <table><thead><tr><th>软件</th><th>功能</th></tr></thead><tbody>
+   <tr><td><b>Adobe Photoshop</b></td><td>Generative Fill（Firefly、Gemini Nano Banana 和 FLUX 模型）、Generative Expand、Remove Tool、Harmonize、Generative Upscale、Prompt to Edit、Reference Image</td></tr>
+   <tr><td><b>Adobe Illustrator</b></td><td>Text to Vector Graphic, Generative Recolor, Generative Shape Fill, Generative Expand, Turntable</td></tr>
+   <tr><td><b>Adobe InDesign</b></td><td>Text to Image、Generative Expand、用 AI 改写和缩写文字</td></tr>
+   <tr><td><b>CorelDRAW 2026</b></td><td>根据文字请求生成图像，用 Nano Banana 修改图像，一键去除背景，在 PHOTO-PAINT 中用 AI 创建蒙版</td></tr>
+   <tr><td><b>Adobe Express, Canva</b></td><td>借助 AI 基于模板快速创建并调整帖子、横幅和演示文稿</td></tr>
+  </tbody></table></div>
+  <p>专业设计师把 AI 的输出看作<b>素材，而不是成品</b>。生成的图像要在图形软件中<b>放入构图</b>，让颜色<b>与品牌协调</b>，再<b>加上排版文字</b>并<b>检查质量</b>（图 Q.2）。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="使用生成式 AI 的工作流程">
+      <defs><marker id="a21-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <g font-size="14">
+          <circle cx="80" cy="110" r="52" class="svg-surface svg-stroke" stroke-width="1.5"/><text x="80" y="104" class="svg-text" font-weight="700">1. 简报</text><text x="80" y="124" class="svg-muted" font-size="12">创意、受众</text>
+          <circle cx="225" cy="110" r="52" fill="#FF3D7F" opacity=".9"/><text x="225" y="104" fill="#fff" font-weight="700">2. 提示词</text><text x="225" y="124" fill="#fff" font-size="12">结构，图 Q.1</text>
+          <circle cx="370" cy="110" r="52" fill="#8B7CFF"/><text x="370" y="104" fill="#fff" font-weight="700">3. 生成</text><text x="370" y="124" fill="#fff" font-size="12">4 个变体</text>
+          <circle cx="515" cy="110" r="52" fill="#31A8FF"/><text x="515" y="104" fill="#0B0D14" font-weight="700">4. 筛选</text><text x="515" y="124" fill="#0B0D14" font-size="12">最好的 2 个</text>
+          <circle cx="660" cy="110" r="52" fill="#3DD68C"/><text x="660" y="98" fill="#0B0D14" font-weight="700">5. 在设计</text><text x="660" y="116" fill="#0B0D14" font-size="12">软件中</text><text x="660" y="132" fill="#0B0D14" font-size="12">再加工</text>
+        </g>
+        <g style="stroke:var(--accent)" stroke-width="2.5" fill="none" marker-end="url(#a21-arw)"><path d="M134 110h35"/><path d="M279 110h35"/><path d="M424 110h35"/><path d="M569 110h35"/></g>
+        <path d="M370 166 C370 200 225 200 225 166" fill="none" style="stroke:var(--accent)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a21-arw)"/>
+        <text x="298" y="214" class="svg-muted" font-size="12.5">不满意时：只改一个参数</text>
+        <g font-size="12.5" class="svg-text">
+          <rect x="560" y="186" width="210" height="100" rx="10" class="svg-surface svg-stroke"/>
+          <text x="665" y="208" font-weight="700">素材 → 成品</text>
+          <text x="665" y="228">放入构图</text><text x="665" y="246">让颜色与品牌协调</text><text x="665" y="264">排版 · 质量检查</text>
+        </g>
+        <path d="M660 162v20" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#a21-arw)"/>
+        <rect x="30" y="236" width="380" height="44" rx="10" fill="none" class="svg-stroke" stroke-dasharray="4 4"/>
+        <text x="220" y="263" class="svg-text" font-size="13">6. 导出 + 标明 AI 的参与（Content Credentials）</text>
+      </g>
+    </svg>
+    <figcaption><b>图 Q.2</b> 使用生成式 AI 的工作流程</figcaption>
+  </figure>
+  <div class="w-match" data-title="功能与软件"><script type="application/json">
+  [["Generative Fill, Harmonize","Adobe Photoshop"],["Text to Vector Graphic, Generative Recolor","Adobe Illustrator"],["Text to Image、用 AI 缩写文字","Adobe InDesign"],["在 PHOTO-PAINT 中用 AI 创建蒙版","CorelDRAW 2026"],["基于模板的帖子和横幅","Adobe Express, Canva"]]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Q.5. SI bilan kampaniya" data-sub="Qoʻshimcha mavzu · Q.5">
+  <h2>Q.5. 示例任务：用 AI 制作广告活动视觉素材</h2>
+  <p class="lead-p">为一件本地手工艺品（例如<strong>里什坦陶器</strong>或<strong>马尔吉兰阿特拉斯绸</strong>）制作社交媒体推广活动的视觉素材。</p>
+  <div class="timer" data-min="40" data-label="SI kampaniyasi topshirigʻi uchun"></div>
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">简报</div><p>写出简报：<b>产品</b>、<b>受众</b>、<b>活动创意</b>、<b>3 个关键词</b>和<b>品牌色</b>。例如：“里什坦陶罐 · 25–40 岁的城市居民 · ‘把传统带回家’ · 手工、温暖、信赖 · #1F5C8A 蓝色、#E98A6B 珊瑚色”。</p></div></li>
+    <li><div class="st-card"><div class="st-title">3 个提示词 × 4 个变体</div><p>在 Adobe Firefly 或其他工具中，按 Q.3 节的结构写<b> 3 个不同的提示词</b>，并为每个提示词生成<b> 4 个变体</b>（比例为<b> 4:5</b>）。一共得到 12 个结果。</p></div></li>
+    <li><div class="st-card"><div class="st-title">筛选与理由</div><p>选出<b>最好的 2 个</b>结果。把选择的理由（<b>构图</b>、<b>氛围</b>、<b>与品牌的契合度</b>）写下来。</p></div></li>
+    <li><div class="st-card"><div class="st-title">Photoshop：修正与格式</div><p>在 Photoshop 中打开图像：用<b> Generative Fill</b> 修复有缺陷的细节（手指、花纹错误）；用<b> Generative Expand</b>（Crop Tool，<kbd>C</kbd> → 扩展画布 → Generate）得到<b> 9:16 快拍</b>和<b> 16:9 横幅</b>版本。</p></div></li>
+    <li><div class="st-card"><div class="st-title">品牌色与文字</div><p>要让颜色与品牌色一致，可使用<b> Harmonize</b> 或<b> Adjustment Layers</b>（Hue/Saturation、Color Balance、Gradient Map）。<b>标题和 CTA</b>要用 Type Tool（<kbd>T</kbd>）<b>自己输入</b>。</p></div></li>
+    <li><div class="st-card"><div class="st-title">Illustrator：矢量元素</div><p>在 Illustrator 中用<b> Text to Vector Graphic</b> 为活动制作一个小<b>图标或图案</b>（例如“里什坦图案，蓝白，扁平”），并加入版面。</p></div></li>
+    <li><div class="st-card"><div class="st-title">导出与展示</div><p>通过<span class="menu"> File → Export As</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>）导出结果。在展示中，为每个视觉素材标明<b>所用的提示词</b>和<b>手动修改的内容</b>。</p></div></li>
+  </ol>
+  <div class="callout tip"><span class="ct">实用提示</span><p>为了让同一活动中的所有图像风格一致，把第一个成功的结果作为<b> Style Reference</b> 上传给后续的生成，并且<b>不要改动提示词中的风格部分</b>。</p></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 280" role="img" aria-label="活动视觉素材：4:5、9:16 和 16:9">
+      <defs><linearGradient id="a21-cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C9A8"/><stop offset="1" stop-color="#E98A6B"/></linearGradient>
+      <g id="a21-pot"><path d="M-14 0C-36-18-20-38-10-38H10C20-38 36-18 14 0Z" fill="#1F5C8A"/><rect x="-11" y="-43" width="22" height="6" fill="#163F60"/><path d="M-26-16Q0-12 26-16" stroke="#FF6F61" stroke-width="2.5" fill="none"/></g></defs>
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(40,30)"><rect width="160" height="200" rx="6" fill="url(#a21-cg)"/><use href="#a21-pot" transform="translate(80,150) scale(1.8)"/><text x="12" y="28" font-weight="900" font-size="15" fill="#1F2A44">把传统</text><text x="12" y="46" font-weight="900" font-size="15" fill="#1F2A44">带回家</text><rect x="12" y="172" width="70" height="18" rx="9" fill="#1F5C8A"/><text x="47" y="185" text-anchor="middle" font-size="10" fill="#fff">立即订购</text></g>
+        <text x="120" y="256" text-anchor="middle" class="svg-text" font-size="14" font-weight="700">4:5 帖子</text>
+        <g transform="translate(250,10)"><rect width="128" height="228" rx="10" fill="url(#a21-cg)"/><use href="#a21-pot" transform="translate(64,160) scale(1.6)"/><text x="64" y="40" text-anchor="middle" font-weight="900" font-size="14" fill="#1F2A44">把传统带回家</text><rect x="29" y="196" width="70" height="18" rx="9" fill="#1F5C8A"/><text x="64" y="209" text-anchor="middle" font-size="10" fill="#fff">立即订购</text></g>
+        <text x="314" y="256" text-anchor="middle" class="svg-text" font-size="14" font-weight="700">9:16 快拍</text>
+        <g transform="translate(420,60)"><rect width="340" height="140" rx="6" fill="url(#a21-cg)"/><use href="#a21-pot" transform="translate(250,112) scale(1.5)"/><text x="20" y="56" font-weight="900" font-size="20" fill="#1F2A44">把传统带回家</text><text x="20" y="80" font-size="12" fill="#1F2A44">里什坦工匠的手工制品</text><rect x="20" y="98" width="80" height="20" rx="10" fill="#1F5C8A"/><text x="60" y="112" text-anchor="middle" font-size="10" fill="#fff">立即订购</text>
+          <rect x="0" y="0" width="70" height="140" fill="#fff" opacity=".12"/><rect x="270" y="0" width="70" height="140" fill="#fff" opacity=".12"/></g>
+        <text x="590" y="226" text-anchor="middle" class="svg-text" font-size="14" font-weight="700">16:9 横幅</text><text x="590" y="246" text-anchor="middle" class="svg-muted" font-size="12">鲜亮的边缘——用 Generative Expand 扩展而成</text>
+      </g>
+    </svg>
+    <figcaption>活动成果：风格一致的 4:5、9:16 和 16:9 视觉素材；标题和 CTA 为手动添加</figcaption>
+  </figure>
+</section>
+
+<section class="sec" data-tocuz="Q.6. Etika va mas’uliyat" data-sub="Qoʻshimcha mavzu · Q.6">
+  <h2>Q.6. 伦理、版权与责任</h2>
+  <p class="lead-p">生成式 AI 在带来巨大可能的同时，也带来了新的<strong>责任</strong>。</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">©</div><h4>著作权与授权</h4><p>每个工具的使用条款都不一样：有的允许商用，有的在免费套餐中限制商用。在商业项目中，选择基于授权数据训练的模型（例如 Adobe Firefly）更安全。</p></div>
+    <div class="feature"><div class="ic">⧉</div><h4>不要抄袭他人作品</h4><p>在提示词里写上在世艺术家或设计师的名字来模仿其风格，或生成他人的品牌和标志，都会带来伦理和法律问题。</p></div>
+    <div class="feature"><div class="ic">☺</div><h4>真实人物</h4><p>未经同意制作或修改真实人物的图像，以及传播伪造（deepfake）图像，都是被禁止的，并可能承担法律责任。</p></div>
+    <div class="feature"><div class="ic">ⓘ</div><h4>透明度</h4><p>要告知客户和老师，作品中有 AI 参与。Adobe 工具会给图像添加 Content Credentials（C2PA 标准的元数据）——它会显示这张图像是如何创建的。</p></div>
+    <div class="feature"><div class="ic">🔒</div><h4>个人数据</h4><p>未经许可，不要把机密文件、客户尚未公开的材料或他人的照片上传到在线工具。</p></div>
+    <div class="feature"><div class="ic">✎</div><h4>它不会取代设计师</h4><p>AI 能快速给出创意和变体，但理解任务、概念、构图、排版以及对质量的责任仍然在设计师身上。</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">重要</span><p>在学习作业中，<b>一定要标明</b>用 AI 创建的元素。把 AI 生成的图像当作手绘作品提交，属于<b>违反学术诚信规定</b>。</p></div>
+  <div class="w-tf" data-title="情境：这样做允许吗？"><script type="application/json">
+  [{"s":"可以不经许可，把客户尚未公开的产品照片上传到免费的在线生成器。","a":false,"e":"未经许可，不要上传机密和未公开的材料。"},
+   {"s":"商业广告用基于授权数据训练的模型更安全。","a":true,"e":"例如，Adobe Firefly 可以安全地用于商业用途。"},
+   {"s":"在提示词里写上知名在世插画师的名字，并完全模仿其风格，是正常做法。","a":false,"e":"这会带来伦理和法律问题。"},
+   {"s":"如果你在课程作业中使用了 AI 生成的背景，就必须标明。","a":true,"e":"否则就违反了学术诚信规定。"},
+   {"s":"可以不经同组同学同意，把他的照片改成搞笑的样子并传播。","a":false,"e":"未经同意修改和传播真实人物的图像是被禁止的。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>实操测试</h2>
+  <p class="lead-p">请在软件中依次完成下面的测试。每个测试都先猜测结果，再动手检查，并与解释对照。在“故意出错”的测试中，你要自己制造错误，并学习如何发现和修正它。测试 1–6 针对杂志排版，测试 7–10 针对生成式 AI。</p>
+  <div class="w-trials" data-title="杂志排版与生成式 AI 的 10 个测试"><script type="application/json">
+[
+ {"t": "Facing Pages：把 Start Page # 从 1 改为 2", "time": "3 分钟", "task": "<ol><li>在 210×275 mm、Pages: <b>5</b>、<b>Facing Pages</b> 已开启、Start Page #: <b>1</b> 的文档中，打开<span class=\"menu\"> Window → Pages</span>（<kbd>F12</kbd>）面板，画出页面是如何配对的。</li><li><span class=\"menu\">执行 File → Document Setup</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>）→ Start Page #：<b>2</b> → OK。</li><li>再次观察 Pages 面板。</li></ol>", "observe": "单独的页面以及跨页的构成。", "predict": {"q": "当 Start Page # = 2 时，第一页位于哪里？", "o": ["在右侧，单独一页——不变", "在左侧——2–3 和 4–5 为跨页，6 单独一页", "所有页面都变成单页"], "a": 1}, "result": "Start Page # = 1 时：1（单独，右侧）、2–3、4–5。Start Page # = 2 时：2–3、4–5 为跨页，第 6 页单独（左侧）——第一页现在在左边。", "why": "在 Facing Pages 模式下，<b>奇数页总是在右边，偶数页在左边</b>——这是印刷书籍和杂志的规则。第 1 页是奇数页，所以它是单独的右页（封面）。如果 Start Page # 是偶数，文档就从左页开始——单独排版杂志中间的某个跨页时这很方便。在杂志里，左右页的区别很重要：Inside 边距在书脊一侧，页眉则在外侧边缘。", "more": "把 Start Page # 改回 1，然后在 Pages 面板中双击 2–3 跨页——屏幕上会同时打开两页。"},
+ {"t": "Parent 页面：页码与 override", "time": "4 分钟", "task": "<ol><li>在 Pages 面板中双击<b> A-Parent</b>。在左右页的外侧底角各画一个文本框，插入<span class=\"menu\"> Type → Insert Special Character → Markers → Current Page Number</span>（<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>）。</li><li>把 A-Parent 应用到第 2–5 页，并查看效果。</li><li>在第 3 页上，先试着直接点击选中页码框，再用<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+点击选中它。</li></ol>", "observe": "页码在 Parent 页面和普通页面上分别是什么样；直接点击能选中这个元素吗？", "predict": {"q": "Parent 页面上的框里写着什么？", "o": ["1", "什么也没有——框是空的", "“A”——Parent 的前缀；而每一页上是真正的页码"], "a": 2}, "result": "在 Parent 上，标记显示为字母“A”，而在第 2–5 页上显示 2、3、4、5。直接点击选不中该元素；<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+点击会为这一页“解锁”它（override）。", "why": "Parent 页面是所有内页的“模板”：它上面的元素会出现在各页面上，但受到保护，不会被意外移动。Current Page Number 是一个特殊字符：InDesign 会把它替换成每一页的页码，而在 Parent 上则显示前缀。被 override 的元素只在这一页发生变化；以后再编辑 Parent 时，没有被 override 的属性仍然会更新。", "more": "把 [None] parent 应用到第 1 页（封面）——页码就消失了；封面不应该有页码。"},
+ {"t": "故意出错：用 Fit Content Proportionally 放置封面照片", "time": "4 分钟", "task": "<ol><li>在封面上，画一个拉到红色出血线的图片框（216×281 mm），放入一张横向（风景）照片。</li><li><span class=\"menu\">应用 Object → Fitting → Fit Content Proportionally</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>）。</li><li>然后改用<span class=\"menu\"> Object → Fitting → Fill Frame Proportionally</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>）。</li></ol>", "observe": "框的上部和下部；照片的哪一部分被裁掉。", "predict": {"q": "在竖版封面上使用 Fit Content Proportionally 会怎样？", "o": ["照片完整可见，但上方和下方会留出空白（白色）区域", "照片完全填满框", "照片比例失调，被拉伸"], "a": 0}, "result": "用 Fit Content 时照片完整放入，上下会留白；用 Fill Frame 时框被完全填满，照片的左右边缘会被裁掉。", "why": "两个命令都会保持比例（照片不会被拉伸）。<b>Fit Content</b> 的意思是“让全部可见”：图像的长边放入框内。<b>Fill Frame</b> 的意思是“填满框”：短边放入框内，多出的部分被裁掉。封面底图不能有空白，照片还必须到达出血线，所以使用 Fill Frame，然后用<kbd> A</kbd>（Direct Selection）或 Content Grabber 调整构图——例如让人脸位于合适的位置。", "more": "在 Frame Fitting Options 中勾选 Auto-Fit 来设置框，然后改变框的大小——照片会自动重新适应。"},
+ {"t": "屏幕模式：Normal、Preview、Bleed", "time": "3 分钟", "task": "<ol><li>在封面照片已延伸到出血线的状态下，按几次<kbd> W</kbd>（或按住 Tools 面板底部的 Screen Mode 按钮）。</li><li><span class=\"menu\">选择 View → Screen Mode → Bleed</span>。</li><li>把照片向左移 5 mm，再对比一次这三种模式。</li></ol>", "observe": "页面边界以外的部分、参考线和框的边缘。", "predict": {"q": "在 Preview（W）模式下，出血区域里的那部分照片可见吗？", "o": ["是的，完整可见", "不可见——页面看起来就像已沿裁切线裁好", "只显示为灰色半透明区域"], "a": 1}, "result": "在 Normal 模式下能看到出血线、参考线和框；在 Preview 模式下页面看起来就像已经裁好，没有任何辅助元素；而在 Bleed 模式下，出血区域里的部分也能看到。照片向左移动后，在 Bleed 模式下可以看到右边缘出现了一条细白线。", "why": "Preview 用来判断成品杂志会是什么样；Bleed 用来检查送往印刷厂的区域。如果照片只到裁切线而没到出血线，在 Preview 里什么也看不出来，但裁刀偏差 1 mm 时，边缘就会留下白线。所以导出前在 Bleed 模式下检查所有整页图像应当成为习惯。", "more": "在 Pages 面板中选中一个跨页，在 Bleed 模式下查看书脊区域：横跨跨页的照片在两页上必须连续。"},
+ {"t": "Table of Contents：修改标题并更新目录", "time": "5 分钟", "task": "<ol><li>给第 3 页和第 5 页的文章标题应用<b>“文章标题”</b>段落样式（Paragraph Style）。</li><li>在第 2 页选择<span class=\"menu\"> Layout → Table of Contents</span> → Include Paragraph Styles：“文章标题”，Entry Style：“目录条目”，Page Number：After Entry → OK，并放置目录。</li><li>修改第 3 页的标题文字，然后回到第 2 页。</li><li><span class=\"menu\">点击 Layout → Update Table of Contents</span>。</li></ol>", "observe": "修改标题后，目录何时会更新。", "predict": {"q": "标题修改后，目录会怎样？", "o": ["立即自动更新", "目录消失", "旧文字保留——只有执行 Update Table of Contents 后才会更新"], "a": 2}, "result": "目录里还是旧标题；点击 Update Table of Contents 后，会出现新文字和正确的页码。", "why": "Table of Contents 是一次性的“快照”：InDesign 收集带有指定样式的段落，把它们作为单独的文本放置，但不会实时跟踪。因为是按样式收集的，没有应用样式的标题根本不会进入目录——这又是一个必须用样式来格式化所有内容的理由。如果在交互式 PDF 中勾选了<b> Create PDF Bookmarks</b>，也会生成目录链接。", "more": "把文章从第 5 页移到第 4 页，对比 Update Table of Contents 前后的页码。"},
+ {"t": "Drop Cap：行数与字符数", "time": "3 分钟", "task": "<ol><li>把光标放在文章的第一段。在 Paragraph 面板中设置<b> Drop Cap Number of Lines</b>：<b>3</b>，<b>Drop Cap One or More Characters</b>：<b>1</b>。</li><li>把 Characters 改为<b> 3</b>，再改回 1；把 Lines 设为<b> 5</b>。</li><li>再试一种情况：段落不是以“我们……”开头，而是以引号开头（“设计……”）。</li></ol>", "observe": "首字下沉的高度，以及与它并排的行。", "predict": {"q": "Lines: 3 时，首字下沉的高度是如何确定的？", "o": ["等于三行文字的高度——从第 1 行的顶部到第 3 行的基线", "字号放大 3 倍", "只有一行高，并且 3 个字母变粗"], "a": 0}, "result": "首字下沉从第一行的顶部延伸到第三行的基线，3 行文字绕排在它的右侧；Characters: 3 时，三个字母会变大。如果段落以引号开头，首字下沉就只是开引号——需要把 Characters 设为 2。", "why": "Drop Cap 不是手动而是按行数来计算字号——所以首字下沉总能与文字行精确对齐。首字下沉是标示文章开头的“大门”：在杂志中通常占 2–4 行。要给首字下沉单独设置颜色或字体，请在<b> Drop Caps and Nested Styles</b> 部分选择一个 Character Style。", "more": "创建一个 Character Style（标题字体、杂志色），并在 Drop Caps and Nested Styles 中把它关联到首字下沉。"},
+ {"t": "Photoshop Generative Fill：有提示词与无提示词", "time": "5 分钟", "task": "<ol><li>在 Photoshop 中打开一张工匠作坊的照片。<kbd>L</kbd>（Lasso）：大致圈选桌上多余的物品，连同它的边缘。</li><li>在 Contextual Task Bar 中（或<span class=\"menu\"> Edit → Generative Fill</span>）选择<b> Generative Fill</b> → 让提示词栏保持<b>空白</b>，点击<b> Generate</b>。</li><li>然后再次选中同一位置，输入提示词：<b>blue ceramic bowl from Rishton</b> → Generate。</li><li>查看 Layers 面板和 Properties 面板中的 Variations。</li></ol>", "observe": "选区位置出现了什么；Layers 面板中新图层的类型。", "predict": {"q": "如果提示词留空，Generative Fill 会怎么做？", "o": ["报错——必须有提示词", "画出一个随机的新物体", "移除该物体，并用周围的背景填补它的位置"], "a": 2}, "result": "提示词为空时，物品消失，其位置被桌面填补；有提示词时，则出现一只蓝色的碗。每次都会创建一个单独的<b> Generative Layer</b>（带蒙版），并在 Properties 中给出多个变体。", "why": "Generative Fill 就是 inpainting：模型根据周围的像素（上下文）和提示词重绘选中的区域。没有提示词时，唯一的依据就是上下文——所以它会“延续背景”。结果保存在带蒙版的单独图层上，也就是说原照片不会被破坏（non-destructive）。把选区画得比物体稍大一点，阴影和边缘也会被一起重绘。", "more": "再试一次，这次把选区贴着物体边界——可能会残留一点阴影或边缘。如果有模型选择列表，对比 Firefly 和另一个模型。"},
+ {"t": "Generative Expand：把 4:5 帖子变成 16:9 横幅", "time": "4 分钟", "task": "<ol><li>打开一张 4:5 比例的视觉图。<kbd>C</kbd>（Crop Tool），在 Options 面板中把比例设为<b> 16:9</b>。</li><li>把裁切框拉到图片之外。在 Options 面板中选择<b> Fill: Background (Default)</b> 并按 Enter——看看结果，然后按<kbd> Ctrl</kbd>+<kbd>Z</kbd> 撤销。</li><li>现在选择<b> Fill: Generative Expand</b>，按 Enter → 在 Contextual Task Bar 中让提示词保持为空 →<b> Generate</b>。</li></ol>", "observe": "扩展出来的两侧部分填充了什么，以及它与原图的交界处。", "predict": {"q": "Generative Expand 用什么填充新增的区域？", "o": ["白色或背景色", "延续原场景的内容——光线和透视相匹配", "把原图拉伸并向两侧铺开"], "a": 1}, "result": "用 Background (Default) 时，两侧被填成同一种背景色。用 Generative Expand 时，场景得到了延续：桌子、墙壁和光线都被相应地画了出来，并保存在单独的 Generative Layer 中。", "why": "这就是 outpainting：模型把现有的画面当作上下文，凭想象补出<b>画面之外</b>的部分。这样一张图就能做出 9:16 的快拍和 16:9 的横幅，不用重新拍照。但新增的部分是模型的猜测：那里可能出现不真实的细节（多出来的手指、奇怪的花纹），所以必须在 100% 缩放下检查。", "more": "用同一张图做出 9:16 的竖版，并找出上部和下部的错误。"},
+ {"t": "Firefly：只改提示词中的一个词", "time": "6 分钟", "task": "<ol><li>在 Adobe Firefly（Text to Image）中设置 Aspect ratio：<b>Portrait 4:5</b>。提示词：<b>Rishton ceramic plate on a wooden table, top view, golden hour light, warm palette, photo</b> → 4 个变体。</li><li>只替换光线部分：<b>golden hour light</b> → <b>soft studio light</b> → 再次生成。</li><li>如果工具里有 Style/Structure Reference，就把第一个满意的结果作为<b> Structure Reference</b> 上传，并重复第 2 步。</li></ol>", "observe": "只有光线变了，还是构图也变了？", "predict": {"q": "没有参考图时，只改一个词，结果会怎样？", "o": ["只有光线变化，其余一切逐像素完全相同", "光线变了，但盘子的形状、花纹和位置也略有不同", "结果完全没变"], "a": 1}, "result": "光线和氛围变了，但盘子的花纹、位置和桌面的质感也变得不一样。而使用 Structure Reference 时，构图几乎保持不变，主要只有光线在变。", "why": "扩散模型每次生成都从<b>随机噪点</b>（seed）开始：seed 变了，即使提示词相同，结果也不一样。所以“一次只改一个参数”的规则是对的，但要想清楚地看出差别，还需要限制随机性——保存 seed，或提供 Structure/Style Reference。活动中风格一致的系列图也是这样得到的。", "more": "现在只把<b> top view</b> 改成<b> 45-degree angle</b>，看看镜头语言对结果的影响有多大。"},
+ {"t": "故意出错：让它在图像里写乌兹别克语文字", "time": "4 分钟", "task": "<ol><li>在 Firefly 或其他生成器中输入提示词：<b>poster with the headline \"Margʻilon atlasi — 20% chegirma\", ikat pattern background, bold typography</b>。</li><li>逐个字母检查结果里的文字（尤其是<b> gʻ</b>、<b>%</b> 和数字）。</li><li>然后去掉该提示词里的文字部分，只生成背景，再在 InDesign 或 Photoshop 中用 Type Tool（<kbd>T</kbd>）自己写标题。</li></ol>", "observe": "字母、撇号状符号和数字是否正确；用第二种方法能否编辑。", "predict": {"q": "图像里的乌兹别克语标题最可能是什么样？", "o": ["没有错误，因为提示词写得很准确", "根本不出现文字", "字母有部分变形，“gʻ”丢失或被替换"], "a": 2}, "result": "很多情况下标题会出错：“gʻ”变成普通的“g”，字母重复，或者数字变了。而用 Type Tool 添加的文字准确无误，使用品牌字体，随时都能编辑。", "why": "图像模型并不是在“写”字母，而是在画<b>它们的样子</b>；由于训练数据中乌兹别克语的特殊字符很少，出错概率很高。此外，“粘”在图片里的文字之后无法修改，字体也不符合品牌体系。所以专业的工作流程是：AI 提供背景和主图，设计师负责排版文字（教材中的第 9 条建议）。", "more": "用专门处理带文字图像的工具（例如 Ideogram）试同一个提示词并对比结果——但仍然要检查字母。"}
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Koʻp uchraydigan xatolar" data-sub="Xatolar">
+  <h2>常见错误</h2>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 修正</span><p><b>封面边缘留下了白线。</b> 原因：照片没有延伸到出血线，或者 Bleed 为 0 mm。修正：在文档中设置 Bleed 3 mm，把照片拉到红线，导出时勾选<b> Use Document Bleed Settings</b>。</p></div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 修正</span><p><b>标题或人脸在跨页中缝处被“吞掉”。</b> 原因：重要元素落在了书脊上。修正：把文字和人脸放在离书脊至少 10–15 mm 的位置。</p></div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 修正</span><p><b>封面上有 8 条导语，大小全都一样。</b> 原因：觉得“什么都重要”。修正：3–5 条导语，其中一条用大号字并带数字；每条 2–6 个词。</p></div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 修正</span><p><b>信息图印出来模糊。</b> 原因：它是以 PNG/JPEG 放入的。修正：把 Illustrator 导出的<b> AI 或 PDF</b> 用 Place 放入。</p></div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 修正</span><p><b>每页的页码都是手动输入的，而且是错的。</b> 原因：没有使用 A-Parent。修正：把 Current Page Number 标记放到 A-Parent 上。</p></div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 修正</span><p><b>AI 图像中“Margʻilon”这个词变形了，手上还有 6 根手指。</b> 原因：文字和细小的细节是生成的薄弱环节。修正：在设计软件中输入文字，并用 Generative Fill 重新生成手指。</p></div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>巩固练习</h2>
+  <div class="w-match" data-title="页面类型与版面方案"><script type="application/json">
+  [["Mundarija","带图片的导读、栏目名称、页码"],["文章首页","横跨跨页的大幅照片、标题、导语、首字下沉"],["文章续页","2–3 栏、引语框（pull quote）、辅助照片"],["Infografika","图表、图标——在 Illustrator 中"],["Intervyu","问题用另一种颜色或粗体"]]
+  </script></div>
+  <div class="w-order" data-title="杂志排版的顺序"><script type="application/json">
+  ["创意方案和在 Illustrator 中制作刊头","文档：210×275 mm，5 页，Facing Pages，3 栏，gutter 5 mm，bleed 3 mm","B-Parent（封面）和 A-Parent（内页）","封面：照片到出血线、刊头、3–4 条封面导语、条形码位置","目录：Layout → Table of Contents","文章跨页：照片、标题、导语、首字下沉、引语框","信息图：在 Illustrator 中制作并 Place","一致性、Preflight、PDF/X-4、Package"]
+  </script></div>
+  <div class="w-order" data-title="使用 AI 的工作流程"><script type="application/json">
+  ["撰写简报","编写结构化提示词","生成变体","挑出最好的并写下理由","用 Generative Fill 和 Expand 修正并调整格式","手动加入品牌色和排版文字","导出并标明 AI 的参与"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>个人任务的题目变体</h2>
+  <p>学生独立完成课上的示例任务，题目为与其在名册中序号对应的变体主题（从第 11 号起，列表从头循环）。</p>
+  <div class="w-variant" data-title="表 21.2 个人任务的题目变体"><script type="application/json">
+  ["设计杂志","旅行杂志","科技杂志","体育杂志","美食杂志","时尚杂志","科普杂志","儿童杂志","音乐杂志","汽车杂志"]
+  </script></div>
+  <div class="callout tip"><span class="ct">实用提示</span><p>如果找不到适合封面的照片，可以运用附加主题里学到的知识：用生成式 AI 制作主图，但刊头、封面导语和所有文字都要在 InDesign 中添加，并在展示中标明 AI 的参与。</p></div>
+</section>
+
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻz-oʻzini baholash">
+  <h2>评分标准</h2>
+  <p>提交作业前，逐项检查并勾选（共 10 分）。</p>
+  <ul class="checklist">
+    <li data-pts="1">已写出创意方案（刊名、主题、受众、风格）；刊头在 Illustrator 中制作</li>
+    <li data-pts="1">文档：210×275 mm，5 页，Facing Pages，3 栏，gutter 5 mm，bleed 3 mm</li>
+    <li data-pts="1">B-Parent 和 A-Parent 使用正确（页眉、页码、栏目标记）</li>
+    <li data-pts="2">封面：照片到出血线，刊头能被认出，3–4 条封面导语在左侧，预留条形码位置</li>
+    <li data-pts="1">目录由 Table of Contents 自动生成，并加入了带图片的导读</li>
+    <li data-pts="2">文章跨页：大幅照片、标题、导语、首字下沉、引语框；书脊上没有重要元素</li>
+    <li data-pts="1">信息图（3 个指标 + 图表）以 AI/PDF 形式从 Illustrator 放入</li>
+    <li data-pts="1">字体、颜色和网格一致；Preflight 无错误；已提交 PDF/X-4 和 Package</li>
+  </ul>
+  <h3>附加主题（AI 活动）的评分标准</h3>
+  <ul class="checklist">
+    <li data-pts="2">简报完整：产品、受众、创意、3 个关键词、品牌色</li>
+    <li data-pts="2">3 个结构化提示词 × 4 个变体（4:5）；2 个选择有理由说明</li>
+    <li data-pts="2">已用 Generative Fill/Expand 修正，并做出 9:16 和 16:9 版本</li>
+    <li data-pts="2">品牌色、手动输入的标题和 CTA；Illustrator 中的矢量元素</li>
+    <li data-pts="2">展示中明确标出提示词、手动修改和 AI 的参与</li>
+  </ul>
+</section>
+
+<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Topshirish">
+  <h2>保存并提交文件</h2>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Package 文件夹</h4><p><code>Familiya_A21_jurnal/</code>：INDD、IDML、Links（照片、mastxed.ai、infografika.ai）、Document fonts。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>印刷用 PDF</h4><p><code>Familiya_A21_jurnal_print.pdf</code>——[PDF/X-4:2008]、Crop Marks、Use Document Bleed Settings。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>数字版 PDF</h4><p><code>Familiya_A21_jurnal_web.pdf</code>——Adobe PDF (Interactive)，带目录链接。</p></div>
+    <div class="feature"><div class="ic">4</div><h4>AI 活动</h4><p><code>Familiya_SI_post_4x5.jpg</code>、<code>…_story_9x16.jpg</code>、<code>…_banner_16x9.jpg</code> + 提示词与修改清单（PDF 演示文稿）。</p></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>复习题</h2>
+  <h3>杂志排版</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>1. 杂志封面有哪些固定元素和可变元素？</summary><p><b>固定元素：</b>刊头（刊名标志）、它的位置、字体系统和构图方案——它们让杂志容易被认出。<b>可变元素：</b>主图（人像、产品、概念插画）、封面导语、期刊信息（期号、日期、价格）。条形码（ISSN）每期也都有。</p></details>
+    <details class="qa"><summary>2. 为什么封面导语通常放在左侧？</summary><p>因为货架上的杂志常常相互叠放，<b>只能看到左边部分</b>。如果导语在左侧，即使杂志被压在另一本下面，买家也能读到。导语一般有 3–5 条，每条 2–6 个词。</p></details>
+    <details class="qa"><summary>3. 杂志内页有哪些类型？</summary><p><b>目录</b>（导航：带图片的导读、栏目、页码）、<b>文章首页</b>（横跨跨页的大幅照片、标题、导语、首字下沉）、<b>文章续页</b>（2–3 栏、引语框、辅助照片）、<b>信息图</b>（图表、图标、地图——在 Illustrator 中制作）和<b>访谈</b>（问题用另一种颜色或粗体）。</p></details>
+    <details class="qa"><summary>4. 把 Illustrator 的信息图放入 InDesign，哪种方式更好？为什么？</summary><p>最好在 Illustrator 中制作（Graph Tool <kbd>J</kbd> 或手绘图表），再<b>以 AI 或 PDF 文件的形式 Place 到 InDesign</b>：它会<b>保持矢量格式</b>（任何缩放下都清晰），在 Illustrator 中修改后，InDesign 里会<b>自动更新</b>（通过 Links 面板）。</p></details>
+    <details class="qa"><summary>5. 引语框（pull quote）起什么作用？</summary><p>引语框是从文章中摘出的最醒目的一句话，用<b>彩色大号字体</b>做成单独的一块。它能吸引随手翻阅的读者的注意，促使他去读正文，打破长篇文字栏的单调，并给页面带来视觉节奏。</p></details>
+  </div>
+  <h3>附加主题：生成式 AI</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>1. 什么是生成式人工智能？你知道哪些图像生成类型？</summary><p>生成式 AI 是不仅分析现有数据，还能创造新内容（文字、图像、音乐、视频）的模型。图像生成的类型有：<b>Text-to-Image</b>、<b>Image-to-Image</b>、<b>Inpainting (Generative Fill)</b>、<b>Outpainting (Generative Expand)</b>、<b>Upscaling</b>、<b>Text-to-Vector</b>。许多模型基于扩散原理——一步步从噪点中“清理”出图像。</p></details>
+    <details class="qa"><summary>2. 说出常用的图像生成工具及其优势。</summary><p><b>Adobe Firefly</b>——授权数据，商用安全，与 Adobe 软件集成；<b>Gemini (Nano Banana)</b>——用文字指令精确编辑，让角色在不同画面中保持一致；<b>ChatGPT (GPT Image)</b>——通过对话编辑，擅长写字；<b>Midjourney</b>——艺术质量高，电影感；<b>FLUX</b>——照片级真实感，Kontext 编辑；<b>Ideogram</b>——排版构图；<b>Canva AI、Recraft</b>——模板、矢量和品牌风格。</p></details>
+    <details class="qa"><summary>3. 如何构建有效的提示词？给出五条实用建议。</summary><p>结构：<b>主体 → 环境 → 风格 → 构图/镜头 → 光线与色彩</b> + 画幅比例、参考图、seed。建议：1）要具体；2）说出风格名称；3）使用镜头语言（景别、角度、镜头）；4）提前设定画幅比例（4:5、9:16、16:9）；5）一次只改一处；此外还要保存 seed、单独添加文字、提供参考图。</p></details>
+    <details class="qa"><summary>4. Photoshop、Illustrator 和 InDesign 中有哪些生成式功能？</summary><p><b>Photoshop：</b>Generative Fill（Firefly、Gemini Nano Banana、FLUX）、Generative Expand、Remove Tool、Harmonize、Generative Upscale、Prompt to Edit、Reference Image。<b>Illustrator：</b>Text to Vector Graphic、Generative Recolor、Generative Shape Fill、Generative Expand、Turntable。<b>InDesign：</b>Text to Image、Generative Expand、用 AI 改写和缩写文字。</p></details>
+    <details class="qa"><summary>5. 使用生成式 AI 时需要遵守哪些伦理和法律规则？</summary><p>检查工具的许可和商用条款（商业工作中，Firefly 这类有授权的模型更安全）；不要模仿在世艺术家的风格，不要生成他人的品牌和标志；未经同意不要制作真实人物的图像，不要传播 deepfake；向客户和老师公开说明有 AI 参与（Content Credentials）；未经许可不要上传机密材料；牢记责任仍在设计师身上。在学习作业中不标明 AI 元素，就是违反学术诚信。</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>自测</h2>
+  <div class="w-quiz" data-title="10 道题"><script type="application/json">
+  [{"q":"示例杂志文档的尺寸和出血值是多少？","o":["210×275 mm，3 mm","210×297 mm，5 mm","297×420 mm，3 mm","148×210 mm，0 mm"],"a":0,"e":"210×275 mm，5 页，Facing Pages，3 栏，gutter 5 mm，bleed 3 mm。"},
+   {"q":"为什么封面导语放在左侧？","o":["在货架上通常只能看到左半部分","右侧会放条形码","从左到右的阅读规则要求这样","因为刊头在左边"],"a":0,"e":"杂志叠放时，右侧会被遮住。"},
+   {"q":"示例中内页使用哪个 Parent？","o":["A-Parent","B-Parent","None","C-Parent"],"a":0,"e":"A——内页；B——封面。"},
+   {"q":"杂志印刷时用哪种标准导出？","o":["PDF/X-4","PDF/X-1a","PDF/A","Interactive PDF"],"a":0,"e":"教材：PDF/X-4，带出血和裁切标记。"},
+   {"q":"建议每条封面导语由多少个词组成？","o":["2–6 个词","10–15 个词","1 soʻz","20 soʻzgacha"],"a":0,"e":"共 3–5 条，每条 2–6 个词。"},
+   {"q":"按比例用照片填满框的命令是？","o":["Object → Fitting → Fill Frame Proportionally","Object → Fitting → Fit Frame to Content","Object → Arrange → Bring to Front","Layout → Margins and Columns"],"a":0,"e":"封面照片放到出血线，并用 Fill Frame Proportionally 调整。"},
+   {"q":"扩散模型是如何生成图像的？","o":["从随机噪点中一步步“清理”出来","从网上找一张现成的图片","通过组合矢量形状","一步画出所有像素"],"a":0,"e":"所以同一个提示词每次得到的结果都略有不同。"},
+   {"q":"把图像扩展到边界之外叫什么？","o":["Outpainting (Generative Expand)","Inpainting","Upscaling","Text-to-Vector"],"a":0,"e":"Inpainting——重绘选中的区域。"},
+   {"q":"对于商业项目，哪个工具被认为“更安全”？","o":["Adobe Firefly","Midjourney","Ideogram","FLUX"],"a":0,"e":"Firefly 基于授权数据训练。"},
+   {"q":"什么是 Content Credentials？","o":["记录图像来源和 AI 参与情况的元数据（C2PA）","生成式积分的数量","提示词库","Adobe 订阅的类型"],"a":0,"e":"Adobe 工具会给图像添加 C2PA 元数据。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>小结</h2>
+  <div class="takeaways">
+    <div><b>封面负责“卖”</b>几秒钟内抓住注意力：熟悉的刊头、有力的主图、左侧的 3–5 条封面导语。</div>
+    <div><b>不变 + 可变</b>刊头、字体和方案固定；主图和封面导语每期更新。</div>
+    <div><b>页面类型</b>目录、首页、续页、信息图、访谈——各有各的版面。</div>
+    <div><b>Parent 页面</b>B 是封面，A 是内页：一致性自动实现。</div>
+    <div><b>出血与书脊</b>照片到出血线；重要细节远离书脊。</div>
+    <div><b>印刷准备</b>Preflight、Links、PDF/X-4、交互式 PDF、Package。</div>
+    <div><b>AI 只是素材</b>结构化提示词，再在设计软件中修正、调色和排版。</div>
+    <div><b>诚实</b>标明 AI 的参与，尊重权利和个人数据。</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>你在本课的成绩</h2>
+  <p style="color:var(--text-2);margin:0">结果保存在这个浏览器中。请读完所有部分并完成练习。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的个人笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="20_Adobe_InDesignda_gazeta_sahifalarini_maketlash.html"><small>← 上一课</small><b>实践课 20：在 Adobe InDesign 中排版报纸版面</b></a><span class="ph"></span></nav>
+<footer class="foot">依据 Djuraboyev M.K.、Hakimov B.M. 编写的教材《计算机图形学》 · 安集延国立大学 · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'部分'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 个部分'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">题目'+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b>':'<b>错误。</b>')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一题'); var nextBtn=el('button','btn sm primary','下一题 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'下一题 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'太棒了！你已经很好地掌握了这个主题。':p>=71?'成绩不错。请再看一遍做错的题目。':p>=56?'还可以。请把这个主题再读一遍。':'请重新阅读这个主题，再做一次测试。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 个正确答案（共'+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩：'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'对 / 错','这个说法对吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">对</button><button class="btn sm" type="button" data-v="0">错</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'对':'错')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'对/错'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 重来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'配对','找出配对项');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点击左列中的一项，再点击右列中与之对应的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','按正确顺序排列');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或用 ↑ ↓ 键把它们排成正确的顺序，然后点击“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太好了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新安排标红的项目。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'核心术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>所有快捷键列表</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">哪个按键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确：<b>'+right+'</b> / '+total+'</span><span>连续：<b>'+streak+'</b></span><span>纪录：<b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面图','点击圆点来学习');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图片上带编号的圆点——这里会显示每个元素的作用。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学习'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','找到你的变体');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的变体——序号'+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' ——按列表循环——对应变体'+(k+1)+'。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('变体',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('变体',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存……'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读部分</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成的实操步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">实操测试</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在软件中完成每个测试：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在这个浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确：<b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'测试预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>测试'+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手做</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解释</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习效果会更好。还是要打开解释吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

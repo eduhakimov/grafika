@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical Class 16. Creating an interactive PDF document in Adobe InDesign — Computer Graphics</title>
+<meta name="description" content="A document for the screen, not for paper: we build an electronic catalog with navigation using hyperlinks, bookmarks and buttons with states, export it as an Interactive PDF and test it in different viewers.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="id">
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "practical", "num": 16, "prog": "id", "title": "Creating an interactive PDF document in Adobe InDesign", "lead": "A document for the screen, not for paper: we build an electronic catalog with navigation using hyperlinks, bookmarks and buttons with states, export it as an Interactive PDF and test it in different viewers.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between a print PDF and an interactive PDF", "create URL, Email and Page links in the Hyperlinks panel", "generate bookmarks (Bookmarks) automatically with Table of Contents", "turn an object into a button and set up Event, Action and the Normal/Rollover/Click states", "choose the Adobe PDF (Interactive) export settings with good reasons", "test the finished PDF in Acrobat Reader, a browser and on a phone, and find the errors"], "plan": ["Interaktiv PDF imkoniyatlari", "Hyperlinks, bookmarks and buttons", "Sample task: an interactive catalog with navigation", "Interactive PDF export and testing"], "equipment": "A personal computer (Windows 10/11 or macOS), programs from the Adobe Creative Cloud suite (Photoshop, Illustrator, InDesign) or CorelDRAW Graphics Suite, a mouse or graphics tablet, and the image and font files provided for the class.", "file": "16_Adobe_InDesignda_interaktiv_PDF_hujjat_yaratish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Id</span><span>Computer Graphics</span></a>
+  <span class="crumb">/ Practical Classes / Practical Class 16</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Change theme color" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Progress: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Practical Class · Adobe InDesign</span>
+  <h1>Creating an interactive PDF document in Adobe InDesign</h1>
+  <p class="lead">A document for the screen, not for paper: we build an electronic catalog with navigation using hyperlinks, bookmarks and buttons with states, export it as an Interactive PDF and test it in different viewers.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Practical Class 16</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">🛠 <b>Adobe InDesign</b></span>
+    <span class="chip">🎓 60610100 – Information Systems and Technologies</span>
+  </div>
+  <div class="num">16</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson, you will be able to…</h4><ul class="clean"><li>explain the difference between a print PDF and an interactive PDF</li><li>create URL, Email and Page links in the Hyperlinks panel</li><li>generate bookmarks (Bookmarks) automatically with Table of Contents</li><li>turn an object into a button and set up Event, Action and the Normal/Rollover/Click states</li><li>choose the Adobe PDF (Interactive) export settings with good reasons</li><li>test the finished PDF in Acrobat Reader, a browser and on a phone, and find the errors</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>Interactive PDF features</li><li>Hyperlinks, bookmarks and buttons</li><li>Sample task: an interactive catalog with navigation</li><li>Interactive PDF export and testing</li></ol></div></div><div class="callout note"><span class="ct">Equipment and software needed</span><p>A personal computer (Windows 10/11 or macOS), programs from the Adobe Creative Cloud suite (Photoshop, Illustrator, InDesign) or CorelDRAW Graphics Suite, a mouse or graphics tablet, and the image and font files provided for the class.</p></div></section>
+<style>
+@media (max-width:640px){.sec p .menu,.sec li .menu,.sec td .menu{white-space:normal;word-break:break-word}}
+#a16-pdf .viewer{width:100%;border-radius:14px;overflow:hidden;background:#2B2B2B;border:1px solid #444;color:#ddd;font:13px/1.35 "Segoe UI",system-ui,sans-serif}
+#a16-pdf .vbar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#1E1E1E;border-bottom:1px solid #3A3A3A;flex-wrap:wrap}
+#a16-pdf .vbar .fn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bbb}
+#a16-pdf .vbar button{background:#3A3A3A;border:0;color:#eee;border-radius:6px;padding:4px 9px;cursor:pointer;font:inherit}
+#a16-pdf .vbody{display:flex;min-height:0}
+#a16-pdf .bm{width:150px;flex:none;background:#262626;border-right:1px solid #3A3A3A;padding:8px 6px;transition:.25s}
+#a16-pdf .bm.hide{width:0;padding:0;overflow:hidden;border:0}
+#a16-pdf .bm h6{margin:0 0 6px 4px;font:600 11px "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#999}
+#a16-pdf .bm a{display:block;padding:4px 6px;border-radius:5px;color:#ddd;text-decoration:none;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a16-pdf .bm a.sub{padding-left:18px;color:#bbb}
+#a16-pdf .bm a.cur{background:#3D5A80;color:#fff}
+#a16-pdf .pagewrap{flex:1;min-width:0;padding:12px;background:#3A3A3A;display:grid;place-items:center}
+#a16-pdf .page{position:relative;width:100%;aspect-ratio:16/9;background:#FFFDF8;color:#1b1b2b;container-type:inline-size;box-shadow:0 6px 24px rgba(0,0,0,.45);overflow:hidden;transition:opacity .25s}
+#a16-pdf .page.fade{opacity:.15}
+#a16-pdf .nav{position:absolute;left:0;right:0;top:0;height:11cqw;display:flex;align-items:center;gap:1.4cqw;padding:0 3cqw;background:#18233F}
+#a16-pdf .nav .logo{font:800 2.6cqw "Segoe UI",sans-serif;color:#FFC145;margin-right:auto;letter-spacing:.04em}
+#a16-pdf .pbtn{font:600 1.9cqw "Segoe UI",sans-serif;padding:1cqw 2cqw;border-radius:1.2cqw;border:.25cqw solid transparent;background:transparent;color:#E8ECF8;cursor:pointer;transition:.15s}
+#a16-pdf .pbtn.here{border-color:#FFC145;color:#FFC145}
+#a16-pdf.on-acro .pbtn:hover{background:#FF3D7F;color:#fff}
+#a16-pdf.on-acro .pbtn:active{background:#B5134B;transform:translateY(.2cqw)}
+#a16-pdf .pc{position:absolute;left:4cqw;right:4cqw;top:15cqw;bottom:8cqw}
+#a16-pdf .pc h3{font:800 4.4cqw "Segoe UI",sans-serif;margin:0 0 1.4cqw;color:#18233F}
+#a16-pdf .pc p{font-size:2cqw;margin:0 0 1cqw;line-height:1.45;color:#3b3f55}
+#a16-pdf .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:2cqw}
+#a16-pdf .crd{border-radius:1.6cqw;padding:2cqw;background:#F1EEE6;border:.25cqw solid #E2DCCD;cursor:pointer;transition:.15s}
+#a16-pdf .crd b{display:block;font-size:2.2cqw;color:#18233F}
+#a16-pdf .crd span{font-size:1.6cqw;color:#666}
+#a16-pdf .crd i{display:block;height:8cqw;border-radius:1cqw;margin-bottom:1.2cqw}
+#a16-pdf .crd:hover{border-color:#FF3D7F}
+#a16-pdf .lnk{color:#1556C9;text-decoration:underline;cursor:pointer}
+#a16-pdf .foot{position:absolute;left:0;right:0;bottom:0;height:6cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3cqw;font-size:1.6cqw;color:#888;border-top:.2cqw solid #eee}
+#a16-pdf .arr{width:4.4cqw;height:4.4cqw;border-radius:50%;border:0;background:#18233F;color:#fff;font-size:2cqw;cursor:pointer}
+#a16-pdf.on-acro .arr:hover{background:#FF3D7F}
+#a16-pdf .dead{cursor:not-allowed!important;opacity:.8}
+#a16-pdf .log{margin-top:10px;font:12.5px/1.5 var(--f-mono);background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;height:118px;overflow:auto;color:var(--text-2)}
+#a16-pdf .log div{border-bottom:1px dashed var(--line);padding:2px 0}
+#a16-pdf .log .ok{color:var(--ok)} #a16-pdf .log .no{color:var(--bad)}
+@media (max-width:560px){#a16-pdf .bm{width:96px;font-size:12px}#a16-pdf .pagewrap{padding:6px}}
+#a16-btn .bstage{display:grid;place-items:center;gap:14px;padding:24px;width:100%}
+#a16-btn .tbtn{font:700 1.05rem var(--f-display);padding:14px 30px;border-radius:14px;border:3px solid;cursor:pointer;transition:background .12s,color .12s,border-color .12s,transform .12s;user-select:none}
+#a16-btn .sw{display:flex;gap:8px;flex-wrap:wrap}
+#a16-btn .sw label{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--text-2)}
+#a16-btn .sw input[type=color]{width:38px;height:28px;border:0;background:none;padding:0}
+#a16-btn .stt{display:flex;gap:6px}
+#a16-btn .stt span{padding:4px 10px;border-radius:8px;font:600 .78rem var(--f-mono);background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+#a16-btn .stt span.on{background:rgba(var(--accent-rgb),.18);color:var(--accent);border-color:var(--accent)}
+#a16-btn .res{font-size:.88rem;color:var(--text-2);min-height:3em;text-align:center}
+#a16-exp .gauge{width:100%;display:grid;gap:12px;padding:18px}
+#a16-exp .gbar{height:14px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+#a16-exp .gbar i{display:block;height:100%;border-radius:9px;transition:width .35s,background .35s}
+#a16-exp .sample{height:120px;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line)}
+#a16-exp .sample .ph{position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,#FFC145 0 12%,transparent 13%),repeating-linear-gradient(90deg,#18233F 0 6px,#2E3F6E 6px 12px),linear-gradient(#FF3D7F,#18233F);background-blend-mode:normal,overlay,normal}
+#a16-exp .sample .tx{position:absolute;left:14px;bottom:10px;font:800 1.4rem var(--f-display);color:#fff;letter-spacing:.02em}
+#a16-exp .verdict{font-size:.9rem;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--text-2)}
+#a16-exp .big{font:800 2rem var(--f-display);color:var(--text)}
+#a16-exp .chk{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text-2)}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Key terms</h2>
+  <p class="lead-p">In today’s class, your document moves <strong>from paper to screen</strong>. Click a card — the definition and where it is used are written on the back.</p>
+  <div class="w-flip" data-title="Interactive PDF glossary"><script type="application/json">
+  [
+   {"t":"Interactive PDF","d":"A PDF document designed <b>for the screen</b>, in which links, buttons, navigation and media elements work."},
+   {"t":"Hyperlink","d":"An element that, when clicked, takes you to a web page, a file or another place in the document. Panel: <span class=\"menu\">Window → Interactive → Hyperlinks</span>."},
+   {"t":"Bookmark","d":"A bookmark shown in the side panel of a PDF viewer – for quick jumps to a section."},
+   {"t":"Button","d":"An interactive object that performs a set action when clicked or when the mouse moves over it."},
+   {"t":"Event","d":"Defines <b>when</b> a button fires: On Release or Tap, On Click, On Roll Over, On Roll Off, etc."},
+   {"t":"Action","d":"Defines <b>what</b> a button does: Go To Next Page, Go To Page, Go To URL, Show/Hide Buttons and Forms…"},
+   {"t":"Appearance (state)","d":"The looks of a button: <b>Normal</b> (ordinary), <b>Rollover</b> (mouse over it), <b>Click</b> (while pressed)."},
+   {"t":"Text Anchor","d":"A specific point inside the document (for example, a section heading); a hyperlink leads exactly to this place."},
+   {"t":"Cross-Reference","d":"An automatically updating reference such as “see page …”: if the page number changes, the text changes too."},
+   {"t":"Tagged PDF","d":"Tags that define the structure of the document (headings, paragraphs, images); they provide accessibility for screen readers."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Interaktiv PDF imkoniyatlari" data-sub="16.1-mavzu">
+  <h2>Interactive PDF features</h2>
+  <p class="lead-p"><strong>A print PDF</strong> is designed only for printing on paper, whereas <strong>an interactive PDF is read on the screen</strong>: you can click contents entries to jump to a section, follow a link out to a website, and flip through pages with buttons.</p>
+  <p>A simple analogy: a print PDF is the digital copy of a <em>paper catalog</em> sent to the print shop; an interactive PDF is a <em>small offline website</em>: it has a menu, buttons and “back” arrows, but it sits inside a single file and opens even without the internet.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Comparison of print PDF and interactive PDF">
+      <defs><linearGradient id="a16-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#7B5CFF"/></linearGradient></defs>
+      <g transform="translate(40,30)">
+        <rect width="300" height="250" rx="16" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <text x="150" y="34" text-anchor="middle" font-size="18" font-weight="700" class="svg-text">Print PDF</text>
+        <rect x="70" y="52" width="160" height="150" rx="4" fill="#fff" stroke="#bbb"/>
+        <rect x="84" y="66" width="132" height="44" fill="#d9d9d9"/>
+        <g stroke="#bbb" stroke-width="5"><path d="M84 124h132M84 138h120M84 152h132M84 166h96M84 180h126"/></g>
+        <g stroke="#E01F63" stroke-width="1.5"><path d="M60 52h6M70 42v6M240 52h-6M230 42v6M60 202h6M70 212v-6M240 202h-6M230 212v-6"/></g>
+        <text x="150" y="226" text-anchor="middle" font-size="14" class="svg-muted">CMYK · 300 ppi · bleed · crop marks</text>
+      </g>
+      <g transform="translate(380,145)"><path d="M0 0h30" style="stroke:var(--accent)" stroke-width="3"/><path d="M26 -7l10 7-10 7" fill="none" style="stroke:var(--accent)" stroke-width="3"/></g>
+      <g transform="translate(440,30)">
+        <rect width="320" height="250" rx="16" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <text x="160" y="34" text-anchor="middle" font-size="18" font-weight="700" class="svg-text">Interactive PDF</text>
+        <rect x="24" y="52" width="272" height="153" rx="6" fill="#FFFDF8" stroke="#bbb"/>
+        <rect x="24" y="52" width="272" height="26" rx="6" fill="#18233F"/>
+        <g font-size="10" fill="#E8ECF8" font-family="Segoe UI,sans-serif"><text x="100" y="69">Home</text><rect x="132" y="58" width="50" height="15" rx="4" fill="url(#a16-g1)"/><text x="138" y="69" fill="#fff">Courses</text><text x="192" y="69">Teachers</text><text x="246" y="69">Contact</text></g>
+        <rect x="40" y="90" width="70" height="46" rx="5" fill="#F1EEE6"/><rect x="124" y="90" width="70" height="46" rx="5" fill="#F1EEE6"/><rect x="208" y="90" width="70" height="46" rx="5" fill="#F1EEE6"/>
+        <text x="40" y="160" font-size="11" fill="#1556C9" text-decoration="underline" font-family="Segoe UI,sans-serif">www.misol.uz</text>
+        <circle cx="262" cy="188" r="9" fill="#18233F"/><path d="M259 183l6 5-6 5" stroke="#fff" stroke-width="2" fill="none"/>
+        <path d="M150 128l8 20 4-8 9-1z" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="160" y="226" text-anchor="middle" font-size="14" class="svg-muted">RGB · 144 ppi · links · buttons</text>
+      </g>
+    </svg>
+    <figcaption>Print and interactive PDF: the same layout, but the purpose, color model and “live” elements differ</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">Difference between print and interactive PDF (extra table)</div>
+  <table><thead><tr><th>Criterion</th><th>Print PDF (Print)</th><th>Interactive PDF</th></tr></thead><tbody>
+   <tr><td>Purpose</td><td>Printing on paper</td><td>Reading on screen, flipping, clicking</td></tr>
+   <tr><td>Export command</td><td><span class="menu">Adobe PDF (Print)</span></td><td><span class="menu">Adobe PDF (Interactive)</span></td></tr>
+   <tr><td>Color model</td><td>CMYK</td><td>RGB (screen colors)</td></tr>
+   <tr><td>Image resolution</td><td>300 ppi</td><td>72–144 ppi (the book recommends 144 ppi)</td></tr>
+   <tr><td>Bleed, crop marks</td><td>Needed</td><td>Not needed</td></tr>
+   <tr><td>Links, buttons, bookmarks</td><td>Usually do not work or are not needed</td><td>Main feature</td></tr>
+  </tbody></table></div>
+
+  <h3>Where is it used?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">C</div><h4>E-catalog</h4><p>Click a product card to go to the details page, and go to the website through the “Order” button.</p></div>
+    <div class="feature"><div class="ic">P</div><h4>Portfolio</h4><p>A designer’s works are divided into sections; each project links to Behance or a personal website.</p></div>
+    <div class="feature"><div class="ic">S</div><h4>Presentation</h4><p>Shown as slides in full-screen mode with page transition effects (Page Transitions).</p></div>
+    <div class="feature"><div class="ic">₴</div><h4>Price list</h4><p>With a price table, a phone number (tel:) and e-mail (mailto:) links.</p></div>
+    <div class="feature"><div class="ic">G</div><h4>E-textbook</h4><p>With a table of contents, bookmarks and Cross-Reference links such as “see page …”.</p></div>
+    <div class="feature"><div class="ic">M</div><h4>Restaurant menu</h4><p>Opens on a phone via a QR code; sections (salads, main dishes, drinks) are switched with buttons.</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">Table 16.1. Interactive tools in InDesign</div>
+  <table><thead><tr><th>Tool</th><th>Panel</th><th>Purpose</th></tr></thead><tbody>
+   <tr><td><b>Hyperlinks</b></td><td><span class="menu">Window → Interactive → Hyperlinks</span></td><td>A link to a URL, e-mail, page or text anchor</td></tr>
+   <tr><td><b>Bookmarks</b></td><td><span class="menu">Window → Interactive → Bookmarks</span></td><td>The list of sections in the PDF side panel</td></tr>
+   <tr><td><b>Buttons and Forms</b></td><td><span class="menu">Window → Interactive → Buttons and Forms</span></td><td>Buttons, form fields, states</td></tr>
+   <tr><td><b>Cross-References</b></td><td><span class="menu">Type → Hyperlinks &amp; Cross-References</span></td><td>Automatic references such as “see page …”</td></tr>
+   <tr><td><b>Page Transitions</b></td><td><span class="menu">Window → Interactive → Page Transitions</span></td><td>Page transition effects (in full-screen mode)</td></tr>
+   <tr><td><b>Table of Contents</b></td><td><span class="menu">Layout → Table of Contents</span></td><td>A table of contents; bookmarks are also created with <b>Create PDF Bookmarks</b></td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Did you know?</span><p>All the interactive panels are in one place — the <span class="menu">Window → Interactive</span> menu. If you choose the <span class="menu">Window → Workspace → Interactive for PDF</span> workspace before you start, the panels you need open automatically.</p></div>
+
+  <div class="w-tf" data-title="Quick check"><script type="application/json">
+  [{"s":"An interactive PDF is mainly designed for printing on paper.","a":false,"e":"Yoʻq: interaktiv PDF ekranda oʻqish uchun; chop etish uchun bosma PDF (Print) tayyorlanadi."},
+   {"s":"When creating a Table of Contents, if Create PDF Bookmarks is checked, bookmarks also appear automatically.","a":true,"e":"Yes, the contents entries become bookmarks in the PDF side panel."},
+   {"s":"Page Transitions effects are visible only in full-screen mode.","a":true,"e":"Table 16.1 says exactly this: page transition effects work in Full Screen mode."},
+   {"s":"The Cross-Reference panel must be opened from the Window → Interactive menu.","a":false,"e":"The path to Cross-References: Type → Hyperlinks & Cross-References."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Havolalar, xatchoʻplar, tugmalar" data-sub="16.2-mavzu">
+  <h2>Hyperlinks, bookmarks and buttons</h2>
+  <p class="lead-p">An interactive PDF is built from three main “bricks”: a <strong>hyperlink</strong> (where to jump), a <strong>bookmark</strong> (quick navigation in the side panel) and a <strong>button</strong> (an object with states that can perform different actions).</p>
+
+  <div class="grid c2">
+    <div class="card">
+      <h4 style="margin-top:0">1. Creating a hyperlink</h4>
+      <p>Select text or an object → in the <span class="menu">Hyperlinks</span> panel click <b>Create New Hyperlink</b> → <b>Link To:</b> <code>URL</code>, <code>Email</code> or <code>Page</code>.</p>
+      <ul class="clean">
+        <li><b>URL</b> — a website address such as <code>https://adu.uz</code> (always write it with <code>https://</code>).</li>
+        <li><b>Email</b> — an e-mail address; in a PDF, clicking it opens the mail program (<code>mailto:</code>).</li>
+        <li><b>Page</b> — another page of the document; you also choose a <b>Zoom Setting</b> (Fit View, Fit in Window).</li>
+        <li><b>Text Anchor</b> — a link to an exact spot on a page (for example, a heading).</li>
+      </ul>
+      <p>For a phone number, type <code>tel:+998901234567</code> in the URL field — when tapped on a phone, the call window opens.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">2. Bookmarks</h4>
+      <p><b>Automatically:</b> when you create a table of contents (<span class="menu">Layout → Table of Contents</span>), it is enough to check <b>Create PDF Bookmarks</b> — every contents entry becomes a bookmark.</p>
+      <p><b>Manually:</b> add them with the <span class="menu">Bookmarks</span> panel’s <b>New Bookmark</b> button (first select a page or text). You can drag bookmarks to nest them (a hierarchy).</p>
+      <div class="callout tip" style="margin:10px 0 0"><span class="ct">Practical tip</span><p>Keep bookmark names short and clear: “Courses”, “Graphic design course” — because the PDF side panel is narrow.</p></div>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">3. Creating a button</h4>
+      <p>Select an object → <span class="menu">Object → Interactive → Convert to Button</span>. In the <span class="menu">Buttons and Forms</span> panel:</p>
+      <ul class="clean">
+        <li><b>Event</b> — <code>On Release or Tap</code> (when the mouse is released or the screen is touched — the most reliable choice);</li>
+        <li><b>Action</b> — <code>Go To Next Page</code>, <code>Go To Previous Page</code>, <code>Go To Page</code>, <code>Go To URL</code>, <code>Go To First/Last Page</code>, <code>Show/Hide Buttons and Forms</code>, etc.</li>
+      </ul>
+      <p>You can add several actions to one button (the <b>+</b> button); they run in the order of the list.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">4. States and ready-made buttons</h4>
+      <p><b>States (Appearance):</b> you can give a different look to the <b>Normal</b>, <b>Rollover</b> (mouse over it) and <b>Click</b> states — background color, stroke, shadow, text color.</p>
+      <p><b>Ready-made buttons:</b> from the <b>Sample Buttons and Forms</b> library in the Buttons and Forms panel menu you can take arrow and navigation buttons — they already come set up with states and actions.</p>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Button model: Event, Action, Appearance">
+      <defs><linearGradient id="a16-g2" x1="0" x2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient></defs>
+      <g font-size="15">
+        <rect x="20" y="40" width="220" height="200" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <text x="130" y="72" text-anchor="middle" font-weight="700" font-size="17" class="svg-text">Appearance</text>
+        <text x="130" y="94" text-anchor="middle" class="svg-muted">how does it look?</text>
+        <rect x="55" y="110" width="150" height="34" rx="9" fill="#18233F"/><text x="130" y="132" text-anchor="middle" fill="#fff">Normal</text>
+        <rect x="55" y="152" width="150" height="34" rx="9" fill="url(#a16-g2)"/><text x="130" y="174" text-anchor="middle" fill="#fff">Rollover</text>
+        <rect x="55" y="194" width="150" height="34" rx="9" fill="#9E1148"/><text x="130" y="216" text-anchor="middle" fill="#fff">Click</text>
+        <rect x="290" y="40" width="220" height="200" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <text x="400" y="72" text-anchor="middle" font-weight="700" font-size="17" class="svg-text">Event</text>
+        <text x="400" y="94" text-anchor="middle" class="svg-muted">when does it fire?</text>
+        <g class="svg-text" font-size="14"><text x="312" y="130">• On Release or Tap ✓</text><text x="312" y="156">• On Click</text><text x="312" y="182">• On Roll Over</text><text x="312" y="208">• On Roll Off</text></g>
+        <rect x="560" y="40" width="220" height="200" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <text x="670" y="72" text-anchor="middle" font-weight="700" font-size="17" class="svg-text">Action</text>
+        <text x="670" y="94" text-anchor="middle" class="svg-muted">what does it do?</text>
+        <g class="svg-text" font-size="14"><text x="582" y="130">• Go To Next Page</text><text x="582" y="156">• Go To Page</text><text x="582" y="182">• Go To URL</text><text x="582" y="208">• Show/Hide Buttons</text></g>
+        <g style="stroke:var(--accent)" stroke-width="3" fill="none"><path d="M244 140h40M514 140h40"/><path d="M276 133l9 7-9 7M546 133l9 7-9 7"/></g>
+        <text x="400" y="275" text-anchor="middle" font-size="15" class="svg-muted">Button = look (states) + event (trigger) + action (result)</text>
+      </g>
+    </svg>
+    <figcaption>A button’s three parameters: Appearance, Event and Action</figcaption>
+  </figure>
+
+  <div class="widget" id="a16-btn">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Button builder: states, Event and Action</span></div>
+    <p class="w-desc">On the left are settings like those in the Buttons and Forms panel. For each state (Normal, Rollover, Click) choose the background and stroke color, then set Event and Action. Then move the mouse over the button on the right, press and release — watch which state is shown and when the action runs.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:260px"><div class="bstage">
+        <div class="stt"><span data-s="n" class="on">Normal</span><span data-s="r">Rollover</span><span data-s="c">Click</span></div>
+        <button type="button" class="tbtn" id="a16-tbtn">Courses →</button>
+        <div class="res" id="a16-bres">Try the button…</div>
+      </div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Button name (Name)</label><input class="inp" id="a16-bname" value="Kurslar →" maxlength="20"></div>
+        <div class="ctrl"><label>Normal state</label><div class="sw"><label>Background <input type="color" data-k="n-bg" value="#18233f"></label><label>Stroke <input type="color" data-k="n-bd" value="#18233f"></label><label>Text <input type="color" data-k="n-tx" value="#ffffff"></label></div></div>
+        <div class="ctrl"><label>Rollover state</label><div class="sw"><label>Background <input type="color" data-k="r-bg" value="#ff3d7f"></label><label>Stroke <input type="color" data-k="r-bd" value="#ffc145"></label><label>Text <input type="color" data-k="r-tx" value="#ffffff"></label></div></div>
+        <div class="ctrl"><label>Click state</label><div class="sw"><label>Background <input type="color" data-k="c-bg" value="#9e1148"></label><label>Stroke <input type="color" data-k="c-bd" value="#9e1148"></label><label>Text <input type="color" data-k="c-tx" value="#ffe3ec"></label></div></div>
+        <div class="ctrl"><label>Event</label><select id="a16-ev"><option value="up">On Release or Tap</option><option value="down">On Click</option><option value="over">On Roll Over</option><option value="out">On Roll Off</option></select></div>
+        <div class="ctrl"><label>Action</label><select id="a16-ac"><option>Go To Next Page</option><option>Go To Page: 2 (Courses)</option><option>Go To URL: https://adu.uz</option><option>Go To First Page</option><option>Show/Hide Buttons and Forms</option></select></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a16-btn'); if(!root) return;
+    var b=document.getElementById('a16-tbtn'), res=document.getElementById('a16-bres'), ev=document.getElementById('a16-ev'), ac=document.getElementById('a16-ac'), nm=document.getElementById('a16-bname');
+    var st='n', cnt=0, inside=false, pressed=false;
+    var tags=root.querySelectorAll('.stt span');
+    function col(k){return root.querySelector('[data-k="'+k+'"]').value;}
+    function paint(s){ st=s; b.style.background=col(s+'-bg'); b.style.borderColor=col(s+'-bd'); b.style.color=col(s+'-tx'); b.style.transform=s==='c'?'translateY(2px) scale(.98)':'none';
+      for(var i=0;i<tags.length;i++) tags[i].classList.toggle('on',tags[i].dataset.s===s); }
+    function fire(how){ if(ev.value!==how) return; cnt++; res.innerHTML='<b style="color:var(--ok)">✓ Action performed ('+cnt+')</b><br>Event: <code>'+ev.options[ev.selectedIndex].text+'</code> → Action: <code>'+ac.value+'</code>'; }
+    b.addEventListener('pointerenter',function(){ inside=true; paint('r'); fire('over'); });
+    b.addEventListener('pointerleave',function(){ inside=false; pressed=false; paint('n'); fire('out'); });
+    b.addEventListener('pointerdown',function(){ pressed=true; paint('c'); fire('down'); });
+    b.addEventListener('pointerup',function(){ var was=pressed; pressed=false; paint(inside?'r':'n'); if(was) fire('up'); });
+    var inputs=root.querySelectorAll('input[type=color]');
+    for(var i=0;i<inputs.length;i++){ (function(inp){ inp.addEventListener('input',function(){ paint(inp.dataset.k.charAt(0)); res.textContent='Appearance:  '+({n:'Normal',r:'Rollover',c:'Click'})[inp.dataset.k.charAt(0)]+'  state is being edited'; }); })(inputs[i]); }
+    for(var j=0;j<tags.length;j++){ (function(t){ t.style.cursor='pointer'; t.addEventListener('click',function(){ paint(t.dataset.s); }); })(tags[j]); }
+    ev.addEventListener('change',function(){ var h={up:'The action runs when you press the button and <b>release it</b>. This is the most reliable choice: if the user changes their mind while holding the button, they can move the mouse off the button and release it.',down:'The action runs <b>the moment the button is pressed</b>.',over:'The action runs <b>as soon as the mouse moves over</b> the button (a phone has no mouse — it will not work!).',out:'The action runs when the mouse <b>moves off</b> the button.'}; res.innerHTML=h[ev.value]; });
+    ac.addEventListener('change',function(){ res.innerHTML='Action: <code>'+ac.value+'</code>'; });
+    nm.addEventListener('input',function(){ b.textContent=nm.value||'Tugma'; });
+    paint('n');
+  })();
+  </script>
+
+  <div class="w-hotspot" data-title="Buttons and Forms panel">
+    <svg viewBox="0 0 600 420" role="img" aria-label="Buttons and Forms panel layout">
+      <rect width="600" height="420" fill="#262626"/>
+      <rect width="600" height="34" fill="#323232"/><text x="16" y="22" fill="#E6E6E6" font-size="14" font-family="Segoe UI,sans-serif">Buttons and Forms</text><text x="570" y="22" fill="#bbb" font-size="16" font-family="Segoe UI,sans-serif">≡</text>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#BDBDBD">
+        <text x="16" y="62">Type:</text><rect x="90" y="48" width="200" height="22" rx="3" fill="#1B1B1B"/><text x="98" y="64" fill="#E6E6E6">Button ▾</text>
+        <text x="16" y="94">Name:</text><rect x="90" y="80" width="300" height="22" rx="3" fill="#1B1B1B"/><text x="98" y="96" fill="#E6E6E6">btn_Kurslar</text>
+        <text x="16" y="126">Event:</text><rect x="90" y="112" width="200" height="22" rx="3" fill="#1B1B1B"/><text x="98" y="128" fill="#E6E6E6">On Release or Tap ▾</text>
+        <text x="16" y="158">Actions:</text><rect x="90" y="144" width="22" height="22" rx="3" fill="#3A3A3A"/><text x="96" y="160" fill="#fff">+</text><rect x="118" y="144" width="22" height="22" rx="3" fill="#3A3A3A"/><text x="125" y="160" fill="#fff">−</text>
+        <rect x="16" y="174" width="568" height="56" rx="4" fill="#1B1B1B"/><text x="28" y="196" fill="#E6E6E6">☑ Go To Page</text><text x="28" y="218" fill="#999">Page: 2   Zoom: Inherit Zoom</text>
+        <text x="16" y="256" fill="#E6E6E6">Appearance</text>
+        <rect x="16" y="266" width="568" height="40" fill="#3D5A80"/><rect x="26" y="272" width="54" height="28" rx="4" fill="#18233F"/><text x="96" y="291" fill="#fff">[Normal]</text>
+        <rect x="16" y="308" width="568" height="40" fill="#2C2C2C"/><rect x="26" y="314" width="54" height="28" rx="4" fill="#FF3D7F"/><text x="96" y="333">[Rollover]</text>
+        <rect x="16" y="350" width="568" height="40" fill="#2C2C2C"/><rect x="26" y="356" width="54" height="28" rx="4" fill="#9E1148"/><text x="96" y="375">[Click]</text>
+        <text x="16" y="410" fill="#999">PDF Options  ·  Hidden Until Triggered</text><text x="510" y="410" fill="#bbb">▶  🗑</text>
+      </g>
+    </svg>
+    <script type="application/json">
+    [{"x":24,"y":14,"t":"Type","d":"Object type: Button or form fields (Text Field, Check Box, Radio Button, Combo Box…)."},
+     {"x":40,"y":22,"t":"Name","d":"The button’s name. Give it a meaningful name like “btn_Kurslar” — it helps later in Show/Hide actions and when hunting for errors."},
+     {"x":28,"y":30,"t":"Event","d":"When the action fires: On Release or Tap — the most reliable, it works on phones too."},
+     {"x":19,"y":38,"t":"Actions (+ / −)","d":"Add and remove actions. You can attach several actions to one event."},
+     {"x":40,"y":50,"t":"Selected action","d":"Go To Page: 2 — to which page and at what zoom (Zoom) to jump."},
+     {"x":12,"y":61,"t":"Appearance","d":"The list of states. If you select a state and then change the button’s color on the page, only that state changes."},
+     {"x":40,"y":75,"t":"Rollover state","d":"How it looks when the mouse is over the button. You have to activate it by clicking it (it is copied from Normal)."},
+     {"x":40,"y":85,"t":"Click state","d":"How it looks while the button is held down — it gives “pressed” feedback."},
+     {"x":86,"y":97,"t":"Preview / Delete","d":"▶ — test in the EPUB Interactivity Preview panel; 🗑 — delete the selected state."}]
+    </script>
+  </div>
+
+  <div class="w-tf" data-title="Quick check"><script type="application/json">
+  [{"s":"The path to create a button: Object → Interactive → Convert to Button.","a":true,"e":"Correct. After that, Event and Action are set in the Buttons and Forms panel."},
+   {"s":"Rollover is the state while the button is held down.","a":false,"e":"Rollover is the state while the mouse is over the button; the pressed moment is Click."},
+   {"s":"In the Hyperlinks panel, the Link To list has the types URL, Email and Page.","a":true,"e":"Yes, these are the main types given in the book (there are also Text Anchor, File and others)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="16.3-mavzu">
+  <h2>Sample task: an interactive catalog with navigation</h2>
+  <p class="lead-p">A training center’s course catalog is created as an interactive PDF (Fig. 16.1). The document will have <strong>a top navigation bar on every page</strong>.</p>
+  <div class="timer" data-min="35" data-label="Namunaviy topshiriq uchun"></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 420" role="img" aria-label="Interactive catalog page and the Buttons and Forms panel">
+      <defs><linearGradient id="a16-g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient>
+      <linearGradient id="a16-g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#31A8FF"/><stop offset="1" stop-color="#7B5CFF"/></linearGradient>
+      <linearGradient id="a16-g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DD68C"/><stop offset="1" stop-color="#0E8C6A"/></linearGradient></defs>
+      <rect width="800" height="420" rx="14" fill="#1E1E1E"/>
+      <rect width="800" height="28" rx="14" fill="#2B2B2B"/><rect y="14" width="800" height="14" fill="#2B2B2B"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#bbb"><text x="14" y="19">Id</text><text x="44" y="19">File  Edit  Layout  Type  Object  Table  View  Window  Help</text></g>
+      <rect x="0" y="28" width="34" height="392" fill="#2B2B2B"/>
+      <g fill="#888"><rect x="10" y="44" width="14" height="14" rx="2"/><rect x="10" y="70" width="14" height="14" rx="2"/><rect x="10" y="96" width="14" height="14" rx="2"/><rect x="10" y="122" width="14" height="14" rx="2"/></g>
+      <rect x="34" y="28" width="540" height="392" fill="#3A3A3A"/>
+      <g transform="translate(58,62)">
+        <rect width="492" height="277" fill="#FFFDF8"/>
+        <rect width="492" height="40" fill="#18233F"/>
+        <text x="16" y="26" font-family="Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#FFC145">ILM MARKAZI</text>
+        <g font-family="Segoe UI,sans-serif" font-size="12">
+          <rect x="186" y="9" width="70" height="22" rx="6" fill="none" stroke="#FFC145"/><text x="221" y="24" text-anchor="middle" fill="#FFC145">Home</text>
+          <rect x="262" y="9" width="64" height="22" rx="6" fill="url(#a16-g3)"/><text x="294" y="24" text-anchor="middle" fill="#fff">Courses</text>
+          <text x="364" y="24" text-anchor="middle" fill="#E8ECF8">Teachers</text><text x="440" y="24" text-anchor="middle" fill="#E8ECF8">Contact</text>
+        </g>
+        <text x="20" y="76" font-family="Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#18233F">Our courses</text>
+        <g font-family="Segoe UI,sans-serif">
+          <rect x="20" y="92" width="142" height="140" rx="10" fill="#F1EEE6"/><rect x="30" y="102" width="122" height="62" rx="6" fill="url(#a16-g3)"/><text x="30" y="186" font-size="13" font-weight="700" fill="#18233F">Graphic design</text><text x="30" y="204" font-size="11" fill="#777">3 months · details →</text>
+          <rect x="175" y="92" width="142" height="140" rx="10" fill="#F1EEE6"/><rect x="185" y="102" width="122" height="62" rx="6" fill="url(#a16-g4)"/><text x="185" y="186" font-size="13" font-weight="700" fill="#18233F">Web development</text><text x="185" y="204" font-size="11" fill="#777">4 months · details →</text>
+          <rect x="330" y="92" width="142" height="140" rx="10" fill="#F1EEE6"/><rect x="340" y="102" width="122" height="62" rx="6" fill="url(#a16-g5)"/><text x="340" y="186" font-size="13" font-weight="700" fill="#18233F">3D modeling</text><text x="340" y="204" font-size="11" fill="#777">3 months · details →</text>
+        </g>
+        <path d="M262 9h64v22h-64z" fill="none" stroke="#31A8FF" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <text x="294" y="44" text-anchor="middle" font-size="12" font-family="Segoe UI,sans-serif" fill="#31A8FF">⇄</text>
+        <circle cx="466" cy="258" r="11" fill="#18233F"/><path d="M462 252l7 6-7 6" stroke="#fff" stroke-width="2" fill="none"/>
+        <circle cx="440" cy="258" r="11" fill="#18233F"/><path d="M444 252l-7 6 7 6" stroke="#fff" stroke-width="2" fill="none"/>
+        <text x="20" y="262" font-family="Segoe UI,sans-serif" font-size="11" fill="#999">2 / 6</text>
+      </g>
+      <text x="304" y="370" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="13" fill="#aaa">Page: 1920 × 1080 px · Intent: Web</text>
+      <rect x="574" y="28" width="226" height="392" fill="#262626"/>
+      <rect x="574" y="28" width="226" height="28" fill="#323232"/><text x="586" y="47" font-family="Segoe UI,sans-serif" font-size="13" fill="#E6E6E6">Buttons and Forms</text>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#BDBDBD">
+        <text x="586" y="80">Type: Button</text><text x="586" y="104">Name: btn_Kurslar</text>
+        <text x="586" y="128">Event: On Release or Tap</text>
+        <rect x="586" y="138" width="202" height="44" rx="4" fill="#1B1B1B"/><text x="596" y="158" fill="#E6E6E6">☑ Go To Page</text><text x="596" y="174" fill="#999">Page: 2</text>
+        <text x="586" y="206" fill="#E6E6E6">Appearance</text>
+        <rect x="586" y="216" width="202" height="38" fill="#2C2C2C"/><rect x="594" y="222" width="40" height="26" rx="4" fill="#18233F"/><text x="644" y="240">Normal</text>
+        <rect x="586" y="256" width="202" height="38" fill="#3D5A80"/><rect x="594" y="262" width="40" height="26" rx="4" fill="url(#a16-g3)"/><text x="644" y="280" fill="#fff">Rollover</text>
+        <rect x="586" y="296" width="202" height="38" fill="#2C2C2C"/><rect x="594" y="302" width="40" height="26" rx="4" fill="#9E1148"/><text x="644" y="320">Click</text>
+        <text x="586" y="360" fill="#999">PDF Options</text>
+      </g>
+    </svg>
+    <figcaption><b>Fig. 16.1.</b> Interactive catalog page and the Buttons and Forms panel</figcaption>
+  </figure>
+
+  <h3>Catalog structure (6 pages)</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 800 230" role="img" aria-label="Map of catalog pages and links">
+      <g font-size="14" text-anchor="middle">
+        <g id="a16-pages">
+          <rect x="20" y="40" width="110" height="64" rx="10" class="svg-surface svg-stroke" stroke-width="1.5"/><text x="75" y="68" class="svg-text" font-weight="700">1</text><text x="75" y="90" class="svg-muted">Home</text>
+          <rect x="150" y="40" width="110" height="64" rx="10" style="stroke:var(--accent)" fill="none" stroke-width="2"/><text x="205" y="68" class="svg-text" font-weight="700">2</text><text x="205" y="90" class="svg-muted">Courses</text>
+          <rect x="280" y="40" width="110" height="64" rx="10" class="svg-surface svg-stroke" stroke-width="1.5"/><text x="335" y="68" class="svg-text" font-weight="700">3</text><text x="335" y="90" class="svg-muted">Graphic design</text>
+          <rect x="410" y="40" width="110" height="64" rx="10" class="svg-surface svg-stroke" stroke-width="1.5"/><text x="465" y="68" class="svg-text" font-weight="700">4</text><text x="465" y="90" class="svg-muted">Web development</text>
+          <rect x="540" y="40" width="110" height="64" rx="10" class="svg-surface svg-stroke" stroke-width="1.5"/><text x="595" y="68" class="svg-text" font-weight="700">5</text><text x="595" y="90" class="svg-muted">Teachers</text>
+          <rect x="670" y="40" width="110" height="64" rx="10" class="svg-surface svg-stroke" stroke-width="1.5"/><text x="725" y="68" class="svg-text" font-weight="700">6</text><text x="725" y="90" class="svg-muted">Contact</text>
+        </g>
+        <g fill="none" style="stroke:var(--accent)" stroke-width="2"><path d="M205 104 C 230 150, 310 150, 335 104"/><path d="M205 104 C 240 175, 440 175, 465 104"/></g>
+        <text x="335" y="172" style="fill:var(--accent)" font-size="13">Hyperlinks → Page (course cards)</text>
+        <rect x="20" y="186" width="760" height="32" rx="8" class="svg-surface"/>
+        <text x="400" y="207" class="svg-text" font-size="13">Parent page: 4 navigation buttons (Go To Page) — automatically visible on all 6 pages</text>
+        <text x="725" y="24" class="svg-muted" font-size="12">tel: · mailto: · URL</text>
+      </g>
+    </svg>
+    <figcaption>Map of the catalog pages and the links between them</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Create a document for the screen</div>
+      <p><span class="menu">File → New → Document</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>). From the tabs at the top choose <b>Web</b> (or <b>Mobile</b>) — this means <b>Intent: Web</b>: the unit of measure switches to pixels and the color mode to RGB.</p>
+      <p>Settings: <b>Width 1920 px</b>, <b>Height 1080 px</b> (a Full HD screen, 16:9), <b>Pages: 6</b>, <b>Facing Pages — off</b> (on screen, pages are shown one at a time, not as spreads). Margins: about 60 px.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Draw the navigation bar on the Parent page</div>
+      <p>In the <span class="menu">Window → Pages</span> (<kbd>F12</kbd>) panel double-click <b>A-Parent</b>. At the top, draw a dark-filled rectangle the width of the page (about 120 px tall), and write a logo or the center’s name on the left.</p>
+      <p>On the right, place a text frame or rectangle for each of the 4 buttons: <b>“Home”</b>, <b>“Courses”</b>, <b>“Teachers”</b>, <b>“Contact”</b>. They should be the same size and evenly spaced (<span class="menu">Window → Object &amp; Layout → Align</span> → Distribute).</p>
+      <div class="callout note" style="margin:8px 0 0"><span class="ct">Note</span><p>Because the navigation is on the Parent page, it is repeated automatically on all 6 pages and edited in one place.</p></div></div></li>
+    <li><div class="st-card"><div class="st-title">Turn every object into a button</div>
+      <p>Select the “Home” object (the background rectangle and the text together) → <span class="menu">Object → Interactive → Convert to Button</span>. In the <span class="menu">Buttons and Forms</span> panel: <b>Name:</b> <code>btn_Bosh</code>, <b>Event:</b> <code>On Release or Tap</code>, <b>Action</b> (+): <code>Go To Page</code> → <b>Page: 1</b>.</p>
+      <p>The rest: “Courses” → Page 2, “Teachers” → Page 5, “Contact” → Page 6. Place forward/back arrow buttons (from the <b>Sample Buttons and Forms</b> library) in the bottom corner and give them the <code>Go To Next Page</code> and <code>Go To Previous Page</code> actions.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Add the Rollover state</div>
+      <p>Select the button and in the Appearance list click the <b>[Rollover]</b> row (it becomes active and copies Normal). Now change the button’s background color or stroke on the page — this is written only to the Rollover state.</p>
+      <p>For example: Normal — dark blue background, white text; Rollover — pink background (<code>#FF3D7F</code>); Click — darker pink. This way the user immediately feels which button is “alive”.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Link the course cards to the detail pages</div>
+      <p>On page 2 (Courses), select each course card (the picture + the group of the name) → in the <span class="menu">Hyperlinks</span> panel click <b>Create New Hyperlink</b> → <b>Link To: Page</b> → the matching detail page (3 or 4), <b>Zoom Setting: Fit in Window</b>.</p>
+      <p>Do not forget to add a “← Back to courses” link to the detail pages — the user should never get stuck in a “dead end”.</p></div></li>
+    <li><div class="st-card"><div class="st-title">tel:, mailto: and URL links on the Contact page</div>
+      <p>Select the phone number → Create New Hyperlink → <b>Link To: URL</b> → <code>tel:+998742000000</code>. The e-mail → <b>Link To: Email</b> → <code>info@ilm-markazi.uz</code> (works as <code>mailto:</code> in the PDF). The website → <b>Link To: URL</b> → <code>https://ilm-markazi.uz</code>.</p>
+      <p>Create a “Link” style as a <b>Character Style</b> (for example blue color + underline) and choose it in the <b>Style</b> section of the Hyperlinks dialog — so that the links stand out from the text.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Create a table of contents and bookmarks</div>
+      <p>First give the page headings the “Page title” Paragraph Style. Then <span class="menu">Layout → Table of Contents</span> → add this style to the Include Paragraph Styles list and turn on <b>Create PDF Bookmarks</b> → OK, and place the table of contents on page 1.</p>
+      <p>In the <span class="menu">Window → Interactive → Bookmarks</span> panel check that the bookmarks have appeared; if needed, drag the “Graphic design” and “Web development” bookmarks into “Courses”.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Test it in the preview</div>
+      <p>Open the <span class="menu">Window → Interactive → EPUB Interactivity Preview</span> panel (<b>SWF Preview</b> in older versions), click ▶ and click every button: does the Rollover color change, does it go to the right page?</p>
+      <p>Result: a 6-page catalog with a working menu on every page, arrows, card links and contact links.</p></div></li>
+  </ol>
+
+  <div class="callout note"><span class="ct">Note</span><p>Interactive PDF features <b>depend on the viewer</b>: buttons and transitions work fully in Adobe Acrobat Reader, but some browsers and mobile PDF viewers support only plain hyperlinks. So make sure the main navigation is also provided <b>with hyperlinks</b>.</p></div>
+
+  <div class="widget" id="a16-pdf">
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">A mini PDF viewer: test your catalog</span></div>
+    <p class="w-desc">This is a working model of the catalog you will create. Click the top menu buttons, the course cards, the arrows and the bookmarks on the left. Then switch the <b>viewer program</b>: see how buttons stop working in the browser and on the phone, while hyperlinks still work. The log below records Event → Action on every click.</p>
+    <div class="row" style="margin-bottom:10px"><div class="seg" id="a16-mode"><button type="button" class="on" data-m="acro">Acrobat Reader</button><button type="button" data-m="web">Browser</button><button type="button" data-m="mob">Mobile viewer</button></div>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--text-2)"><input type="checkbox" id="a16-hl" checked> The navigation is duplicated with a hyperlink too</label></div>
+    <div class="viewer">
+      <div class="vbar"><button type="button" id="a16-tbm" title="Bookmarks">☰</button><span class="fn">Ilm_markazi_katalog.pdf</span><span id="a16-pn">1 / 6</span></div>
+      <div class="vbody">
+        <div class="bm" id="a16-bm"><h6>Bookmarks</h6></div>
+        <div class="pagewrap"><div class="page" id="a16-page"></div></div>
+      </div>
+    </div>
+    <div class="log" id="a16-log"></div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a16-pdf'); if(!root) return;
+    var pageEl=document.getElementById('a16-page'), bmEl=document.getElementById('a16-bm'), logEl=document.getElementById('a16-log'), pn=document.getElementById('a16-pn'), hl=document.getElementById('a16-hl');
+    var mode='acro', cur=1;
+    var P=[null,
+      {t:'Home',b:'<h3>Ilm markazi — 2026</h3><p>Practical courses in graphic design, web development and 3D modeling. Choose a section from the menu above or flip with the arrow below.</p><p><b>Contents:</b> <span class="lnk" data-go="2">Courses</span> · <span class="lnk" data-go="5">Teachers</span> · <span class="lnk" data-go="6">Contact</span></p>'},
+      {t:'Kurslar',b:'<h3>Our courses</h3><div class="cards"><div class="crd" data-link="3"><i style="background:linear-gradient(135deg,#FF3D7F,#FF8A5B)"></i><b>Graphic design</b><span>3 months · details →</span></div><div class="crd" data-link="4"><i style="background:linear-gradient(135deg,#31A8FF,#7B5CFF)"></i><b>Web development</b><span>4 months · details →</span></div><div class="crd" data-url="https://ilm-markazi.uz/3d"><i style="background:linear-gradient(135deg,#3DD68C,#0E8C6A)"></i><b>3D modeling</b><span>on the website →</span></div></div>'},
+      {t:'Graphic design course',b:'<h3>Graphic design</h3><p>Photoshop, Illustrator, InDesign. 36 lessons, portfolio defense.</p><p>Price: 600,000 soum per month.</p><p><span class="lnk" data-go="2">← Back to courses</span></p>'},
+      {t:'Web development course',b:'<h3>Web development</h3><p>HTML, CSS, JavaScript, from Figma to layout. 48 lessons, final project.</p><p>Price: 700,000 soum per month.</p><p><span class="lnk" data-go="2">← Back to courses</span></p>'},
+      {t:'Ustozlar',b:'<h3>Our teachers</h3><p>Graphic design — a designer with 8 years of experience.<br>Web development — a front-end developer.<br>3D modeling — a Blender and Maya specialist.</p>'},
+      {t:'Contact',b:'<h3>Contact</h3><p>Phone: <span class="lnk" data-url="tel:+998742000000">+998 74 200-00-00</span></p><p>E-mail: <span class="lnk" data-url="mailto:info@ilm-markazi.uz">info@ilm-markazi.uz</span></p><p>Website: <span class="lnk" data-url="https://ilm-markazi.uz">ilm-markazi.uz</span></p><p>Address: Andijan, Universitet Street.</p>'}];
+    var BM=[[1,'Home',0],[2,'Kurslar',0],[3,'Graphic design',1],[4,'Web development',1],[5,'Ustozlar',0],[6,'Contact',0]];
+    function log(msg,cls){ var d=document.createElement('div'); d.className=cls||''; d.textContent=msg; logEl.insertBefore(d,logEl.firstChild); }
+    function canBtn(){ return mode==='acro'; }
+    function go(n,src){ if(n<1||n>6||n===cur){ if(n===cur) log(src+'  → already on page  '+n); return; } pageEl.classList.add('fade'); setTimeout(function(){ cur=n; render(); pageEl.classList.remove('fade'); },160); log(src+' → '+n+'-page ('+P[n].t+')','ok'); }
+    function render(){
+      var nav='<div class="nav"><span class="logo">ILM MARKAZI</span>';
+      [[1,'Home'],[2,'Kurslar'],[5,'Ustozlar'],[6,'Contact']].forEach(function(x){ nav+='<button type="button" class="pbtn'+(x[0]===cur?' here':'')+(canBtn()?'':' dead')+'" data-btn="'+x[0]+'">'+x[1]+'</button>'; });
+      nav+='</div>';
+      var foot='<div class="foot"><button type="button" class="arr'+(canBtn()?'':' dead')+'" data-step="-1">‹</button><span>'+cur+' / 6 · '+P[cur].t+(hl.checked?'  · <span class="lnk" data-go="1">Home</span>':'')+'</span><button type="button" class="arr'+(canBtn()?'':' dead')+'" data-step="1">›</button></div>';
+      pageEl.innerHTML=nav+'<div class="pc">'+P[cur].b+'</div>'+foot;
+      pn.textContent=cur+' / 6';
+      bmEl.innerHTML='<h6>Bookmarks</h6>'; BM.forEach(function(b){ var a=document.createElement('a'); a.textContent=b[1]; a.className=(b[2]?'sub ':'')+(b[0]===cur?'cur':''); a.onclick=function(){ go(b[0],'Bookmark «'+b[1]+'»'); }; bmEl.appendChild(a); });
+    }
+    pageEl.addEventListener('click',function(e){
+      var t=e.target.closest('[data-btn],[data-step],[data-go],[data-link],[data-url]'); if(!t) return;
+      if(t.dataset.btn||t.dataset.step){ var name=t.dataset.btn?'Button «'+t.textContent+'»':(t.dataset.step==='1'?'Button › (Go To Next Page)':'Button ‹ (Go To Previous Page)');
+        if(!canBtn()){ log(name+'  — this viewer does not support buttons ✗','no'); return; }
+        if(t.dataset.btn) go(+t.dataset.btn,name+' · On Release or Tap · Go To Page'); else go(cur+(+t.dataset.step),name); return; }
+      if(t.dataset.go) return go(+t.dataset.go,'Hyperlink «'+t.textContent+'» (Page)');
+      if(t.dataset.link) return go(+t.dataset.link,'Card hyperlink (Page)');
+      if(t.dataset.url){ var u=t.dataset.url; var what=u.indexOf('tel:')===0?'the call window opens':u.indexOf('mailto:')===0?'the mail program opens':'the website opens in the browser'; log('Hyperlink URL:  '+u+' → '+what,'ok'); if(window.KG) KG.toast('🔗 '+u+' — '+what); }
+    });
+    root.querySelectorAll('#a16-mode button').forEach(function(b){ b.addEventListener('click',function(){ root.querySelectorAll('#a16-mode button').forEach(function(x){x.classList.toggle('on',x===b);}); mode=b.dataset.m; root.classList.toggle('on-acro',mode==='acro'); bmEl.classList.toggle('hide',mode==='mob'); log('Viewer:  '+b.textContent+(mode==='acro'?'  — everything works':mode==='web'?'  — only hyperlinks and bookmarks':'  — only hyperlinks, no bookmarks panel')); render(); }); });
+    document.getElementById('a16-tbm').addEventListener('click',function(){ bmEl.classList.toggle('hide'); });
+    hl.addEventListener('change',function(){ render(); log(hl.checked?'A “Home” hyperlink was added to the footer':'The fallback hyperlink was removed — going back in the browser becomes harder'); });
+    root.classList.add('on-acro'); render(); log('Document opened. Click a button, a card or a bookmark.');
+  })();
+  </script>
+</section>
+
+<section class="sec" data-tocuz="Eksport va sinov" data-sub="16.4-mavzu">
+  <h2>Interactive PDF export and testing</h2>
+  <p class="lead-p">We turn the finished layout into a PDF for the screen. Here every setting sets the balance between <strong>quality</strong>, <strong>file size</strong> and <strong>usability</strong>.</p>
+
+  <ol class="num-list">
+    <li><b>Export command:</b> <span class="menu">File → Export</span> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) → file type (Save as type) — <b>Adobe PDF (Interactive)</b>.</li>
+    <li><b>Pages: All</b>, <b>View: Fit Page</b> (when opened, the page fits the screen entirely), <b>Layout: Single Page</b> (pages one at a time); <b>Open in Full Screen Mode</b> — for presentations (Page Transitions are also visible only in this mode).</li>
+    <li><b>Forms and Media: Include All</b> — so that buttons, forms and media work; <b>Create Tagged PDF</b> — turned on for accessibility: screen readers understand the structure of the document.</li>
+    <li><b>Image Handling:</b> Compression — <b>JPEG</b>, JPEG Quality — <b>High</b>, Resolution — <b>144 ppi</b>: a balance of file size and quality (sharp on screen, but the file is not heavy).</li>
+    <li>Open the finished PDF <b>in Acrobat Reader</b>, <b>in a browser</b> and <b>on a phone</b> and test all the buttons and links.</li>
+  </ol>
+
+  <div class="w-hotspot" data-title="Export to Interactive PDF window">
+    <svg viewBox="0 0 700 460" role="img" aria-label="Layout of the Export to Interactive PDF dialog">
+      <rect width="700" height="460" rx="8" fill="#2B2B2B"/>
+      <rect width="700" height="36" rx="8" fill="#323232"/><rect y="20" width="700" height="16" fill="#323232"/>
+      <text x="18" y="24" fill="#E6E6E6" font-size="14" font-family="Segoe UI,sans-serif">Export to Interactive PDF</text>
+      <g font-family="Segoe UI,sans-serif" font-size="13">
+        <rect x="18" y="50" width="70" height="26" rx="4" fill="#3D5A80"/><text x="30" y="68" fill="#fff">General</text><text x="104" y="68" fill="#BDBDBD">Compression</text><text x="200" y="68" fill="#BDBDBD">Advanced</text><text x="282" y="68" fill="#BDBDBD">Security</text>
+        <g fill="#BDBDBD">
+          <text x="30" y="110">Pages:</text><text x="110" y="110" fill="#E6E6E6">◉ All   ○ Range</text><text x="300" y="110">◉ Pages  ○ Spreads</text>
+          <text x="30" y="146">View:</text><rect x="110" y="132" width="150" height="22" rx="3" fill="#1B1B1B"/><text x="118" y="148" fill="#E6E6E6">Fit Page ▾</text>
+          <text x="300" y="146">Layout:</text><rect x="360" y="132" width="150" height="22" rx="3" fill="#1B1B1B"/><text x="368" y="148" fill="#E6E6E6">Single Page ▾</text>
+          <text x="30" y="186" fill="#E6E6E6">☑ Open in Full Screen Mode</text><text x="300" y="186">Page Transitions: From Document ▾</text>
+          <text x="30" y="226">Forms and Media:</text><text x="150" y="226" fill="#E6E6E6">◉ Include All   ○ Appearance Only</text>
+          <text x="30" y="266" fill="#E6E6E6">☑ Create Tagged PDF</text><text x="300" y="266" fill="#E6E6E6">☑ View After Exporting</text>
+          <text x="30" y="306" fill="#E6E6E6">☐ Embed Page Thumbnails   ☑ Create Acrobat Layers</text>
+          <rect x="18" y="326" width="664" height="70" rx="6" fill="#232323" stroke="#3A3A3A"/>
+          <text x="30" y="350" fill="#E6E6E6">Image Handling</text>
+          <text x="30" y="378">Compression: <tspan fill="#E6E6E6">JPEG ▾</tspan></text><text x="230" y="378">JPEG Quality: <tspan fill="#E6E6E6">High ▾</tspan></text><text x="440" y="378">Resolution (ppi): <tspan fill="#E6E6E6">144 ▾</tspan></text>
+        </g>
+        <rect x="490" y="414" width="90" height="30" rx="6" fill="#3A3A3A"/><text x="514" y="434" fill="#eee">Cancel</text>
+        <rect x="590" y="414" width="90" height="30" rx="6" fill="#1473E6"/><text x="618" y="434" fill="#fff">Export</text>
+      </g>
+    </svg>
+    <script type="application/json">
+    [{"x":8,"y":14,"t":"General tab","d":"The main settings. Image compression is set up in detail on the Compression tab."},
+     {"x":22,"y":23,"t":"Pages: All","d":"All pages are exported. Pages/Spreads — as pages or as spreads."},
+     {"x":26,"y":31,"t":"View: Fit Page","d":"When the PDF is opened, the page fits the screen entirely — the user does not have to fiddle with zoom."},
+     {"x":62,"y":31,"t":"Layout: Single Page","d":"Pages are shown one at a time — convenient for the screen."},
+     {"x":20,"y":40,"t":"Open in Full Screen Mode","d":"The PDF opens in full screen — for presentations. Page Transitions are visible only in this mode."},
+     {"x":38,"y":49,"t":"Forms and Media: Include All","d":"Required for buttons, form fields and media to work. Appearance Only — just the outer look (does not work)."},
+     {"x":14,"y":58,"t":"Create Tagged PDF","d":"Accessibility: screen readers understand the order of headings, paragraphs and images."},
+     {"x":20,"y":82,"t":"Compression: JPEG","d":"Compressing images with JPEG is the most effective for photographs."},
+     {"x":45,"y":82,"t":"JPEG Quality: High","d":"High quality: artifacts are unnoticeable, the size is reasonable."},
+     {"x":78,"y":82,"t":"Resolution: 144 ppi","d":"Enough for the screen (sharp even on Retina screens). 300 ppi is an unnecessarily heavy file."},
+     {"x":91,"y":94,"t":"Export","d":"The PDF is created when you click; if View After Exporting is on, it opens right away."}]
+    </script>
+  </div>
+
+  <div class="widget" id="a16-exp">
+    <div class="w-head"><span class="w-badge">Calculator</span><span class="w-title">Export settings: the quality ↔ size balance</span></div>
+    <p class="w-desc">Change the settings for a 6-page catalog with 14 photographs. The approximate file size, the sharpness on screen and a rating of how correct the settings are appear immediately. The goal is to reach the book’s recommendation and get a “green” rating.</p>
+    <div class="demo">
+      <div class="stage"><div class="gauge">
+        <div class="sample"><div class="ph" id="a16-ph"></div><div class="tx" id="a16-phx">Graphic design</div></div>
+        <div><div class="row" style="justify-content:space-between"><span style="color:var(--text-2);font-size:.88rem">Estimated file size</span><span class="big" id="a16-size">—</span></div><div class="gbar"><i id="a16-sbar"></i></div></div>
+        <div><div class="row" style="justify-content:space-between"><span style="color:var(--text-2);font-size:.88rem">Sharpness on screen</span><b id="a16-sharp">—</b></div><div class="gbar"><i id="a16-qbar"></i></div></div>
+        <div class="verdict" id="a16-ver"></div>
+      </div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Export type</label><select id="a16-type"><option value="i">Adobe PDF (Interactive)</option><option value="p">Adobe PDF (Print)</option></select></div>
+        <div class="ctrl"><label>View</label><select id="a16-view"><option>Fit Page</option><option>Actual Size</option></select></div>
+        <div class="ctrl"><label>Forms and Media</label><select id="a16-fm"><option value="all">Include All</option><option value="ap">Appearance Only</option></select></div>
+        <label class="chk"><input type="checkbox" id="a16-tag" checked> Create Tagged PDF</label>
+        <label class="chk"><input type="checkbox" id="a16-fs"> Open in Full Screen Mode</label>
+        <div class="ctrl"><label>JPEG Quality</label><select id="a16-q"><option>Minimum</option><option>Low</option><option>Medium</option><option selected>High</option><option>Maximum</option></select></div>
+        <div class="ctrl"><label>Resolution <output id="a16-ro">144 ppi</output></label><input type="range" id="a16-r" min="0" max="4" value="2"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a16-exp'); if(!root) return;
+    var R=[72,96,144,220,300], Q={Minimum:.35,Low:.55,Medium:.75,High:1,Maximum:1.6}, QS={Minimum:.45,Low:.65,Medium:.82,High:.96,Maximum:1};
+    function $(id){return document.getElementById(id);}
+    function upd(){
+      var ppi=R[+$('a16-r').value]; $('a16-ro').textContent=ppi+' ppi';
+      var q=$('a16-q').value, type=$('a16-type').value;
+      var mb=14*0.11*Math.pow(ppi/144,2)*Q[q]+0.3+($('a16-tag').checked?0.05:0)+(type==='p'?1.2:0);
+      $('a16-size').textContent=(mb<1?Math.round(mb*1024)+' KB':mb.toFixed(1)+' MB');
+      var sb=Math.min(100,mb/8*100); $('a16-sbar').style.width=sb+'%'; $('a16-sbar').style.background=mb<3?'var(--ok)':mb<6?'var(--warn)':'var(--bad)';
+      var sharp=Math.min(1,ppi/144)*QS[q]; var sp=Math.round(sharp*100);
+      $('a16-qbar').style.width=sp+'%'; $('a16-qbar').style.background=sp>85?'var(--ok)':sp>60?'var(--warn)':'var(--bad)';
+      $('a16-sharp').textContent=sp>85?'Tiniq':sp>60?'Slightly blurry':'Blurry, with artifacts';
+      var blur=Math.max(0,(144-ppi)/30)+(1-QS[q])*3; $('a16-ph').style.filter='blur('+blur.toFixed(1)+'px)'; $('a16-phx').style.filter='blur('+(blur*0.6).toFixed(1)+'px)';
+      var msg=[], good=true;
+      if(type==='p'){ msg.push('✗ Buttons and links do not work in a Print PDF — choose <b>Adobe PDF (Interactive)</b>.'); good=false; }
+      if($('a16-fm').value==='ap'){ msg.push('✗ <b>Appearance Only</b> — the buttons remain just a picture. <b>Include All</b> is needed.'); good=false; }
+      if(!$('a16-tag').checked){ msg.push('⚠ Tagged PDF is off — the document is inconvenient for screen readers.'); good=false; }
+      if(ppi>144) msg.push('⚠ '+ppi+'  ppi is excessive for a screen: the file gets heavy, and the eye does not notice the difference.');
+      if(ppi<144) msg.push('⚠ '+ppi+'  ppi — on modern (Retina) screens pictures may look blurry.');
+      if(q==='Minimum'||q==='Low') msg.push('⚠ Low JPEG quality — “squares” (artifacts) appear in the pictures.');
+      if($('a16-view').value!=='Fit Page') msg.push('ℹ Actual Size — the page does not fit on a small screen; Fit Page is more convenient for a catalog.');
+      if($('a16-fs').checked) msg.push('ℹ Full Screen — good for presentations; in an ordinary catalog it can startle the user.');
+      if(good && ppi===144 && q==='High') msg.unshift('<b style="color:var(--ok)">✓ Matches the book’s recommendation: Interactive, Include All, Tagged PDF, JPEG High, 144 ppi.</b>');
+      $('a16-ver').innerHTML=msg.join('<br>')||'The settings are optimal.';
+    }
+    root.querySelectorAll('select,input').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
+    upd();
+  })();
+  </script>
+
+  <h3>Test checklist: in three environments</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">A</div><h4>Acrobat Reader</h4><p>All buttons, Rollover states, bookmarks, full screen and page transitions should work. This is the main “reference” viewer.</p></div>
+    <div class="feature"><div class="ic">B</div><h4>Browser (Chrome, Edge)</h4><p>Hyperlinks and bookmarks usually work; buttons and Rollover often do not. That is why you duplicate the navigation with hyperlinks too.</p></div>
+    <div class="feature"><div class="ic">P</div><h4>Phone</h4><p>There is no mouse — Rollover is not visible. Check that the tel: link opens the call window and that the text is readable (zoom).</p></div>
+  </div>
+
+  <div class="w-kbd" data-title="InDesign keyboard shortcuts trainer"><script type="application/json">
+  [{"k":"Ctrl+N","d":"Create a new document (File → New → Document)"},
+   {"k":"Ctrl+E","d":"Export (File → Export) — Adobe PDF (Interactive)"},
+   {"k":"Ctrl+D","d":"Place an image or file (File → Place)"},
+   {"k":"F12","d":"Open/close the Pages panel"},
+   {"k":"Ctrl+J","d":"Go to a page (Layout → Go to Page)"},
+   {"k":"Shift+W","d":"Presentation mode — view the page on screen like a presentation"},
+   {"k":"Ctrl+0","d":"Fit the page in the window (Fit Page in Window)"},
+   {"k":"Ctrl+Alt+Shift+P","d":"Package — gather all the files into one folder"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab ko'ring va izohlang">
+  <h2>Test exercises</h2>
+  <p class="lead-p">Do the following 10 tests in the program one after another. In each, first predict the result, then try it and compare it with the explanation. In the “deliberate mistake” tests, make the mistake yourself and learn to recognize its signs.</p>
+  <div class="w-trials" data-title="10 tests on interactive PDF"><script type="application/json">
+[
+ {
+  "t": "Adding the Rollover state to a button correctly",
+  "time": "4 min",
+  "task": "<ol><li>Draw a dark blue rectangle with white “Courses” text on top of it and select both → <span class=\"menu\">Object → Interactive → Convert to Button<\/span>.<\/li><li><span class=\"menu\">Window → Interactive → Buttons and Forms<\/span> panel: click the <b>[Rollover]<\/b> row in the Appearance list.<\/li><li>Now make the button’s background on the page pink (#FF3D7F).<\/li><li>In Appearance, click the [Normal] and [Rollover] rows in turn and look at the button.<\/li><\/ol>",
+  "observe": "[Rollover] qatori bosilganda roʻyxatda nima paydo boʻladi va [Normal] holatining rangi oʻzgardimi?",
+  "predict": {
+   "q": "After you make the background pink in Rollover, what will the [Normal] state be?",
+   "o": [
+    "It will be pink too — a button is a single object",
+    "It stays dark blue",
+    "It stays colorless (transparent)"
+   ],
+   "a": 1
+  },
+  "result": "[Rollover] qatori bosilganda u faollashadi va Normal’dan nusxa oladi. Pushti rang faqat Rollover’ga yoziladi, [Normal] toʻq koʻkligicha qoladi.",
+  "why": "A button is an object made of several <b>states<\/b> (state): each state stores its own look separately. InDesign always writes an edit to the state <b>selected<\/b> in the Appearance list. So you must select the state first and then change it — otherwise another state gets “broken”.",
+  "more": "[Click] holatini ham yoqing va uni toʻqroq pushti qiling. EPUB Interactivity Preview’da uchala holatni sinang."
+ },
+ {
+  "t": "Deliberate mistake: changing the color without selecting a state",
+  "time": "3 min",
+  "task": "<ol><li>Create a new button (<span class=\"menu\">Object → Interactive → Convert to Button<\/span>), with only [Normal] in Appearance.<\/li><li>Click the [Rollover] row to turn it on, then immediately click the <b>[Normal]<\/b> row again.<\/li><li>Now, meaning to give the “Rollover color”, make the background yellow.<\/li><li><span class=\"menu\">Window → Interactive → EPUB Interactivity Preview<\/span>: click ▶ and move the mouse over the button.<\/li><\/ol>",
+  "observe": "In Preview, does the color change when the mouse is over the button?",
+  "predict": {
+   "q": "What do you see when the mouse is over the button?",
+   "o": [
+    "The button is blue, and yellow when the mouse is over it — the goal is achieved",
+    "The button is yellow, and yellow when the mouse is over it",
+    "The button is yellow, and blue when the mouse is over it — the effect is reversed"
+   ],
+   "a": 2
+  },
+  "result": "The yellow color was written to the [Normal] state. When [Rollover] was turned on, it had copied Normal (blue). As a result, the button is usually yellow and turns blue when the mouse is over it — the effect works in reverse.",
+  "why": "This is the most common mistake, known as “the Rollover color is the same as Normal”. InDesign does not show on the page which state is active — only the selected row in the Buttons and Forms panel tells you. Every time before you set a color, look at the panel and check that the right state is selected.",
+  "more": "Fix the mistake: make [Normal] blue again, select [Rollover], make it yellow and test again in Preview."
+ },
+ {
+  "t": "A button on the Parent page appears on all pages",
+  "time": "4 min",
+  "task": "<ol><li><span class=\"menu\">Window → Pages<\/span> (<kbd>F12<\/kbd>) panel: double-click <b>A-Parent<\/b> and place a “Home” button at the top (Action: Go To Page → 1).<\/li><li>Go to page 3 and try to select the button with a plain click.<\/li><li>Then hold down <kbd>Ctrl<\/kbd>+<kbd>Shift<\/kbd> and click the button.<\/li><\/ol>",
+  "observe": "Is the button on pages 2–6? Is it selected with a plain click?",
+  "predict": {
+   "q": "On page 3, can you select the button from the parent with a plain click?",
+   "o": [
+    "No — it is a parent object; it is “freed” (overridden) only by Ctrl+Shift+click",
+    "Yes, it is selected like an ordinary object",
+    "No, and it cannot be changed at all"
+   ],
+   "a": 0
+  },
+  "result": "The button is visible on all pages, but it is not selected with a plain click. Ctrl+Shift+click overrides it for this page — now only this copy can be edited.",
+  "why": "A parent page is a template: the objects on it are repeated on all pages based on it and are edited in one place. On the document pages they are protected so that you do not move them by accident. An overridden copy partly breaks the link with the parent, so edit the navigation only on the parent whenever possible.",
+  "more": "Restore the overridden button to its original state: Pages panel menu → Parent Pages → Remove All Local Overrides."
+ },
+ {
+  "t": "Event: On Roll Over and On Release or Tap",
+  "time": "4 min",
+  "task": "<ol><li>Select the “Teachers” button and in the Buttons and Forms panel set <b>Event: On Roll Over<\/b> (Action: Go To Page → 5).<\/li><li>In EPUB Interactivity Preview move the mouse over the button — do not click.<\/li><li>Export the file as an Interactive PDF, open it in a PDF viewer on your phone and touch the button with a finger.<\/li><li>Set the Event back to <b>On Release or Tap<\/b> and test again.<\/li><\/ol>",
+  "observe": "On a computer, does the jump happen without clicking? And on a phone?",
+  "predict": {
+   "q": "How does the On Roll Over event work on a phone?",
+   "o": [
+    "As on a computer: it jumps when a finger touches",
+    "Unreliable or does not work at all — a touchscreen has no “hovering”",
+    "On a phone it works only when touched twice"
+   ],
+   "a": 1
+  },
+  "result": "On a computer the page changes as soon as the mouse moves over the button (the user does not expect this). On a phone the event is unreliable or does not work at all.",
+  "why": "On Roll Over — the cursor entering the object’s boundary; a touchscreen has no cursor, so this event is not guaranteed. For navigation use <b>On Release or Tap<\/b>: it fires both when the mouse is released and when a finger touches. On Roll Over is good only for an extra effect (for example, showing a hint).",
+  "more": "Open the same PDF in a browser (Chrome/Edge): compare which buttons work and which hyperlinks work."
+ },
+ {
+  "t": "Hyperlink: switching the Zoom Setting",
+  "time": "3 min",
+  "task": "<ol><li>Select the course card on page 2 → <span class=\"menu\">Window → Interactive → Hyperlinks<\/span> → Create New Hyperlink → Link To: <b>Page<\/b>, Page: 3.<\/li><li>Set Zoom Setting: <b>Inherit Zoom<\/b> and export. In Acrobat, zoom the page to 400 % and click the link.<\/li><li>Change the Zoom Setting to <b>Fit in Window<\/b>, export again and test the same way.<\/li><\/ol>",
+  "observe": "At what zoom does the page you jump to (page 3) open on the screen?",
+  "predict": {
+   "q": "With Inherit Zoom, if the link is clicked at 400 %, how does page 3 open?",
+   "o": [
+    "The whole page always fits the screen",
+    "The 400 % zoom is kept, and only a piece of the page is visible",
+    "The zoom returns to 100 %"
+   ],
+   "a": 1
+  },
+  "result": "Inherit Zoom “inherits” the current zoom — the page is at 400 %, and only one corner is visible. Fit in Window, on the other hand, fits the whole page to the screen every time.",
+  "why": "Zoom Setting defines how the view looks after jumping to the link’s destination. In a catalog, the user should see the page they jumped to as a whole right away, so Fit in Window is convenient in Page links. Inherit Zoom is useful in text documents, when the zoom the reader chose has to be kept.",
+  "more": "Try Fit Width too — what is the difference on a horizontal page?"
+ },
+ {
+  "t": "Deliberate mistake: a URL without a protocol",
+  "time": "3 min",
+  "task": "<ol><li>Select the website address on the Contact page → Create New Hyperlink → Link To: <b>URL<\/b>.<\/li><li>In the URL field delete the <code>http://<\/code> part and write only <code>ilm-markazi.uz<\/code>.<\/li><li>For the phone number give URL: <code>tel:+998742000000<\/code>.<\/li><li>Export to Interactive PDF and click both links in Acrobat Reader.<\/li><\/ol>",
+  "observe": "Does the website open in the browser? What message does Acrobat show?",
+  "predict": {
+   "q": "How does a link without a protocol, <code>ilm-markazi.uz<\/code>, work in a PDF?",
+   "o": [
+    "It works correctly — the program adds https:// itself",
+    "Unreliable: the viewer may take it for a file or relative path and not open the website",
+    "The link is not created at all"
+   ],
+   "a": 1
+  },
+  "result": "In many viewers the website does not open or an error such as “file not found” appears. The <code>tel:<\/code> link offers a calling app on a computer, and on a phone it opens the dial window.",
+  "why": "The <b>scheme<\/b> at the start of a URL (<code>https:<\/code>, <code>mailto:<\/code>, <code>tel:<\/code>) tells the viewer which program should open the link. A program is not obliged to guess that a scheme-less entry is an internet address — the result depends on the viewer. So always write the full address: <code>https://ilm-markazi.uz<\/code>.",
+  "more": "Choose the Email type (Link To: Email) and fill in the Subject field — does the mail program open with the subject?"
+ },
+ {
+  "t": "Bookmarks from the table of contents: Create PDF Bookmarks",
+  "time": "5 min",
+  "task": "<ol><li>Give each page heading the “Page title” Paragraph Style.<\/li><li><span class=\"menu\">Layout → Table of Contents<\/span> → add that style, <b>Create PDF Bookmarks<\/b> — <b>turn it off<\/b> → OK, place the table of contents.<\/li><li><span class=\"menu\">Window → Interactive → Bookmarks<\/span> — open the panel.<\/li><li>Open Table of Contents again, <b>turn the checkbox on<\/b> and replace the existing table of contents (Replace Existing Table of Contents).<\/li><\/ol>",
+  "observe": "How many bookmarks are in the Bookmarks panel in both cases?",
+  "predict": {
+   "q": "What does the Bookmarks panel look like when the checkbox is off?",
+   "o": [
+    "Empty — the table of contents is there, but no bookmarks were created",
+    "The bookmarks are created anyway",
+    "Only the first heading becomes a bookmark"
+   ],
+   "a": 0
+  },
+  "result": "Without the checkbox the table of contents appears on the page, but the Bookmarks panel is empty. Once the checkbox is on, a bookmark appears automatically for every heading.",
+  "why": "The table of contents (the text on the page) and the bookmarks (the side panel of the PDF viewer) are two different things, but InDesign builds them from one source — the Paragraph Styles. If a heading has not been given a style, it ends up in neither the table of contents nor the bookmarks. That is why styles are the “skeleton” of an interactive document.",
+  "more": "In the Bookmarks panel, drag “Graphic design” and “Web development” into “Courses” to make a nested structure, and check it in the PDF."
+ },
+ {
+  "t": "Deliberate mistake: Forms and Media — Appearance Only",
+  "time": "3 min",
+  "task": "<ol><li><span class=\"menu\">File → Export<\/span> (<kbd>Ctrl<\/kbd>+<kbd>E<\/kbd>) → Adobe PDF (Interactive).<\/li><li>On the General tab choose <b>Forms and Media: Appearance Only<\/b> and save the file as <code>test_appearance.pdf<\/code>.<\/li><li>Export the same thing with <b>Include All<\/b> as <code>test_all.pdf<\/code>.<\/li><li>Open both in Acrobat Reader and click the menu buttons and the card hyperlinks.<\/li><\/ol>",
+  "observe": "In which file do the buttons work? And the hyperlinks?",
+  "predict": {
+   "q": "What are the buttons like in a PDF exported with Appearance Only?",
+   "o": [
+    "Only Rollover works; clicking does not",
+    "Fully working",
+    "Visible, but nothing happens when clicked"
+   ],
+   "a": 2
+  },
+  "result": "In test_appearance.pdf the buttons have become a “picture” — clicking and Rollover do not work. The hyperlinks keep working because they do not depend on the Forms and Media setting.",
+  "why": "<b>Appearance Only<\/b> draws only the Normal look of buttons and forms as static graphics. <b>Include All<\/b>, on the other hand, writes them into the PDF as interactive fields. The most common reason for the complaint “the buttons do not work in the PDF” is exactly this setting, or exporting with Adobe PDF (Print).",
+  "more": "Also try exporting the same file with <b>Adobe PDF (Print)<\/b>: what happens to the buttons and links?"
+ },
+ {
+  "t": "Resolution: 72, 144 and 300 ppi — size and sharpness",
+  "time": "5 min",
+  "task": "<ol><li>Export to Interactive PDF → <b>Compression<\/b> tab: Compression — JPEG, JPEG Quality — High.<\/li><li>Set Resolution (ppi) in turn to <b>72<\/b>, <b>144<\/b> and <b>300<\/b> and export three files.<\/li><li>Write down the file sizes in Explorer (Properties) and compare each one in Acrobat at 200 % zoom on a photograph.<\/li><\/ol>",
+  "observe": "How does the size change? Can the eye tell the difference between 144 and 300 ppi?",
+  "predict": {
+   "q": "How does the file size change when going from 144 to 300 ppi?",
+   "o": [
+    "It roughly doubles",
+    "Deyarli oʻzgarmaydi",
+    "It roughly quadruples (if the original picture is large enough)"
+   ],
+   "a": 2
+  },
+  "result": "The 300 ppi file is several times heavier than the 144 ppi one, but on an ordinary screen the difference is barely noticeable. At 72 ppi, pictures look blurry on modern (Retina) screens.",
+  "why": "The number of pixels in a picture depends on both sides: if ppi grows 2.08 times, the number of pixels grows ≈ 2.08² ≈ 4.3 times (if the original picture is large enough). For a screen, 144 ppi is a compromise that is sharp even on high-density screens and reasonable in size. 300 ppi is needed for print; in an interactive PDF it is an unnecessary load.",
+  "more": "Keep Resolution at 144 and set JPEG Quality to Minimum — do “squares” (artifacts) appear in the pictures?"
+ },
+ {
+  "t": "Full Screen and Page Transitions",
+  "time": "5 min",
+  "task": "<ol><li><span class=\"menu\">Window → Interactive → Page Transitions<\/span> panel: choose Transition: <b>Dissolve<\/b> and from the panel menu click <b>Apply to All Spreads<\/b>.<\/li><li>On export turn <b>Open in Full Screen Mode<\/b> off and save with Page Transitions: From Document. Flip through the pages in Acrobat.<\/li><li>Now turn Open in Full Screen Mode on, export again and flip through (the <kbd>→<\/kbd> key).<\/li><\/ol>",
+  "observe": "In which case is a smooth transition between pages visible?",
+  "predict": {
+   "q": "In an ordinary window (Full Screen off), is the Dissolve transition visible?",
+   "o": [
+    "No — transitions are shown only in full-screen mode",
+    "Yes, always visible",
+    "Visible only on the first page"
+   ],
+   "a": 0
+  },
+  "result": "In an ordinary window the pages simply switch. In full screen (Full Screen) the smooth Dissolve transition is visible.",
+  "why": "Acrobat plays page transitions as an effect meant for presentation mode — full screen; in ordinary scrolling reading they are off. That is why Page Transitions make sense only in PDFs used like a “slide show”. Opening an ordinary catalog in Full Screen can startle the user.",
+  "more": "Exit full screen with Esc. Check whether the transitions work in a browser and on a phone and write down the result."
+ }
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Koʻp uchraydigan xatolar" data-sub="Xatolar">
+  <h2>Common mistakes</h2>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>The buttons do not work in the PDF at all.</b> Cause: <b>exported with Adobe PDF (Print)</b> or Forms and Media — <b>Appearance Only</b>. Fix: <span class="menu">File → Export → Adobe PDF (Interactive)</span>, <b>Include All</b>.</p></div>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>The menu does not work in the browser, and the user gets “locked in”.</b> Cause: the navigation relies only on buttons. Fix: add <b>hyperlinks</b> to the same pages in the footer or the table of contents, and create bookmarks.</p></div>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>The Rollover color is the same as Normal.</b> Cause: the color was changed without selecting the [Rollover] state — the change was written to the Normal state. Fix: first click the <b>[Rollover]</b> row in the Appearance list, then change the color.</p></div>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>The website link does not open.</b> Cause: the URL is written in the form <code>www.misol.uz</code>, without a protocol. Fix: <code>https://misol.uz</code>; for a phone use <code>tel:</code>, for e-mail the Email type (<code>mailto:</code>).</p></div>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>The PDF is very heavy (50+ MB) and opens slowly on a phone.</b> Cause: 300 ppi and Maximum quality. Fix: <b>JPEG, High, 144 ppi</b>.</p></div>
+  <div class="dodont">
+    <div class="do"><h4>Correct</h4><ul><li>Putting the navigation on the Parent page</li><li>Giving buttons meaningful names (btn_Kurslar)</li><li>Event: On Release or Tap</li><li>A way back to “Home” from every page</li><li>Testing in three environments</li></ul></div>
+    <div class="dont"><h4>Wrong</h4><ul><li>Copying the menu to every page by hand</li><li>Relying only on the On Roll Over event (does not work on a phone)</li><li>A screen document with Facing Pages turned on</li><li>Testing only in InDesign’s preview and never opening the PDF</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Review</h2>
+  <div class="w-match" data-title="A tool and its path"><script type="application/json">
+  [["Hyperlinks","Window → Interactive → Hyperlinks"],["Cross-References","Type → Hyperlinks & Cross-References"],["Table of Contents","Layout → Table of Contents"],["Convert to Button","Object → Interactive → Convert to Button"],["Interactive export","File → Export → Adobe PDF (Interactive)"],["Preview in advance","Window → Interactive → EPUB Interactivity Preview"]]
+  </script></div>
+  <div class="w-match" data-title="States and events"><script type="application/json">
+  [["Normal","The ordinary look of a button"],["Rollover","The look while the mouse is over it"],["Click","The look at the moment of pressing"],["On Release or Tap","When released or when the screen is touched"],["Go To Next Page","The action of going to the next page"]]
+  </script></div>
+  <div class="w-order" data-title="The order of building an interactive catalog"><script type="application/json">
+  ["Create a document: Web intent, 1920×1080 px, 6 pages, Facing Pages off","Place the navigation bar on the Parent page","Convert the objects to buttons and give them the Go To Page action","Add the Rollover state to the buttons","Turn the cards and contact details into hyperlinks","Table of Contents + Create PDF Bookmarks","Test in EPUB Interactivity Preview","Export Adobe PDF (Interactive) and check in three environments"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>Individual task options</h2>
+  <p>The student completes the sample task from the class independently on the option topic that matches their number in the register (from option 11 the list repeats from the start). The document must have at least 6 pages, navigation on the Parent page, at least 2 kinds of hyperlinks, and bookmarks.</p>
+  <div class="w-variant" data-title="Table 16.2. Individual task options"><script type="application/json">
+  ["Training center catalog","Restaurant menu","Personal portfolio","Product catalog","Tourist guide","Electronic magazine","Company presentation","Museum guide","Study guide","Event program"]
+  </script></div>
+  <div class="callout tip"><span class="ct">Practical tip</span><p>Tie the option topic to the local context: “A museum guide to Andijan’s Babur Garden”, “A product catalog of Margilan atlas”, “A teahouse menu” — the work turns out more vivid.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻz-oʻzini baholash">
+  <h2>Grading criteria</h2>
+  <p>Before submitting your work, check and tick each item (10 points in total).</p>
+  <ul class="checklist">
+    <li data-pts="1">The document is in Web/Mobile intent, 1920×1080 px, Facing Pages off, at least 6 pages</li>
+    <li data-pts="2">A navigation bar on the Parent page: 4 buttons, each going to the right page with Go To Page</li>
+    <li data-pts="1">The buttons have a Rollover (and Click) state, and the look clearly differs</li>
+    <li data-pts="1">The cards are hyperlinked to detail pages, and there is a way back</li>
+    <li data-pts="1">On the Contact page, the tel:, mailto: and URL links work</li>
+    <li data-pts="1">Bookmarks are created with Table of Contents and Create PDF Bookmarks</li>
+    <li data-pts="2">Adobe PDF (Interactive) is exported with the right settings (Include All, Tagged PDF, JPEG High, 144 ppi)</li>
+    <li data-pts="1">The PDF was tested in Acrobat Reader, a browser and on a phone; the main navigation is also provided with hyperlinks</li>
+  </ul>
+</section>
+
+<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Topshirish">
+  <h2>Saving and submitting the files</h2>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>INDD</h4><p>The working file: <code>Familiya_A16_katalog.indd</code>. It is saved for editing.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Interactive PDF</h4><p><code>Familiya_A16_katalog.pdf</code> — Adobe PDF (Interactive), the main result to submit.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Package</h4><p><span class="menu">File → Package</span> — a single folder with the images and fonts (send it as a ZIP).</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Important</span><p>Before submitting, open and check the PDF <b>without InDesign</b> — in an ordinary Acrobat Reader. The teacher will see exactly this file.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Review questions</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1. How does an interactive PDF differ from a print PDF, and where is it used?</summary><p>A print PDF is designed only for printing on paper (CMYK, 300 ppi, bleed). An interactive PDF is read on the screen: you can click contents entries to jump to a section, follow a link to a website, and flip through pages with buttons. It is widely used for e-catalogs, portfolios, presentations, price lists and e-textbooks.</p></details>
+    <details class="qa"><summary>2. How is a hyperlink created in InDesign? What kinds of addresses can you link to?</summary><p>Select the text or object → <span class="menu">Window → Interactive → Hyperlinks</span> panel’s <b>Create New Hyperlink</b> → choose a type from the <b>Link To</b> list: <b>URL</b> (a website, also <code>tel:</code>), <b>Email</b> (<code>mailto:</code>), <b>Page</b> (another page of the document). You can also link to a text anchor (Text Anchor).</p></details>
+    <details class="qa"><summary>3. What do a button’s Event, Action and Appearance parameters mean?</summary><p><b>Event</b> — when the button fires (for example, On Release or Tap — when released or touched). <b>Action</b> — what it does (Go To Next Page, Go To Page, Go To URL, etc.). <b>Appearance</b> — its look by state: Normal (ordinary), Rollover (mouse over it), Click (while pressed).</p></details>
+    <details class="qa"><summary>4. How are PDF bookmarks created automatically?</summary><p>When you create a table of contents with <span class="menu">Layout → Table of Contents</span>, the <b>Create PDF Bookmarks</b> checkbox is turned on — every heading that goes into the table of contents becomes a bookmark in the PDF side panel. Manually, they are added with the New Bookmark button in the Bookmarks panel.</p></details>
+    <details class="qa"><summary>5. Which settings are important in the Interactive PDF export, and why?</summary><p><span class="menu">File → Export → Adobe PDF (Interactive)</span>. <b>Pages: All</b>; <b>View: Fit Page</b>, <b>Layout: Single Page</b> — convenient viewing on the screen; <b>Open in Full Screen Mode</b> — for presentations; <b>Forms and Media: Include All</b> — so that buttons and media work; <b>Create Tagged PDF</b> — usability (accessibility); <b>Image Handling: JPEG, High, 144 ppi</b> — a balance of file size and quality. Then the PDF is tested in Acrobat Reader, a browser and on a phone.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Self-check</h2>
+  <div class="w-quiz" data-title="8 questions"><script type="application/json">
+  [{"q":"Which is the path to turn an object into a button?","o":["Object → Interactive → Convert to Button","Window → Interactive → Bookmarks","Type → Hyperlinks & Cross-References","Layout → Table of Contents"],"a":0,"e":"Convert to Button is in the Object → Interactive menu."},
+   {"q":"What is the state called when the mouse is over the button?","o":["Rollover","Normal","Click","Hidden"],"a":0,"e":"Rollover — with the mouse over it; Click — at the moment of pressing."},
+   {"q":"What is turned on in the Table of Contents window to create bookmarks automatically?","o":["Create PDF Bookmarks","Include Book Documents","Replace Existing Table","Run-in"],"a":0,"e":"Create PDF Bookmarks — the contents entries become bookmarks."},
+   {"q":"What image resolution does the book recommend (Interactive PDF)?","o":["144 ppi","300 ppi","600 ppi","36 ppi"],"a":0,"e":"JPEG, High, 144 ppi — a balance of file size and quality."},
+   {"q":"Because buttons may not work in a browser, what is recommended?","o":["Provide the main navigation with hyperlinks as well","Make the buttons bigger","Export a Print PDF","Turn off the Rollover state"],"a":0,"e":"NOTE: some viewers support only plain hyperlinks."},
+   {"q":"Why is Create Tagged PDF turned on?","o":["For accessibility","To reduce the file size","To convert images to CMYK","To add bleed"],"a":0,"e":"Tags tell screen readers the structure of the document."},
+   {"q":"With what parameters is the sample catalog document created?","o":["Web, 1920×1080 px, 6 pages, Facing Pages off","Print, A4, 6 pages, Facing Pages on","Web, 800×600 px, 1 page","Mobile, 1080×1920 px, 12 pages, Facing Pages on"],"a":0,"e":"The book: Intent Web (or Mobile), 1920×1080 px, Pages 6, Facing Pages off."},
+   {"q":"Where can you get ready-made arrow and navigation buttons?","o":["Sample Buttons and Forms in the Buttons and Forms panel menu","The Swatches panel","The Glyphs panel","Adobe Stock"],"a":0,"e":"The Sample Buttons and Forms library has ready-made buttons with the states already set up."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>Summary</h2>
+  <div class="takeaways">
+    <div><b>For the screen — different rules</b>Web intent, RGB, pixels, 144 ppi, Facing Pages off.</div>
+    <div><b>Three bricks</b>A hyperlink, a bookmark and a button are the basis of an interactive PDF.</div>
+    <div><b>A button = Appearance + Event + Action</b>The Normal/Rollover/Click states give the user feedback.</div>
+    <div><b>The Parent page</b>The navigation is drawn once — and works on all pages.</div>
+    <div><b>Backup navigation</b>Buttons do not work everywhere — duplicate them with hyperlinks and bookmarks.</div>
+    <div><b>Testing is mandatory</b>Click every link in Acrobat Reader, a browser and on a phone.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Your result in this lesson</h2>
+  <p style="color:var(--text-2);margin:0">The results are saved in this browser. Read all the sections and complete the exercises.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Print / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><a class="prev" href="15_Photoshopda_vizual_metafora_va_semiotik_belgilar_asosida_kom.html"><small>← Previous lesson</small><b>Practical 15. Composition in Photoshop based on visual metaphor and semiotic signs</b></a><a class="next" href="17_Portfolio_sahifalari_dizayni.html"><small>Next lesson →</small><b>Practical 17. Portfolio page design</b></a></nav>
+<footer class="foot">Based on the textbook “Computer Graphics” by Djuraboyev M.K., Hakimov B.M. · Andijan State University · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+'  section'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab  '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Test your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question  '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'A good result. Review the questions you got wrong.':p>=56?'Satisfactory. Read the topic through once more.':'Read the topic again and retake the test.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+'  correct answers (out of  '+data.length+' )</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Retake</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result:  '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'False')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Again'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pairs');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click an item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Choose from the left column first'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes:  '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Sequence','Put them in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Drag the items or use the ↑ ↓ buttons to put them in the correct order, then click “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Excellent.':'<b>'+got+' / '+data.length+'</b> items are in place. Rearrange the ones marked in red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Sequence'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Open all'), b=el('button','btn sm','Close all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>List of all keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Keys</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join('  or  ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which keys?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>In a row: <b>'+streak+'</b></span><span>Record: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Keyboard shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Learn by clicking the dots');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Select a dot</b><p>Click the numbered dots on the picture — the purpose of each element appears here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+'  explored'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual task','Find your option');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g. 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your option —  '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'  — the list repeats, so this matches option  '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('option',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('option',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+'  pts'):(n+' / '+items.length+'  done'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+'  pts</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Resume';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time is up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall result in the exercises</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all the results and marks in this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Test exercises</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Do each test in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All the marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Open all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Done: <b>'+d+' / '+data.length+'</b>'+(p?'  · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Test predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Close all':'Open all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Test  '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — do it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is that? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('You learn more effectively if you predict first. Open the explanation anyway?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

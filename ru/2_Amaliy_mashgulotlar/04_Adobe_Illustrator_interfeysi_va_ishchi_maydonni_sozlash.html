@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практическое занятие 4. Интерфейс Adobe Illustrator и настройка рабочей среды — Компьютерная графика</title>
+<meta name="description" content="В одном файле вы создадите афишу, флаер, визитку и пост для Instagram — четыре разных артборда с правильным вылетом (bleed) и цветовым режимом. Затем настроите собственную рабочую среду и создадите шаблон .ait для повторного использования.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ai">
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "практика", "num": 4, "prog": "ai", "title": "Интерфейс Adobe Illustrator и настройка рабочей среды", "lead": "В одном файле вы создадите афишу, флаер, визитку и пост для Instagram — четыре разных артборда с правильным вылетом (bleed) и цветовым режимом. Затем настроите собственную рабочую среду и создадите шаблон .ait для повторного использования.", "duration": "2 академических часа (80 минут)", "goals": ["правильно задавать параметры нового документа в Illustrator для печати и экрана", "создавать, называть и упорядочивать несколько артбордов разных размеров в одном документе", "правильно использовать вылет (bleed) и безопасную зону", "расставить нужные панели и сохранить собственную рабочую среду (workspace)", "назначить команде собственное сочетание клавиш", "сохранять документ как шаблон .ait, как AI и как многостраничный PDF"], "plan": ["Создание нового документа и параметры артбордов", "Панели и индивидуальная рабочая среда", "Образец задания: многоартбордный документ и собственная рабочая среда", "Сохранение документа как шаблона"], "equipment": "Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, а также файлы изображений и шрифтов, выданные для занятия.", "file": "04_Adobe_Illustrator_interfeysi_va_ishchi_maydonni_sozlash.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ai</span><span>Компьютерная графика</span></a>
+  <span class="crumb">/ Практическое занятие / Практическое занятие 4</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цвет темы" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Освоение: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Практическое занятие · Adobe Illustrator</span>
+  <h1>Интерфейс Adobe Illustrator и настройка рабочей среды</h1>
+  <p class="lead">В одном файле вы создадите афишу, флаер, визитку и пост для Instagram — четыре разных артборда с правильным вылетом (bleed) и цветовым режимом. Затем настроите собственную рабочую среду и создадите шаблон .ait для повторного использования.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Практическое занятие 4</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">🛠 <b>Adobe Illustrator</b></span>
+    <span class="chip">🎓 60610100 – Информационные системы и технологии</span>
+  </div>
+  <div class="num">04</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Цели и план занятия</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу занятия вы сможете…</h4><ul class="clean"><li>правильно задавать параметры нового документа в Illustrator для печати и экрана</li><li>создавать, называть и упорядочивать несколько артбордов разных размеров в одном документе</li><li>правильно использовать вылет (bleed) и безопасную зону</li><li>расставить нужные панели и сохранить собственную рабочую среду (workspace)</li><li>назначить команде собственное сочетание клавиш</li><li>сохранять документ как шаблон .ait, как AI и как многостраничный PDF</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Создание нового документа и параметры артбордов</li><li>Панели и индивидуальная рабочая среда</li><li>Образец задания: многоартбордный документ и собственная рабочая среда</li><li>Сохранение документа как шаблона</li></ol></div></div><div class="callout note"><span class="ct">Необходимое оборудование и программы</span><p>Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, а также файлы изображений и шрифтов, выданные для занятия.</p></div></section>
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Основные понятия</h2>
+  <p class="lead-p">Повторите термины перед началом занятия — нажмите на карточку.</p>
+  <div class="w-flip" data-title="Термины занятия"><script type="application/json">
+  [
+   {"t":"Artboard","d":"Рабочая область в Illustrator, которая выводится на печать или экспортируется. В одном документе их может быть до 1000."},
+   {"t":"Preset","d":"Готовый шаблон размера и параметров документа (A4, 1080×1080 px и т. д.)."},
+   {"t":"Raster Effects","d":"Разрешение растровых эффектов, таких как тень и размытие: экран — 72 ppi, печать — 300 ppi."},
+   {"t":"Template (.ait)","d":"Шаблон документа Illustrator для повторного использования. При открытии создаётся копия, исходный файл не меняется."},
+   {"t":"Bleed","d":"Запасная область за линией реза (в печати 3 мм с каждой стороны). Фон растягивается до этой линии."},
+   {"t":"Безопасная зона (safe area)","d":"Отступ 5 мм внутрь от линии реза. Текст и логотип должны находиться внутри этой зоны — при резке они не «съедаются»."},
+   {"t":"Workspace (рабочая среда)","d":"Сохранённое расположение панелей. Свою рабочую среду вы сохраняете через Window → Workspace → New Workspace."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Yangi hujjat va artboard" data-sub="4.1-mavzu">
+  <h2>Создание нового документа и параметры артбордов</h2>
+  <p>Новый документ создаётся в окне <span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) (рис. 4.1). <strong>Вверху окна</strong> — готовые шаблоны, сгруппированные по назначению (<strong>Mobile, Web, Print, Film &amp; Video, Art &amp; Illustration</strong>), а <strong>справа</strong> — <strong>Preset Details</strong>, параметры документа. Нажимайте на цифровые точки и изучите каждый элемент окна.</p>
+
+  <div class="w-hotspot" data-title="Рис. 4.1. Окно New Document в Illustrator">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Макет окна New Document в Illustrator" font-family="Segoe UI, sans-serif">
+      <rect width="1000" height="600" fill="#1E1E1E"/>
+      <rect x="20" y="16" width="960" height="568" rx="10" fill="#2B2B2B" stroke="#3A3A3A"/>
+      <text x="40" y="46" font-size="15" fill="#EDEDED" font-weight="700">New Document</text><text x="950" y="46" font-size="15" fill="#AAA">✕</text>
+      <g font-size="13" fill="#BDBDBD">
+        <text x="40" y="84">Recent</text><text x="110" y="84">Saved</text><text x="172" y="84">Mobile</text><text x="240" y="84">Web</text>
+        <text x="296" y="84" fill="#fff" font-weight="700">Print</text><rect x="292" y="92" width="40" height="3" fill="#FF9A00"/>
+        <text x="356" y="84">Film &amp; Video</text><text x="460" y="84">Art &amp; Illustration</text>
+      </g>
+      <rect x="40" y="100" width="640" height="1" fill="#3A3A3A"/>
+      <text x="40" y="128" font-size="12" fill="#999" letter-spacing="1">BLANK DOCUMENT PRESETS  (8)</text>
+      <g font-size="11.5" fill="#D0D0D0">
+        <g><rect x="40" y="142" width="140" height="150" rx="6" fill="#323232" stroke="#FF9A00" stroke-width="2"/><rect x="88" y="158" width="44" height="62" fill="#fff"/><text x="52" y="248" font-weight="700" fill="#fff">A4</text><text x="52" y="266" fill="#999">210 × 297 mm</text></g>
+        <g><rect x="196" y="142" width="140" height="150" rx="6" fill="#323232"/><rect x="246" y="162" width="40" height="54" fill="#fff"/><text x="208" y="248" font-weight="700">Letter</text><text x="208" y="266" fill="#999">215,9 × 279,4 mm</text></g>
+        <g><rect x="352" y="142" width="140" height="150" rx="6" fill="#323232"/><rect x="392" y="164" width="60" height="50" fill="#fff"/><text x="364" y="248" font-weight="700">Legal</text><text x="364" y="266" fill="#999">215,9 × 355,6 mm</text></g>
+        <g><rect x="508" y="142" width="140" height="150" rx="6" fill="#323232"/><rect x="558" y="154" width="40" height="70" fill="#fff"/><text x="520" y="248" font-weight="700">Tabloid</text><text x="520" y="266" fill="#999">279,4 × 431,8 mm</text></g>
+      </g>
+      <text x="40" y="330" font-size="12" fill="#999" letter-spacing="1">TEMPLATES FROM ADOBE STOCK</text>
+      <g><rect x="40" y="344" width="140" height="120" rx="6" fill="#3B2F4A"/><rect x="196" y="344" width="140" height="120" rx="6" fill="#2F4A44"/><rect x="352" y="344" width="140" height="120" rx="6" fill="#4A3A2F"/><rect x="508" y="344" width="140" height="120" rx="6" fill="#2F3B4A"/>
+        <circle cx="110" cy="394" r="26" fill="#FF3D7F" opacity=".7"/><rect x="226" y="372" width="80" height="12" fill="#3DDC97" opacity=".7"/><rect x="226" y="392" width="60" height="8" fill="#3DDC97" opacity=".4"/><path d="M380 450 L422 380 L464 450 Z" fill="#FFC145" opacity=".7"/><rect x="538" y="370" width="80" height="70" fill="#31A8FF" opacity=".5"/></g>
+      <rect x="40" y="484" width="640" height="34" rx="6" fill="#232323"/><text x="56" y="506" font-size="12.5" fill="#888">🔍  Find more templates on Adobe Stock</text>
+      <!-- preset details -->
+      <rect x="700" y="60" width="270" height="512" fill="#262626"/>
+      <g font-size="12" fill="#BDBDBD">
+        <text x="716" y="86" fill="#999" letter-spacing="1">PRESET DETAILS</text>
+        <rect x="716" y="96" width="238" height="28" rx="4" fill="#1B1B1B"/><text x="726" y="115" fill="#fff">Festival_toplam</text>
+        <text x="716" y="146">Width</text><rect x="716" y="152" width="120" height="26" rx="4" fill="#1B1B1B"/><text x="726" y="170" fill="#fff">210 mm</text>
+        <rect x="846" y="152" width="108" height="26" rx="4" fill="#1B1B1B"/><text x="856" y="170" fill="#fff">Millimeters ▾</text>
+        <text x="716" y="196">Height</text><text x="846" y="196">Orientation</text>
+        <rect x="716" y="202" width="120" height="26" rx="4" fill="#1B1B1B"/><text x="726" y="220" fill="#fff">297 mm</text>
+        <rect x="852" y="204" width="16" height="22" rx="2" fill="#FF9A00"/><rect x="878" y="208" width="24" height="16" rx="2" fill="none" stroke="#999"/>
+        <text x="716" y="248">Artboards</text><rect x="716" y="254" width="70" height="26" rx="4" fill="#1B1B1B"/><text x="726" y="272" fill="#fff">4</text>
+        <text x="716" y="300">Bleed</text>
+        <g><text x="716" y="318" fill="#999" font-size="10.5">Top</text><text x="774" y="318" fill="#999" font-size="10.5">Bottom</text><text x="836" y="318" fill="#999" font-size="10.5">Left</text><text x="894" y="318" fill="#999" font-size="10.5">Right</text>
+        <rect x="716" y="324" width="52" height="24" rx="4" fill="#1B1B1B"/><rect x="774" y="324" width="52" height="24" rx="4" fill="#1B1B1B"/><rect x="836" y="324" width="52" height="24" rx="4" fill="#1B1B1B"/><rect x="894" y="324" width="52" height="24" rx="4" fill="#1B1B1B"/>
+        <g fill="#fff"><text x="722" y="341">3 mm</text><text x="780" y="341">3 mm</text><text x="842" y="341">3 mm</text><text x="900" y="341">3 mm</text></g><text x="950" y="341">🔗</text></g>
+        <text x="716" y="376" fill="#E6E6E6">▾ Advanced Options</text>
+        <text x="716" y="402">Color Mode</text><rect x="716" y="408" width="238" height="26" rx="4" fill="#1B1B1B"/><text x="726" y="426" fill="#fff">CMYK Color ▾</text>
+        <text x="716" y="454">Raster Effects</text><rect x="716" y="460" width="238" height="26" rx="4" fill="#1B1B1B"/><text x="726" y="478" fill="#fff">High (300ppi) ▾</text>
+        <text x="716" y="506">Preview Mode</text><rect x="716" y="512" width="238" height="26" rx="4" fill="#1B1B1B"/><text x="726" y="530" fill="#fff">Default ▾</text>
+      </g>
+      <rect x="760" y="546" width="90" height="30" rx="15" fill="#1473E6"/><text x="786" y="566" font-size="13" fill="#fff" font-weight="700">Create</text>
+      <rect x="860" y="546" width="90" height="30" rx="15" fill="none" stroke="#888"/><text x="884" y="566" font-size="13" fill="#ddd">Close</text>
+    </svg>
+    <script type="application/json">
+    [{"x":31,"y":13.5,"t":"Вкладки назначения","d":"<b>Recent, Saved, Mobile, Web, Print, Film &amp; Video, Art &amp; Illustration</b>. При выборе вкладки появляются подходящие шаблоны, а единицы измерения, цветовой режим и разрешение растровых эффектов настраиваются автоматически."},
+     {"x":11,"y":36,"t":"Blank Document Presets","d":"Шаблоны пустых документов готовых размеров. На вкладке Print: A4 (210×297 mm), Letter, Legal, Tabloid и другие. Выбранный отмечен оранжевой рамкой."},
+     {"x":34,"y":67,"t":"Шаблоны Adobe Stock","d":"Шаблоны с готовым дизайном (с изображениями и текстом). Они загружаются из Adobe Stock, поэтому нужен интернет. В учебных заданиях мы используем пустой шаблон (preset)."},
+     {"x":83,"y":19,"t":"Имя документа","d":"Первое поле в Preset Details. Сразу задайте имя — например, <b>Festival_toplam</b>. Это имя будет предложено при сохранении."},
+     {"x":83,"y":28.5,"t":"Width, Height и Units","d":"Размер артборда. Единицу измерения выберите в списке рядом: <b>Millimeters для печати, Pixels для экрана</b>."},
+     {"x":89,"y":36,"t":"Orientation","d":"Вертикальная (Portrait) или горизонтальная (Landscape) ориентация — в зависимости от формы изделия."},
+     {"x":75,"y":44.5,"t":"Artboards","d":"Количество артбордов в документе (в нашем задании — 4). Позже можно добавить ещё с помощью Artboard Tool (Shift+O)."},
+     {"x":83,"y":55,"t":"Bleed","d":"Запасная область за линией реза: Top, Bottom, Left, Right. Если включена цепочка 🔗, значения для всех четырёх сторон одинаковы. <b>3 mm</b> для печати, 0 для экрана."},
+     {"x":83,"y":69,"t":"Color Mode","d":"<b>CMYK</b> — для печати, <b>RGB</b> — для экрана. Появляется, когда раскрыт раздел Advanced Options."},
+     {"x":83,"y":78,"t":"Raster Effects","d":"Разрешение эффектов, таких как тень (Drop Shadow), Gaussian Blur и Glow: <b>High (300 ppi)</b> — печать, <b>Screen (72 ppi)</b> — экран."},
+     {"x":83,"y":86.5,"t":"Preview Mode","d":"<b>Default</b> — обычное векторное отображение; <b>Pixel</b> — показывает изображение, привязанное к пиксельной сетке, для экрана; <b>Overprint</b> — показывает наложение красок при печати."},
+     {"x":80.5,"y":93.5,"t":"Create","d":"Подтверждает настройки и создаёт документ."}]
+    </script>
+  </div>
+
+  <div class="table-wrap"><div class="cap">Таблица 4.1. Параметры документа и их значения</div>
+  <table><thead><tr><th>Параметр</th><th>Для печати</th><th>Для экрана</th></tr></thead><tbody>
+    <tr><td>Units</td><td>Millimeters</td><td>Pixels</td></tr>
+    <tr><td>Width × Height</td><td>A4: 210×297 mm, визитка: 90×50 mm</td><td>1920×1080, 1080×1080 px</td></tr>
+    <tr><td>Bleed</td><td>3 mm с каждой стороны</td><td>0</td></tr>
+    <tr><td>Color Mode</td><td>CMYK</td><td>RGB</td></tr>
+    <tr><td>Raster Effects</td><td>High (300 ppi)</td><td>Screen (72 ppi)</td></tr>
+    <tr><td>Preview Mode</td><td>Default</td><td>Pixel (привязка к пиксельной сетке)</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Внутри Illustrator 1 дюйм = 72 pt = 72 px. Поэтому <b>1 px ≈ 0,3528 mm</b>, а пост для Instagram размером 1080 px из задания в печатных единицах равен <b>≈ 381 mm</b> (1080 × 25,4 / 72 = 381). Проверьте это сами в калькуляторе ниже.</p></div>
+
+  <div class="widget" id="a04-size">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Сравнение размеров артбордов</span></div>
+    <p class="w-desc">Отметьте форматы — они показываются <b>в реальных пропорциях</b>, наложенными друг на друга от левого верхнего угла. Так вы почувствуете, насколько афиша A3, флаер A5, визитка и пост отличаются по размеру. Ниже — конвертер px ↔ mm.</p>
+    <div class="demo">
+      <div class="stage" style="background:#535353;min-height:330px;padding:12px"><svg id="a04-size-svg" viewBox="0 0 420 440" style="width:100%;max-width:420px;height:auto;display:block"></svg></div>
+      <div class="controls">
+        <div id="a04-size-list" style="display:grid;gap:6px"></div>
+        <div class="card" style="padding:14px">
+          <div class="ctrl"><label>Конвертер: пиксели <output id="a04-size-po">1080 px</output></label><input type="range" id="a04-size-px" min="16" max="3840" value="1080"></div>
+          <div class="ctrl"><label>Разрешение (ppi)</label><div class="seg" id="a04-size-ppi"><button type="button" class="on" data-v="72">72 (Illustrator)</button><button type="button" data-v="150">150</button><button type="button" data-v="300">300 (печать)</button></div></div>
+          <div id="a04-size-res" style="font-size:.95rem;margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>#a04-size-list label{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.88rem;cursor:pointer}#a04-size-list i{width:12px;height:12px;border-radius:3px;flex:none}#a04-size-list span.d{margin-left:auto;color:var(--muted);font-size:.8rem}</style>
+  <script>
+  (function(){
+    var F=[['Afisha A3',297,420,'mm','#FF9A00',true],['A4',210,297,'mm','#7B5CFF',false],['Flayer A5',148,210,'mm','#31A8FF',true],['Vizitka',90,50,'mm','#3DDC97',true],['Post 1080 px',1080,1080,'px','#FF3D7F',true],['Story 1080×1920 px',1080,1920,'px','#FFC145',false]];
+    var svg=document.getElementById('a04-size-svg'), L=document.getElementById('a04-size-list');
+    function mm(v,u){ return u==='px'?v*25.4/72:v; }
+    F.forEach(function(f,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox"'+(f[5]?' checked':'')+'><i style="background:'+f[4]+'"></i>'+f[0]+'<span class="d">'+f[1]+'×'+f[2]+' '+f[3]+(f[3]==='px'?' ≈ '+Math.round(mm(f[1],'px'))+'×'+Math.round(mm(f[2],'px'))+' mm':'')+'</span>'; l.querySelector('input').onchange=function(){ f[5]=this.checked; draw(); }; L.appendChild(l); });
+    function draw(){ var on=F.filter(function(f){return f[5];}), mw=1, mh=1; on.forEach(function(f){ mw=Math.max(mw,mm(f[1],f[3])); mh=Math.max(mh,mm(f[2],f[3])); });
+      var k=Math.min(380/mw,400/mh), h='';
+      on.slice().sort(function(a,b){ return mm(b[1],b[3])*mm(b[2],b[3])-mm(a[1],a[3])*mm(a[2],a[3]); }).forEach(function(f){ var w=mm(f[1],f[3])*k, hh=mm(f[2],f[3])*k;
+        h+='<rect x="20" y="24" width="'+w+'" height="'+hh+'" fill="'+f[4]+'" fill-opacity=".18" stroke="'+f[4]+'" stroke-width="2"/>'+
+           '<text x="'+(20+w-6)+'" y="'+(24+hh-6)+'" text-anchor="end" font-size="12" font-family="Segoe UI,sans-serif" fill="#fff" font-weight="700">'+f[0]+'</text>'; });
+      h+='<text x="20" y="16" font-size="11" font-family="Segoe UI,sans-serif" fill="#ddd">Масштаб: 100 mm = '+Math.round(100*k)+' ед.</text>';
+      svg.innerHTML=h; }
+    var ppi=72, px=document.getElementById('a04-size-px');
+    function conv(){ var v=+px.value, m=v*25.4/ppi; document.getElementById('a04-size-po').textContent=v+' px';
+      document.getElementById('a04-size-res').innerHTML='<b>'+v+' px</b> ÷ '+ppi+' ppi × 25,4 = <b style="color:var(--accent)">'+m.toFixed(1).replace('.',',')+' mm</b><br><span style="color:var(--text-2);font-size:.86rem">'+(ppi===72?'Расчёт в Illustrator: 1 px = 1 pt = 1/72 дюйма.':'Bosmada '+ppi+' ppi то же количество пикселей соответствует гораздо меньшему физическому размеру.')+'</span>'; }
+    px.oninput=conv;
+    document.querySelectorAll('#a04-size-ppi button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#a04-size-ppi button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ppi=+b.dataset.v; conv(); }; });
+    draw(); conv();
+  })();
+  </script>
+
+  <h3>Изменение параметров существующего документа</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">⚙</div><h4>Document Setup</h4><p><span class="menu">File → Document Setup</span> (<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>) — вылет (bleed), единица измерения и другие параметры.</p></div>
+    <div class="feature"><div class="ic">◐</div><h4>Document Color Mode</h4><p><span class="menu">File → Document Color Mode</span> — RGB ↔ CMYK.</p></div>
+    <div class="feature"><div class="ic">▭</div><h4>Artboard Tool (<kbd>Shift</kbd>+<kbd>O</kbd>)</h4><p>Артборды добавляются, изменяются в размере или перемещаются; их список управляется в панели <b>Artboards</b>.</p></div>
+  </div>
+  <p>В Illustrator 2026 артборды можно <strong>блокировать, чтобы защитить от случайного перемещения</strong>, и <strong>помечать цветом</strong> — это особенно удобно в файле с несколькими артбордами (например, 4 материала фестиваля).</p>
+
+  <div class="w-tf" data-title="Быстрая проверка"><script type="application/json">
+  [{"s":"Для экранного документа Bleed устанавливается в 3 mm.","a":false,"e":"Для экрана bleed равен 0. Bleed 3 mm — для печатной продукции."},
+   {"s":"Для печати Raster Effects — High (300 ppi).","a":true,"e":"Для экрана — Screen (72 ppi)."},
+   {"s":"Bleed нельзя изменить после создания документа.","a":false,"e":"Его можно изменить через File → Document Setup (Alt+Ctrl+P)."},
+   {"s":"Режим Pixel Preview предназначен для экранной графики.","a":true,"e":"Режим Pixel показывает изображение, привязанное к пиксельной сетке."}]
+  </script></div>
+</section>
+<section class="sec" data-tocuz="Panellar va workspace" data-sub="4.2-mavzu">
+  <h2>Панели и индивидуальная рабочая среда</h2>
+  <p>В Illustrator <strong>десятки панелей</strong>, но для каждой задачи нужна лишь часть из них. Если открыть все, рабочая область сужается, и найти нужную панель трудно. Решение — <strong>рабочая среда (workspace)</strong>: сохранённое расположение панелей.</p>
+  <p>В программе есть готовые рабочие среды: <strong>Essentials, Essentials Classic, Painting, Typography, Tracing, Web</strong> и другие. Но у каждого дизайнера свой стиль работы, поэтому полезно создать собственную. Панели, которые чаще всего нужны для векторной иллюстрации:</p>
+
+  <div class="table-wrap"><div class="cap">Дополнительная таблица. Основные панели для векторной иллюстрации и их клавиши</div>
+  <table><thead><tr><th>Панель</th><th>Клавиша</th><th>Назначение</th></tr></thead><tbody>
+    <tr><td>Properties</td><td>—</td><td>Параметры выбранного объекта и быстрые действия</td></tr>
+    <tr><td>Layers</td><td><kbd>F7</kbd></td><td>Слои и иерархия объектов</td></tr>
+    <tr><td>Swatches, Color, Gradient</td><td>Color — <kbd>F6</kbd>, Gradient — <kbd>Ctrl</kbd>+<kbd>F9</kbd></td><td>Цвета и градиенты</td></tr>
+    <tr><td>Stroke</td><td><kbd>Ctrl</kbd>+<kbd>F10</kbd></td><td>Толщина обводки, концы линий, штриховые линии</td></tr>
+    <tr><td>Pathfinder</td><td><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F9</kbd></td><td>Объединение фигур</td></tr>
+    <tr><td>Align</td><td><kbd>Shift</kbd>+<kbd>F7</kbd></td><td>Выравнивание</td></tr>
+    <tr><td>Character</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Параметры текста (шрифта)</td></tr>
+    <tr><td>Paragraph</td><td><kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Параметры абзаца</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="a04-ws">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Конструктор рабочей среды</span></div>
+    <p class="w-desc">Нажимайте на названия панелей, чтобы поместить их в док справа или убрать. Попробуйте и готовые рабочие среды. Задание: <b>Layers, Properties, Swatches, Stroke, Pathfinder и Character</b> — пусть останутся только эти шесть, затем сохраните через «New Workspace» под именем «Моя среда». Посмотрите, насколько расширилась рабочая область.</p>
+    <div class="seg" id="a04-ws-pre" style="margin-bottom:10px"><button type="button" data-p="ess">Essentials</button><button type="button" data-p="cls">Essentials Classic</button><button type="button" data-p="typo">Typography</button><button type="button" data-p="paint">Painting</button><button type="button" data-p="all">Всё открыто</button></div>
+    <div class="demo">
+      <div class="stage" style="padding:0;background:#1E1E1E;min-height:300px"><svg id="a04-ws-svg" viewBox="0 0 600 360" style="width:100%;height:auto;display:block"></svg></div>
+      <div class="controls">
+        <div id="a04-ws-pal" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        <div class="row"><input class="inp" id="a04-ws-name" value="Mening muhitim" style="flex:1;min-width:140px"><button class="btn sm primary" type="button" id="a04-ws-save">Window → Workspace → New Workspace</button></div>
+        <div id="a04-ws-msg" style="font-size:.88rem"></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #a04-ws-pal button{padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);font:600 .82rem var(--f-body);cursor:pointer}
+    #a04-ws-pal button.on{background:rgba(var(--accent-rgb),.18);border-color:var(--accent);color:var(--text)}
+  </style>
+  <script>
+  (function(){
+    var ALL=['Properties','Layers','Libraries','Swatches','Color','Gradient','Stroke','Pathfinder','Align','Transform','Appearance','Character','Paragraph','Brushes','Symbols','Graphic Styles','Glyphs','Color Guide','Artboards','Navigator'];
+    var TARGET=['Layers','Properties','Swatches','Stroke','Pathfinder','Character'];
+    var PRE={ess:['Properties','Layers','Libraries'],cls:['Color','Swatches','Stroke','Gradient','Transparency','Appearance','Layers','Artboards'].filter(function(x){return ALL.indexOf(x)>=0;}),typo:['Character','Paragraph','Glyphs','Properties','Layers'],paint:['Color','Swatches','Brushes','Color Guide','Layers'],all:ALL.slice()};
+    var on=PRE.ess.slice(), ctl=false, saved=[];
+    var pal=document.getElementById('a04-ws-pal'), svg=document.getElementById('a04-ws-svg'), msg=document.getElementById('a04-ws-msg');
+    ALL.forEach(function(n){ var b=document.createElement('button'); b.type='button'; b.textContent=n; b.onclick=function(){ var i=on.indexOf(n); if(i>=0) on.splice(i,1); else on.push(n); draw(); }; pal.appendChild(b); });
+    function draw(){
+      pal.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',on.indexOf(b.textContent)>=0); });
+      var cols=on.length>12?3:on.length>5?2:on.length?1:0, dockW=cols*92, top=ctl?50:28, h='';
+      h+='<rect width="600" height="22" fill="#2B2B2B"/><g font-family="Segoe UI,sans-serif" font-size="10" fill="#ccc"><text x="10" y="15">File  Edit  Object  Type  Select  Effect  View  Window  Help</text></g>';
+      if(ctl) h+='<rect y="22" width="600" height="24" fill="#323232"/><text x="10" y="38" font-size="10" fill="#bbb" font-family="Segoe UI,sans-serif">Control: Fill ▾  Stroke ▾  1 pt  Opacity 100%  Style ▾</text>';
+      h+='<rect x="0" y="'+top+'" width="30" height="'+(340-top)+'" fill="#2B2B2B"/>';
+      for(var t=0;t<11;t++) h+='<rect x="8" y="'+(top+10+t*24)+'" width="14" height="14" rx="3" fill="#555"/>';
+      var cw=600-30-dockW; h+='<rect x="30" y="'+top+'" width="'+cw+'" height="'+(340-top)+'" fill="#535353"/>';
+      var aw=Math.min(cw-40,170), ah=aw*1.414; if(ah>300-top){ ah=300-top; aw=ah/1.414; }
+      h+='<rect x="'+(30+(cw-aw)/2)+'" y="'+(top+(340-top-ah)/2)+'" width="'+aw+'" height="'+ah+'" fill="#fff"/>';
+      h+='<circle cx="'+(30+cw/2)+'" cy="'+(top+(340-top)/2-ah*.12)+'" r="'+aw*.22+'" fill="#FF9A00"/>';
+      var ph=cols?Math.min(46,(340-top)/Math.ceil(on.length/cols)-2):0;
+      on.forEach(function(n,i){ var c=i%cols, r=Math.floor(i/cols), x=600-dockW+c*92, y=top+r*(ph+2);
+        h+='<rect x="'+(x+1)+'" y="'+y+'" width="90" height="'+ph+'" fill="#262626" stroke="#3A3A3A"/><rect x="'+(x+1)+'" y="'+y+'" width="90" height="14" fill="#323232"/><text x="'+(x+6)+'" y="'+(y+11)+'" font-size="9" fill="#eee" font-family="Segoe UI,sans-serif">'+n+'</text>';
+        if(ph>24){ h+='<rect x="'+(x+6)+'" y="'+(y+19)+'" width="60" height="4" rx="2" fill="#4A4A4A"/>'; if(ph>32) h+='<rect x="'+(x+6)+'" y="'+(y+27)+'" width="44" height="4" rx="2" fill="#4A4A4A"/>'; } });
+      h+='<rect y="340" width="600" height="20" fill="#2B2B2B"/><text x="10" y="354" font-size="10" fill="#bbb" font-family="Segoe UI,sans-serif">Рабочая область: '+Math.round(cw/570*100)+'% ширины · Панелей: '+on.length+'</text>';
+      svg.innerHTML=h;
+      var miss=TARGET.filter(function(x){return on.indexOf(x)<0;}), extra=on.filter(function(x){return TARGET.indexOf(x)<0;});
+      msg.innerHTML=(miss.length||extra.length)?'<span style="color:var(--text-2)">По заданию: '+(miss.length?'не хватает — <b>'+miss.join(', ')+'</b>. ':'')+(extra.length?'лишние — <b>'+extra.join(', ')+'</b>.':'')+'</span>':'<span style="color:var(--ok)">✓ Размещены ровно 6 нужных панелей. Теперь сохраните рабочую среду!</span>';
+      if(saved.length) msg.innerHTML+='<br><span style="color:var(--text-2)">Сохранённые рабочие среды: '+saved.map(function(s){return '<b>'+s+'</b>';}).join(', ')+' (в списке Window → Workspace)</span>';
+    }
+    document.querySelectorAll('#a04-ws-pre button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#a04-ws-pre button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); on=PRE[b.dataset.p].slice(); ctl=b.dataset.p==='cls'; draw(); }; });
+    document.getElementById('a04-ws-save').onclick=function(){ var n=document.getElementById('a04-ws-name').value.trim()||'Моя среда'; if(saved.indexOf(n)<0) saved.push(n); if(window.KG) KG.toast('«'+n+'» — рабочая среда сохранена'); draw(); };
+    draw();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Практический совет</span><p>Если панели «разъехались», команда <span class="menu" style="white-space:normal">Window → Workspace → Reset Моя среда</span> вернёт сохранённое расположение. Чтобы свернуть панель, дважды щёлкните по её вкладке; чтобы временно скрыть все панели, нажмите <kbd>Tab</kbd> (кроме панели инструментов — <kbd>Shift</kbd>+<kbd>Tab</kbd>).</p></div>
+
+  <div class="w-kbd" data-title="Тренажёр сочетаний клавиш панелей"><script type="application/json">
+  [{"k":"F7","d":"Панель Layers"},
+   {"k":"F6","d":"Панель Color"},
+   {"k":"Ctrl+F9","d":"Панель Gradient"},
+   {"k":"Ctrl+F10","d":"Панель Stroke"},
+   {"k":"Shift+Ctrl+F9","d":"Панель Pathfinder"},
+   {"k":"Shift+F7","d":"Панель Align"},
+   {"k":"Ctrl+T","d":"Панель Character"},
+   {"k":"Alt+Ctrl+T","d":"Панель Paragraph"},
+   {"k":"Shift+O","d":"Artboard Tool"},
+   {"k":"Alt+Ctrl+P","d":"Document Setup"},
+   {"k":"Ctrl+N","d":"Новый документ (File → New)"},
+   {"k":"M","d":"Rectangle Tool"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="4.3-mavzu">
+  <h2>Образец задания: многоартбордный документ и собственная рабочая среда</h2>
+  <p class="lead-p">Для одного мероприятия — университетского фестиваля <b>«Студенческая весна»</b> — в одном файле готовится макет материалов разных форматов: афиша, флаер, визитка и пост для социальных сетей.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 380" role="img" aria-label="Ожидаемый результат: 4 артборда в сетке из 2 столбцов">
+      <rect width="800" height="380" rx="14" fill="#535353"/>
+      <g font-family="Segoe UI, sans-serif" font-size="12" fill="#EDEDED">
+        <!-- scale 0.62 px/mm: A3 297x420 -> 184x260 -->
+        <text x="60" y="38">01 - Афиша (A3)</text>
+        <rect x="58" y="44" width="188" height="264" fill="#FFB45C" opacity=".5"/>
+        <rect x="60" y="46" width="184" height="260" fill="#FFF4E3"/>
+        <rect x="58" y="44" width="188" height="150" fill="#FF9A00"/>
+        <circle cx="152" cy="150" r="46" fill="#FFD27A"/><path d="M80 194 C110 150 196 150 226 194 Z" fill="#1E3A5F"/>
+        <text x="152" y="232" text-anchor="middle" font-size="17" font-weight="800" fill="#1E3A5F">СТУДЕНЧЕСКАЯ</text><text x="152" y="254" text-anchor="middle" font-size="17" font-weight="800" fill="#FF6A00">ВЕСНА</text>
+        <text x="152" y="282" text-anchor="middle" font-size="10" fill="#555">ADU · 2026</text>
+        <rect x="58" y="44" width="188" height="264" fill="none" stroke="#E5484D" stroke-width="1"/>
+        <rect x="63" y="49" width="178" height="254" fill="none" stroke="#31A8FF" stroke-dasharray="4 3"/>
+        <!-- A5: 148x210 -> 92x130 at x=60+184+12(20mm)=256 -->
+        <text x="270" y="38">02 - Флаер (A5)</text>
+        <rect x="268" y="44" width="96" height="134" fill="#FFB45C" opacity=".5"/>
+        <rect x="270" y="46" width="92" height="130" fill="#FFF4E3"/><rect x="268" y="44" width="96" height="60" fill="#FF9A00"/><circle cx="316" cy="90" r="20" fill="#FFD27A"/>
+        <rect x="280" y="116" width="70" height="7" rx="2" fill="#1E3A5F"/><rect x="280" y="130" width="54" height="5" rx="2" fill="#999"/><rect x="280" y="141" width="60" height="5" rx="2" fill="#999"/>
+        <rect x="268" y="44" width="96" height="134" fill="none" stroke="#E5484D"/><rect x="273" y="49" width="86" height="124" fill="none" stroke="#31A8FF" stroke-dasharray="4 3"/>
+        <!-- Vizitka 90x50 -> 56x31 row 2 -->
+        <text x="60" y="336">03 - Визитка</text>
+        <rect x="58" y="341" width="60" height="35" fill="#FFB45C" opacity=".5"/><rect x="60" y="343" width="56" height="31" fill="#1E3A5F"/><circle cx="76" cy="358" r="8" fill="#FF9A00"/><rect x="88" y="354" width="22" height="4" fill="#fff"/>
+        <!-- Post 381 -> 236 too big; show scaled note -->
+        <text x="270" y="200">04 - Пост (1080 px)</text>
+        <rect x="270" y="206" width="160" height="160" fill="#FF9A00"/><circle cx="350" cy="276" r="40" fill="#FFD27A"/><path d="M290 340 C320 300 380 300 410 340 Z" fill="#1E3A5F"/><text x="350" y="360" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">ВЕСНА</text>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="14">
+        <rect x="470" y="30" width="300" height="320" rx="12" fill="#2B2B2B"/>
+        <text x="490" y="60" fill="#fff" font-weight="700">Легенда</text>
+        <rect x="490" y="78" width="26" height="16" fill="#FFF4E3"/><text x="526" y="91" fill="#ddd">Артборд (линия реза)</text>
+        <rect x="490" y="108" width="26" height="16" fill="none" stroke="#E5484D" stroke-width="2"/><text x="526" y="121" fill="#ddd">Bleed — 3 mm наружу</text>
+        <rect x="490" y="138" width="26" height="16" fill="none" stroke="#31A8FF" stroke-dasharray="4 3" stroke-width="2"/><text x="526" y="151" fill="#ddd">Безопасная зона — 5 mm внутрь</text>
+        <rect x="490" y="168" width="26" height="16" fill="#FF9A00"/><text x="526" y="181" fill="#ddd">Фон растянут до bleed</text>
+        <text x="490" y="222" fill="#bbb" font-size="13">Сетка: 2 столбца, интервал 20 mm</text>
+        <text x="490" y="246" fill="#bbb" font-size="13">(Object → Artboards → Rearrange All)</text>
+        <text x="490" y="280" fill="#bbb" font-size="13">Цветовой режим: CMYK · 300 ppi</text>
+        <text x="490" y="304" fill="#bbb" font-size="13">Пост на схеме уменьшен</text>
+        <text x="490" y="328" fill="#bbb" font-size="13">(в реальных пропорциях это самый большой артборд)</text>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительная схема.</b> Ожидаемый результат: 4 артборда, bleed и безопасная зона в документе «Festival_toplam»</figcaption>
+  </figure>
+
+  <div class="timer" data-min="40" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">1. Создайте документ для печати</div>
+      <p><span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) → нажмите вверху вкладку <b>Print</b> и выберите <b>A4</b>. В Preset Details справа:</p>
+      <ul class="clean"><li>имя: <code>Festival_toplam</code>;</li><li><b>Artboards: 4</b>;</li><li><b>Bleed: 3 mm</b> (🔗 цепочка включена — значения всех четырёх сторон одинаковы);</li><li>раскройте <b>Advanced Options</b>: <b>Color Mode: CMYK</b>, <b>Raster Effects: High (300 ppi)</b>.</li></ul>
+      <p>Нажмите <b>Create</b>. Результат: 4 артборда одинакового размера A4, вокруг каждого — красная линия bleed. <i>Почему?</i> Материалы пойдут в печать — поэтому mm, CMYK и 300 ppi.</p></div></li>
+    <li><div class="st-card"><div class="st-title">2. Откройте панель Artboards</div>
+      <p><span class="menu">Window → Artboards</span>. В панели виден список «Artboard 1 … Artboard 4». Дважды щёлкните по имени артборда и переименуйте их так: <b>Афиша</b>, <b>Флаер</b>, <b>Визитка</b>, <b>Пост</b>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">3. Измените размер каждого артборда</div>
+      <p>Выберите Artboard Tool (<kbd>Shift</kbd>+<kbd>O</kbd>) или выделите артборд в панели Artboards — в панели <b>Properties</b> появятся его поля W и H. Введите значения:</p>
+      <div class="table-wrap" style="margin:8px 0"><table><thead><tr><th>Артборд</th><th>Формат</th><th>W × H</th></tr></thead><tbody>
+        <tr><td>Афиша</td><td>A3</td><td>297 × 420 mm</td></tr>
+        <tr><td>Флаер</td><td>A5</td><td>148 × 210 mm</td></tr>
+        <tr><td>Визитка</td><td>—</td><td>90 × 50 mm</td></tr>
+        <tr><td>Пост</td><td>1080 × 1080 px</td><td>≈ 381 × 381 mm</td></tr>
+      </tbody></table></div>
+      <p><b>Совет:</b> В Properties единицу измерения можно вписать вместе со значением: если напишете <code>1080 px</code>, Illustrator сам переведёт её в mm (≈ 381 mm). При изменении размеров артборды могут наложиться друг на друга — упорядочим их на следующем шаге.</p></div></li>
+    <li><div class="st-card"><div class="st-title">4. Расположите артборды в сетке</div>
+      <p><span class="menu" style="white-space:normal">Object → Artboards → Rearrange All</span>. В окне: <b>Layout</b> — Grid by Row, <b>Columns: 2</b>, <b>Spacing: 20 mm</b>, флажок <i>Move Artwork with Artboard</i> должен быть включён. <b>OK</b>. Результат: артборды расположены в сетке из 2 столбцов с промежутком 20 mm. Чтобы вместить всё на экран, нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">5. Нарисуйте фон до bleed</div>
+      <p>Инструментом Rectangle Tool (<kbd>M</kbd>) нарисуйте на каждом артборде прямоугольник фона и растяните его края <b>до красной линии bleed</b> (на 3 mm за край артборда). Если включены Smart Guides (<kbd>Ctrl</kbd>+<kbd>U</kbd>), край «прилипает» к bleed. В панели Layers поместите фон на отдельный слой <b>«Фон»</b> и заблокируйте его (🔒).</p>
+      <p><i>Почему?</i> При резке бумаги нож может сместиться на 1–2 mm. Если фон доходит только до границы артборда, по краю останется белая полоса.</p></div></li>
+    <li><div class="st-card"><div class="st-title">6. Обозначьте безопасную зону</div>
+      <p>Обозначьте безопасную зону для текста и логотипа (<b>5 mm от края</b>) направляющими. Один из способов: нарисуйте прямоугольник размером с артборд, примените <span class="menu" style="white-space:normal">Object → Path → Offset Path</span> со значением <b>Offset: −5 mm</b>, удалите исходный прямоугольник, а новый превратите в направляющую через <span class="menu" style="white-space:normal">View → Guides → Make Guides</span> (<kbd>Ctrl</kbd>+<kbd>5</kbd>). Или вытащите направляющие из линеек (<kbd>Ctrl</kbd>+<kbd>R</kbd>).</p></div></li>
+    <li><div class="st-card"><div class="st-title">7. Соберите собственную рабочую среду</div>
+      <p>В меню <span class="menu">Window</span> откройте панели <b>Layers, Properties, Swatches, Stroke, Pathfinder и Character</b> и разместите их справа, в доке панелей. Остальные панели закройте (через <i>Close</i> в меню панели или перетащив вкладку за пределы дока).</p></div></li>
+    <li><div class="st-card"><div class="st-title">8. Сохраните рабочую среду</div>
+      <p><span class="menu" style="white-space:normal">Window → Workspace → New Workspace</span> → имя: <b>«Моя среда»</b> → <b>OK</b>. Теперь она есть в списке <span class="menu">Window → Workspace</span> и в переключателе рабочих сред справа в строке меню.</p></div></li>
+    <li><div class="st-card"><div class="st-title">9. Назначьте собственное сочетание клавиш</div>
+      <p>Откройте окно <span class="menu">Edit → Keyboard Shortcuts</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>K</kbd>). В списке выберите <b>Menu Commands</b>, найдите команду <span class="menu" style="white-space:normal">Object → Path → Outline Stroke</span>, щёлкните по столбцу Shortcut и нажмите своё сочетание (например, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>). Если сочетание занято, окно предупредит вас. Изменения сохраняются отдельным <b>набором (Set)</b> — нажмите <b>Save</b> и дайте ему имя.</p></div></li>
+  </ol>
+
+  <div class="widget" id="a04-bleed">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Bleed и безопасная зона: «попробуйте обрезать»</span></div>
+    <p class="w-desc">Настройте макет визитки и нажмите <b>✂ Резать</b> — как гильотина в типографии, нож каждый раз случайно смещается до ±1,5 mm. Посмотрите, что произойдёт, если bleed нет или текст стоит близко к краю.</p>
+    <div class="demo">
+      <div class="stage" style="background:#535353;min-height:300px;padding:14px"><svg id="a04-bleed-svg" viewBox="-10 -10 110 70" style="width:100%;max-width:520px;height:auto;display:block"></svg></div>
+      <div class="controls">
+        <div class="ctrl"><label>До какого места растянут фон</label><div class="seg" id="a04-bleed-bg"><button type="button" data-v="0">Граница артборда (0)</button><button type="button" class="on" data-v="3">Bleed (3 mm)</button></div></div>
+        <div class="ctrl"><label>Расстояние текста от края <output id="a04-bleed-mo">5 mm</output></label><input type="range" id="a04-bleed-m" min="0" max="10" step="0.5" value="5"></div>
+        <div class="row"><button class="btn primary sm" type="button" id="a04-bleed-cut">✂ Резать</button><button class="btn sm" type="button" id="a04-bleed-reset">↻ Вернуться к макету</button></div>
+        <div id="a04-bleed-res" style="font-size:.9rem"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var bg=3, mg=5, cut=null, svg=document.getElementById('a04-bleed-svg'), res=document.getElementById('a04-bleed-res');
+    function draw(){
+      var h='';
+      if(!cut){
+        h+='<rect x="-10" y="-10" width="110" height="70" fill="#535353"/>';
+        h+='<rect x="'+(-bg)+'" y="'+(-bg)+'" width="'+(90+2*bg)+'" height="'+(50+2*bg)+'" fill="#1E3A5F"/>';
+        h+='<rect x="0" y="0" width="90" height="50" fill="none" stroke="#000" stroke-width=".3"/>';
+        h+='<rect x="-3" y="-3" width="96" height="56" fill="none" stroke="#E5484D" stroke-width=".35"/>';
+        h+='<rect x="5" y="5" width="80" height="40" fill="none" stroke="#31A8FF" stroke-width=".35" stroke-dasharray="1.2 .8"/>';
+      } else {
+        h+='<rect x="-10" y="-10" width="110" height="70" fill="#535353"/>';
+        h+='<g><rect x="'+cut.x+'" y="'+cut.y+'" width="90" height="50" fill="#fff"/>';
+        h+='<clipPath id="a04-clip"><rect x="'+cut.x+'" y="'+cut.y+'" width="90" height="50"/></clipPath><g clip-path="url(#a04-clip)"><rect x="'+(-bg)+'" y="'+(-bg)+'" width="'+(90+2*bg)+'" height="'+(50+2*bg)+'" fill="#1E3A5F"/>';
+      }
+      var t='<circle cx="'+(mg+5)+'" cy="'+(mg+5)+'" r="5" fill="#FF9A00"/><text x="'+(mg+12.5)+'" y="'+(mg+7)+'" font-size="4.6" font-weight="800" fill="#fff" font-family="Segoe UI,sans-serif">СТУДЕНЧЕСКАЯ ВЕСНА</text><text x="'+mg+'" y="'+(50-mg-5)+'" font-size="3.4" fill="#C9D3E3" font-family="Segoe UI,sans-serif">+998 90 123 45 67</text><text x="'+mg+'" y="'+(50-mg)+'" font-size="3.4" fill="#C9D3E3" font-family="Segoe UI,sans-serif">г. Андижан, ул. Университетская</text>';
+      h+=t; if(cut) h+='</g></g>';
+      if(cut) h+='<rect x="'+cut.x+'" y="'+cut.y+'" width="90" height="50" fill="none" stroke="#999" stroke-width=".25"/>';
+      svg.innerHTML=h;
+    }
+    function doCut(){ var dx=(Math.random()*3-1.5), dy=(Math.random()*3-1.5); cut={x:dx,y:dy}; draw();
+      var white=bg<Math.max(Math.abs(dx),Math.abs(dy))-0.001 || (bg===0&&(Math.abs(dx)>0.05||Math.abs(dy)>0.05));
+      var eaten=mg<Math.max(Math.abs(dx),Math.abs(dy))+0.3;
+      var close=mg<3;
+      var m=[]; m.push('Смещение ножа: <b>'+dx.toFixed(1).replace('.',',')+' mm</b> по горизонтали, <b>'+dy.toFixed(1).replace('.',',')+' mm</b> по вертикали.');
+      m.push(white?'<span style="color:var(--bad)">✕ По краю осталась <b>белая полоса</b> — фон не доходит до bleed.</span>':'<span style="color:var(--ok)">✓ Белой полосы нет — bleed сработал.</span>');
+      m.push(eaten?'<span style="color:var(--bad)">✕ Текст обрезан!</span>':close?'<span style="color:var(--warn)">! Текст слишком близко к краю — выглядеть будет неровно. Оставьте не менее 5 mm.</span>':'<span style="color:var(--ok)">✓ Текст внутри безопасной зоны.</span>');
+      res.innerHTML=m.join('<br>'); }
+    document.querySelectorAll('#a04-bleed-bg button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#a04-bleed-bg button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); bg=+b.dataset.v; cut=null; res.innerHTML=''; draw(); }; });
+    document.getElementById('a04-bleed-m').oninput=function(){ mg=+this.value; document.getElementById('a04-bleed-mo').textContent=String(mg).replace('.',',')+' mm'; cut=null; res.innerHTML=''; draw(); };
+    document.getElementById('a04-bleed-cut').onclick=doCut;
+    document.getElementById('a04-bleed-reset').onclick=function(){ cut=null; res.innerHTML=''; draw(); };
+    draw();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Практический совет</span><p>Артборды для экрана можно хранить в одном файле с печатными, но при экспорте обращайте внимание на цветовой режим: <strong>при экспорте PNG из документа CMYK цвета могут получиться немного тусклыми</strong>. Надёжнее подготовить экранную версию (у нас — «Пост») <strong>в отдельном файле RGB</strong>.</p></div>
+
+  <h3>Частые ошибки</h3>
+  <div class="dodont">
+    <div class="dont"><h4>Ошибка → причина</h4><ul>
+      <li><b>Белая полоса по краю</b> → фон нарисован только до границы артборда.</li>
+      <li><b>Линии bleed не видны</b> → документ создан с Bleed 0.</li>
+      <li><b>Артборды наложились друг на друга</b> → после изменения размеров не выполнили Rearrange.</li>
+      <li><b>Цвета в PNG тусклые</b> → экранную графику экспортировали из документа CMYK.</li>
+      <li><b>Рабочая среда пропала</b> → среда не сохранена, панели перемещали вручную.</li>
+      <li><b>Страницы PDF идут вперемешку</b> → не проверили порядок в панели Artboards.</li>
+    </ul></div>
+    <div class="do"><h4>Исправление</h4><ul>
+      <li>Растяните фон до красной линии bleed.</li>
+      <li>В <span class="menu" style="white-space:normal">File → Document Setup</span> введите Bleed: 3 mm.</li>
+      <li><span class="menu" style="white-space:normal">Object → Artboards → Rearrange All</span>, 2 столбца, 20 mm.</li>
+      <li>Подготовьте экранную версию в отдельном файле RGB или проверьте Document Color Mode.</li>
+      <li><span class="menu" style="white-space:normal">Window → Workspace → New Workspace</span> / Reset.</li>
+      <li>Упорядочьте их кнопками ↑ ↓ в панели Artboards: Афиша, Флаер, Визитка, Пост.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Andoza sifatida saqlash" data-sub="4.4-mavzu">
+  <h2>Сохранение документа как шаблона</h2>
+  <p>Чтобы использовать подготовленную структуру в следующих проектах, сохраните её командой <span class="menu">File → Save as Template</span> в формате <strong>.ait</strong>. При открытии шаблона <strong>создаётся его копия</strong> (с именем <i>Untitled-1</i>), а <strong>исходный файл не меняется</strong> — поэтому на следующем фестивале или другом мероприятии вы сразу начнёте с такой же структуры из 4 артбордов.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 230" role="img" aria-label="Новые документы, созданные из шаблона AIT">
+      <g font-size="15">
+        <rect x="40" y="50" width="170" height="130" rx="14" style="fill:var(--accent)" fill-opacity=".15"/>
+        <rect x="40" y="50" width="170" height="130" rx="14" fill="none" style="stroke:var(--accent)" stroke-width="2"/>
+        <text x="125" y="105" text-anchor="middle" class="svg-text" font-weight="800" font-size="22">.ait</text>
+        <text x="125" y="132" text-anchor="middle" class="svg-muted">Festival_andoza</text>
+        <text x="125" y="155" text-anchor="middle" class="svg-muted" font-size="13">исходный файл не меняется</text>
+        <g class="svg-stroke" stroke-width="2" fill="none"><path d="M215 115 C300 115 300 50 380 50"/><path d="M215 115 L380 115"/><path d="M215 115 C300 115 300 180 380 180"/></g>
+        <g><rect x="385" y="28" width="190" height="44" rx="10" class="svg-surface svg-stroke"/><text x="400" y="56" class="svg-text">Untitled-1 → Navroʻz.ai</text></g>
+        <g><rect x="385" y="93" width="190" height="44" rx="10" class="svg-surface svg-stroke"/><text x="400" y="121" class="svg-text">Untitled-2 → Sport.ai</text></g>
+        <g><rect x="385" y="158" width="190" height="44" rx="10" class="svg-surface svg-stroke"/><text x="400" y="186" class="svg-text">Untitled-3 → День IT.ai</text></g>
+        <text x="610" y="90" class="svg-muted" font-size="14">При каждом открытии</text>
+        <text x="610" y="112" class="svg-muted" font-size="14">новая безымянная копия:</text>
+        <text x="610" y="134" class="svg-muted" font-size="14">4 артборда, bleed,</text>
+        <text x="610" y="156" class="svg-muted" font-size="14">направляющие готовы</text>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительная схема.</b> Шаблон (.ait) и новые документы, создаваемые из него</figcaption>
+  </figure>
+
+  <h3>Сохранение и сдача файла</h3>
+  <div class="table-wrap"><div class="cap">Файлы для сдачи</div>
+  <table><thead><tr><th>Файл</th><th>Команда</th><th>Примечание</th></tr></thead><tbody>
+    <tr><td><code>Familiya_A04_Festival.ai</code></td><td><span class="menu">File → Save As</span> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>S</kbd>)</td><td>Основной рабочий файл, со всеми артбордами и слоями</td></tr>
+    <tr><td><code>Familiya_A04_Festival.pdf</code></td><td><span class="menu" style="white-space:normal">File → Save a Copy → Adobe PDF</span></td><td>Каждый артборд — отдельная страница PDF (в порядке панели Artboards)</td></tr>
+    <tr><td><code>Festival_andoza.ait</code></td><td><span class="menu">File → Save as Template</span></td><td>Шаблон для повторного использования</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Примечание</span><p>В окне сохранения PDF убедитесь, что выбрано <b>All</b> (все артборды). Для печати в разделе <i>Marks and Bleeds</i> включите флажок <b>Use Document Bleed Settings</b> — тогда bleed попадёт и в PDF.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab ko'ring va izohlang">
+  <h2>Практические пробы</h2>
+  <p>Выполнив образец задания, проделайте следующие пробы в отдельном <b>тестовом файле</b> (чтобы не испортить основной файл «Festival_toplam»). В каждой сначала <b>предскажите</b> результат, затем проверьте его в Illustrator и прочитайте пояснение <b>«Почему так?»</b>. Пробы со знаком <b>⚠</b> — это <i>намеренные ошибки</i>, которые нужно сравнить с правильным способом.</p>
+  <div class="w-trials" id="a04-trials" data-title="10 проб по документу, артбордам и рабочей среде"><script type="application/json">
+[
+ {"t": "Введите в поле размера значение в другой единице", "time": "3 мин", "task": "<ol><li><span class=\"menu\">File → New → Print</span> → создайте документ A4 (Units: <b>Millimeters</b>).</li><li>Выделите артборд инструментом Artboard Tool (<kbd>Shift</kbd>+<kbd>O</kbd>), в поле <b>W</b> панели Properties впишите <code>1080 px</code> и нажмите <kbd>Enter</kbd>.</li><li>Затем в поле <b>H</b> попробуйте <code>10 cm</code>, а потом <code>297/2</code>.</li></ol>", "observe": "После <kbd>Enter</kbd> в полях <b>W</b> и <b>H</b> — какое число и какая единица остаются?", "predict": {"q": "Что отображается в поле W после ввода <code>1080 px</code>?", "o": ["≈ 381 mm — пиксели переводятся в миллиметры", "1080 mm — единица игнорируется", "Появляется сообщение об ошибке, принимаются только mm"], "a": 0}, "result": "В поле W появляется <b>381 mm</b>; <code>10 cm</code> → <b>100 mm</b>, <code>297/2</code> → <b>148,5 mm</b>.", "why": "<p>Внутри Illustrator все размеры хранятся в одной базовой единице (пункт, 1 pt = 1/72 дюйма); Units — это лишь единица <b>отображения</b>. Поэтому в поле можно вписать любую единицу — программа переведёт её в единицу документа. В Illustrator 1 дюйм = 72 px: 1080 px ÷ 72 = 15 дюймов × 25,4 = <b>381 mm</b>. Поля также считают простую арифметику (<code>+ − * /</code>).</p>", "more": "В том же документе щёлкните правой кнопкой мыши по линейке (включите её клавишами <kbd>Ctrl</kbd>+<kbd>R</kbd>) и переключите единицу на Pixels — размер артборда не изменится, изменится только запись."},
+ {"t": "«Сломайте» сохранённую рабочую среду и восстановите её", "time": "3 мин", "task": "<ol><li>Убедитесь, что активна сохранённая в образце задания <b>«Моя среда»</b> (<span class=\"menu\">Window → Workspace</span>).</li><li>Закройте панель Layers, вытащите панель Stroke из дока и оставьте её свободно лежать посреди экрана, откройте панель Info (<kbd>Ctrl</kbd>+<kbd>F8</kbd>).</li><li>Закройте Illustrator и откройте снова. Затем нажмите <span class=\"menu\" style=\"white-space:normal\">Window → Workspace → Reset Моя среда</span>.</li></ol>", "observe": "В каком состоянии панели после повторного открытия? А после Reset?", "predict": {"q": "В какое состояние возвращаются панели после нажатия Reset?", "o": ["В стандартное состояние Essentials", "Ничего не меняется — сохраняется последнее состояние", "В расположение на момент сохранения «Моя среда»"], "a": 2}, "result": "После повторного открытия «сломанное» состояние сохраняется; <b>Reset</b> же возвращает панели точно в расположение, сохранённое через <b>New Workspace</b>.", "why": "<p>Illustrator помнит два состояния каждой рабочей среды: <b>сохранённую копию</b> (шаблон) и <b>текущее, изменённое состояние</b>. Когда вы перемещаете панель, обновляется текущее состояние, и оно сохраняется даже после закрытия программы. <i>Reset</i> заменяет текущее состояние сохранённой копией. Поэтому один раз хорошо настроить и сохранить среду — значит выйти из любого беспорядка одним щелчком.</p>", "more": "Добавьте в среду ещё и панель Info и сохраните под тем же именем через <span class=\"menu\">Window → Workspace → New Workspace</span> — программа спросит, заменить ли старую среду."},
+ {"t": "⚠ Назначьте занятое сочетание клавиш другой команде", "time": "4 мин", "task": "<ol><li><span class=\"menu\">Edit → Keyboard Shortcuts</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>K</kbd>) → <b>Menu Commands</b>.</li><li><span class=\"menu\" style=\"white-space:normal\">Object → Path → Outline Stroke</span>: намеренно назначьте ей <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>O</kbd>.</li><li>Прочитайте предупреждение внизу окна, нажмите <b>OK</b>, чтобы сохранить набор, и откройте меню <span class=\"menu\">Type</span>.</li></ol>", "observe": "Текст предупреждения и сочетание клавиш рядом с <span class=\"menu\">Type → Create Outlines</span>.", "predict": {"q": "Что произойдёт с сочетанием <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>O</kbd> команды <span class=\"menu\">Type → Create Outlines</span>?", "o": ["Оно исчезнет — сочетание теперь принадлежит Outline Stroke", "Обе команды работают на одной клавише", "Программа вообще не разрешает переназначать"], "a": 0}, "result": "Окно сообщает, что сочетание занято командой <b>Create Outlines</b>; если подтвердить, Create Outlines останется без сочетания.", "why": "<p>Одно сочетание может вызывать только одну команду, иначе программа не поймёт, какую выполнить. Поэтому новое назначение <b>снимает</b> прежнее. Преобразование текста в кривые (Create Outlines) используется очень часто — потерять его сочетание неудобно. Вывод: для своих клавиш выбирайте свободные сочетания (например, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>) и сохраняйте изменения отдельным <b>набором (Set)</b> — стандартный набор <i>[Illustrator Defaults]</i>останется нетронутым.</p>", "more": "Выберите в списке Set <b>[Illustrator Defaults]</b> и проверьте, что сочетание Create Outlines вернулось."},
+ {"t": "⚠ Переместите артборд без «Move Artwork»", "time": "3 мин", "task": "<ol><li>Нарисуйте на артборде в тестовом файле прямоугольник и текст.</li><li>Выберите Artboard Tool (<kbd>Shift</kbd>+<kbd>O</kbd>). В панели Properties (или Control) <b>выключите</b> флажок <b>Move/Copy Artwork with Artboard</b>.</li><li>Перетащите артборд мышью на 100 mm вправо. Затем нажмите <kbd>Ctrl</kbd>+<kbd>Z</kbd>, включите флажок и перетащите снова.</li></ol>", "observe": "Перемещаются ли объекты на артборде вместе с ним?", "predict": {"q": "Где остаются объекты, когда артборд перемещают при выключенном флажке?", "o": ["Перемещаются вместе с артбордом", "Остаются на месте — артборд «выскальзывает» из-под них", "Объекты исчезают"], "a": 1}, "result": "При выключенном флажке объекты <b>остаются на месте</b>, а пустой артборд сдвигается; при включённом — они перемещаются вместе.", "why": "<p>Артборд — это не контейнер, который «удерживает» объекты, а <b>рамка печати/экспорта</b> на бесконечном холсте. Объекты принадлежат слоям, а не артборду. Когда включён <i>Move/Copy Artwork with Artboard</i>, Illustrator перемещает вместе с рамкой и объекты внутри неё. Если этот флажок случайно выключился, макет «рассыплется» — поэтому проверяйте его перед <b>Rearrange All</b> и перед перемещением артборда.</p>", "more": "При включённом флажке удерживайте <kbd>Alt</kbd> и перетащите артборд — он скопируется вместе с объектами внутри."},
+ {"t": "Rearrange All: Grid by Row и Grid by Column", "time": "3 мин", "task": "<ol><li>В тестовом файле с 4 артбордами откройте <span class=\"menu\" style=\"white-space:normal\">Object → Artboards → Rearrange All</span>.</li><li><b>Grid by Row</b>, Columns: <b>2</b>, Spacing: <b>20 mm</b> → OK. Запишите, как расположились номера артбордов.</li><li>Откройте снова: <b>Grid by Column</b>, Rows: <b>2</b> → OK.</li></ol>", "observe": "В каком порядке артборды 1, 2, 3, 4 расположатся в сетке?", "predict": {"q": "При <b>Grid by Column</b> (Rows: 2) где окажется артборд 2?", "o": ["Справа от артборда 1", "Вверху второго столбца", "Под артбордом 1"], "a": 2}, "result": "Grid by Row: <code>1 2 / 3 4</code> (сначала заполняется строка). Grid by Column: <code>1 3 / 2 4</code> — артборд 2 под артбордом 1.", "why": "<p>Rearrange All раскладывает артборды по сетке по очереди — по их <b>порядковому номеру в панели Artboards</b>. «By Row» сначала заполняет строку слева направо, «by Column» — сначала столбец сверху вниз. Spacing — расстояние между краями артбордов; чтобы bleed не перекрывались, оно должно быть заметно больше bleed (3 mm).</p>", "more": "Попробуйте задать Spacing <b>0</b>: артборды слипнутся, а части фонов за bleed залезут на соседний артборд."},
+ {"t": "Порядок артбордов и страницы PDF", "time": "4 мин", "task": "<ol><li>В панели Artboards (<span class=\"menu\">Window → Artboards</span>) перетащите <b>Визитка</b> в самый верх списка. Положение артбордов на холсте <b>не меняйте</b>.</li><li><span class=\"menu\" style=\"white-space:normal\">File → Save a Copy → Adobe PDF</span>: сохраните со всеми артбордами (<b>All</b>).</li><li>Откройте PDF и посмотрите порядок страниц.</li></ol>", "observe": "Какой материал стал 1-й страницей PDF? Как изменились номера артбордов?", "predict": {"q": "В каком порядке будут страницы PDF?", "o": ["В порядке панели Artboards — 1-я страница — Визитка", "По расположению на холсте (слева направо, сверху вниз)", "По времени создания артбордов"], "a": 0}, "result": "1-я страница — <b>Визитка</b>. В панели она получила <b>номер 1</b>, остальные сдвинулись на один; её место на холсте не изменилось.", "why": "<p>Номер артборда — это не его место на холсте, а <b>его позиция в панели Artboards</b>. Многостраничный PDF, экспорт и навигация <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> используют именно этот номер. Поэтому перед отправкой в типографию нужно поправить порядок в панели — красиво расположить артборды на холсте недостаточно.</p>", "more": "Теперь выполните <b>Rearrange All</b> — артборды на холсте тоже будут переразмещены в порядке новых номеров."},
+ {"t": "⚠ Переведите документ RGB в CMYK и обратно", "time": "4 мин", "task": "<ol><li><span class=\"menu\">File → New → Web</span> (RGB): в документе нарисуйте прямоугольник и в панели Color (<kbd>F6</kbd>) задайте ему <b>R 0, G 255, B 0</b> — ярко-зелёный.</li><li><span class=\"menu\" style=\"white-space:normal\">File → Document Color Mode → CMYK Color</span>. Посмотрите на цвет и значения в панели Color.</li><li>Верните обратно через <span class=\"menu\" style=\"white-space:normal\">Document Color Mode → RGB Color</span> и прочитайте значения R, G, B.</li></ol>", "observe": "Яркость зелёного и значения после возврата в RGB.", "predict": {"q": "Каким станет зелёный после возврата в RGB?", "o": ["Вернётся к исходным R 0, G 255, B 0", "Станет белым", "Останется тусклым — значения не возвращаются к исходным"], "a": 2}, "result": "В CMYK зелёный заметно <b>тускнеет</b>; при возврате в RGB значение G тоже не равно 255 — цвет остаётся тусклым.", "why": "<p>Цветовой охват (гамут) RGB (свет экрана) шире, чем у CMYK (печатные краски). Такие цвета, как неоновый зелёный, лежат вне охвата CMYK, поэтому при конвертации они заменяются на <b>ближайший печатаемый цвет</b>. Это операция <b>с потерями</b>: срезанная информация о яркости не сохраняется, и обратная конвертация её не вернёт. Вывод: выбирайте цветовой режим правильно в начале работы (в New Document), а экранную версию готовьте в отдельном файле RGB.</p>", "more": "Попробуйте отменить конвертацию клавишами <kbd>Ctrl</kbd>+<kbd>Z</kbd> и сравните результат с предыдущим."},
+ {"t": "Raster Effects: 72 ppi и 300 ppi", "time": "4 мин", "task": "<ol><li>Примените к тексту или кругу <span class=\"menu\" style=\"white-space:normal\">Effect → Stylize → Drop Shadow</span> (Blur: 3 mm).</li><li><span class=\"menu\" style=\"white-space:normal\">Effect → Document Raster Effects Settings</span> → Resolution: <b>Screen (72 ppi)</b> → OK. Приблизьте до 800 % (<kbd>Ctrl</kbd>+<kbd>+</kbd>).</li><li>В том же окне выберите <b>High (300 ppi)</b> и сравните тень.</li></ol>", "observe": "Края тени: есть ли ступенчатые пиксели? А у самого объекта?", "predict": {"q": "Что выглядит «квадратиками» при увеличении на 72 ppi?", "o": ["И объект, и тень", "Только тень — векторный контур объекта остаётся гладким", "Ничего — векторный файл всегда гладкий"], "a": 1}, "result": "При 72 ppi <b>тень</b> состоит из крупных пикселей; при 300 ppi она гладкая. Векторный контур объекта чёткий в обоих случаях.", "why": "<p>Эффекты вроде Drop Shadow, Gaussian Blur и Glow — не векторные: они вычисляются как <b>растровое изображение</b>. Параметр Raster Effects задаёт плотность пикселей этого изображения и влияет сразу на <b>все</b> растровые эффекты во всём документе. В печати тень с 72 ppi получается «грязной», с зазубринами, поэтому для печатных документов ставят High (300 ppi). Для экрана достаточно 72 ppi, и файл получается лёгким.</p>", "more": "Установите Resolution <b>Other: 600 ppi</b> — на экране разницы почти нет, но перерисовка замедляется, а файл увеличивается."},
+ {"t": "⚠ Сохраните PDF без bleed и с bleed", "time": "5 мин", "task": "<ol><li>Выберите артборд <b>Флаер</b>, фон которого растянут до линии bleed.</li><li><span class=\"menu\" style=\"white-space:normal\">File → Save a Copy → Adobe PDF</span> → в разделе <b>Marks and Bleeds</b> <b>выключите</b> флажок <i>Use Document Bleed Settings</i> (Bleed: 0) — <code>flayer_0.pdf</code>.</li><li>Сохраните ещё раз, на этот раз <b>включив</b> флажок — <code>flayer_3.pdf</code>. Откройте оба PDF и сравните размер страницы (<span class=\"menu\">File → Properties</span>).</li></ol>", "observe": "Размер страницы и края фона.", "predict": {"q": "Каков размер страницы <code>flayer_3.pdf</code>?", "o": ["148 × 210 mm — как у артборда", "154 × 216 mm — добавлено по 3 mm с каждой стороны", "151 × 213 mm — добавлено только с одной стороны"], "a": 1}, "result": "<code>flayer_0.pdf</code> — 148×210 mm, фон обрезан по краю артборда. <code>flayer_3.pdf</code> — <b>154×216 mm</b>, часть фона за bleed сохранена.", "why": "<p>Bleed в документе — лишь <b>индикатор</b> внутри Illustrator; чтобы он попал в PDF, его нужно отдельно включить при экспорте. Bleed добавляется со всех четырёх сторон: 148 + 2·3 = 154, 210 + 2·3 = 216. Типография обрезает лист до 148×210 mm; даже если нож сместится на 1–2 mm, по краю окажется дополнительный фон, и белой полосы не будет. В PDF без bleed такого запаса нет.</p>", "more": "В Marks and Bleeds включите также <b>Trim Marks</b> — страница снова увеличится, а в углах появятся метки реза."},
+ {"t": "Откройте шаблон (.ait) и нажмите Ctrl+S", "time": "3 мин", "task": "<ol><li>Сохраните готовый файл командой <span class=\"menu\">File → Save as Template</span> как <code>Festival_andoza.ait</code> и закройте его.</li><li><span class=\"menu\">File → Open</span>: откройте файл .ait. Посмотрите на имя на вкладке документа.</li><li>Нарисуйте что-нибудь и нажмите <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li></ol>", "observe": "Имя файла на вкладке и окно после <kbd>Ctrl</kbd>+<kbd>S</kbd>.", "predict": {"q": "Что произойдёт при нажатии <kbd>Ctrl</kbd>+<kbd>S</kbd>?", "o": ["Изменения записываются в шаблон", "Программа запрещает сохранение", "Открывается окно Save As — запрашивается новое имя файла"], "a": 2}, "result": "Документ открывается с именем вроде <b>Untitled-1</b>; <kbd>Ctrl</kbd>+<kbd>S</kbd> вызывает окно <b>Save As</b>. Исходный .ait не меняется.", "why": "<p>При открытии шаблона Illustrator создаёт его <b>безымянную копию</b> — как копию с бланка. Поэтому каждый раз вы начинаете с чистой структуры (артборды, bleed, слои, цвета) и не можете случайно испортить шаблон. Если нужно отредактировать сам шаблон, измените его и снова сохраните под тем же именем через <b>Save as Template</b>.</p>", "more": "Добавьте в шаблон цвета фестиваля в панель Swatches и сохраните снова — в новых документах цвета будут готовы."}
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>Варианты индивидуального задания</h2>
+  <p>Студент самостоятельно выполняет образец задания из занятия по теме варианта, соответствующего его порядковому номеру в журнале (<b>начиная с варианта 11 список повторяется</b>). Для каждого варианта — один и тот же набор: афиша (A3), флаер (A5), визитка (90×50 mm) и пост (1080×1080 px) — с названием и цветами, подходящими к теме.</p>
+  <div class="w-variant" data-title="Таблица 4.2. Варианты индивидуального задания"><script type="application/json">
+  ["Kafe","IT-учебный центр","Цветочный магазин","Фитнес-клуб","Туристическое агентство","Книжный магазин","Стоматологическая клиника","Avtoservis","Детский сад","Qahvaxona"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻz-oʻzini tekshirish">
+  <h2>Критерии оценивания</h2>
+  <p>Перед сдачей работы проверьте каждый критерий и отметьте его.</p>
+  <ul class="checklist">
+    <li data-pts="1">Документ создан из шаблона Print, CMYK, 300 ppi, Bleed 3 mm</li>
+    <li data-pts="2">4 артборда правильно названы, размеры точные (A3, A5, 90×50 mm, 1080 px ≈ 381 mm)</li>
+    <li data-pts="1">Артборды расположены через Rearrange All в сетке из 2 столбцов с интервалом 20 mm</li>
+    <li data-pts="2">На каждом артборде фон растянут до линии bleed, безопасная зона 5 mm обозначена направляющими</li>
+    <li data-pts="1">Слои названы (минимум «Фон» и «Текст»), слой фона заблокирован</li>
+    <li data-pts="1">Рабочая среда «Моя среда» сохранена с 6 нужными панелями</li>
+    <li data-pts="1">Одной команде (Outline Stroke) назначено собственное сочетание клавиш</li>
+    <li data-pts="1">Файлы AI, многостраничный PDF и шаблон .ait сданы с правильными именами</li>
+  </ul>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Чем различаются параметры документа для печати и для экрана?</summary><p><b>Для печати:</b> Units — Millimeters; размер — например A4 210×297 mm, визитка 90×50 mm; Bleed — 3 mm с каждой стороны; Color Mode — CMYK; Raster Effects — High (300 ppi); Preview Mode — Default. <b>Для экрана:</b> Units — Pixels; размер — 1920×1080, 1080×1080 px; Bleed — 0; Color Mode — RGB; Raster Effects — Screen (72 ppi); Preview Mode — Pixel (привязка к пиксельной сетке). Эти значения подстраиваются автоматически при выборе группы шаблонов (Print или Web/Mobile).</p></details>
+    <details class="qa"><summary>Что такое артборд? Как его добавить, назвать и упорядочить?</summary><p>Артборд — рабочая область в Illustrator, которая выводится на печать или экспортируется. Он добавляется через число <b>Artboards</b> в окне нового документа или позже — рисованием инструментом <b>Artboard Tool</b> (<kbd>Shift</kbd>+<kbd>O</kbd>); этим же инструментом меняют размер или перемещают артборд (точный размер — поля W, H в панели Properties). В <b>панели Artboards</b> (Window → Artboards) его переименовывают двойным щелчком по имени и упорядочивают кнопками ↑ ↓ — этот порядок задаёт порядок страниц PDF. Чтобы аккуратно разложить их на холсте, используйте Object → Artboards → <b>Rearrange All</b> (число столбцов и интервал). В Illustrator 2026 артборд также можно заблокировать и пометить цветом.</p></details>
+    <details class="qa"><summary>На что влияет параметр Raster Effects?</summary><p>Raster Effects — это <b>разрешение растровых эффектов</b>, таких как тень (Drop Shadow), размытие (Gaussian Blur) и свечение (Glow). Векторные фигуры чёткие при любом размере, но эти эффекты вычисляются пикселями: при низком разрешении (72 ppi) тени в печати получаются «ступенчатыми» и тусклыми; при высоком (300 ppi) — гладкими, но работа на экране замедляется. Поэтому для печати — High (300 ppi), для экрана — Screen (72 ppi).</p></details>
+    <details class="qa"><summary>Как создаётся индивидуальная рабочая среда и зачем она нужна?</summary><p>Нужные панели открывают из меню <span class="menu">Window</span> и размещают в удобном месте (например, в правом доке), ненужные закрывают, затем сохраняют среду под именем через <span class="menu" style="white-space:normal">Window → Workspace → New Workspace</span> (например, «Моя среда»: Layers, Properties, Swatches, Stroke, Pathfinder, Character). Это нужно потому, что в Illustrator десятки панелей, а для каждой задачи требуется лишь часть из них: рабочая среда расширяет рабочую область, держит нужную панель всегда на одном месте и позволяет мгновенно вернуть панели через Reset, если они «разъехались».</p></details>
+    <details class="qa"><summary>Чем шаблон Illustrator (.ait) отличается от обычного файла?</summary><p>При открытии обычного файла .ai редактируется именно этот файл, и при сохранении он меняется. При открытии шаблона <b>.ait</b> (File → Save as Template) создаётся его <b>копия</b> — новый безымянный документ, а исходный шаблон не меняется. Поэтому структуру из артбордов, bleed, направляющих, слоёв и цветов можно безопасно использовать в следующих проектах.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Самопроверка</h2>
+  <div class="w-quiz" data-title="Самопроверка — 8 вопросов"><script type="application/json">
+  [{"q":"Какие клавиши открывают окно нового документа?","o":["<kbd>Ctrl</kbd>+<kbd>N</kbd>","<kbd>Ctrl</kbd>+<kbd>O</kbd>","<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>","<kbd>Shift</kbd>+<kbd>O</kbd>"],"a":0,"e":"File → New — Ctrl+N. Ctrl+O — открыть, Alt+Ctrl+P — Document Setup, Shift+O — Artboard Tool."},
+   {"q":"Каким должно быть значение Bleed для печати?","o":["3 mm с каждой стороны","0 mm","10 mm с каждой стороны","5 mm только сверху и снизу"],"a":0,"e":"Стандартный bleed для печати — 3 mm с каждой стороны."},
+   {"q":"Где изменить bleed и единицу измерения существующего документа?","o":["File → Document Setup","File → Document Color Mode","Window → Workspace","Edit → Preferences → Units"],"a":0,"e":"Document Setup (Alt+Ctrl+P). Цветовой режим меняется через Document Color Mode."},
+   {"q":"Какая команда аккуратно раскладывает артборды по столбцам и строкам?","o":["Object → Artboards → Rearrange All","Object → Artboards → Fit to Artwork Bounds","View → Fit All in Window","Window → Arrange → Tile"],"a":0,"e":"Rearrange All: задаются число столбцов и интервал (Spacing)."},
+   {"q":"Сколько примерно mm составляет 1080 px в Illustrator?","o":["≈ 381 mm","≈ 108 mm","≈ 91 mm","≈ 1080 mm"],"a":0,"e":"1 px = 1/72 дюйма: 1080 × 25,4 / 72 ≈ 381 mm."},
+   {"q":"Какое сочетание клавиш открывает панель Stroke?","o":["<kbd>Ctrl</kbd>+<kbd>F10</kbd>","<kbd>Ctrl</kbd>+<kbd>F9</kbd>","<kbd>F7</kbd>","<kbd>Shift</kbd>+<kbd>F7</kbd>"],"a":0,"e":"Ctrl+F9 — Gradient, F7 — Layers, Shift+F7 — Align."},
+   {"q":"Как сохранить индивидуальную рабочую среду?","o":["Window → Workspace → New Workspace","File → Save as Template","Edit → Keyboard Shortcuts → Save","File → Document Setup"],"a":0,"e":"New Workspace сохраняет рабочую среду под именем; она появляется в списке Window → Workspace."},
+   {"q":".ait andoza ochilganda nima sodir boʻladi?","o":["Создаётся его копия, исходный файл не меняется","Исходный шаблон открывается для редактирования","Файл открывается только для чтения, его нельзя сохранить","Шаблон превращается в PDF"],"a":0,"e":"Из шаблона каждый раз создаётся новый безымянный документ."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваш результат на занятии</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы и выполните упражнения.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои личные заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Печать / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Очистить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="03_Rang_nazariyasi_asosida_murakkab_kompozitsiya_yaratish.html"><small>← Предыдущее занятие</small><b>Практическое занятие 3. Создание сложной композиции на основе теории цвета</b></a><a class="next" href="05_Adobe_Illustrator_instrumentlari_va_geometrik_shakllar_bilan.html"><small>Следующее занятие →</small><b>Практическое занятие 5. Работа с инструментами Adobe Illustrator и геометрическими фигурами</b></a></nav>
+<footer class="foot">По учебнику «Компьютерная графика» Djuraboyev M.K., Hakimov B.M. · Андижанский государственный университет · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' разд.'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо освоили тему.':p>=71?'Хороший результат. Повторите вопросы, в которых допустили ошибки.':p>=56?'Удовлетворительно. Прочитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов (из '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Заново'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Соответствие','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите элемент в левом столбце, затем подходящий ему элемент в правом столбце.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Отлично!</b> Всё сопоставлено. Количество ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Соответствие'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетащите элементы или используйте кнопки ↑ ↓, чтобы расставить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> элементов на своих местах. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Основные понятия','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Открыть все'), b=el('button','btn sm','Закрыть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Выучите сочетания клавиш');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Список всех сочетаний клавиш</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиши</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какие клавиши?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Сочетания клавиш'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Нажимайте на точки, чтобы изучить');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на цифровые точки на рисунке — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш порядковый номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш номер — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — с учётом повтора списка это соответствует варианту '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('вариант',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('вариант',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' б.'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Старт</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Старт';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Старт'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитано разделов</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполнено упражнений</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат по упражнениям</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполнено практических шагов</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки в этом занятии?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Практические пробы</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполните каждую пробу в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Открыть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных предсказаний: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Предсказания по пробам'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Закрыть все':'Открыть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Проба '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Понаблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробовать ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Обучение эффективнее, если сначала сделать предсказание. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

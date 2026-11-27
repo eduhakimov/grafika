@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практическое занятие 19. Итоговый проект и его презентация — Компьютерная графика</title>
+<meta name="description" content="Объедините всё, что вы изучили в курсе, в одном настоящем проекте: от брифа через этапы дизайн-мышления до готовых продуктов, аккуратных файлов и убедительной 10-минутной защиты.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="gd">
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "практическое", "num": 19, "prog": "gd", "title": "Итоговый проект и его презентация", "lead": "Объедините всё, что вы изучили в курсе, в одном настоящем проекте: от брифа через этапы дизайн-мышления до готовых продуктов, аккуратных файлов и убедительной 10-минутной защиты.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять требования к итоговому проекту и состав примерных тем", "работать по этапам Design Thinking (Эмпатия, Проблема, Идеи, Прототип, Тест, Презентация) и итерациям", "составлять односторонний бриф и план работ в виде диаграммы Ганта", "создавать структуру папок проекта и называть файлы по схеме «Проект_продукт_версия» (Loyiha_mahsulot_versiya)", "экспортировать печатные и цифровые продукты в правильных форматах и фиксировать источники и лицензии", "подготовить презентацию из 12–15 слайдов по 10-минутной структуре и защитить проект"], "plan": ["Требования к итоговому проекту и темы", "Этапы работы по методу Design Thinking", "Примерное задание: от концепции до готового продукта", "Презентация и защита проекта"], "equipment": "Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, а также файлы изображений и шрифтов, выданные для занятия.", "file": "19_Yakuniy_loyiha_va_uning_taqdimoti.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">GD</span><span>Компьютерная графика</span></a>
+  <span class="crumb">/ Практическое занятие / Практическое занятие 19</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цвет темы" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Освоено: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Практическое занятие · Графический дизайн</span>
+  <h1>Итоговый проект и его презентация</h1>
+  <p class="lead">Объедините всё, что вы изучили в курсе, в одном настоящем проекте: от брифа через этапы дизайн-мышления до готовых продуктов, аккуратных файлов и убедительной 10-минутной защиты.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Практическое занятие 19</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">🛠 <b>Графический дизайн</b></span>
+    <span class="chip">🎓 60610100 – Информационные системы и технологии</span>
+  </div>
+  <div class="num">19</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Цель и план занятия</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу занятия вы сможете…</h4><ul class="clean"><li>объяснять требования к итоговому проекту и состав примерных тем</li><li>работать по этапам Design Thinking (Эмпатия, Проблема, Идеи, Прототип, Тест, Презентация) и итерациям</li><li>составлять односторонний бриф и план работ в виде диаграммы Ганта</li><li>создавать структуру папок проекта и называть файлы по схеме «Проект_продукт_версия» (Loyiha_mahsulot_versiya)</li><li>экспортировать печатные и цифровые продукты в правильных форматах и фиксировать источники и лицензии</li><li>подготовить презентацию из 12–15 слайдов по 10-минутной структуре и защитить проект</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Требования к итоговому проекту и темы</li><li>Этапы работы по методу Design Thinking</li><li>Примерное задание: от концепции до готового продукта</li><li>Презентация и защита проекта</li></ol></div></div><div class="callout note"><span class="ct">Необходимое оборудование и программы</span><p>Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, а также файлы изображений и шрифтов, выданные для занятия.</p></div></section>
+<style>
+.a19-tag{display:inline-block;padding:2px 8px;border-radius:7px;font:700 .74rem var(--f-mono);margin:2px 2px 2px 0;color:#fff}
+.a19-ps{background:#1473C9}.a19-ai{background:#D97B00}.a19-id{background:#E01F63}.a19-cd{background:#16A866}
+#a19-dt .st{cursor:pointer}
+#a19-gantt .g-row{display:grid;grid-template-columns:minmax(130px,260px) 1fr;gap:8px;align-items:center;font-size:.84rem}
+#a19-gantt .g-track{position:relative;height:28px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+#a19-gantt .g-bar{position:absolute;top:3px;bottom:3px;border-radius:6px;display:flex;align-items:center;padding:0 6px;font:700 .72rem var(--f-mono);color:#fff;white-space:nowrap;overflow:hidden}
+#a19-gantt .g-head{display:grid;grid-template-columns:minmax(130px,260px) 1fr;gap:8px;font:600 .72rem var(--f-mono);color:var(--text-2)}
+#a19-gantt .g-weeks{display:grid}
+#a19-gantt input[type=number]{width:46px;padding:4px 6px}
+@media (max-width:600px){#a19-gantt .g-row,#a19-gantt .g-head{grid-template-columns:1fr}#a19-gantt .g-head>span:first-child{display:none}#a19-gantt .g-row{padding-bottom:6px;border-bottom:1px dashed var(--line)}#a19-gantt .g-weeks span{font-size:0}#a19-gantt .g-weeks span::after{content:attr(data-w) '-h';font-size:.7rem}}
+#a19-files .tree{font:500 .86rem var(--f-mono);line-height:1.75;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;overflow-x:auto}
+#a19-files .tree .f{color:var(--text-2)}
+#a19-files .chk{display:grid;gap:4px;font-size:.88rem}
+#a19-pitch .slide{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}
+#a19-pitch .slide>div{height:30px;border-radius:5px;background:var(--surface-2);display:grid;place-items:center;font:700 .7rem var(--f-mono);color:var(--text-2);transition:.2s}
+#a19-pitch .slide>div.on{color:#fff}
+#a19-pitch .clock{font:800 2.6rem var(--f-mono);letter-spacing:.02em}
+#a19-grade .gbar{height:16px;border-radius:99px;background:var(--surface-2);overflow:hidden;display:flex}
+#a19-grade .gbar>i{display:block;height:100%}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Ключевые понятия</h2>
+  <p class="lead-p">Итоговый проект — это не просто «экзамен» по курсу, а первая серьёзная работа вашего портфолио. Сначала повторите термины.</p>
+  <div class="w-flip" data-title="Термины проекта"><script type="application/json">
+  [
+   {"t":"Дизайн-мышление (Design Thinking)","d":"Методология творческого решения проблем, исходящая из потребностей пользователя."},
+   {"t":"Prototip","d":"Первоначальный макет или образец для проверки идеи."},
+   {"t":"Iteratsiya","d":"Цикл проверки результата и многократного улучшения на основе обратной связи."},
+   {"t":"Pitch","d":"Убедительная презентация проекта за короткое время."},
+   {"t":"Brif","d":"Односторонний документ-задание проекта: цель, аудитория, сообщение, список продуктов, срок, критерии оценки."},
+   {"t":"Moodboard","d":"Коллаж из изображений, цветов, шрифтов и текстур, задающий настроение проекта."},
+   {"t":"Mockup","d":"Изображение, показывающее дизайн в реальной обстановке (упаковка, афиша на стене, экран телефона)."},
+   {"t":"Диаграмма Ганта","d":"План, показывающий работы горизонтальными полосами на шкале времени: когда каждая работа начинается и заканчивается."},
+   {"t":"Package (InDesign)","d":"Команда, собирающая документ со всеми связанными изображениями и шрифтами в одну папку (File → Package)."},
+   {"t":"PDF/X-4","d":"Стандартный тип PDF для типографии: сохраняет прозрачность и слои и включает цветовые профили."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Talablar va mavzular" data-sub="19.1-mavzu">
+  <h2>Требования к итоговому проекту и темы</h2>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Итоговый проект</strong> — комплексная работа из нескольких взаимосвязанных продуктов для одного заказчика (реального или условного). Он должен включать элементы, выполненные <b>как минимум в трёх программах</b>.</p></div>
+  <p>То есть одного красивого постера недостаточно: логотип, соответствующая ему печатная продукция и цифровой баннер — всё должно «говорить» на <b>одном языке бренда</b>. Реальный заказчик (чайхана в вашем районе, мероприятие кафедры, стартап знакомого) делает проект намного живее и ценнее для портфолио.</p>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">1</div><h4>Один заказчик</h4><p>Реальный или условный — но конкретный.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Несколько продуктов</h4><p>Связаны между собой: единые цвета, шрифт, образ.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Минимум 3 программы</h4><p><span class="a19-tag a19-ai">Ai</span><span class="a19-tag a19-ps">Ps</span><span class="a19-tag a19-id">Id</span><span class="a19-tag a19-cd">Cd</span></p></div>
+    <div class="feature"><div class="ic">4</div><h4>Полный цикл</h4><p>От брифа до презентации и защиты.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">Таблица 19.1. Темы и состав итогового проекта (примеры)</div>
+  <table><thead><tr><th>Тема</th><th>Состав проекта</th><th>Программы</th></tr></thead><tbody>
+    <tr><td><b>Бренд кафе или чайханы</b></td><td>Логотип и мини-брендбук (Ai), буклет меню (Id), постер и баннеры для соцсетей (Ps)</td><td><span class="a19-tag a19-ai">Ai</span><span class="a19-tag a19-id">Id</span><span class="a19-tag a19-ps">Ps</span></td></tr>
+    <tr><td><b>Мероприятие университета</b></td><td>Айдентика мероприятия (Ai), афиша и анимированный баннер (Ps), брошюра с программой (Id), ролл-ап (Cd)</td><td><span class="a19-tag a19-ai">Ai</span><span class="a19-tag a19-ps">Ps</span><span class="a19-tag a19-id">Id</span><span class="a19-tag a19-cd">Cd</span></td></tr>
+    <tr><td><b>Туристический маршрут</b></td><td>Набор иконок и карта (Ai), 8-страничная брошюра (Id), интерактивный PDF-путеводитель, серия постеров (Ps)</td><td><span class="a19-tag a19-ai">Ai</span><span class="a19-tag a19-id">Id</span><span class="a19-tag a19-ps">Ps</span></td></tr>
+    <tr><td><b>Социальная кампания</b></td><td>Символ кампании (Cd/Ai), 3 постера-метафоры (Ps), билборд (Cd), инфографический буклет (Id)</td><td><span class="a19-tag a19-cd">Cd</span><span class="a19-tag a19-ai">Ai</span><span class="a19-tag a19-ps">Ps</span><span class="a19-tag a19-id">Id</span></td></tr>
+    <tr><td><b>Упаковка местного продукта</b></td><td>Логотип (Ai), этикетка и развёртка коробки (Ai/Cd), рекламный баннер (Ps), страница каталога (Id)</td><td><span class="a19-tag a19-ai">Ai</span><span class="a19-tag a19-cd">Cd</span><span class="a19-tag a19-ps">Ps</span><span class="a19-tag a19-id">Id</span></td></tr>
+  </tbody></table></div>
+  <p style="font-size:.9rem;color:var(--text-2)">Обозначения: <span class="a19-tag a19-ai">Ai</span> Adobe Illustrator · <span class="a19-tag a19-ps">Ps</span> Adobe Photoshop · <span class="a19-tag a19-id">Id</span> Adobe InDesign · <span class="a19-tag a19-cd">Cd</span> CorelDRAW.</p>
+
+  <div class="widget" id="a19-build">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Конструктор состава проекта: соответствует ли он требованиям?</span></div>
+    <p class="w-desc">Выберите тему и отметьте продукты, которые войдут в ваш проект. Проверка сразу покажет: есть ли минимум три программы, сбалансированы ли печатные и цифровые продукты, начинается ли работа с элементов бренда (логотипа).</p>
+    <div class="demo">
+      <div class="stage" style="padding:14px;display:block;min-height:0">
+        <div class="seg" id="a19-b-topic" style="margin-bottom:12px"></div>
+        <div id="a19-b-list" style="display:grid;gap:6px"></div>
+      </div>
+      <div class="controls">
+        <svg id="a19-b-svg" viewBox="0 0 300 150" style="width:100%"></svg>
+        <div id="a19-b-res" class="card" style="margin:0;font-size:.9rem"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var T=[
+      {n:'Кафе / чайхана',p:[['Логотип и мини-брендбук','ai','b'],['Буклет меню','id','p'],['Poster','ps','p'],['Баннеры для соцсетей','ps','d'],['Этикетка для стакана и упаковки','ai','p'],['Vizitka','cd','p']]},
+      {n:'Мероприятие университета',p:[['Айдентика мероприятия','ai','b'],['Afisha','ps','p'],['Анимированный баннер (GIF)','ps','d'],['Брошюра с программой','id','p'],['Roll-up','cd','p'],['Бейдж','ai','p']]},
+      {n:'Туристический маршрут',p:[['Набор иконок и карта','ai','b'],['8-страничная брошюра','id','p'],['Interaktiv PDF qoʻllanma','id','d'],['Серия постеров','ps','p'],['Карусель для Instagram','ps','d']]},
+      {n:'Социальная кампания',p:[['Символ кампании','cd','b'],['3 постера-метафоры','ps','p'],['Bilbord','cd','p'],['Инфографический буклет','id','p'],['Баннеры для соцсетей','ps','d']]},
+      {n:'Упаковка местного продукта',p:[['Логотип','ai','b'],['Этикетка и развёртка коробки','ai','p'],['Рекламный баннер','ps','d'],['Страница каталога','id','p'],['Развёртка коробки (альтернатива)','cd','p']]}
+    ];
+    var PN={ai:'Illustrator',ps:'Photoshop',id:'InDesign',cd:'CorelDRAW'},PC={ai:'#D97B00',ps:'#1473C9',id:'#E01F63',cd:'#16A866'},TY={b:'brend',p:'печатный',d:'цифровой'};
+    var ti=0,sel={};
+    var seg=document.getElementById('a19-b-topic');
+    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.n;b.onclick=function(){ti=i;sel={};T[i].p.forEach(function(x,j){if(j<4)sel[j]=1;});draw();};seg.appendChild(b);});
+    function draw(){
+      seg.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===ti);});
+      var L=document.getElementById('a19-b-list');L.innerHTML='';
+      T[ti].p.forEach(function(p,j){var l=document.createElement('label');l.style.cssText='display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:.9rem';
+        l.innerHTML='<input type="checkbox" '+(sel[j]?'checked':'')+'><span style="flex:1">'+p[0]+'</span><span class="a19-tag a19-'+p[1]+'">'+p[1].charAt(0).toUpperCase()+p[1].charAt(1)+'</span><span style="font-size:.75rem;color:var(--text-2);width:52px;text-align:right">'+TY[p[2]]+'</span>';
+        l.querySelector('input').onchange=function(){if(this.checked)sel[j]=1;else delete sel[j];draw();};L.appendChild(l);});
+      var ch=Object.keys(sel).map(function(k){return T[ti].p[k];}),progs={},ty={b:0,p:0,d:0};ch.forEach(function(p){progs[p[1]]=1;ty[p[2]]++;});
+      var np=Object.keys(progs).length;
+      var svg='';['ai','ps','id','cd'].forEach(function(k,i){var on=progs[k];svg+='<g transform="translate('+(18+i*70)+',18)"><rect width="56" height="56" rx="12" fill="'+(on?PC[k]:'none')+'" stroke="'+PC[k]+'" stroke-width="2" '+(on?'':'stroke-dasharray="4 4" opacity=".6"')+'/><text x="28" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="'+(on?'#fff':PC[k])+'">'+(k.charAt(0).toUpperCase()+k.charAt(1))+'</text></g>';});
+      var pct=Math.min(1,np/3);svg+='<rect x="18" y="100" width="266" height="12" rx="6" class="svg-surface"/><rect x="18" y="100" width="'+(266*pct)+'" height="12" rx="6" fill="'+(np>=3?'#3DDC97':'#FFC145')+'"/><text x="18" y="134" class="svg-muted" font-size="13">Программы: '+np+' / 3 (минимум)</text>';
+      document.getElementById('a19-b-svg').innerHTML=svg;
+      var r=[];function ok(c,t){r.push('<div style="color:'+(c?'var(--ok)':'var(--bad)')+'">'+(c?'✓ ':'✕ ')+t+'</div>');}
+      ok(np>=3,'Минимум три программы ('+Object.keys(progs).map(function(k){return PN[k];}).join(', ')+')');
+      ok(ty.b>0,'Есть элемент бренда (логотип / знак) — работа начинается с него');
+      ok(ty.p>0&&ty.d>0,'Печатные ('+ty.p+') и цифровые ('+ty.d+') продукты есть');
+      ok(ch.length>=3,'Несколько взаимосвязанных продуктов ('+ch.length+' ta)');
+      var all=np>=3&&ty.b>0&&ty.p>0&&ty.d>0&&ch.length>=3;
+      document.getElementById('a19-b-res').innerHTML=r.join('')+'<div style="margin-top:8px;font-weight:700">'+(all?'Состав проекта соответствует требованиям. Запишите его в бриф!':'Дополните состав.')+'</div>';}
+    sel={0:1,1:1,2:1,3:1};draw();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-tocuz="Dizayn tafakkuri" data-sub="19.2-mavzu">
+  <h2>Этапы работы по методу Design Thinking</h2>
+  <p>Проект выполняется по методологии <strong>Design Thinking (дизайн-мышление)</strong> (рис. 19.1). Этот процесс <b>нелинеен</b>: возвращаться к предыдущим этапам по результатам тестов (<strong>итерация</strong>) — обычное дело. Например, если при тестировании цены в меню чайханы оказались мелкими и нечитаемыми, вы возвращаетесь к этапу «Прототип»; если выясняется, что клиенты ждут совсем другого, — даже к «Эмпатии».</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 400" role="img" aria-label="Этапы Design Thinking">
+      <defs>
+        <linearGradient id="a19-dtg" x1="0" x2="1"><stop offset="0" stop-color="#6A58F0"/><stop offset="1" stop-color="#22C3A6"/></linearGradient>
+        <marker id="a19-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#8F86FF"/></marker>
+        <marker id="a19-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#FF8A5B"/></marker>
+      </defs>
+      <rect x="40" y="150" width="720" height="10" rx="5" fill="url(#a19-dtg)" opacity=".35"/>
+      <g font-size="14" text-anchor="middle">
+        <g transform="translate(95,155)"><circle r="46" fill="#6A58F0"/><text y="-6" fill="#fff" font-size="22">♡</text><text y="16" fill="#fff" font-weight="800">1</text></g>
+        <g transform="translate(217,155)"><circle r="46" fill="#5D6CEB"/><text y="-6" fill="#fff" font-size="20">◎</text><text y="16" fill="#fff" font-weight="800">2</text></g>
+        <g transform="translate(339,155)"><circle r="46" fill="#4E82E2"/><text y="-6" fill="#fff" font-size="20">✦</text><text y="16" fill="#fff" font-weight="800">3</text></g>
+        <g transform="translate(461,155)"><circle r="46" fill="#3D99D2"/><text y="-6" fill="#fff" font-size="20">▣</text><text y="16" fill="#fff" font-weight="800">4</text></g>
+        <g transform="translate(583,155)"><circle r="46" fill="#2DAFBE"/><text y="-6" fill="#fff" font-size="20">✓</text><text y="16" fill="#fff" font-weight="800">5</text></g>
+        <g transform="translate(705,155)"><circle r="46" fill="#22C3A6"/><text y="-6" fill="#fff" font-size="20">▶</text><text y="16" fill="#fff" font-weight="800">6</text></g>
+        <g class="svg-text" font-weight="800" font-size="15"><text x="95" y="228">Эмпатия</text><text x="217" y="228">Проблема</text><text x="339" y="228">Идеи</text><text x="461" y="228">Прототип</text><text x="583" y="228">Тест</text><text x="705" y="228">Презентация</text></g>
+        <g class="svg-muted" font-size="12.5"><text x="95" y="248">аудитория</text><text x="217" y="248">бриф</text><text x="339" y="248">мудборд,</text><text x="339" y="264">3 концепции</text><text x="461" y="248">в программах</text><text x="583" y="248">обратная связь</text><text x="705" y="248">мокап, защита</text></g>
+      </g>
+      <path d="M583 105 C 560 40, 480 40, 465 100" fill="none" stroke="#FF8A5B" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a19-ar2)"/>
+      <path d="M583 105 C 540 0, 260 0, 225 100" fill="none" stroke="#FF8A5B" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a19-ar2)" opacity=".7"/>
+      <path d="M590 105 C 520 -30, 140 -30, 100 100" fill="none" stroke="#FF8A5B" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a19-ar2)" opacity=".45"/>
+      
+      <g font-size="14">
+        <rect x="40" y="290" width="720" height="86" rx="14" class="svg-surface"/>
+        <text x="60" y="320" class="svg-text" font-weight="700">Процесс нелинеен. <tspan fill="#FF8A5B">Пунктирные стрелки — итерация: возврат к предыдущему этапу после теста.</tspan></text>
+        <text x="60" y="344" class="svg-muted">Результаты теста могут изменить прототип, идею или даже формулировку проблемы.</text>
+        <text x="60" y="364" class="svg-muted">Каждый возврат — не ошибка, а улучшение проекта.</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 19.1.</b> Этапы Design Thinking</figcaption>
+  </figure>
+
+  <div class="widget" id="a19-dt">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Симулятор Design Thinking: проект «Бренд чайханы»</span></div>
+    <p class="w-desc">Нажмите на этап — появится, что в нём делается, какой получается результат и конкретная задача на примере чайханы. На этапе «Тест» выберите результат тестирования: симулятор покажет, к какому этапу нужно вернуться (итерация).</p>
+    <div class="demo">
+      <div class="stage" style="padding:12px;min-height:0"><svg id="a19-dt-svg" viewBox="0 0 360 360" style="width:100%;max-width:360px"></svg></div>
+      <div class="controls">
+        <div class="card" id="a19-dt-info" style="margin:0"></div>
+        <div id="a19-dt-test" style="display:none;gap:6px"></div>
+        <div style="font-size:.84rem;color:var(--text-2)">Итераций: <b id="a19-dt-it">0</b> · Выполнено этапов: <b id="a19-dt-done">0</b> / 6</div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S=[
+      {n:'Empatiya',i:'♡',c:'#6A58F0',d:'Изучение аудитории: короткая беседа с <b>3–5</b> потенциальными пользователями, <b>анализ конкурентов</b>.',ex:'5-минутная беседа с 4 посетителями чайханы из вашего района: почему они приходят, что им нравится? Анализ логотипа, меню и страницы в Instagram 3 ближайших чайхан и кафе.',out:'Записи бесед, таблица конкурентов'},
+      {n:'Проблема',i:'◎',c:'#5D6CEB',d:'Написание <b>брифа</b>: цель, аудитория, сообщение, список продуктов, срок, критерии оценки.',ex:'«Сделать семейную чайхану в Андижане интересной и для молодёжи; аудитория 18–40 лет; сообщение: традиция + современность; продукты: логотип, меню, постер, 3 баннера; срок: 4 недели».',out:'Односторонний бриф (согласованный с преподавателем)'},
+      {n:'Gʻoyalar',i:'✦',c:'#4E82E2',d:'<b>Мудборд</b>, ключевые слова, <b>минимум 3 концепции</b> и эскизы.',ex:'Ключевые слова: «тёплый», «чайник», «узор атласа», «беседа». Три концепции: (1) минималистичный знак в форме чайника, (2) буквенный логотип с узором атласа, (3) ретро-знак в стиле рукописного шрифта.',out:'Мудборд, эскизы 3 концепций'},
+      {n:'Prototip',i:'▣',c:'#3D99D2',d:'Создание основных элементов выбранной концепции <b>в программах</b>.',ex:'Логотип и цвета в Illustrator, макет буклета меню в InDesign, черновик постера и баннера для Instagram в Photoshop.',out:'Рабочие файлы (AI, INDD, PSD) v1'},
+      {n:'Sinov',i:'✓',c:'#2DAFBE',d:'<b>Показать</b> одногруппникам и потенциальным пользователям, записать мнения и <b>внести исправления</b>.',ex:'Показать меню 3 посетителям чайханы и 5 одногруппникам; записать мнения в таблицу. По результату — вернуться или продолжить.',out:'Список отзывов, файлы v2'},
+      {n:'Taqdimot',i:'▶',c:'#22C3A6',d:'Финальные файлы, <b>мокапы</b> и речь для защиты.',ex:'Логотип на вывеске и на стакане, меню на столе, постер на стене (мокапы). Презентация 1920×1080 из 12–15 слайдов в InDesign и 10-минутная речь.',out:'Интерактивная PDF-презентация, экспортные файлы'}
+    ];
+    var R=[['Цены в меню мелкие, не читаются',3,'Вернитесь к прототипу: увеличьте размер шрифта и контраст.'],['Логотип стал похож на жаровню, а не на чайник',2,'Вернитесь к идеям: упростите концепцию или выберите другую.'],['Молодёжь сказала: «это не для нас»',0,'Вернитесь к эмпатии: изучите аудиторию заново — предположение в брифе оказалось неверным.'],['Все довольны, есть небольшие правки',5,'Переходите к презентации! Внесите правки и подготовьте мокапы.']];
+    var cur=0,done={},it=0,svg=document.getElementById('a19-dt-svg');
+    function draw(){
+      var h='<circle cx="180" cy="180" r="120" fill="none" class="svg-stroke" stroke-width="2" stroke-dasharray="4 6"/>';
+      S.forEach(function(s,i){var a=(i*60-90)*Math.PI/180,x=180+120*Math.cos(a),y=180+120*Math.sin(a),on=i===cur;
+        h+='<g class="st" data-i="'+i+'" style="cursor:pointer"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?40:32)+'" fill="'+s.c+'" '+(done[i]||on?'':'opacity=".45"')+' stroke="'+(on?'#fff':'none')+'" stroke-width="3"/><text x="'+x.toFixed(1)+'" y="'+(y-2).toFixed(1)+'" text-anchor="middle" fill="#fff" font-size="'+(on?22:18)+'">'+s.i+'</text><text x="'+x.toFixed(1)+'" y="'+(y+16).toFixed(1)+'" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">'+(done[i]?'✓ ':'')+(i+1)+'</text></g>';});
+      h+='<text x="180" y="172" text-anchor="middle" class="svg-text" font-size="20" font-weight="800">'+S[cur].n+'</text><text x="180" y="196" text-anchor="middle" class="svg-muted" font-size="13">'+(cur+1)+'-й этап из 6</text>';
+      svg.innerHTML=h;
+      svg.querySelectorAll('.st').forEach(function(g){g.onclick=function(){go(+g.dataset.i);};});
+      var s=S[cur];document.getElementById('a19-dt-info').innerHTML='<h4 style="margin:0 0 6px;color:'+s.c+'">'+(cur+1)+'. '+s.n+'</h4><p style="margin:0 0 6px">'+s.d+'</p><p style="margin:0 0 6px;font-size:.9rem;color:var(--text-2)"><b>На примере чайханы:</b> '+s.ex+'</p><p style="margin:0;font-size:.86rem"><b>Результат:</b> '+s.out+'</p>'+(cur<5&&cur!==4?'<button type="button" class="btn sm primary" style="margin-top:10px" id="a19-dt-next">Готово → следующий этап</button>':'');
+      var nb=document.getElementById('a19-dt-next');if(nb)nb.onclick=function(){done[cur]=1;go(cur+1);};
+      var t=document.getElementById('a19-dt-test');
+      if(cur===4){t.style.display='grid';t.innerHTML='<div style="font-size:.84rem;font-weight:700">Выберите результат теста:</div>';R.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='btn sm';b.style.textAlign='left';b.textContent=r[0];b.onclick=function(){done[4]=1;if(r[1]<5){it++;}else done[5]=0;document.getElementById('a19-dt-it').textContent=it;go(r[1],r[2]);};t.appendChild(b);});}
+      else t.style.display='none';
+      document.getElementById('a19-dt-done').textContent=Object.keys(done).filter(function(k){return done[k];}).length;}
+    function go(i,msg){cur=i;if(i===5)done[5]=1;draw();if(msg){var d=document.createElement('div');d.className='callout '+(i===5?'tip':'warn');d.style.margin='10px 0 0';d.innerHTML='<span class="ct">'+(i===5?'Продолжайте':'Iteratsiya')+'</span><p>'+msg+'</p>';document.getElementById('a19-dt-info').appendChild(d);}}
+    draw();
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">Задачи и результаты по этапам (по тексту книги)</div>
+  <table><thead><tr><th>Этап</th><th>Что делается</th><th>Результат (артефакт)</th></tr></thead><tbody>
+    <tr><td><b>Эмпатия</b></td><td>Изучение аудитории: короткая беседа с 3–5 потенциальными пользователями, анализ конкурентов</td><td>Записи бесед, таблица конкурентов</td></tr>
+    <tr><td><b>Проблема</b></td><td>Написание брифа: цель, аудитория, сообщение, список продуктов, срок, критерии оценки</td><td>Односторонний бриф</td></tr>
+    <tr><td><b>Идеи</b></td><td>Мудборд, ключевые слова, минимум 3 концепции и эскизы</td><td>Мудборд, эскизы</td></tr>
+    <tr><td><b>Прототип</b></td><td>Создание основных элементов выбранной концепции в программах</td><td>Файлы AI, PSD, INDD, CDR</td></tr>
+    <tr><td><b>Тест</b></td><td>Показ одногруппникам и потенциальным пользователям, запись мнений и внесение исправлений</td><td>Список мнений, новая версия</td></tr>
+    <tr><td><b>Презентация</b></td><td>Финальные файлы, мокапы и речь для защиты</td><td>PDF-презентация, экспортные файлы</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Быстрая проверка"><script type="application/json">
+  [{"s":"Итоговый проект должен включать элементы, выполненные как минимум в трёх программах.","a":true,"e":"Например, Illustrator, Photoshop и InDesign."},
+   {"s":"Процесс Design Thinking строго линеен: возврат назад считается ошибкой.","a":false,"e":"Процесс нелинеен; возврат к предыдущему этапу после теста (итерация) — обычное дело."},
+   {"s":"На этапе «Идеи» готовятся минимум 3 концепции.","a":true,"e":"Вместе с мудбордом, ключевыми словами и эскизами."},
+   {"s":"Бриф пишется на этапе «Прототип».","a":false,"e":"Бриф пишется на этапе «Проблема»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="19.3-mavzu">
+  <h2>Примерное задание: от концепции до готового продукта</h2>
+  <p>Итоговый проект выполняется <b>в течение нескольких занятий и самостоятельной работы</b>. На этом занятии вы <b>составите план работ</b>, <b>систематизируете материалы</b> и <b>подготовите презентацию</b>.</p>
+  <div class="timer" data-min="40" data-label="Namunaviy topshiriq uchun"></div>
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Тема и односторонний бриф</div>
+      <p>Выберите тему (из списка вариантов ниже) и напишите <b>односторонний бриф</b>. Состав брифа: <b>цель</b> (чего мы хотим достичь), <b>аудитория</b> (для кого), <b>сообщение</b> (что они должны почувствовать), <b>список продуктов</b>, <b>срок</b>, <b>критерии оценки</b>.</p>
+      <p><b>Согласуйте бриф с преподавателем</b> — это «договор» для всех последующих решений.</p>
+      <figure class="fig" style="margin:12px 0 0">
+        <svg viewBox="0 0 800 300" role="img" aria-label="Образец одностороннего брифа">
+          <rect x="230" y="10" width="340" height="280" rx="10" fill="#FBFAF7" stroke="#d8d4cc"/>
+          <text x="254" y="42" fill="#222" font-size="17" font-weight="800">БРИФ · «Весенняя чайхана»</text>
+          <g font-size="12.5" fill="#333">
+            <text x="254" y="72" font-weight="700" fill="#6A58F0">Цель</text><text x="340" y="72">привлечь и молодёжь</text>
+            <text x="254" y="98" font-weight="700" fill="#6A58F0">Аудитория</text><text x="340" y="98">18–40 лет, Андижан</text>
+            <text x="254" y="124" font-weight="700" fill="#6A58F0">Сообщение</text><text x="340" y="124">традиция + современность</text>
+            <text x="254" y="150" font-weight="700" fill="#6A58F0">Продукты</text><text x="340" y="150">логотип, меню, постер,</text><text x="340" y="166">3 баннера для Instagram</text>
+            <text x="254" y="192" font-weight="700" fill="#6A58F0">Срок</text><text x="340" y="192">4 недели</text>
+            <text x="254" y="218" font-weight="700" fill="#6A58F0">Критерии</text><text x="340" y="218">узнаваемость, читаемость, цельность</text>
+          </g>
+          <rect x="254" y="244" width="140" height="28" rx="6" fill="#3DDC97" opacity=".2"/><text x="266" y="263" fill="#178a57" font-size="13" font-weight="700">✓ Преподаватель согласовал</text>
+          <g font-size="14"><text x="30" y="90" class="svg-text" font-weight="700">6 пунктов</text><text x="30" y="112" class="svg-muted">должны уместиться</text><text x="30" y="134" class="svg-muted">на одной странице</text>
+            <text x="600" y="90" class="svg-text" font-weight="700">Зачем?</text><text x="600" y="112" class="svg-muted">Каждое дизайнерское</text><text x="600" y="134" class="svg-muted">решение опирается</text><text x="600" y="156" class="svg-muted">на бриф</text></g>
+        </svg>
+        <figcaption>Структура одностороннего брифа (пример)</figcaption>
+      </figure></div></li>
+    <li><div class="st-card"><div class="st-title">План работ — диаграмма Ганта</div>
+      <p>Определите <b>срок</b> для каждого этапа и продукта и нарисуйте их в виде <b>диаграммы Ганта</b>: слева список работ, сверху недели, каждая работа — горизонтальная полоса. План можно составить в Excel, Google Sheets или InDesign. Попробуйте составить свой план вживую в «Планировщике Ганта» ниже.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Структура папок проекта и именование</div>
+      <p>Создайте следующие папки: <code>01_Brif</code>, <code>02_Tadqiqot</code>, <code>03_Eskizlar</code>, <code>04_Ishchi_fayllar</code> (PSD, AI, CDR, INDD), <code>05_Eksport</code> (PDF, PNG, SVG), <code>06_Taqdimot</code>. Числовой префикс всегда сохраняет папки в логичном порядке. (Brif — бриф, Tadqiqot — исследование, Eskizlar — эскизы, Ishchi fayllar — рабочие файлы, Eksport — экспорт, Taqdimot — презентация.)</p>
+      <p>Называйте файлы по схеме <b>«Loyiha_mahsulot_versiya» (Проект_продукт_версия)</b> (например, <code>Choyxona_menyu_v3.indd</code>). Тогда не будет путаницы вроде «final», «final2», «самый_последний».</p></div></li>
+    <li><div class="st-card"><div class="st-title">Начинайте с элементов бренда</div>
+      <p>Сначала создайте и зафиксируйте <b>логотип, цвета и шрифты</b> (мини-брендбук). Затем применяйте их <b>последовательно во всех продуктах</b>: глобальные цвета в Illustrator, стили абзацев в InDesign, группа Swatches в Photoshop — одна палитра и одна пара шрифтов.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Самооценка и итерация</div>
+      <p>Оцените каждый продукт сами по <b>рубрике из практического занятия 18</b> и сделайте <b>минимум одну итерацию</b>: найдите слабый критерий, исправьте его, сохраните новую версию с <code>_v2</code>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Экспорт и Package</div>
+      <p>Экспортируйте <b>печатные</b> продукты в формате <b>PDF/X-4</b>, а <b>цифровые</b> — в <b>PNG/JPEG/GIF</b>. Файлы InDesign соберите через <span class="menu">File → Package</span> — все изображения и шрифты окажутся в одной папке.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Презентация</div>
+      <p>Подготовьте презентацию <b>в InDesign, 1920×1080 px</b>, объёмом <b>12–15 слайдов</b> и экспортируйте её как <b>интерактивный PDF</b> (<span class="menu">File → Export → Adobe PDF (Interactive)</span>). Структура слайдов — в таблице 19.2.</p></div></li>
+  </ol>
+
+  <div class="widget" id="a19-gantt">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Планировщик Ганта: проект на 6 недель</span></div>
+    <p class="w-desc">Для каждой работы введите неделю начала и длительность. Диаграмма рисуется сразу; работы, выходящие за дату защиты или нарушающие логический порядок (например, прототип раньше брифа), отмечаются красным.</p>
+    <div class="row" style="gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:.88rem">
+      <label>Всего недель: <select id="a19-g-w"><option>4</option><option>5</option><option selected>6</option><option>8</option></select></label>
+      <button type="button" class="btn sm" id="a19-g-reset">↻ Примерный план</button>
+    </div>
+    <div id="a19-g-chart" style="display:grid;gap:6px"></div>
+    <div id="a19-g-msg" style="margin-top:10px;font-size:.9rem"></div>
+  </div>
+  <script>
+  (function(){
+    var D0=[['Бриф и исследование','#6A58F0',1,1,0],['Мудборд, 3 концепции','#4E82E2',2,1,1],['Логотип и брендбук (Ai)','#D97B00',2,2,2],['Меню / брошюра (Id)','#E01F63',3,2,3],['Постер, баннеры (Ps)','#1473C9',4,1,3],['Тест и итерация','#2DAFBE',5,1,4],['Экспорт, Package','#16A866',5,1,5],['Презентация и защита','#22C3A6',6,1,6]];
+    var D=JSON.parse(JSON.stringify(D0)),W=6,box=document.getElementById('a19-g-chart');
+    function draw(){
+      var h='<div class="g-head"><span>Работа</span><div class="g-weeks" style="grid-template-columns:repeat('+W+',1fr)">';for(var w=1;w<=W;w++)h+='<span style="text-align:center" data-w="'+w+'">'+w+'-я нед.</span>';h+='</div></div>';
+      var bad=[];
+      D.forEach(function(d,i){var end=d[2]+d[3]-1,over=end>W,prev=D.filter(function(x){return x[4]<d[4];}),order=prev.some(function(x){return x[2]>d[2];});
+        if(over)bad.push('«'+d[0]+'» '+end+'-й неделе — срок превышен.');if(order)bad.push('«'+d[0]+'» начинается раньше предыдущего этапа.');
+        var left=(d[2]-1)/W*100,wid=Math.min(d[3],W-d[2]+1)/W*100;
+        h+='<div class="g-row"><span style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 110px">'+d[0]+'</span><input type="number" min="1" max="'+W+'" value="'+d[2]+'" data-i="'+i+'" data-k="2" class="inp" aria-label="Неделя начала" title="Начало"><input type="number" min="1" max="'+W+'" value="'+d[3]+'" data-i="'+i+'" data-k="3" class="inp" aria-label="Длительность" title="Длительность (недель)"></span><div class="g-track">'+
+          '<div class="g-bar" style="left:'+left+'%;width:'+Math.max(0,wid)+'%;background:'+((over||order)?'var(--bad)':d[1])+'">'+d[3]+' нед.</div></div></div>';});
+      box.innerHTML=h;
+      box.querySelectorAll('input').forEach(function(inp){inp.onchange=function(){var v=Math.max(1,Math.min(W,+inp.value||1));D[+inp.dataset.i][+inp.dataset.k]=v;draw();};});
+      document.getElementById('a19-g-msg').innerHTML=bad.length?'<div style="color:var(--bad)">'+bad.map(function(b){return '✕ '+b;}).join('<br>')+'</div>':'<div style="color:var(--ok)">✓ План логичен и укладывается в срок. Сохраните его в папку 01_Brif.</div>';}
+    document.getElementById('a19-g-w').onchange=function(){W=+this.value;draw();};
+    document.getElementById('a19-g-reset').onclick=function(){D=JSON.parse(JSON.stringify(D0));W=6;document.getElementById('a19-g-w').value='6';draw();};
+    draw();
+  })();
+  </script>
+
+  <div class="widget" id="a19-files">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Проверка имени файла и структура папок</span></div>
+    <p class="w-desc">Введите имя файла — проверка сверит его с правилом «Проект_продукт_версия.расширение» и покажет в дереве, в какую папку должен попасть файл. Попробуйте и примеры.</p>
+    <div class="demo">
+      <div class="stage" style="padding:12px;display:block;min-height:0"><div class="tree" id="a19-f-tree"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Имя файла</label><input class="inp" id="a19-f-in" value="Choyxona_menyu_v3.indd" style="width:100%"></div>
+        <div class="chk" id="a19-f-chk"></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap" id="a19-f-ex"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var F=[['01_Brif',['docx','pdf','xlsx','txt']],['02_Tadqiqot',['jpg','jpeg','webp']],['03_Eskizlar',['jpg','png','heic']],['04_Ishchi_fayllar',['psd','ai','cdr','indd']],['05_Eksport',['pdf','png','svg','gif','jpg']],['06_Taqdimot',['pdf','pptx']]];
+    var inp=document.getElementById('a19-f-in');
+    function check(){
+      var n=inp.value.trim(),m=n.match(/^([A-Za-z0-9ʻ’'-]+)_([A-Za-z0-9ʻ’'-]+(?:_[A-Za-z0-9ʻ’'-]+)*)_v(\d+)\.([a-z0-9]+)$/i),ext=(n.split('.').pop()||'').toLowerCase();
+      var r=[];function ok(c,t){r.push('<div style="color:'+(c?'var(--ok)':'var(--bad)')+'">'+(c?'✓ ':'✕ ')+t+'</div>');}
+      ok(!/\s/.test(n),'Нет пробелов (вместо них используется _)');
+      ok(!!m,'Структура: Проект_продукт_версия');
+      ok(/_v\d+\./i.test(n),'Есть номер версии (_v1, _v2 …)');
+      ok(!/final|oxirgi|yangi|new|copy|nusxa/i.test(n),'Нет расплывчатых слов вроде «final», «новый», «copy»');
+      ok(/^[\x20-\x7E]+$/.test(n),'Только латинские буквы и цифры (откроется и на другом компьютере)');
+      var dest=null;if(ext==='pdf')dest=/taqdimot|pitch|prezent/i.test(n)?'06_Taqdimot':(/brif/i.test(n)?'01_Brif':'05_Eksport');else F.forEach(function(f){if(!dest&&f[1].indexOf(ext)>=0)dest=f[0];});
+      document.getElementById('a19-f-chk').innerHTML=r.join('')+'<div style="margin-top:6px">Папка: <b>'+(dest||'—')+'</b></div>';
+      var t='📁 <b>Choyxona_loyiha/</b><br>';F.forEach(function(f){var on=f[0]===dest;t+='&nbsp;&nbsp;'+(on?'📂':'📁')+' <span style="'+(on?'color:var(--accent);font-weight:700':'')+'">'+f[0]+'/</span><br>';if(on)t+='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">└ '+n.replace(/</g,'&lt;')+'</span><br>';});
+      t+='&nbsp;&nbsp;📄 <span class="f">Manbalar_va_litsenziyalar.docx</span>';
+      document.getElementById('a19-f-tree').innerHTML=t;}
+    inp.oninput=check;
+    ['Choyxona_logotip_v2.ai','Choyxona_poster_v1.psd','menyu final yangi.indd','Choyxona_banner_v4.png','Choyxona_taqdimot_v1.pdf','Choyxona_brif_v1.docx'].forEach(function(e){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=e;b.onclick=function(){inp.value=e;check();};document.getElementById('a19-f-ex').appendChild(b);});
+    check();
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">Форматы экспорта: какой продукт — какой формат</div>
+  <table><thead><tr><th>Тип продукта</th><th>Формат</th><th>Примечание</th></tr></thead><tbody>
+    <tr><td>Печатные (меню, брошюра, афиша, ролл-ап, билборд)</td><td><b>PDF/X-4</b></td><td>CMYK, ICC-профиль типографии, с вылетами (bleed)</td></tr>
+    <tr><td>Цифровые (баннеры, соцсети)</td><td><b>PNG / JPEG</b></td><td>RGB (sRGB); PNG, если нужен прозрачный фон</td></tr>
+    <tr><td>Анимированный баннер</td><td><b>GIF</b></td><td>Число кадров и цветов ограничено</td></tr>
+    <tr><td>Логотип, иконки</td><td><b>SVG</b> (+ PDF, PNG)</td><td>Вектор — чёткий в любом размере</td></tr>
+    <tr><td>Документы InDesign</td><td><b>Package</b></td><td>В одной папке с изображениями и шрифтами</td></tr>
+    <tr><td>Презентация</td><td><b>Интерактивный PDF</b></td><td>1920×1080 px, 12–15 слайдов</td></tr>
+  </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Важно</span><p>Укажите <b>источник и лицензию каждой фотографии, шрифта и иллюстрации</b>, использованных в проекте, в отдельном списке. Элементы, созданные с помощью <b>генеративного ИИ</b>, тоже фиксируются в этом списке.</p></div>
+  <div class="table-wrap"><div class="cap">Список источников и лицензий (образец)</div>
+  <table><thead><tr><th>Элемент</th><th>Тип</th><th>Источник</th><th>Лицензия</th></tr></thead><tbody>
+    <tr><td>Фотография чайника</td><td>Фотография</td><td>Сам автор, 2026</td><td>Личная</td></tr>
+    <tr><td>Шрифт заголовков</td><td>Шрифт</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
+    <tr><td>Фон с узором атласа</td><td>Иллюстрация</td><td>Adobe Firefly (генеративный ИИ)</td><td>Условия использования Adobe Firefly</td></tr>
+    <tr><td>Мокап стакана</td><td>Шаблон мокапа</td><td>Бесплатный сайт с мокапами (ссылка)</td><td>Некоммерческое использование</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-tocuz="Taqdimot va himoya" data-sub="19.4-mavzu">
+  <h2>Презентация и защита проекта</h2>
+  <div class="table-wrap"><div class="cap">Таблица 19.2. Структура презентации (10 минут)</div>
+  <table><thead><tr><th>Слайды</th><th>Содержание</th><th>Время</th></tr></thead><tbody>
+    <tr><td><b>1–2</b></td><td>Название проекта, заказчик, проблема и цель</td><td>1 минута</td></tr>
+    <tr><td><b>3–4</b></td><td>Исследование аудитории и мудборд</td><td>1,5 минуты</td></tr>
+    <tr><td><b>5–6</b></td><td>Концепция, эскизы и причина выбора</td><td>2 минуты</td></tr>
+    <tr><td><b>7–12</b></td><td>Готовые продукты и мокапы</td><td>4 минуты</td></tr>
+    <tr><td><b>13–14</b></td><td>Результат, вывод и дальнейшие шаги</td><td>1,5 минуты</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 170" role="img" aria-label="Распределение времени 10-минутной презентации">
+      <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="20" y="30" width="76" height="56" rx="10" fill="#6A58F0"/><text x="58" y="63">1–2</text>
+        <rect x="96" y="30" width="114" height="56" fill="#4E82E2"/><text x="153" y="63">3–4</text>
+        <rect x="210" y="30" width="152" height="56" fill="#3D99D2"/><text x="286" y="63">5–6</text>
+        <rect x="362" y="30" width="304" height="56" fill="#22C3A6"/><text x="514" y="63">7–12 · продукты</text>
+        <rect x="666" y="30" width="114" height="56" rx="10" fill="#FF8A5B"/><text x="723" y="63">13–14</text>
+      </g>
+      <g font-size="13" class="svg-muted" text-anchor="middle"><text x="58" y="108">1 мин</text><text x="153" y="108">1,5 мин</text><text x="286" y="108">2 мин</text><text x="514" y="108">4 мин — больше всего времени</text><text x="723" y="108">1,5 мин</text></g>
+      <text x="20" y="150" class="svg-text" font-size="14">40 % времени — готовым продуктам: комиссия хочет увидеть результат.</text>
+    </svg>
+    <figcaption>Распределение времени презентации по слайдам (по таблице 19.2)</figcaption>
+  </figure>
+
+  <div class="widget" id="a19-pitch">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Таймер для тренировки питча: 10 минут, 14 слайдов</span></div>
+    <p class="w-desc">Потренируйтесь рассказывать презентацию вслух. Нажмите «Начать» и каждый раз, закончив слайд, нажимайте «Следующий слайд». Таймер показывает время, отведённое на каждый блок, и предупреждает, если вы превысили его. В ускоренном режиме (×20) можно быстро просмотреть структуру.</p>
+    <div class="demo">
+      <div class="stage" style="padding:16px;display:block;min-height:0">
+        <div class="slide" id="a19-p-sl"></div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;flex-wrap:wrap"><div class="clock" id="a19-p-clk">10:00</div><div id="a19-p-blk" style="font-size:.9rem;color:var(--text-2)"></div></div>
+        <div style="height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:8px"><i id="a19-p-bar" style="display:block;height:100%;width:0;background:var(--accent);transition:width .3s"></i></div>
+      </div>
+      <div class="controls">
+        <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn sm primary" id="a19-p-go">▶ Начать</button><button type="button" class="btn sm" id="a19-p-nx">Следующий слайд →</button><button type="button" class="btn sm" id="a19-p-rs">↻ Заново</button></div>
+        <label style="font-size:.86rem;display:flex;gap:6px;align-items:center"><input type="checkbox" id="a19-p-fast"> Ускоренный режим (×20)</label>
+        <div class="card" id="a19-p-log" style="margin:0;font-size:.86rem;max-height:220px;overflow:auto"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var B=[[1,2,60,'Название проекта, заказчик, проблема и цель','#6A58F0'],[3,4,90,'Исследование аудитории и мудборд','#4E82E2'],[5,6,120,'Концепция, эскизы и причина выбора','#3D99D2'],[7,12,240,'Готовые продукты и мокапы','#22C3A6'],[13,14,90,'Результат, вывод и дальнейшие шаги','#FF8A5B']];
+    var sl=document.getElementById('a19-p-sl'),slide=0,t=0,tm=null,bs=0,log=[];
+    for(var i=1;i<=15;i++){var d=document.createElement('div');d.textContent=i;sl.appendChild(d);}
+    function blk(s){for(var i=0;i<B.length;i++)if(s>=B[i][0]&&s<=B[i][1])return i;return -1;}
+    function fmt(x){x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+('0'+x%60).slice(-2);}
+    function ui(){var rem=600-t;document.getElementById('a19-p-clk').textContent=(rem<0?'−':'')+fmt(Math.abs(rem));document.getElementById('a19-p-clk').style.color=rem<0?'var(--bad)':'var(--text)';
+      document.getElementById('a19-p-bar').style.width=Math.min(100,t/6)+'%';
+      sl.querySelectorAll('div').forEach(function(d,i){var b=blk(i+1);d.classList.toggle('on',i+1<=slide);d.style.background=i+1<=slide&&b>=0?B[b][4]:(i+1===15?'transparent':'');d.style.outline=i+1===slide?'2px solid var(--text)':'';if(i===14){d.style.border='1px dashed var(--line-2)';d.title='Слайд 15 — по желанию (12–15)';}});
+      var b=blk(slide);if(b>=0){var used=t-bs;document.getElementById('a19-p-blk').innerHTML='<b style="color:'+B[b][4]+'">'+B[b][0]+'–'+B[b][1]+' (слайды):</b> '+B[b][3]+' · время блока '+fmt(used)+' / '+fmt(B[b][2])+(used>B[b][2]?' <b style="color:var(--bad)">— время вышло, переходите дальше!</b>':'');}
+      else document.getElementById('a19-p-blk').textContent=slide>14?'Презентация окончена. Теперь приготовьтесь ответить на 2–3 вопроса.':'Когда будете готовы, нажмите «Начать».';
+      document.getElementById('a19-p-log').innerHTML=log.length?log.join(''):'Результат появится здесь в конце каждого блока.';}
+    function tick(){t+=document.getElementById('a19-p-fast').checked?2:.1;ui();}
+    function next(){if(!tm)return;var b0=blk(slide);slide++;var b1=blk(slide);
+      if(b0>=0&&b1!==b0){var used=t-bs,ok=used<=B[b0][2]*1.1;log.push('<div style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?'✓ ':'✕ ')+B[b0][0]+'–'+B[b0][1]+': '+fmt(used)+' (reja '+fmt(B[b0][2])+')</div>');bs=t;}
+      if(slide>14){clearInterval(tm);tm=null;log.push('<div style="margin-top:6px;font-weight:700">Итого: '+fmt(t)+(t<=600?' — вы уложились во время!':' — больше 10 минут, сократите текст.')+'</div>');}
+      ui();}
+    document.getElementById('a19-p-go').onclick=function(){if(tm)return;if(slide>14||slide===0){slide=1;t=0;bs=0;log=[];}tm=setInterval(tick,100);ui();};
+    document.getElementById('a19-p-nx').onclick=next;
+    document.getElementById('a19-p-rs').onclick=function(){clearInterval(tm);tm=null;slide=0;t=0;bs=0;log=[];ui();};
+    ui();
+  })();
+  </script>
+
+  <p>На защите студент отвечает на <b>2–3 вопроса</b>. Комиссия обычно задаёт такие вопросы: «Почему вы выбрали именно этот цвет?», «Как вы проверяли это с аудиторией?», «Какая итерация изменила больше всего?» Опирайтесь в ответах на бриф и исследование.</p>
+  <h3>Оценивание</h3>
+  <div class="widget" id="a19-grade">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Калькулятор оценки итогового проекта</span></div>
+    <p class="w-desc">Критерии оценки: концепция и идея (<b>20 %</b>), качество дизайна (<b>40 %</b>), техническое исполнение и файлы (<b>20 %</b>), презентация (<b>20 %</b>). Оцените себя по каждому критерию от 0 до 100 баллов — общий результат будет рассчитан.</p>
+    <div class="demo">
+      <div class="stage" style="padding:16px;min-height:0"><svg id="a19-gr-svg" viewBox="0 0 220 220" style="width:100%;max-width:240px"></svg></div>
+      <div class="controls" id="a19-gr-c"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var M=[['Концепция и идея',20,80,'#6A58F0'],['Качество дизайна',40,75,'#22C3A6'],['Техническое исполнение и файлы',20,85,'#FFC145'],['Taqdimot',20,70,'#FF8A5B']];
+    var c=document.getElementById('a19-gr-c');
+    M.forEach(function(m,i){var d=document.createElement('div');d.className='ctrl';d.innerHTML='<label><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+m[3]+';margin-right:6px"></i>'+m[0]+' ('+m[1]+' %)</span><output>'+m[2]+'</output></label><input type="range" min="0" max="100" value="'+m[2]+'">';var inp=d.querySelector('input');inp.oninput=function(){m[2]=+inp.value;d.querySelector('output').textContent=inp.value;draw();};c.appendChild(d);});
+    var res=document.createElement('div');res.className='card';res.style.margin='0';c.appendChild(res);
+    function draw(){var tot=0,a=-90,h='<circle cx="110" cy="110" r="80" fill="none" class="svg-stroke" stroke-width="22" opacity=".35"/>';
+      M.forEach(function(m){var v=m[1]*m[2]/100;tot+=v;var sweep=m[1]*3.6*m[2]/100,a1=a*Math.PI/180,a2=(a+sweep)*Math.PI/180;if(sweep>0.5)h+='<path d="M'+(110+80*Math.cos(a1)).toFixed(1)+' '+(110+80*Math.sin(a1)).toFixed(1)+' A80 80 0 '+(sweep>180?1:0)+' 1 '+(110+80*Math.cos(a2)).toFixed(1)+' '+(110+80*Math.sin(a2)).toFixed(1)+'" fill="none" stroke="'+m[3]+'" stroke-width="22"/>';a+=m[1]*3.6;});
+      h+='<text x="110" y="112" text-anchor="middle" class="svg-text" font-size="36" font-weight="800">'+Math.round(tot)+'</text><text x="110" y="136" text-anchor="middle" class="svg-muted" font-size="13">/ 100 баллов</text>';
+      document.getElementById('a19-gr-svg').innerHTML=h;
+      var weak=M.slice().sort(function(x,y){return x[2]-y[2];})[0];
+      res.innerHTML='Общий результат: <b>'+tot.toFixed(1)+' %</b><br><span style="color:var(--text-2);font-size:.88rem">Самый слабый критерий: <b>'+weak[0]+'</b> — начните итерацию с него. У качества дизайна самый большой вес (40 %): повышение его на 10 баллов поднимает общий результат на 4 балла.</span>'+(tot>=85?'<div style="margin-top:6px;color:var(--ok);font-weight:700">Такой проект — кандидат на университетскую выставку и портфолио на Behance!</div>':'');}
+    draw();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Лучшие проекты рекомендуются на <b>университетскую выставку</b> и в <b>групповое портфолио на Behance</b>. Behance — одна из главных платформ, где дизайнеры показывают свои работы работодателям, поэтому готовьте проект как для портфолио с самого начала: красивые мокапы, процесс (эскизы, итерации) и результат.</p></div>
+
+  <div class="w-kbd" data-title="Клавиши экспорта и презентации"><script type="application/json">
+  [{"k":"Ctrl+E","d":"InDesign: Export (PDF/X-4 или интерактивный PDF)"},
+   {"k":"Alt+Shift+Ctrl+P","d":"InDesign: File → Package (сбор документа)"},
+   {"k":"Alt+Shift+Ctrl+W","d":"Photoshop: Export As (PNG/JPEG)"},
+   {"k":"Shift+W","d":"InDesign: режим Presentation (показ презентации на весь экран)"},
+   {"k":"Ctrl+S","d":"Сохранить файл"},
+   {"k":"Shift+Ctrl+S","d":"Save As (новая версия _v2)"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>Опыты</h2>
+  <p class="lead-p">Выполняйте следующие опыты в программе один за другим. В каждом сначала предскажите результат, затем проверьте и сравните с пояснением. В опытах с «намеренной ошибкой» вы сами создаёте ошибку и учитесь находить и исправлять её.</p>
+  <div class="w-trials" data-title="10 опытов с файлами итогового проекта"><script type="application/json">
+[
+ {"t": "Понаблюдайте за Effective PPI в панели Links", "time": "3 мин", "task": "<ol><li>Поместите в любой документ InDesign фотографию 300 ppi: <span class=\"menu\">File → Place</span> (<kbd>Ctrl</kbd>+<kbd>D</kbd>).</li><li><span class=\"menu\">Window → Links</span> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd>): откройте панель, выберите изображение и в разделе <b>Link Info</b> внизу запишите <b>Actual PPI</b> и <b>Effective PPI</b>.</li><li>Увеличьте рамку и изображение вдвое (200 %) с помощью <kbd>Ctrl</kbd>+<kbd>Shift</kbd> и снова посмотрите на значения.</li></ol>", "observe": "Как меняются значения Actual PPI и Effective PPI до и после увеличения?", "predict": {"q": "Каким станет Effective PPI, если увеличить изображение до 200 %?", "o": ["300 — не меняется", "600 — вырастет вдвое", "150 — уменьшится вдвое"], "a": 2}, "result": "Actual PPI остаётся 300, а Effective PPI падает до 150.", "why": "Actual PPI — разрешение внутри файла, оно меняется только в Photoshop. Effective PPI — разрешение, <b>фактически</b> получающееся на странице: <b>Effective PPI = Actual PPI ÷ масштаб</b>. Количество пикселей не изменилось, они «растянулись» на вдвое большую площадь. Для печати Effective PPI должен быть не меньше 300 (для газеты — около 200), поэтому подготавливайте изображение нужного размера не в InDesign.", "more": "Уменьшите изображение до 50 %: Effective PPI станет 600 — качество не теряется, файл просто тяжелее, чем нужно."},
+ {"t": "Логотип: увеличьте AI-файл и PNG и сравните", "time": "4 мин", "task": "<ol><li>Сохраните логотип из Illustrator двумя способами: <b>Logo.ai</b> и <span class=\"menu\">File → Export → Export As</span> → <b>PNG</b>, 72 ppi.</li><li>Поместите оба рядом в InDesign (<span class=\"menu\">File → Place</span>).</li><li><span class=\"menu\">View → Display Performance → High Quality Display</span>: включите и увеличьте до 800 % с помощью <kbd>Ctrl</kbd>+<kbd>+</kbd>.</li></ol>", "observe": "Края логотипа: гладкие или видна «лесенка» (пиксели)?", "predict": {"q": "Какой логотип остаётся чётким при масштабе 800 %?", "o": ["Оба одинаково чёткие", "Faqat AI fayl", "Только PNG, потому что он меньше"], "a": 1}, "result": "Края AI-файла остаются гладкими, а PNG распадается на пиксели и выглядит размытым и «лесенкой».", "why": "Логотип внутри AI (а также PDF, EPS, SVG) — <b>векторный</b>: контуры хранятся в виде математических формул и пересчитываются в любом размере. PNG — <b>растровый</b>, количество его пикселей ограничено. Поэтому логотипы, иконки и инфографику лучше помещать в InDesign как AI или PDF; кроме того, если отредактировать и сохранить в Illustrator, копия в InDesign тоже обновится.", "more": "Экспортируйте оба файла в PDF и посмотрите их в Acrobat при 1600 % — в печати разница будет точно такой же."},
+ {"t": "Намеренная ошибка: переименуйте связанное изображение", "time": "4 мин", "task": "<ol><li>Сохраните документ с помещённым изображением и оставьте InDesign открытым.</li><li>В Explorer/Finder переименуйте этот файл изображения в папке <b>04_Ishchi_fayllar</b> (например, <b>foto.jpg</b> → <b>foto_eski.jpg</b>).</li><li>Вернитесь в InDesign, понаблюдайте за панелью <span class=\"menu\">Window → Links</span>, затем откройте <span class=\"menu\">Window → Output → Preflight</span>.</li></ol>", "observe": "Значок в панели Links, изображение на странице и индикатор Preflight.", "predict": {"q": "Что происходит с изображением на странице?", "o": ["Изображение остаётся видимым на странице, но в Links появляется красный «?» — отметка Missing", "Изображение сразу исчезает со страницы", "Ничего не меняется — InDesign сохранил изображение внутри документа"], "a": 0}, "result": "Изображение остаётся на странице, но в панели Links появляется красный круг с «?» (Missing), а Preflight показывает красный индикатор и ошибку LINKS → Missing.", "why": "InDesign не <b>встраивает</b> изображение в документ, а хранит лишь <b>ссылку</b> (link) на него и показывает на экране небольшую копию для просмотра с низким разрешением (proxy). Если файл не найден, в экспорт попадает тот же малокачественный proxy — в печати изображение будет размытым. Поэтому называйте файлы по схеме «Loyiha_mahsulot_versiya» в начале проекта и потом не переименовывайте. Исправление: в панели Links кнопкой <b>Relink</b> укажите файл с новым именем.", "more": "Попробуйте переместить файл изображения в другую папку — результат точно такой же. В Relink флажок «Search for missing links in this folder» найдёт и остальные потерянные файлы."},
+ {"t": "Отредактируйте изображение в Photoshop: Edit Original и обычное открытие", "time": "5 мин", "task": "<ol><li>В панели Links выберите изображение и в меню панели нажмите <b>Edit Original</b> (или дважды щёлкните по изображению с <kbd>Alt</kbd>) — оно откроется в Photoshop.</li><li>В Photoshop измените цвет через <span class=\"menu\">Image → Adjustments → Hue/Saturation</span> и нажмите <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li><li>Вернитесь в InDesign. Затем откройте это же изображение в Photoshop отдельно через <b>File → Open</b>, снова измените, сохраните и вернитесь в InDesign.</li></ol>", "observe": "В обоих случаях: значок в панели Links и изображение на странице.", "predict": {"q": "В каком случае в InDesign, скорее всего, появится жёлтый предупреждающий треугольник (Modified)?", "o": ["При редактировании через Edit Original", "Когда файл открыт в Photoshop отдельно и сохранён", "Ни в одном — всегда обновляется автоматически"], "a": 1}, "result": "Изображение, отредактированное через Edit Original, обновляется само, когда вы возвращаетесь в InDesign. А для файла, открытого и сохранённого отдельно, в панели Links появляется жёлтый треугольник (Modified).", "why": "Edit Original — это правка, начатая самим InDesign: программа «следит» за файлом и обновляет ссылку при сохранении. Если файл изменён снаружи, InDesign лишь замечает, что изменилась дата файла, и оставляет решение вам. Обновите его через <b>Update Link</b> (двойной щелчок по жёлтой отметке). Перед печатью в панели Links не должно остаться ни одной жёлтой или красной отметки.", "more": "Выберите несколько изменённых изображений и обновите их все сразу командой Update All Links в меню панели Links."},
+ {"t": "Намеренная ошибка: переполнение текста (overset) и Preflight", "time": "3 мин", "task": "<ol><li>Заполните текстовый фрейм (<span class=\"menu\">Type → Fill with Placeholder Text</span>).</li><li><span class=\"menu\">Window → Output → Preflight</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F</kbd>): откройте и убедитесь, что индикатор зелёный.</li><li>Теперь потяните нижний край фрейма вверх и уменьшайте его, пока текст не перестанет помещаться.</li></ol>", "observe": "Значок на выходном порту фрейма и круг Preflight внизу окна.", "predict": {"q": "Как отреагирует Preflight?", "o": ["Никак — текст есть в документе, он просто скрыт", "Выдаст только жёлтое предупреждение", "Красный круг и «1 error» — TEXT → Overset text"], "a": 2}, "result": "На выходном порту фрейма появляется красный «+», индикатор Preflight краснеет и показывает ошибку TEXT → Overset text.", "why": "Overset — это текст, который не поместился во фрейм и стал невидимым. При экспорте он <b>не попадает</b> в PDF, то есть статья обрывается на середине — это одна из самых опасных «невидимых» ошибок итогового проекта. Preflight проверяет документ постоянно: профиль Basic ищет переполненный текст, потерянные и изменённые ссылки, отсутствующие шрифты. Если щёлкнуть по номеру страницы в списке ошибок, InDesign перейдёт к этому месту.", "more": "Создайте собственный профиль через меню панели Preflight → Define Profiles: например, чтобы ошибка выдавалась, если Image Resolution ниже 250 ppi."},
+ {"t": "File → Package: что попадает в папку?", "time": "5 мин", "task": "<ol><li>Сохраните документ, затем <span class=\"menu\">File → Package</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>).</li><li>В окне Summary прочитайте количество Fonts и Links → <b>Package…</b>.</li><li>Отметьте: <b>Copy Fonts</b>, <b>Copy Linked Graphics</b>, <b>Update Graphic Links In Package</b>, <b>Include IDML</b>, <b>Include PDF (Print)</b> → имя папки <b>Loyiha_menyu_v3 Folder</b> → Package.</li><li>Откройте полученную папку в Explorer.</li></ol>", "observe": "Список файлов и папок внутри папки.", "predict": {"q": "Что будет в папке Package?", "o": ["Только один файл INDD", "INDD, папка Links, папка Document fonts, IDML, PDF и Instructions.txt", "Всё сжимается в один ZIP-архив"], "a": 1}, "result": "В папке будут INDD, IDML, PDF, <b>Instructions.txt</b>, <b>Links</b> (все изображения) и <b>Document fonts</b> (шрифты).", "why": "Package <b>копирует</b> в одно место всё, что нужно, чтобы открыть документ на другом компьютере или в типографии, и перенаправляет ссылки на новую папку. IDML — формат обмена для открытия в старых версиях. Обратите внимание: шрифты, активированные из Adobe Fonts, из-за лицензии не копируются — при открытии они снова активируются через Creative Cloud. Упаковать папку в ZIP перед отправкой преподавателю вы должны сами.", "more": "Откройте INDD из папки Package на другом компьютере и проверьте, что в панели Links нет ни одной красной отметки."},
+ {"t": "PDF/X-4 и PDF/X-1a: что происходит с прозрачностью?", "time": "6 мин", "task": "<ol><li>Поместите цветной прямоугольник поверх фотографии и задайте ему Opacity 60 % и Drop Shadow через <span class=\"menu\">Object → Effects → Transparency</span>.</li><li><span class=\"menu\">File → Export → Adobe PDF (Print)</span> → Preset <b>[PDF/X-4:2008]</b> → <b>test_X4.pdf</b>.</li><li>Сделайте то же самое с <b>[PDF/X-1a:2001]</b> → <b>test_X1a.pdf</b>.</li><li>Откройте оба в Acrobat и проверьте объекты через Edit PDF или Output Preview.</li></ol>", "observe": "Остался ли прозрачный объект отдельным или «сведён» с изображением и разбит на части; версия файла (File → Properties).", "predict": {"q": "Какой стандарт сохраняет прозрачность «живой» (редактируемой)?", "o": ["PDF/X-1a", "PDF/X-4", "Оба сохраняют одинаково"], "a": 1}, "result": "PDF/X-4 (PDF 1.6) сохраняет прозрачность живой; PDF/X-1a (PDF 1.3) сводит её (flatten) и переводит все цвета в CMYK.", "why": "PDF/X-1a — старый, но самый безопасный стандарт: PDF 1.3 не знает прозрачности, поэтому InDesign при экспорте разбивает её на части и заранее просчитывает; RGB тоже не допускается. PDF/X-4 — современный: сохраняются прозрачность, слои и цветовые профили ICC, а цвета рассчитывает RIP-устройство типографии. Поэтому в итоговом проекте используется PDF/X-4, но многие газетные типографии требуют PDF/X-1a — спросите в типографии перед сдачей.", "more": "Прочитайте предупреждения в разделе Summary окна экспорта: для X-1a там написано, что RGB-изображения будут преобразованы в CMYK."},
+ {"t": "Bleed и метки реза меняют размер страницы PDF", "time": "4 мин", "task": "<ol><li>Проверьте, что в документе Bleed 3 мм: <span class=\"menu\">File → Document Setup</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>).</li><li>Экспорт PDF → <b>Marks and Bleeds</b>: сначала экспортируйте, ничего не отмечая.</li><li>Затем включите <b>Crop Marks</b> и <b>Use Document Bleed Settings</b> и экспортируйте ещё раз.</li><li>Откройте оба PDF в Acrobat и посмотрите на размер страницы (в левом нижнем углу или в File → Properties).</li></ol>", "observe": "Размер страницы, линии реза по краям и края фонового изображения.", "predict": {"q": "Какой будет страница второго PDF?", "o": ["Больше формата документа — добавляется место для bleed и меток", "Ровно формат документа — метки рисуются внутри страницы", "Меньше, потому что метки занимают место"], "a": 0}, "result": "Первый PDF — ровно формат документа без bleed; второй больше: вокруг него область bleed и метки реза.", "why": "Типография печатает на большом листе, а затем режет ножом; нож может ошибиться на ±1 мм. Bleed (3 мм) — запас под обрезку: если фоновое изображение доходит до этой области, у края не останется белой полоски. Метки реза (crop marks) показывают место реза и рисуются за пределами bleed — поэтому страница PDF становится больше. PDF, экспортированный без bleed, типография обычно возвращает.", "more": "Сравните значение Offset в Marks and Bleeds, сделав его меньше bleed (например, 1 мм) и равным ему (3 мм): метки не должны заходить в область bleed."},
+ {"t": "Как RGB-цвет выглядит в CMYK? (Photoshop)", "time": "4 мин", "task": "<ol><li>В Photoshop нарисуйте в RGB-документе прямоугольники очень яркого зелёного (R 0, G 255, B 0) и синего (R 0, G 80, B 255) цвета.</li><li><span class=\"menu\">View → Proof Setup → Working CMYK</span>, затем включайте и выключайте <span class=\"menu\">View → Proof Colors</span> (<kbd>Ctrl</kbd>+<kbd>Y</kbd>).</li><li><span class=\"menu\">View → Gamut Warning</span> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>Y</kbd>): включите.</li></ol>", "observe": "Яркость цветов и области, отмеченные серым.", "predict": {"q": "Каким становится яркий зелёный при включённом Ctrl+Y?", "o": ["Ещё ярче", "Oʻzgarmaydi", "Тускнеет; Gamut Warning отмечает его серым"], "a": 2}, "result": "Зелёный и синий заметно тускнеют; Gamut Warning отмечает их серым — эти цвета не помещаются в охват (gamut) CMYK.", "why": "Экран создаёт цвет сложением RGB-света, а печать наносит на бумагу краски CMYK — и охват у неё уже. Очень насыщенные RGB-цвета красками не воспроизвести. Если не увидеть эту тусклость заранее, постер, получившийся ярким в Ps, в печати будет «выцветшим». Поэтому печатные продукты проверяйте через Proof Colors и при необходимости сами подгоняйте цвет под охват CMYK; цифровые баннеры остаются в RGB (sRGB).", "more": "Скопируйте этот же зелёный в CMYK-документ в Illustrator — он автоматически преобразуется в значения CMYK."},
+ {"t": "Презентация: открытие интерактивного PDF на весь экран", "time": "5 мин", "task": "<ol><li>В документе презентации 1920×1080 px (Intent: Web) добавьте ссылку на текст на слайде 2: <span class=\"menu\">Window → Interactive → Hyperlinks</span> → новая ссылка → Page: 5.</li><li><span class=\"menu\">File → Export</span> → <b>Adobe PDF (Interactive)</b> → View: <b>Fit Page</b>, отметьте <b>Open in Full Screen Mode</b>, Page Transitions: <b>Dissolve</b>.</li><li>Экспортируйте тот же документ и как <b>Adobe PDF (Print)</b>, затем откройте оба в Acrobat.</li></ol>", "observe": "Режим открытия, смена слайдов и работа ссылки.", "predict": {"q": "Как интерактивный PDF открывается в Acrobat?", "o": ["Сразу на весь экран, слайды сменяются с эффектом, ссылка работает", "Как обычный документ; полный экран включается только вручную", "Не открывается — интерактивный PDF работает только в браузере"], "a": 0}, "result": "Интерактивный PDF открывается на весь экран, слайды меняются с эффектом Dissolve, а ссылка переходит на слайд 5. Print PDF открывается в обычном окне, без эффектов.", "why": "Интерактивный PDF создаётся в RGB для экрана, а настройки открытия (Full Screen, переходы, ссылки, кнопки) записываются в файл. Print PDF — для печати: он ориентирован на CMYK и bleed, интерактивность в нём не главное. На защите можно остановить презентацию клавишей <kbd>Esc</kbd> и вернуться на полный экран с помощью <kbd>Ctrl</kbd>+<kbd>L</kbd>. На всякий случай в самом InDesign тоже есть режим Presentation (<kbd>Shift</kbd>+<kbd>W</kbd>).", "more": "Чтобы уменьшить размер файла, попробуйте при экспорте Image Handling → Compression: JPEG, Quality: High и сравните разницу в размере."}
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Xatolar" data-sub="Ogohlantirish">
+  <h2>Частые ошибки</h2>
+  <div class="callout bad"><span class="ct">Ошибка → причина → исправление</span><p><b>Ошибка:</b> продукты в разных цветах и шрифтах — проект похож на набор отдельных работ, а не на «один бренд». <b>Причина:</b> элементы бренда не определены заранее. <b>Исправление:</b> начните с логотипа, цветов и шрифтов, сохраните их как Swatches / глобальные цвета / стили и применяйте везде.</p></div>
+  <div class="callout bad"><span class="ct">Ошибка → причина → исправление</span><p><b>Ошибка:</b> в день защиты файл для типографии не открывается — «изображения не найдены», шрифт заменён. <b>Причина:</b> документ InDesign не был собран. <b>Исправление:</b> <span class="menu">File → Package</span>; для печати экспортируйте PDF/X-4.</p></div>
+  <div class="callout bad"><span class="ct">Ошибка → причина → исправление</span><p><b>Ошибка:</b> презентация длилась 18 минут, на продукты не осталось времени. <b>Причина:</b> слишком много времени на исследование и процесс. <b>Исправление:</b> репетируйте по таблице 19.2: 4 минуты на продукты, всего 10 минут.</p></div>
+  <div class="dodont">
+    <div class="do"><h4>Правильно</h4><ul><li>Бриф согласован с преподавателем</li><li>Папки с номерами 01–06</li><li><code>Choyxona_menyu_v3.indd</code></li><li>Хотя бы одна итерация задокументирована</li><li>Список источников и лицензий (включая ИИ)</li></ul></div>
+    <div class="dont"><h4>Неправильно</h4><ul><li>Работа «по вдохновению» без брифа</li><li>Всё лежит на рабочем столе (Desktop)</li><li><code>menyu final yangi (2).indd</code></li><li>Сдан самый первый вариант</li><li>Изображения из интернета без указания источника</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>Варианты индивидуальных заданий</h2>
+  <p>Студент самостоятельно выполняет примерное задание занятия по теме варианта, соответствующего его порядковому номеру в журнале (<b>начиная с варианта 11 список повторяется заново</b>).</p>
+  <div class="w-variant" data-title="Таблица 19.3. Варианты индивидуальных заданий"><script type="application/json">
+  ["Бренд кафе","Мероприятие университета","Туристический маршрут","Социальная кампания","Упаковка местного продукта","Спортивный клуб","Книжный фестиваль","IT startap","Музейная выставка","Экологический проект"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻzini tekshirish">
+  <h2>Критерии оценки</h2>
+  <p>По весам из книги (100 баллов) — проверьте себя перед сдачей проекта:</p>
+  <ul class="checklist">
+    <li data-pts="10">Бриф написан и согласован; проведено исследование аудитории (3–5 бесед, конкуренты)</li>
+    <li data-pts="10">Минимум 3 концепции, мудборд; выбранная идея обоснована</li>
+    <li data-pts="20">Качество дизайна: композиция, цвет и типографика на высоком уровне</li>
+    <li data-pts="20">Все продукты на одном языке бренда (логотип, цвета и шрифты согласованы)</li>
+    <li data-pts="10">Использовано минимум три программы; соблюдены структура папок и правило именования</li>
+    <li data-pts="10">Печатные — PDF/X-4, цифровые — PNG/JPEG/GIF; файлы InDesign собраны через Package; есть список источников и лицензий</li>
+    <li data-pts="10">Презентация: InDesign, 1920×1080, 12–15 слайдов, интерактивный PDF; есть мокапы</li>
+    <li data-pts="10">Защита уложилась в 10 минут, на 2–3 вопроса даны обоснованные ответы</li>
+  </ul>
+</section>
+
+<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Fayllar">
+  <h2>Сохранение и сдача файла</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Структура папок проекта">
+      <g font-size="14">
+        <rect x="20" y="20" width="200" height="44" rx="10" style="fill:var(--accent)"/><text x="40" y="48" fill="#fff" font-weight="800">📁 Choyxona_loyiha</text>
+        <path d="M60 64 V270 M60 92 H96 M60 122 H96 M60 152 H96 M60 182 H96 M60 212 H96 M60 242 H96" class="svg-stroke" stroke-width="2" fill="none"/>
+        <g class="svg-text" font-weight="700"><text x="104" y="97">01_Brif</text><text x="104" y="127">02_Tadqiqot</text><text x="104" y="157">03_Eskizlar</text><text x="104" y="187">04_Ishchi_fayllar</text><text x="104" y="217">05_Eksport</text><text x="104" y="247">06_Taqdimot</text></g>
+        <g class="svg-muted"><text x="300" y="97">бриф, план Ганта, список источников</text><text x="300" y="127">беседы, конкуренты, мудборд</text><text x="300" y="157">эскизы от руки и цифровые</text><text x="300" y="187">PSD · AI · CDR · INDD (+ Package)</text><text x="300" y="217">PDF/X-4 · PNG · JPEG · GIF · SVG</text><text x="300" y="247">Choyxona_taqdimot_v1.pdf (интерактивный)</text></g>
+        <rect x="560" y="170" width="220" height="30" rx="8" fill="#E01F63" opacity=".15"/><text x="572" y="190" fill="#E01F63" font-weight="700" font-size="13">Choyxona_menyu_v3.indd</text>
+      </g>
+    </svg>
+    <figcaption>Структура папок итогового проекта</figcaption>
+  </figure>
+  <p>При сдаче поместите всю папку <code>Название_проекта</code> в архив <b>ZIP</b> (например, <code>A19_Familiya_Choyxona.zip</code>). PDF презентации отправьте также отдельно — чтобы комиссия могла сразу его открыть. Лучшие работы могут запросить для выставки и Behance, поэтому сохраняйте мокапы в высоком качестве (шириной не менее 1920 px).</p>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1. Каким требованиям должен отвечать итоговый проект?</summary><p>Итоговый проект должен быть комплексной работой из нескольких взаимосвязанных продуктов для одного заказчика (реального или условного) и включать элементы, выполненные как минимум в трёх программах (например, Illustrator, Photoshop, InDesign или CorelDRAW). Продукты согласованы между собой на основе единых элементов бренда (логотип, цвета, шрифты); печатные продукты экспортируются в PDF/X-4, цифровые — в PNG/JPEG/GIF; источники и лицензии фиксируются; проект защищается с презентацией.</p></details>
+    <details class="qa"><summary>2. Из каких этапов состоит Design Thinking? Что такое итерация?</summary><p>Этапы: <b>Эмпатия</b> (беседы с 3–5 пользователями, анализ конкурентов), <b>Проблема</b> (бриф: цель, аудитория, сообщение, продукты, срок, критерии), <b>Идеи</b> (мудборд, ключевые слова, минимум 3 концепции и эскизы), <b>Прототип</b> (создание основных элементов в программах), <b>Тест</b> (показ одногруппникам и пользователям, запись мнений, исправления), <b>Презентация</b> (финальные файлы, мокапы, речь для защиты). <b>Итерация</b> — цикл проверки результата и многократного улучшения на основе обратной связи; процесс нелинеен, и возвращаться к предыдущим этапам после теста — обычное дело.</p></details>
+    <details class="qa"><summary>3. Почему важно систематизировать и правильно называть файлы проекта?</summary><p>Проект выполняется несколько недель, в нескольких программах, и появляются десятки файлов. Структура папок (01_Brif, 02_Tadqiqot, 03_Eskizlar, 04_Ishchi_fayllar, 05_Eksport, 06_Taqdimot) и схема именования «Loyiha_mahsulot_versiya» (Choyxona_menyu_v3.indd) позволяют быстро найти нужный файл, не перепутать последнюю версию, сохранить историю итераций, без проблем открыть файл на другом компьютере или в типографии (с помощью Package) и аккуратно сдать работу преподавателю или заказчику. Это признак профессиональной культуры работы.</p></details>
+    <details class="qa"><summary>4. Как строится презентация итогового проекта?</summary><p>Презентация делается в InDesign, 1920×1080 px, объёмом 12–15 слайдов и экспортируется как интерактивный PDF. 10-минутная структура: слайды 1–2 — название проекта, заказчик, проблема и цель (1 мин); 3–4 — исследование аудитории и мудборд (1,5 мин); 5–6 — концепция, эскизы и причина выбора (2 мин); 7–12 — готовые продукты и мокапы (4 мин); 13–14 — результат, вывод и дальнейшие шаги (1,5 мин). На защите студент отвечает на 2–3 вопроса. Оценивание: концепция и идея — 20 %, качество дизайна — 40 %, техническое исполнение и файлы — 20 %, презентация — 20 %.</p></details>
+    <details class="qa"><summary>5. Как фиксируются источники и лицензии, использованные в проекте?</summary><p>Источник и лицензия каждой фотографии, шрифта и иллюстрации указываются в отдельном списке (таблице): название элемента, тип, источник (автор, сайт, ссылка) и тип лицензии (например, SIL Open Font License, некоммерческое использование, личная). Элементы, созданные с помощью генеративного ИИ (например, Adobe Firefly), тоже фиксируются в этом списке. Список хранится в папке 01_Brif и при необходимости показывается в презентации.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Самопроверка</h2>
+  <div class="w-quiz" data-title="Самопроверка: 8 вопросов"><script type="application/json">
+  [{"q":"Минимум в скольких программах должны быть выполнены элементы итогового проекта?","o":["Три","Одной","Двух","Пяти"],"a":0,"e":"Минимум три программы — например, Ai, Ps, Id."},
+   {"q":"С каким количеством потенциальных пользователей рекомендуется беседовать на этапе «Эмпатия»?","o":["3–5 человек","1 nafar","20–30 человек","Беседы не нужны"],"a":0,"e":"Короткие беседы с 3–5 людьми вместе с анализом конкурентов."},
+   {"q":"На каком этапе пишется бриф?","o":["Проблема","Empatiya","Prototip","Taqdimot"],"a":0,"e":"Этап «Проблема» — цель, аудитория, сообщение, продукты, срок, критерии."},
+   {"q":"Какой файл назван правильно?","o":["Choyxona_menyu_v3.indd","menyu final.indd","Новый документ (2).indd","choyxona-oxirgisi.indd"],"a":0,"e":"Схема: Loyiha_mahsulot_versiya (Проект_продукт_версия)."},
+   {"q":"В каком формате экспортируются печатные продукты?","o":["PDF/X-4","PNG","GIF","PSD"],"a":0,"e":"Цифровые продукты — PNG/JPEG/GIF."},
+   {"q":"Формат и объём презентации?","o":["InDesign, 1920×1080 px, 12–15 слайдов, интерактивный PDF","Photoshop, A4, 30 слайдов","PowerPoint, 4:3, 5 слайдов","Illustrator, A3, 1 слайд"],"a":0,"e":"По учебнику: InDesign, 1920×1080, 12–15 слайдов."},
+   {"q":"Сколько времени в 10-минутной презентации отводится готовым продуктам и мокапам?","o":["4 минуты","1 минута","2 минуты","8 минут"],"a":0,"e":"Слайды 7–12, 4 минуты — самый большой блок."},
+   {"q":"Какой критерий имеет наибольший вес при оценивании?","o":["Качество дизайна — 40 %","Презентация — 20 %","Концепция — 20 %","Техническое исполнение — 20 %"],"a":0,"e":"Остальные три критерия — по 20 %."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваш результат в этом занятии</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы и выполните упражнения.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои личные заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Печать / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="18_Tayyor_dizaynlarni_tahlil_qilish_va_tanqidiy_baholash.html"><small>← Предыдущее занятие</small><b>Практическое занятие 18. Анализ и критическая оценка готовых дизайнов</b></a><a class="next" href="20_Adobe_InDesignda_gazeta_sahifalarini_maketlash.html"><small>Следующее занятие →</small><b>Практическое занятие 20. Верстка газетных полос в Adobe InDesign</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. По учебнику «Компьютерная графика» · Андижанский государственный университет · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' раздел'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо усвоили тему.':p>=71?'Хороший результат. Повторите вопросы, в которых ошиблись.':p>=56?'Удовлетворительно. Перечитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов ('+data.length+' каждый)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Заново'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Сопоставление','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите на элемент в левом столбце, затем на соответствующий ему элемент в правом столбце.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите из левого столбца'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Молодец!</b> Всё сопоставлено. Количество ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Сопоставление'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расположите в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетаскивайте элементы или используйте кнопки ↑ ↓, чтобы расположить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> элементов на своих местах. Переставьте те, что отмечены красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Открыть все'), b=el('button','btn sm','Закрыть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Список всех горячих клавиш</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиши</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какие клавиши?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Нажимайте на точки, чтобы изучить');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на рисунке — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш порядковый номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш вариант — номер '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' (по повторяющемуся списку) соответствует варианту '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('вариант',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('вариант',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' баллов'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Начать</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Начать';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Начать'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитано разделов</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполнено упражнений</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат в упражнениях</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполнено практических шагов</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки в этом занятии?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите собственный вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Открыть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных предсказаний: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Предсказания в опытах'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Закрыть все':'Открыть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Понаблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробовать ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Учиться эффективнее, если сначала сделать предсказание. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практическое занятие 9. Работа с логотипом и текстом в CorelDRAW — Компьютерная графика</title>
+<meta name="description" content="Сегодня вы создадите комбинированный логотип «GULSHAN» для цветочного магазина — от эскиза до готовых файлов: выберете шрифт, разместите надпись по дуге, доработаете буквы леттерингом и проверите логотип.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="cdr">
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "cdr", "title": "Работа с логотипом и текстом в CorelDRAW", "lead": "Сегодня вы создадите комбинированный логотип «GULSHAN» для цветочного магазина — от эскиза до готовых файлов: выберете шрифт, разместите надпись по дуге, доработаете буквы леттерингом и проверите логотип.", "duration": "2 академических часа (80 минут)", "goals": ["создавать комбинированный логотип из текста и графических элементов в CorelDRAW", "подбирать шрифт под характер бренда с помощью Font Playground", "сочетать текст с формой с помощью Fit Text to Path и Convert to Curves", "готовить горизонтальный, вертикальный, только знак и инверсный варианты логотипа", "проверять логотип в монохроме, в малом размере и на разных фонах и сдавать его в CDR/PDF/PNG"], "plan": ["Процесс создания логотипа и требования к нему", "Способы работы с текстом в CorelDRAW", "Образец задания: комбинированный логотип из текста и знака", "Проверка и сдача логотипа"], "equipment": "Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, файлы изображений и шрифтов, выданные для занятия.", "file": "09_CorelDRAW_dasturida_logotip_va_matn_bilan_ishlash.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Cd</span><span>Компьютерная графика</span></a>
+  <span class="crumb">/ Практическое занятие / Практическое занятие 9</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цвет темы" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Освоено: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Практическое занятие · CorelDRAW</span>
+  <h1>Работа с логотипом и текстом в CorelDRAW</h1>
+  <p class="lead">Сегодня вы создадите комбинированный логотип «GULSHAN» для цветочного магазина — от эскиза до готовых файлов: выберете шрифт, разместите надпись по дуге, доработаете буквы леттерингом и проверите логотип.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Практическое занятие 9</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">🛠 <b>CorelDRAW</b></span>
+    <span class="chip">🎓 60610100 – Информационные системы и технологии</span>
+  </div>
+  <div class="num">09</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Цель и план занятия</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу занятия вы сможете…</h4><ul class="clean"><li>создавать комбинированный логотип из текста и графических элементов в CorelDRAW</li><li>подбирать шрифт под характер бренда с помощью Font Playground</li><li>сочетать текст с формой с помощью Fit Text to Path и Convert to Curves</li><li>готовить горизонтальный, вертикальный, только знак и инверсный варианты логотипа</li><li>проверять логотип в монохроме, в малом размере и на разных фонах и сдавать его в CDR/PDF/PNG</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Процесс создания логотипа и требования к нему</li><li>Способы работы с текстом в CorelDRAW</li><li>Образец задания: комбинированный логотип из текста и знака</li><li>Проверка и сдача логотипа</li></ol></div></div><div class="callout note"><span class="ct">Необходимое оборудование и программы</span><p>Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, файлы изображений и шрифтов, выданные для занятия.</p></div></section>
+<style>
+.a09-note{font-size:.9rem;color:var(--text-2);padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.a09-note b{color:var(--text)}
+@media (max-width:640px){.sec .menu{white-space:normal}}
+.a09-ok{color:var(--ok)!important}.a09-bad{color:var(--bad)!important}.a09-warn{color:var(--warn)!important}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Ключевые термины</h2>
+  <p class="lead-p">Повторите основные термины перед занятием — нажмите на карточку.</p>
+  <div class="w-flip" data-title="Основные термины"><script type="application/json">
+  [
+   {"t":"Комбинированный логотип","d":"Тип логотипа, состоящий из графического знака и шрифтовой надписи. Самый универсальный тип для новых брендов."},
+   {"t":"Fit Text to Path","d":"Команда, которая размещает текст вдоль любой кривой или контура фигуры (<span class=\"menu\">Text → Fit Text to Path</span>)."},
+   {"t":"Convert to Curves","d":"Превращает текст или фигуру в редактируемые кривые (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)."},
+   {"t":"Lettering","d":"Рисование букв как уникальной графической формы, а не простой набор шрифтом."},
+   {"t":"Font Playground","d":"Докер CorelDRAW, в котором можно сравнивать один и тот же текст разными шрифтами рядом друг с другом."},
+   {"t":"Weld","d":"Операция Shaping: объединяет несколько объектов в один сплошной контур (например, чтобы соединить две половины симметричного знака)."},
+   {"t":"Inversiya","d":"Вариант логотипа для тёмного фона: обычно белый или светлый знак и надпись."},
+   {"t":"OFL litsenziyasi","d":"SIL Open Font License — по этой лицензии распространяется большинство шрифтов Google Fonts; их можно бесплатно использовать даже в коммерческом логотипе."}
+  ]
+  </script></div>
+</section>
+
+<!-- ====== Nazariya 9.1 ====== -->
+<section class="sec" data-tocuz="Logotip yaratish jarayoni" data-sub="9.1-mavzu">
+  <h2>Процесс создания логотипа и требования к нему</h2>
+  <p class="lead-p">На лекции 12 мы разобрали типы логотипов и требования к ним. На сегодняшнем практическом занятии вы почувствуете их на практике.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">◯</div><h4>Простота</h4><p>Воспринимается с первого взгляда, его можно нарисовать по памяти.</p></div>
+    <div class="feature"><div class="ic">★</div><h4>Запоминаемость</h4><p>Самобытный, его не спутают со знаками конкурентов.</p></div>
+    <div class="feature"><div class="ic">⇲</div><h4>Универсальность</h4><p>Работает в любом размере и на любом фоне: от 16 px до билборда, на белом и на тёмном.</p></div>
+    <div class="feature"><div class="ic">∞</div><h4>Долговечность</h4><p>Не привязан к модным тенденциям и не устаревает годами.</p></div>
+    <div class="feature"><div class="ic">✓</div><h4>Соответствие смыслу</h4><p>Подходит деятельности бренда и его аудитории: для цветочного магазина — изящный, природный образ.</p></div>
+  </div>
+
+  <h3>Этапы работы</h3>
+  <p>Работа над логотипом обычно состоит из следующих этапов:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 170" role="img" aria-label="Цепочка работы над логотипом">
+      <defs><marker id="a09-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <g id="a09-chain">
+          <rect x="6" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="56" y="76" font-size="14" font-weight="700" class="svg-text">Бриф и</text><text x="56" y="95" font-size="14" font-weight="700" class="svg-text">исследование</text>
+          <rect x="120" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="170" y="76" font-size="14" font-weight="700" class="svg-text">Ключевые слова,</text><text x="170" y="95" font-size="13" class="svg-muted">ассоциации</text>
+          <rect x="234" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="284" y="76" font-size="14" font-weight="700" class="svg-text">Эскизы от руки</text><text x="284" y="95" font-size="13" class="svg-muted">не менее 20–30</text>
+          <rect x="348" y="40" width="100" height="80" rx="14" class="svg-surface" style="stroke:var(--accent)" stroke-width="2"/><text x="398" y="76" font-size="14" font-weight="700" class="svg-text">Векторизация</text><text x="398" y="95" font-size="13" class="svg-muted">лучшие 3</text>
+          <rect x="462" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="512" y="76" font-size="14" font-weight="700" class="svg-text">Цвет и шрифт</text><text x="512" y="95" font-size="13" class="svg-muted">варианты</text>
+          <rect x="576" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="626" y="76" font-size="14" font-weight="700" class="svg-text">Проверка</text><text x="626" y="95" font-size="13" class="svg-muted">малый размер, монохром</text>
+          <rect x="690" y="40" width="104" height="80" rx="14" style="fill:var(--accent)"/><text x="742" y="86" font-size="15" font-weight="800" fill="#0B0D14">Презентация</text>
+        </g>
+        <g style="stroke:var(--accent)" stroke-width="2" marker-end="url(#a09-ar)"><path d="M106 80 h12"/><path d="M220 80 h12"/><path d="M334 80 h12"/><path d="M448 80 h12"/><path d="M562 80 h12"/><path d="M676 80 h12"/></g>
+        <text x="400" y="152" font-size="13" class="svg-muted">бриф → ключевые слова → эскизы → векторизация 3 идей → цвет и шрифт → проверка → презентация</text>
+      </g>
+    </svg>
+    <figcaption><b>Схема.</b> Цепочка работы над логотипом (по теме 9.1)</figcaption>
+  </figure>
+  <div class="callout tip"><span class="ct">Зачем 20–30 эскизов?</span><p>Первые 5–10 идей почти всегда оказываются решениями, «которые приходят в голову всем» (для цветочного магазина — обычная роза). По-настоящему самобытная идея обычно рождается после 15–20-го эскиза. Эскиз — это быстрый рисунок на 1–2 минуты, он не обязан быть красивым.</p></div>
+</section>
+
+<!-- ====== Nazariya 9.2 ====== -->
+<section class="sec" data-tocuz="Matn vositalari" data-sub="9.2-mavzu">
+  <h2>Способы работы с текстом в CorelDRAW</h2>
+  <div class="table-wrap"><div class="cap">Таблица 9.1. Текстовые инструменты и команды для логотипа</div><table>
+    <thead><tr><th>Инструмент / команда</th><th>Назначение</th></tr></thead>
+    <tbody>
+      <tr><td>Text Tool (<kbd>F8</kbd>)</td><td>Щелчок — Artistic Text, перетаскивание — Paragraph Text</td></tr>
+      <tr><td><span class="menu">Text → Text Properties</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)</td><td>Шрифт, размер, межбуквенный и межстрочный интервал</td></tr>
+      <tr><td>Shape Tool (<kbd>F10</kbd>) на тексте</td><td>Сдвигать и поворачивать каждую букву отдельно; менять интервал между буквами стрелкой</td></tr>
+      <tr><td><span class="menu">Text → Fit Text to Path</span></td><td>Размещение текста по окружности или кривой</td></tr>
+      <tr><td><span class="menu">Object → Convert to Curves</span> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)</td><td>Превращение букв в фигуру, редактируемую через узлы</td></tr>
+      <tr><td>Envelope Tool</td><td>Изгиб текста по форме «конверта»</td></tr>
+      <tr><td>Font Playground / Font Manager</td><td>Сравнение шрифтов и управление ими</td></tr>
+    </tbody></table></div>
+
+  <div class="w-hotspot" data-title="Работа над логотипом: окно CorelDRAW">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Макет окна CorelDRAW">
+      <rect width="1000" height="600" fill="#2B2B2B"/>
+      <rect width="1000" height="30" fill="#1E1E1E"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#D8D8D8"><text x="14" y="20">File</text><text x="54" y="20">Edit</text><text x="94" y="20">View</text><text x="140" y="20">Layout</text><text x="196" y="20" fill="#3DD68C" font-weight="700">Object</text><text x="254" y="20">Effects</text><text x="312" y="20">Bitmaps</text><text x="372" y="20" fill="#3DD68C" font-weight="700">Text</text><text x="414" y="20">Table</text><text x="460" y="20">Tools</text><text x="508" y="20">Window</text><text x="570" y="20">Help</text></g>
+      <rect y="30" width="1000" height="38" fill="#3A3A3A"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#E6E6E6">
+        <rect x="14" y="38" width="170" height="22" rx="3" fill="#232323"/><text x="22" y="54">Comfortaa Bold ▾</text>
+        <rect x="192" y="38" width="64" height="22" rx="3" fill="#232323"/><text x="200" y="54">48 pt ▾</text>
+        <g fill="#4A4A4A"><rect x="270" y="38" width="26" height="22" rx="3"/><rect x="300" y="38" width="26" height="22" rx="3"/><rect x="330" y="38" width="26" height="22" rx="3"/><rect x="360" y="38" width="26" height="22" rx="3"/></g>
+        <path d="M276 49 h14 M306 44 v10 h14 M336 54 l7-10 7 10z M366 44 h14 v10 h-14z" stroke="#ddd" fill="none" stroke-width="1.5"/>
+        <text x="400" y="54" fill="#aaa">Mirror · Weld · Trim · Intersect</text>
+      </g>
+      <rect y="68" width="46" height="506" fill="#262626"/>
+      <g stroke="#ccc" fill="none" stroke-width="1.6">
+        <path d="M17 84 l0 18 5 -4 4 8 3 -1 -4 -8 6 0z" fill="#ddd" stroke="none"/>
+        <path d="M14 128 l14 14 M14 142 l7 -7"/><circle cx="28" cy="128" r="3" fill="#ddd"/>
+        <path d="M12 180 C18 160 28 160 34 180"/><circle cx="12" cy="180" r="2.5" fill="#ccc"/><circle cx="34" cy="180" r="2.5" fill="#ccc"/>
+        <path d="M14 222 l10 -12 10 12 -10 6z"/>
+        <rect x="13" y="250" width="20" height="16" rx="2"/>
+        <circle cx="23" cy="296" r="9"/>
+        <rect x="9" y="320" width="28" height="28" rx="5" fill="#3DD68C" stroke="none"/>
+        <path d="M14 386 q9 -16 18 0 q-9 16 -18 0z"/>
+      </g>
+      <text x="16" y="341" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#0B0D14">A</text>
+      <rect x="46" y="68" width="680" height="506" fill="#4A4A4A"/>
+      <rect x="96" y="96" width="580" height="450" fill="#FFFFFF"/>
+      <!-- sketch layer -->
+      <g opacity=".35" stroke="#777" fill="none" stroke-width="1.4"><path d="M190 300 c-20 -60 30 -110 70 -100 c40 -10 90 40 70 100 c-10 40 -60 60 -70 60 c-10 0 -60 -20 -70 -60z"/><path d="M215 255 c10 -30 60 -30 60 20"/></g>
+      <!-- logo -->
+      <g transform="translate(260,300)">
+        <path d="M0 -70 C30 -70 50 -40 40 -10 C30 20 10 30 0 40 C-10 30 -30 20 -40 -10 C-50 -40 -30 -70 0 -70Z" fill="#E2394F"/>
+        <path d="M0 -70 C8 -40 8 -10 0 40 C-8 -10 -8 -40 0 -70Z" fill="#B0123A"/>
+        <path d="M0 40 C-6 70 -30 80 -50 76 C-40 60 -20 50 0 40Z M0 40 C6 70 30 80 50 76 C40 60 20 50 0 40Z" fill="#2E9E5B"/>
+        <g fill="#2D7DFF"><rect x="-4" y="-74" width="8" height="8"/><rect x="36" y="-14" width="8" height="8"/><rect x="-44" y="-14" width="8" height="8"/><rect x="-4" y="36" width="8" height="8"/></g>
+      </g>
+      <text x="340" y="320" font-family="Segoe UI,sans-serif" font-size="58" font-weight="700" fill="#1F4D3A" letter-spacing="3">GULSHAN</text>
+      <rect x="336" y="268" width="310" height="66" fill="none" stroke="#3DD68C" stroke-dasharray="4 3"/>
+      <!-- docker -->
+      <rect x="726" y="68" width="242" height="506" fill="#2F2F2F"/>
+      <rect x="726" y="68" width="242" height="30" fill="#3A3A3A"/><text x="738" y="88" font-family="Segoe UI,sans-serif" font-size="13" fill="#eee">Objects</text>
+      <g font-family="Segoe UI,sans-serif" font-size="12.5" fill="#cfcfcf">
+        <rect x="734" y="108" width="226" height="28" rx="3" fill="#3D5A80"/><text x="744" y="127" fill="#fff">▾ Layer 1</text>
+        <text x="760" y="156">◆ GULSHAN (Artistic Text)</text>
+        <text x="760" y="180">◆ Знак цветка (Curve)</text>
+        <rect x="734" y="194" width="226" height="28" rx="3" fill="#3A3A3A"/><text x="744" y="213">▾ Эскиз</text><text x="934" y="213" fill="#FFC145">🔒</text>
+        <text x="760" y="242">▣ eskiz.jpg (Bitmap)</text>
+        <rect x="726" y="300" width="242" height="30" fill="#3A3A3A"/><text x="738" y="320" fill="#eee">Font Playground</text>
+        <text x="740" y="356" font-size="18" font-weight="700" fill="#fff">GULSHAN</text>
+        <text x="740" y="388" font-size="18" fill="#fff" font-family="Georgia,serif">GULSHAN</text>
+        <text x="740" y="420" font-size="18" fill="#fff" font-style="italic" font-family="Georgia,serif">Gulshan</text>
+        <text x="740" y="452" font-size="18" fill="#fff" font-family="Consolas,monospace">GULSHAN</text>
+      </g>
+      <rect x="968" y="68" width="32" height="506" fill="#262626"/>
+      <g><rect x="974" y="76" width="20" height="20" fill="#fff"/><rect x="974" y="100" width="20" height="20" fill="#000"/><rect x="974" y="124" width="20" height="20" fill="#E2394F"/><rect x="974" y="148" width="20" height="20" fill="#2E9E5B"/><rect x="974" y="172" width="20" height="20" fill="#1F4D3A"/><rect x="974" y="196" width="20" height="20" fill="#F6C1C9"/></g>
+      <rect y="574" width="1000" height="26" fill="#1E1E1E"/><text x="12" y="592" font-family="Segoe UI,sans-serif" font-size="12" fill="#aaa">Curve on Layer 1 · Nodes: 8 · Fill: C0 M85 Y60 K0</text>
+    </svg>
+    <script type="application/json">
+    [{"x":19.6,"y":3,"t":"Меню Object","d":"<span class=\"menu\">Object → Convert to Curves</span> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>), Shaping (Weld, Trim), группировка."},
+     {"x":38.6,"y":3,"t":"Меню Text","d":"<span class=\"menu\">Text → Fit Text to Path</span>, <span class=\"menu\">Text Properties</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)."},
+     {"x":9.8,"y":8.2,"t":"Шрифт и размер (Property Bar)","d":"Когда текст выделен, здесь меняют гарнитуру и размер."},
+     {"x":32.6,"y":8.2,"t":"Кнопки Mirror и Shaping","d":"Симметричный знак: нарисуйте половину, отразите её кнопкой Mirror и объедините с помощью Weld."},
+     {"x":2.3,"y":21.3,"t":"Shape Tool (F10)","d":"Сглаживание узлов, сдвиг отдельных букв."},
+     {"x":2.3,"y":29.3,"t":"Bezier (B) / Pen (P)","d":"Обведите контур эскиза кривыми."},
+     {"x":2.3,"y":55.6,"t":"Text Tool (F8)","d":"Набор названия: щелчок — Artistic Text."},
+     {"x":2.3,"y":64.3,"t":"Envelope Tool","d":"Изгиб текста по форме конверта."},
+     {"x":22,"y":40,"t":"Заблокированный слой эскиза","d":"Импортированный эскиз выглядит бледным, а поскольку слой заблокирован, его нельзя случайно сдвинуть."},
+     {"x":26,"y":36,"t":"Узлы векторного знака","d":"Узлов на кривой должно быть немного — форма получится плавной, а файл лёгким."},
+     {"x":49,"y":50,"t":"Надпись логотипа","d":"Artistic Text; набирается выбранным шрифтом, затем превращается в кривые клавишами Ctrl+Q."},
+     {"x":85,"y":35,"t":"Objects docker","d":"Слои: слой «Эскиз» заблокирован (🔒), элементы логотипа названы отдельно."},
+     {"x":85,"y":53,"t":"Font Playground","d":"Сравните одно и то же слово в 5–6 шрифтах рядом друг с другом."},
+     {"x":98.4,"y":24,"t":"Палитра документа","d":"Здесь сохраняются цвета логотипа (CMYK и HEX)."}]
+    </script>
+  </div>
+
+  <div class="callout warn"><span class="ct">Важно</span><p>Убедитесь, что <b>лицензия шрифта, используемого в логотипе, разрешает коммерческое использование</b>. Бесплатным и безопасным источником служит <b>Google Fonts</b> (лицензия <b>OFL</b>). Буквы логотипа в итоге превращаются в кривые, но это <b>не отменяет требований лицензии</b>.</p></div>
+
+  <div class="widget" id="a09-fp">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Симулятор Font Playground: выберите шрифт для GULSHAN</span></div>
+    <p class="w-desc">Сравните одно слово в разных гарнитурах, как в Font Playground в CorelDRAW. Характер цветочного магазина — <b>мягкий, изящный, природный</b>. Нажмите на шрифт: появится комментарий о его уместности, читаемости и знаках oʻ/gʻ. Попробуйте также менять размер и трекинг.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:14px;place-items:stretch"><div id="a09-fp-list" style="display:grid;gap:8px;min-width:0"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Текст</label><input class="inp" id="a09-fp-t" value="GULSHAN" maxlength="20" style="width:100%"></div>
+        <div class="ctrl"><label>Размер <output id="a09-fp-o1">34 px</output></label><input id="a09-fp-s" type="range" min="16" max="56" value="34"></div>
+        <div class="ctrl"><label>Tracking <output id="a09-fp-o2">60</output></label><input id="a09-fp-tr" type="range" min="-50" max="300" step="10" value="60"></div>
+        <label style="font-size:.88rem"><input type="checkbox" id="a09-fp-uz"> Проверить на «Gʻoʻza, Oʻzbekiston»</label>
+        <div class="a09-note" id="a09-fp-n">Выберите шрифт.</div>
+      </div>
+    </div>
+  </div>
+  <style>#a09-fp-list .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;min-width:0;overflow:hidden}
+  #a09-fp-list .it.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+  #a09-fp-list .sm{font:600 .7rem var(--f-mono);color:var(--muted);flex:none}
+  #a09-fp-list .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);min-width:0}
+  @media (max-width:640px){#a09-fp-list .it{flex-direction:column;align-items:flex-start}#a09-fp-list .tx{max-width:100%}}</style>
+  <script>
+  (function(){
+    var F=[
+     {n:'Округлый гротеск',f:"'Segoe UI Variable Display','Segoe UI',Verdana,sans-serif",w:600,sc:3,e:'Мягкий, дружелюбный, современный. По форме созвучен круглому знаку цветка. <b>Подходит</b> — хорошо читается даже в малом размере.'},
+     {n:'Изящная антиква',f:"Georgia,'Times New Roman',serif",w:400,sc:3,e:'Изящный, классический, «премиальный». <b>Очень подходит</b> для цветочного магазина; тонкие засечки могут пропасть в совсем малом размере — проверьте при 16 мм.'},
+     {n:'Рукописный (script)',f:"'Segoe Script','Brush Script MT','Comic Sans MS',cursive",w:400,it:1,sc:2,e:'Эмоциональный, рукописный. Подходит по характеру цветам, но <b>нечитаем в заглавных буквах</b> и сливается в малом размере. Только для короткого названия строчными буквами.'},
+     {n:'Строгий геометрический',f:"Bahnschrift,'Arial Narrow',Arial,sans-serif",w:700,sc:2,e:'Технический, строгий, холодный. Хорош для IT-компании или автосалона; рядом с круглым знаком цветка <b>слабое формальное единство</b>.'},
+     {n:'Моноширинный',f:"Consolas,'Courier New',monospace",w:700,sc:1,e:'Ассоциация с «кодом» и техникой. <b>Не подходит</b> цветочному магазину.'},
+     {n:'Декоративный жирный',f:"Impact,'Arial Black',sans-serif",w:900,sc:1,e:'Тяжёлый, кричащий, в духе спорта и акций. <b>Противоречит</b> изящному образу цветов; рядом с тонким знаком нарушает баланс визуального веса.'}
+    ];
+    var list=document.getElementById('a09-fp-list'),t=document.getElementById('a09-fp-t'),s=document.getElementById('a09-fp-s'),tr=document.getElementById('a09-fp-tr'),uz=document.getElementById('a09-fp-uz'),n=document.getElementById('a09-fp-n'),sel=-1;
+    function stars(k){return '<span style="color:var(--warn)">'+'★★★'.slice(0,k)+'</span><span style="opacity:.35">'+'★★★'.slice(0,3-k)+'</span>';}
+    function esc(x){return x.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+    function render(){list.innerHTML='';var txt=uz.checked?'Gʻoʻza, Oʻzbekiston':(t.value||'GULSHAN');
+      F.forEach(function(f,i){var d=document.createElement('div');d.className='it'+(i===sel?' on':'');d.innerHTML='<span class="tx" style="font-family:'+f.f.replace(/"/g,"'")+';font-weight:'+f.w+';font-style:'+(f.it?'italic':'normal')+';font-size:'+s.value+'px;letter-spacing:'+(tr.value/1000)+'em">'+esc(txt)+'</span><span class="sm">'+f.n+'<br>'+stars(f.sc)+'</span>';d.addEventListener('click',function(){sel=i;render();});list.appendChild(d);});
+      document.getElementById('a09-fp-o1').textContent=s.value+' px';document.getElementById('a09-fp-o2').textContent=tr.value;
+      if(sel>-1){var f=F[sel];n.innerHTML='<b>'+f.n+'</b> — соответствие: <span class="'+(f.sc===3?'a09-ok':f.sc===2?'a09-warn':'a09-bad')+'">'+stars(f.sc)+'</span><br>'+f.e+(uz.checked?'<br><span class="a09-warn">Внимание:</span> знак oʻ/gʻ (U+02BB) должен отображаться правильно — вместо апострофа не должно появляться «?» или квадрат.':'');}}
+    [t,s,tr,uz].forEach(function(x){x.addEventListener('input',render);x.addEventListener('change',render);});
+    render();
+  })();
+  </script>
+</section>
+
+<!-- ====== 9.3 Namunaviy topshiriq ====== -->
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="9.3-mavzu">
+  <h2>Образец задания: комбинированный логотип «GULSHAN»</h2>
+  <p class="lead-p">На занятии создаётся комбинированный логотип <b>«GULSHAN»</b> для цветочного магазина. Этапы работы показаны на рис. 9.1. Выполнив каждый шаг, нажмите кнопку «Выполнено».</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 440" role="img" aria-label="Этапы создания логотипа GULSHAN">
+      <defs>
+        <linearGradient id="a09-pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0566B"/><stop offset="1" stop-color="#B0123A"/></linearGradient>
+        <path id="a09-f-arc" d="M600 360 A60 60 0 0 1 720 360"/>
+        <g id="a09-flower">
+          <path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z"/>
+          <path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z"/>
+        </g>
+      </defs>
+      <g font-family="Segoe UI,sans-serif">
+        <!-- row 1 -->
+        <g class="svg-surface svg-stroke"><rect x="8" y="8" width="190" height="200" rx="14"/><rect x="206" y="8" width="190" height="200" rx="14"/><rect x="404" y="8" width="190" height="200" rx="14"/><rect x="602" y="8" width="190" height="200" rx="14"/>
+        <rect x="8" y="224" width="190" height="200" rx="14"/><rect x="206" y="224" width="190" height="200" rx="14"/><rect x="404" y="224" width="388" height="200" rx="14"/></g>
+        <!-- 1 sketch -->
+        <g transform="translate(103,100)" fill="none" style="stroke:var(--muted)" stroke-width="1.6" stroke-linecap="round">
+          <path d="M-2 -40 c20 -2 30 18 22 36 c-6 14 -16 20 -20 26 c-6 -6 -16 -12 -22 -26 c-8 -18 2 -38 20 -36"/>
+          <path d="M0 -38 c-3 20 -1 40 0 58" stroke-dasharray="3 3"/>
+          <path d="M-60 -40 q8 -10 16 0 q-8 10 -16 0" /><path d="M48 -44 c8 4 10 14 4 22" /><path d="M44 30 q6 -12 14 -6"/>
+        </g>
+        <text x="103" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">1. Эскиз</text>
+        <text x="103" y="195" text-anchor="middle" font-size="12" class="svg-muted">10–15, выбрать лучший</text>
+        <!-- 2 vector -->
+        <g transform="translate(301,96)">
+          <use href="#a09-flower" fill="none" style="stroke:var(--text)" stroke-width="2"/>
+          <path d="M0 -34 V20" style="stroke:var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <g style="fill:var(--accent)"><rect x="-3.5" y="-37.5" width="7" height="7"/><rect x="16.5" y="-7.5" width="7" height="7"/><rect x="-23.5" y="-7.5" width="7" height="7"/><rect x="-3.5" y="16.5" width="7" height="7"/><rect x="-29.5" y="34.5" width="7" height="7"/><rect x="22.5" y="34.5" width="7" height="7"/></g>
+        </g>
+        <text x="301" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">2. Векторная форма</text>
+        <text x="301" y="195" text-anchor="middle" font-size="12" class="svg-muted">Bezier + Mirror + Weld</text>
+        <!-- 3 font -->
+        <g text-anchor="middle"><text x="499" y="56" font-size="21" font-weight="700" class="svg-text" opacity=".45" font-family="Impact,sans-serif">GULSHAN</text>
+        <text x="499" y="88" font-size="21" class="svg-text" opacity=".45" font-family="Consolas,monospace">GULSHAN</text>
+        <rect x="420" y="98" width="158" height="34" rx="8" style="fill:var(--accent)" opacity=".18"/>
+        <text x="499" y="122" font-size="22" font-weight="600" class="svg-text" letter-spacing="2">GULSHAN</text>
+        <text x="499" y="150" font-size="21" class="svg-text" opacity=".45" font-family="Georgia,serif">GULSHAN</text></g>
+        <text x="499" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">3. Выбор шрифта</text>
+        <text x="499" y="195" text-anchor="middle" font-size="12" class="svg-muted">Font Playground: 5–6</text>
+        <!-- 4 combine -->
+        <g transform="translate(650,86) scale(.8)"><use href="#a09-flower" fill="url(#a09-pt)"/></g>
+        <text x="672" y="94" font-size="18" font-weight="700" class="svg-text" letter-spacing="1">GULSHAN</text>
+        <path d="M624 52 v66" stroke="#FFC145" stroke-width="2"/><path d="M778 81 v14" stroke="#FFC145" stroke-width="2"/>
+        <text x="618" y="138" font-size="11.5" fill="#FFC145">знак ≈ 1,5–2,5 × надпись</text>
+        <text x="697" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">4. Согласование</text>
+        <text x="697" y="195" text-anchor="middle" font-size="12" class="svg-muted">пропорция, по дуге</text>
+        <!-- 5 lettering -->
+        <g transform="translate(103,300)">
+          <path d="M14 -24 A26 26 0 1 0 22 10 V0 H4" fill="none" style="stroke:var(--text)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M8 -4 C14 -18 28 -22 38 -18 C34 -6 22 0 8 -4Z" fill="#2E9E5B"/>
+        </g>
+        <text x="103" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">5. Леттеринг</text>
+        <text x="103" y="411" text-anchor="middle" font-size="12" class="svg-muted">листок внутри «G»</text>
+        <!-- 6 colour -->
+        <g transform="translate(301,292)">
+          <g transform="translate(-44,0) scale(.7)"><use href="#a09-flower" style="fill:var(--text)"/></g>
+          <path d="M-14 -10 h28 M6 -16 l8 6 -8 6" fill="none" style="stroke:var(--accent)" stroke-width="2"/>
+          <g transform="translate(44,0) scale(.7)"><use href="#a09-flower" fill="url(#a09-pt)"/></g>
+          <g transform="translate(-60,42)"><rect width="34" height="18" rx="4" fill="#E2394F"/><rect x="40" width="34" height="18" rx="4" fill="#2E9E5B"/><rect x="80" width="34" height="18" rx="4" fill="#1F4D3A"/></g>
+        </g>
+        <text x="301" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">6. Цвет</text>
+        <text x="301" y="411" text-anchor="middle" font-size="12" class="svg-muted">сначала чёрный → 2–3 цвета</text>
+        <!-- 7 variants -->
+        <g transform="translate(436,236) scale(.85)">
+          <rect width="170" height="70" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(26,36) scale(.6)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <text x="50" y="44" font-size="20" font-weight="700" fill="#1F4D3A" letter-spacing="1">GULSHAN</text>
+          <rect x="180" y="0" width="80" height="110" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(220,40) scale(.7)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <text x="220" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#1F4D3A">GULSHAN</text>
+          <rect x="270" y="0" width="80" height="80" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(310,40) scale(.8)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <rect x="0" y="80" width="170" height="70" rx="8" fill="#1F4D3A"/>
+          <g transform="translate(26,116) scale(.6)"><use href="#a09-flower" fill="#FFFFFF"/></g>
+          <text x="50" y="124" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="1">GULSHAN</text>
+          <circle cx="310" cy="128" r="30" fill="#F6C1C9"/>
+          <g transform="translate(310,130) scale(.6)"><use href="#a09-flower" fill="#B0123A"/></g>
+        </g>
+        <text x="598" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">7. Варианты</text>
+        <text x="598" y="411" text-anchor="middle" font-size="12" class="svg-muted">горизонтальный · вертикальный · знак · инверсия · аватар</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 9.1.</b> Этапы создания логотипа</figcaption>
+  </figure>
+
+  <div class="timer" data-min="50" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Нарисуйте эскиз и поместите его в CorelDRAW</div>
+      <p>На бумаге нарисуйте <b>10–15 эскизов</b> по ассоциациям с <b>цветком, листом и буквой «G»</b>: «G» внутри цветка, «G» в форме листа, чашечка цветка, тюльпан, бутон розы и т. д. Лучший из них <b>сфотографируйте</b> телефоном (сверху, без теней).</p>
+      <p>В CorelDRAW выполните <span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>): A4, <b>CMYK</b>, 300 dpi. Затем поместите изображение эскиза через <span class="menu">File → Import</span> (<kbd>Ctrl</kbd>+<kbd>I</kbd>). В докере <span class="menu">Window → Dockers → Objects</span>создайте для эскиза отдельный слой <b>«Эскиз»</b>, перенесите на него изображение и <b>заблокируйте</b> слой (значок замка). Если снизить непрозрачность изображения через <b>Transparency</b> (50–60 %), поверх него будет удобно рисовать.</p>
+      <p><b>Результат:</b> на странице бледный эскиз, который нельзя случайно сдвинуть.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Нарисуйте векторную форму</div>
+      <p>На новом слое <b>«Логотип»</b> обведите контур эскиза инструментом <b>Bezier</b> (<kbd>B</kbd>) или <b>Pen</b> (<kbd>P</kbd>). Стройте каждую кривую с малым числом узлов: для одной стороны лепестка достаточно 3–4 узлов.</p>
+      <p>Сгладьте узлы инструментом <b>Shape Tool</b> (<kbd>F10</kbd>): выделите узел и в Property Bar задайте тип <b>Smooth</b> или <b>Symmetrical</b>; лишние узлы уберите командой <b>Reduce nodes</b>. <b>Узлов на кривых должно быть мало</b> — тогда форма плавная, а файл лёгкий.</p>
+      <p>Для <b>симметричной формы</b> нарисуйте половину, скопируйте её клавишами <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>, отразите кнопкой <b>Mirror horizontally</b> в Property Bar, состыкуйте две половины, выделите обе и объедините в один объект командой <b>Weld</b> (Property Bar или <span class="menu">Object → Shaping → Weld</span>).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Выберите шрифт</div>
+      <p>Инструментом <b>Text Tool</b> (<kbd>F8</kbd>) щёлкните один раз по странице и наберите название <b>GULSHAN</b> (Artistic Text). Откройте <span class="menu">Window → Dockers → Font Playground</span> и сравните одно и то же слово в <b>5–6 шрифтах</b>.</p>
+      <p>Выберите гарнитуру, подходящую по характеру знака, — <b>мягкую, изящную или современную</b>. Используйте разбор, который вы сделали в «Симуляторе Font Playground» выше: рядом с круглым знаком цветка хорошо смотрится более округлый шрифт. Проверьте лицензию (например, Google Fonts, OFL).</p>
+      <p>Для надписи заглавными буквами слегка увеличьте трекинг в <b>Text Properties</b> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) (+50…+150), а кернинг между парами вроде «UL» и «SH» выровняйте на глаз инструментом <b>Shape</b> (<kbd>F10</kbd>) или клавишами <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd>/<kbd>←</kbd>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Согласуйте знак и надпись</div>
+      <p>Подберите соотношение размеров знака и надписи: <b>обычно высота знака в 1,5–2,5 раза больше высоты надписи</b>. Расположите их по горизонтали и выровняйте по вертикальному центру командой <span class="menu">Object → Align and Distribute</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) (или клавишей <kbd>C</kbd>). Сделайте расстояние между знаком и надписью равным ширине одной буквы.</p>
+      <p>При необходимости разместите надпись <b>по дуге</b> вокруг знака: нарисуйте окружность инструментом Ellipse (<kbd>F7</kbd>), выделите текст, выберите <span class="menu">Text → Fit Text to Path</span> и щёлкните по окружности. В Property Bar настройте расстояние текста от контура и смещение. Заранее попробуйте пропорцию и дугу в демонстрации ниже.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Леттеринг: придайте буквам индивидуальность</div>
+      <p>Сохраните копию надписи за пределами страницы или на скрытом слое. Затем превратите исходную надпись в кривые командой <span class="menu">Object → Convert to Curves</span> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>).</p>
+      <p>Придайте индивидуальность <b>1–2 буквам</b> — например, <b>добавьте элемент-листок внутрь «G»</b>: сократите хвост буквы «G» инструментом <b>Shape</b> (<kbd>F10</kbd>), нарисуйте форму листка, поместите её и объедините с помощью Weld или Trim. Раз «A» в слове нет, можно также сделать «U» похожей на чашечку лепестка. Не переусердствуйте: хватит 1–2 акцентов, иначе надпись станет нечитаемой.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Добавьте цвет</div>
+      <p>Сначала доведите логотип <b>только в чёрном цвете</b> (C0 M0 Y0 K100). Если форма сильно смотрится в чёрном — продолжайте.</p>
+      <p>Затем выберите <b>палитру из 2–3 цветов</b>, например: цветок — розово-красный (C0 M85 Y60 K0 / #E2394F), листок — зелёный (C75 M10 Y80 K0 / #2E9E5B), надпись — тёмно-зелёный (C80 M40 Y70 K40 / #1F4D3A). Сохраните каждый цвет в палитре документа со значениями <b>CMYK и HEX</b> (<span class="menu">Window → Dockers → Color Styles</span> или перетащите цвет в Document Palette).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Подготовьте варианты</div>
+      <p>Добавьте в документ страницы (<span class="menu">Layout → Insert Page</span>) и подготовьте на отдельных страницах: <b>горизонтальный</b> (знак слева), <b>вертикальный</b> (знак сверху), <b>только знак</b> и <b>инверсный</b> (белый или светлый на тёмном фоне) варианты. Назовите страницы: «Горизонтальный», «Вертикальный», «Знак», «Инверсия».</p></div></li>
+  </ol>
+
+  <div class="widget" id="a09-cmp">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Конструктор GULSHAN: пропорция, дуга и леттеринг</span></div>
+    <p class="w-desc">Заранее попробуйте шаги 4–5. Меняйте соотношение знака и надписи (рекомендуется 1,5–2,5), выберите компоновку, разместите надпись по дуге (Fit Text to Path) и добавьте листок в букву «G». Проверьте также палитру и инверсию.</p>
+    <div class="demo">
+      <div class="stage" id="a09-cmp-st" style="min-height:300px;background:#FFFFFF;transition:background .3s"><svg id="a09-cmp-svg" viewBox="0 0 420 300" style="width:100%;max-width:540px;height:auto" role="img" aria-label="Конструктор логотипа GULSHAN"></svg></div>
+      <div class="controls">
+        <div class="seg" id="a09-cmp-l"><button class="on" type="button" data-l="h">Горизонтальный</button><button type="button" data-l="v">Вертикальный</button><button type="button" data-l="a">По дуге</button><button type="button" data-l="m">Только знак</button></div>
+        <div class="ctrl"><label>Высота знака / высота надписи <output id="a09-cmp-o">2,0×</output></label><input id="a09-cmp-r" type="range" min="0.8" max="3.5" step="0.1" value="2"></div>
+        <div class="seg" id="a09-cmp-p"><button class="on" type="button" data-p="0">Роза</button><button type="button" data-p="1">Тюльпан</button><button type="button" data-p="2">Лаванда</button><button type="button" data-p="3">Монохром</button></div>
+        <div class="row"><label style="font-size:.88rem"><input type="checkbox" id="a09-cmp-g"> Листок внутри «G» (леттеринг)</label><label style="font-size:.88rem"><input type="checkbox" id="a09-cmp-i"> Инверсия (тёмный фон)</label></div>
+        <div class="a09-note" id="a09-cmp-n"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var PAL=[{f:'#E2394F',d:'#B0123A',l:'#2E9E5B',t:'#1F4D3A',bg:'#1F4D3A',n:'Роза: C0 M85 Y60 K0 #E2394F · C75 M10 Y80 K0 #2E9E5B · C80 M40 Y70 K40 #1F4D3A'},{f:'#F28C28',d:'#C2410C',l:'#4D9A3A',t:'#3B2A1A',bg:'#3B2A1A',n:'Тюльпан: C0 M55 Y90 K0 #F28C28 · C70 M15 Y95 K0 #4D9A3A · C40 M60 Y80 K70 #3B2A1A'},{f:'#8E6BD8',d:'#5B3FA8',l:'#6FA36B',t:'#2E2550',bg:'#2E2550',n:'Лаванда: C50 M60 Y0 K0 #8E6BD8 · C60 M15 Y70 K5 #6FA36B · C90 M90 Y20 K40 #2E2550'},{f:'#111111',d:'#111111',l:'#111111',t:'#111111',bg:'#111111',n:'Монохром: только K100 — сильна ли форма и без цвета?'}];
+    var svg=document.getElementById('a09-cmp-svg'),st=document.getElementById('a09-cmp-st'),r=document.getElementById('a09-cmp-r'),g=document.getElementById('a09-cmp-g'),inv=document.getElementById('a09-cmp-i'),n=document.getElementById('a09-cmp-n'),L='h',P=0;
+    function seg(id,cb){var bs=document.querySelectorAll('#'+id+' button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b);});cb(b);upd();});});}
+    seg('a09-cmp-l',function(b){L=b.dataset.l;});seg('a09-cmp-p',function(b){P=+b.dataset.p;});
+    [r,g,inv].forEach(function(x){x.addEventListener('input',upd);x.addEventListener('change',upd);});
+    function flower(x,y,h,c){var k=h/74;return '<g transform="translate('+x+','+y+') scale('+k.toFixed(3)+')"><path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z" fill="'+c.f+'"/><path d="M0 -34 C5 -18 5 0 0 20 C-5 0 -5 -18 0 -34Z" fill="'+c.d+'" opacity=".55"/><path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z" fill="'+c.l+'"/></g>';}
+    function word(x,y,size,anchor,c){var t='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="\'Segoe UI Variable Display\',\'Segoe UI\',sans-serif" font-weight="650" font-size="'+size+'" letter-spacing="'+(size*0.08).toFixed(1)+'" fill="'+c.t+'">GULSHAN</text>';
+      if(g.checked){var w=size*0.72;var gx=anchor==='start'?x:(anchor==='middle'?x-size*3.05:x);t+='<path d="M'+(gx+w*0.55)+' '+(y-size*0.38)+' C'+(gx+w*0.75)+' '+(y-size*0.78)+' '+(gx+w*1.15)+' '+(y-size*0.82)+' '+(gx+w*1.35)+' '+(y-size*0.7)+' C'+(gx+w*1.2)+' '+(y-size*0.45)+' '+(gx+w*0.9)+' '+(y-size*0.32)+' '+(gx+w*0.55)+' '+(y-size*0.38)+'Z" fill="'+c.l+'"/>';}
+      return t;}
+    function upd(){var c=Object.assign({},PAL[P]);if(inv.checked){c={f:P===3?'#fff':'#FFD3DA',d:P===3?'#fff':'#FFFFFF',l:P===3?'#fff':'#BFE8C9',t:'#FFFFFF'};st.style.background=PAL[P].bg;}else st.style.background='#FFFFFF';
+      var k=+r.value,cap=26,h=cap*k,out='';document.getElementById('a09-cmp-o').textContent=k.toFixed(1).replace('.',',')+'×';
+      if(L==='h'){var tw=cap*0.72/0.72*5.6+18,tot=h*0.8+16+tw,x0=Math.max(8,(420-tot)/2);out=flower(x0+h*0.4,150,h,c)+word(x0+h*0.8+16,150+cap/2,36,'start',c);}
+      else if(L==='v'){var top=(300-(h+18+cap))/2;out=flower(210,top+h/2+4,h,c)+word(210,top+h+18+cap,34,'middle',c);}
+      else if(L==='a'){out='<defs><path id="a09-cmp-arc" d="M90 170 A120 120 0 0 1 330 170"/></defs>'+flower(210,170,Math.min(h,120),c)+'<text font-family="\'Segoe UI\',sans-serif" font-weight="650" font-size="30" letter-spacing="6" fill="'+c.t+'"><textPath href="#a09-cmp-arc" startOffset="50%" text-anchor="middle">GULSHAN</textPath></text><text x="210" y="262" text-anchor="middle" font-family="\'Segoe UI\',sans-serif" font-size="13" letter-spacing="5" fill="'+c.t+'">ЦВЕТЫ</text>';}
+      else out=flower(210,150,Math.min(h*1.4,170),c);
+      svg.innerHTML=out;
+      var m=[];
+      if(L==='h'||L==='v')m.push(k>=1.5&&k<=2.5?'<span class="a09-ok">✓ Пропорция '+k.toFixed(1).replace('.',',')+'× — в рекомендуемых пределах (1,5–2,5).</span>':(k<1.5?'<span class="a09-warn">! Знак слишком мал — надпись доминирует.</span>':'<span class="a09-warn">! Знак слишком велик — надпись «утонула».</span>'));
+      if(L==='a')m.push('<span class="a09-ok">✓ Fit Text to Path: надпись идёт по дуге вокруг знака — композиция, близкая к эмблеме.</span>');
+      if(L==='m')m.push('<span class="a09-ok">✓ Вариант «только знак» — для значка приложения и аватара.</span>');
+      if(g.checked&&L!=='m'&&L!=='a')m.push('<span class="a09-ok">✓ Леттеринг: в «G» добавлен листок — достаточно 1–2 букв.</span>');
+      m.push('<span style="font:600 .78rem var(--f-mono)">'+PAL[P].n+'</span>');
+      if(inv.checked)m.push('<span class="a09-ok">✓ Инверсия: светлый знак и белая надпись на тёмном фоне.</span>');
+      n.innerHTML=m.join('<br>');}
+    upd();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Практический совет</span><p>Проверяйте логотип <b>сразу в малом размере</b>: уменьшите его до высоты <b>16 мм</b> и <b>32 px</b>. Если детали сливаются, логотип слишком сложный — упростите его.</p></div>
+
+  <div class="w-kbd" data-title="Тренажёр клавиш занятия"><script type="application/json">
+  [{"k":"F8","d":"Text Tool — набор названия"},
+   {"k":"F10","d":"Shape Tool — сглаживание узлов, сдвиг букв"},
+   {"k":"B","d":"Инструмент Bezier"},
+   {"k":"P","d":"Инструмент Pen"},
+   {"k":"Ctrl+I","d":"Импорт изображения эскиза"},
+   {"k":"Ctrl+Q","d":"Convert to Curves — превращение надписи в кривые"},
+   {"k":"Ctrl+T","d":"Text Properties — шрифт, интервалы между буквами и строками"},
+   {"k":"F7","d":"Ellipse — окружность для дуги"},
+   {"k":"Ctrl+Shift+A","d":"Align and Distribute — выравнивание"}]
+  </script></div>
+
+  <h3>Типичные ошибки</h3>
+  <div class="dodont">
+    <div class="do"><h4>Правильно</h4><ul>
+      <li>Заблокировать слой эскиза и рисовать на отдельном слое</li>
+      <li>Мало плавных узлов на кривых</li>
+      <li>Mirror + Weld для симметрии</li>
+      <li>Сохранить копию текста до Ctrl+Q</li>
+      <li>Сначала довести в чёрном цвете</li>
+      <li>Сохранять цвета в палитре с CMYK и HEX</li>
+    </ul></div>
+    <div class="dont"><h4>Неправильно</h4><ul>
+      <li>Не блокировать эскиз и случайно сдвинуть его</li>
+      <li>Узел через каждые 5 мм — «зубчатый», неровный контур</li>
+      <li>Рисовать обе половины «на глаз» — симметрия нарушается</li>
+      <li>Превращать надпись в кривые без копии — ошибку не исправить</li>
+      <li>Сразу украшать градиентами и тенями</li>
+      <li>Использовать шрифт с неизвестной лицензией</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Ошибка → причина → исправление</span><p><b>Ошибка:</b> при 32 px знак цветка превратился в красное пятно. <b>Причина:</b> тонкие линии и мелкие зёрнышки внутри лепестков. <b>Исправление:</b> уберите внутренние детали или сделайте их толще, чтобы силуэт знака был цельным.</p></div>
+  <div class="callout bad"><span class="ct">Ошибка → причина → исправление</span><p><b>Ошибка:</b> на другом компьютере надпись логотипа открылась другим шрифтом. <b>Причина:</b> шрифт не установлен, а надпись не переведена в кривые. <b>Исправление:</b> в сдаваемой копии переведите весь текст в кривые клавишами <kbd>Ctrl</kbd>+<kbd>Q</kbd>; редактируемую копию сохраните отдельно.</p></div>
+  <div class="callout bad"><span class="ct">Ошибка → причина → исправление</span><p><b>Ошибка:</b> надпись по дуге получилась перевёрнутой (вниз головой). <b>Причина:</b> текст помещён на нижнюю часть окружности или в обратном направлении. <b>Исправление:</b> используйте кнопки <b>Mirror text</b> (горизонтально/вертикально) в Property Bar или сдвиньте текст Offset-ом на верх дуги.</p></div>
+</section>
+
+<!-- ====== 9.4 ====== -->
+<section class="sec" data-tocuz="Tekshirish va topshirish" data-sub="9.4-mavzu">
+  <h2>Проверка и сдача логотипа</h2>
+  <p>Логотип проходит следующие проверки: <b>монохромный</b> (только чёрный) вид; <b>инверсия</b>; <b>малый размер</b>; <b>разные фоны</b> (белый, тёмный, фотография); <b>примеры применения</b> (визитка, вывеска, аватар соцсети — внутри круга).</p>
+
+  <div class="widget" id="a09-mk">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Испытательный стенд логотипа (макет)</span></div>
+    <p class="w-desc">Выберите вид проверки — логотип «примерит» нужные условия. Отмечайте каждую пройденную проверку: логотип, прошедший все 7 проверок, готов к сдаче.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:14px"><svg id="a09-mk-svg" viewBox="0 0 400 260" style="width:100%;max-width:520px;height:auto" role="img" aria-label="Макеты проверки логотипа"></svg></div>
+      <div class="controls">
+        <div id="a09-mk-b" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px"></div>
+        <div class="a09-note" id="a09-mk-n"></div>
+      </div>
+    </div>
+  </div>
+  <style>#a09-mk-b button{padding:9px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .84rem var(--f-body);cursor:pointer;text-align:left}#a09-mk-b button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.15)}#a09-mk-b button.ok::after{content:" ✓";color:var(--ok)}</style>
+  <script>
+  (function(){
+    function fl(x,y,s,f,d,l){return '<g transform="translate('+x+','+y+') scale('+s+')"><path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z" fill="'+f+'"/><path d="M0 -34 C5 -18 5 0 0 20 C-5 0 -5 -18 0 -34Z" fill="'+d+'" opacity=".55"/><path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z" fill="'+l+'"/></g>';}
+    function logo(x,y,s,c1,c2,c3,tc){return fl(x,y,s,c1,c2,c3)+'<text x="'+(x+30*s)+'" y="'+(y+10*s)+'" font-family="\'Segoe UI\',sans-serif" font-weight="650" font-size="'+(34*s)+'" letter-spacing="'+(2.5*s)+'" fill="'+tc+'">GULSHAN</text>';}
+    var col=['#E2394F','#B0123A','#2E9E5B','#1F4D3A'];
+    var T=[
+     {n:'Monoxrom',s:function(){return '<rect width="400" height="260" fill="#fff"/>'+logo(70,130,1.4,'#111','#111','#111','#111');},e:'Только чёрный (K100): узнаётся ли форма и без цвета? Для печатей, факса, газеты.'},
+     {n:'Inversiya',s:function(){return '<rect width="400" height="260" fill="#1F4D3A"/>'+logo(70,130,1.4,'#fff','#fff','#fff','#fff');},e:'Белый логотип на тёмном фоне. Тонкие элементы не должны «тонуть в свете» и пропадать.'},
+     {n:'Kichik oʻlcham',s:function(){var o='<rect width="400" height="260" fill="#fff"/>';[[60,0.25],[130,0.4],[220,0.6],[320,0.9]].forEach(function(a){o+=fl(a[0],130,a[1],col[0],col[1],col[2])+'<text x="'+a[0]+'" y="200" text-anchor="middle" font-size="11" fill="#666" font-family="monospace">'+Math.round(a[1]*74)+' px</text>';});return o;},e:'Уменьшите до 16 мм и 32 px. Если детали сливаются — упростите.'},
+     {n:'Фон-фотография',s:function(){return '<defs><linearGradient id="a09-ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C1C9"/><stop offset=".5" stop-color="#9BC59D"/><stop offset="1" stop-color="#3E6B48"/></linearGradient></defs><rect width="400" height="260" fill="url(#a09-ph)"/><circle cx="80" cy="60" r="40" fill="#fff" opacity=".35"/><circle cx="330" cy="200" r="60" fill="#1F4D3A" opacity=".3"/><rect x="40" y="90" width="320" height="80" rx="14" fill="#fff" opacity=".85"/>'+logo(70,130,1.2,col[0],col[1],col[2],col[3]);},e:'На пёстрой фотографии логотипу может понадобиться белая плашка или инверсия.'},
+     {n:'Vizitka',s:function(){return '<rect width="400" height="260" fill="#E9E4DA"/><g transform="translate(70,40) rotate(-4)"><rect width="260" height="150" rx="6" fill="#fff" stroke="#ccc"/>'+logo(26,62,0.75,col[0],col[1],col[2],col[3])+'<text x="26" y="112" font-size="11" fill="#555" font-family="Segoe UI,sans-serif">г. Андижан, ул. Бобур Шох</text><text x="26" y="128" font-size="11" fill="#555" font-family="Segoe UI,sans-serif">+998 (74) 000-00-00</text></g>';},e:'На визитке 90×50 мм логотип ≈ 15–20 мм — достаточно ли он читаем и есть ли у него «воздух»?'},
+     {n:'Peshtaxta',s:function(){return '<rect width="400" height="260" fill="#C9D3DC"/><rect x="0" y="40" width="400" height="90" fill="#1F4D3A"/><rect x="0" y="130" width="400" height="130" fill="#8A6D55"/><rect x="40" y="150" width="140" height="110" fill="#BFD7E6" stroke="#5c4636" stroke-width="5"/><rect x="220" y="150" width="140" height="110" fill="#BFD7E6" stroke="#5c4636" stroke-width="5"/>'+logo(80,88,1.2,'#FFB3BF','#fff','#BFE8C9','#fff');},e:'Вывеска магазина (лайтбокс): читаемость издалека, инверсный вариант.'},
+     {n:'Аватар (круг)',s:function(){return '<rect width="400" height="260" fill="#F2F2F2"/><circle cx="200" cy="120" r="80" fill="#F6C1C9"/>'+fl(200,124,1.5,col[0],col[1],col[2])+'<text x="200" y="232" text-anchor="middle" font-size="14" fill="#333" font-family="Segoe UI,sans-serif" font-weight="600">gulshan_andijon</text>';},e:'Аватар соцсети — внутри круга. Горизонтальный логотип не помещается, поэтому используется вариант «только знак».'}
+    ];
+    var svg=document.getElementById('a09-mk-svg'),bx=document.getElementById('a09-mk-b'),n=document.getElementById('a09-mk-n'),seen={};
+    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.n;b.addEventListener('click',function(){go(i);});bx.appendChild(b);});
+    function go(i){svg.innerHTML=T[i].s();seen[i]=1;Array.prototype.forEach.call(bx.children,function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('ok',!!seen[j]);});var c=Object.keys(seen).length;n.innerHTML='<b>'+T[i].n+':</b> '+T[i].e+'<br><span class="'+(c===T.length?'a09-ok':'a09-warn')+'">Проведено проверок:'+c+' / '+T.length+(c===T.length?' — логотип готов к сдаче!':'')+'</span>';}
+    go(0);
+  })();
+  </script>
+
+  <h3>Сохранение и сдача файла</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">CDR</div><h4>Рабочий файл</h4><p>Со всеми страницами (вариантами), слоями и редактируемым текстом. Имя: <code>Familiya_A09_Gulshan.cdr</code></p></div>
+    <div class="feature"><div class="ic">PDF</div><h4>Для показа и печати</h4><p><span class="menu">File → Publish to PDF</span>: все страницы-варианты в одном файле. Имя: <code>Familiya_A09_Gulshan.pdf</code></p></div>
+    <div class="feature"><div class="ic">PNG</div><h4>Растр с прозрачным фоном</h4><p><span class="menu">File → Export</span> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) → PNG, <b>Transparent background</b>. Каждый вариант отдельно: <code>…_gorizontal.png</code>, <code>…_inversiya.png</code></p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Важно</span><p>Перед сдачей отдельно сохраните <b>копию, в которой весь текст переведён в кривые</b> (например, <code>Familiya_A09_Gulshan_curves.cdr</code>). Исходный редактируемый файл тоже сохраните.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>Пробные задания</h2>
+  <p class="lead-p">Выполните следующие 10 проб в CorelDRAW на копии логотипа GULSHAN или на отдельной странице. В каждой сначала предскажите результат, затем проверьте его в программе и сравните с пояснением. В пробах с «намеренной ошибкой» сначала посмотрите на ошибку, а потом сравните с правильным способом.</p>
+  <div class="w-trials" data-title="10 проб с логотипом и текстом"><script type="application/json">
+[
+ {
+  "t": "Artistic Text и Paragraph Text",
+  "time": "3 мин",
+  "task": "Инструментом <ol><li><b>Text Tool<\/b> (<kbd>F8<\/kbd>) <b>щёлкните один раз<\/b> по странице и наберите GULSHAN.<\/li><li>Затем тем же Text Tool <b>протяните<\/b> рамку и наберите в ней тоже GULSHAN.<\/li><li>Инструментом Pick Tool увеличьте оба объекта, потянув за угловой маркер.<\/li><\/ol>",
+  "observe": "При увеличении в каком из них выросли сами буквы, а в каком — только рамка?",
+  "predict": {
+   "q": "Что будет, если увеличить рамку Paragraph Text, потянув за угол?",
+   "o": [
+    "Буквы тоже увеличиваются",
+    "Рамка увеличивается, размер букв не меняется",
+    "Текст превращается в кривые"
+   ],
+   "a": 1
+  },
+  "result": "Artistic Text масштабируется как графический объект — размер шрифта растёт. У Paragraph Text растёт только рамка, а текст перераспределяется внутри неё.",
+  "why": "Artistic Text — «графический текст» для коротких надписей, заголовков и логотипов: он растягивается как фигура и работает с Fit Text to Path и Envelope. Paragraph Text — длинный текст внутри рамки (контейнера): для колонок и переносов строк. Надпись логотипа всегда должна быть Artistic Text.",
+  "more": "Выделите Paragraph Text и выполните <span class=\"menu\">Text → Convert to Artistic Text<\/span> (<kbd>Ctrl<\/kbd>+<kbd>F8<\/kbd>), затем ещё раз проверьте разницу."
+ },
+ {
+  "t": "Font Playground: одно слово — шесть шрифтов",
+  "time": "4 мин",
+  "task": "Откройте <ol><li><span class=\"menu\">Window → Dockers → Font Playground<\/span>.<\/li><li>В поле образца текста введите <b>GULSHAN<\/b> и <b>Gulshan oʻgʻil<\/b>.<\/li><li>Добавьте в список 5–6 шрифтов (2 антиквы, 2 гротеска, 2 рукописных) и сдвиньте ползунок размера в самое малое положение.<\/li><\/ol>",
+  "observe": "В каких шрифтах знаки «oʻ» и «gʻ» отобразились правильно? Какой из них потерял читаемость в малом размере?",
+  "predict": {
+   "q": "Шрифт какого типа обычно первым становится нечитаемым в малом размере?",
+   "o": [
+    "Тонкий рукописный (script) шрифт",
+    "Жирный гротеск",
+    "Обычная антиква"
+   ],
+   "a": 0
+  },
+  "result": "Тонкие рукописные шрифты сливаются в малом размере; в некоторых шрифтах знак «ʻ» отсутствует или заменяется другим символом.",
+  "why": "В рукописных шрифтах буквы соединены, штрихи тонкие, а их толщина сильно меняется — при уменьшении тонкие места пропадают. Учитывая, что логотип может уменьшаться до 16 мм, нужно балансировать между изяществом и читаемостью. Для узбекского латинского алфавита обязательно проверьте, что в шрифте есть знак U+02BB (ʻ) — иначе в названии появится квадрат или другой символ.",
+  "more": "Перетащите 2 выбранных шрифта из Font Playground на страницу и сравните их рядом со знаком."
+ },
+ {
+  "t": "Трекинг: интервал между буквами в надписи заглавными",
+  "time": "3 мин",
+  "task": "<ol><li>Выделите надпись GULSHAN и откройте <b>Text Properties<\/b> (<kbd>Ctrl<\/kbd>+<kbd>T<\/kbd>).<\/li><li>Последовательно меняйте значение Character Spacing (трекинг): <b>0 → 100 → 300 → −50<\/b>.<\/li><li>Каждое состояние копируйте и размещайте копии одну под другой.<\/li><\/ol>",
+  "observe": "При каком значении надпись выглядит наиболее упорядоченно и «воздушно»? Что происходит при −50?",
+  "predict": {
+   "q": "Какой трекинг обычно подходит надписи логотипа заглавными буквами?",
+   "o": [
+    "Отрицательный (−50) — буквы должны быть плотными",
+    "Слегка положительный (+50…+150)",
+    "Очень большой (+300 и выше)"
+   ],
+   "a": 1
+  },
+  "result": "При +50…+150 надпись имеет ровный ритм и легко читается; при +300 буквы «разбегаются» и слово теряет цельность; при −50 буквы касаются друг друга.",
+  "why": "Стандартные интервалы шрифтов рассчитаны на текст строчными буквами. В слове из одних заглавных буквы угловатые и «тяжёлые», поэтому им нужно чуть больше воздуха. Трекинг добавляет одинаковый интервал ко всему слову, а выравнивание отдельных пар (UL, SH) выполняется кернингом — это следующая проба.",
+  "more": "Попробуйте +100 и на надписи строчными «gulshan» и объясните, почему здесь он кажется лишним."
+ },
+ {
+  "t": "Текст с Shape Tool: сдвиг буквы и кернинг",
+  "time": "4 мин",
+  "task": "<ol><li>Выделите надпись GULSHAN инструментом <b>Shape Tool<\/b> (<kbd>F10<\/kbd>) — под каждой буквой появится маленький квадратный узел.<\/li><li>Нажмите на узел буквы «U», поверните её в Property Bar на 15° и немного сдвиньте вверх.<\/li><li>Теперь поставьте курсор Text Tool между «U» и «L» и несколько раз нажмите <kbd>Ctrl<\/kbd>+<kbd>Shift<\/kbd>+<kbd>←<\/kbd>.<\/li><\/ol>",
+  "observe": "Можно ли после поворота буквы редактировать надпись Text Tool? Какую пару изменил кернинг?",
+  "predict": {
+   "q": "В каком состоянии остаётся текст после поворота буквы инструментом Shape Tool?",
+   "o": [
+    "Текст превращается в кривые",
+    "Текст остаётся редактируемым — поворот сохраняется, даже если изменить букву",
+    "Все буквы поворачиваются одинаково"
+   ],
+   "a": 1
+  },
+  "result": "Поворачивается и сдвигается только «U», а надпись по-прежнему остаётся текстом — шрифт и буквы можно менять. Кернинг сокращает только расстояние между «U» и «L».",
+  "why": "В CorelDRAW инструмент Shape Tool позволяет задавать каждому символу отдельные атрибуты (сдвиг, поворот, цвет, шрифт), но объект остаётся текстом. Это безопасный способ поэкспериментировать перед леттерингом: всё можно вернуть до Convert to Curves. Кернинг выравнивает оптический промежуток между двумя конкретными буквами, а трекинг действует на всё слово.",
+  "more": "Инструментом Shape Tool потяните маленькую стрелку справа от надписи (маркер текста), чтобы одним движением изменить интервал между всеми буквами."
+ },
+ {
+  "t": "Fit Text to Path: размещение надписи по окружности",
+  "time": "4 мин",
+  "task": "<ol><li>Инструментом Ellipse (<kbd>F7<\/kbd>) нарисуйте окружность 60 мм, <kbd>удерживая Ctrl<\/kbd>.<\/li><li>Выделите надпись GULSHAN, выберите <span class=\"menu\">Text → Fit Text to Path<\/span>, подведите курсор к <b>верхней<\/b> части окружности и щёлкните.<\/li><li>В Property Bar измените значение <b>Distance from path<\/b> с 0 до 3 мм и попробуйте кнопки <b>Mirror Text<\/b> (горизонтально/вертикально).<\/li><\/ol>",
+  "observe": "С какой стороны окружности и в каком направлении расположилась надпись? Куда перешли буквы при нажатии Mirror?",
+  "predict": {
+   "q": "Что нужно сделать, чтобы надпись читалась в нижней части окружности?",
+   "o": [
+    "Достаточно повернуть окружность на 180°",
+    "Выполнить Ctrl+Q для текста",
+    "Поместить на нижнюю часть и перенести на внутреннюю сторону с помощью Mirror Text"
+   ],
+   "a": 2
+  },
+  "result": "Надпись расходится по внешней стороне окружности по часовой стрелке. В нижней части она выглядит перевёрнутой; Mirror Text переносит её на внутреннюю сторону окружности, и она читается слева направо.",
+  "why": "Fit Text to Path растягивает базовую линию текста вдоль контура и следует направлению контура. Круговой контур идёт по часовой стрелке, поэтому на нижней дуге буквы оказываются «вверх ногами». Поворот окружности лишь сдвигает начальную точку и проблему не решает. Текст остаётся связанным с контуром: если изменить окружность, надпись последует за ней.",
+  "more": "Чтобы отделить текст от контура, выполните <span class=\"menu\">Object → Break Text Apart<\/span> (<kbd>Ctrl<\/kbd>+<kbd>K<\/kbd>) и удалите окружность."
+ },
+ {
+  "t": "Пропорция знака и надписи: 1:1, 2:1, 4:1",
+  "time": "3 мин",
+  "task": "<ol><li>Расположите знак цветка и надпись GULSHAN по горизонтали; сделайте высоту заглавных букв надписи 10 мм.<\/li><li>Последовательно задайте высоту знака <b>10 мм<\/b>, <b>20 мм<\/b>, <b>40 мм<\/b> (Property Bar, при включённом замке).<\/li><li>Каждый раз выравнивайте их по вертикальному центру клавишами <kbd>Ctrl<\/kbd>+<kbd>Shift<\/kbd>+<kbd>A<\/kbd> и расположите все три варианта рядом.<\/li><\/ol>",
+  "observe": "В каком варианте знак и надпись выглядят единым логотипом? В каком один элемент «давит» на другой?",
+  "predict": {
+   "q": "Какая пропорция обычно выглядит наиболее сбалансированной?",
+   "o": [
+    "2:1 (знак вдвое выше надписи)",
+    "1:1",
+    "4:1"
+   ],
+   "a": 0
+  },
+  "result": "1:1 da belgi zaif va yozuvga «yopishgan» koʻrinadi, 4:1 da yozuv mayda izohga aylanadi; 2:1 atrofida (1,5–2,5) ikki element muvozanatda.",
+  "why": "Знак — запоминающаяся часть логотипа, он должен первым привлекать взгляд; надпись заставляет прочесть название. Когда знак в 1,5–2,5 раза больше надписи, иерархия ясна, но надпись читается и в малом размере. При 4:1, если уменьшить логотип до 16 мм, надпись опустится до 4 мм и станет нечитаемой.",
+  "more": "Сделайте расстояние между знаком и надписью равным ширине одной буквы «G», затем уменьшите вдвое и сравните."
+ },
+ {
+  "t": "Намеренная ошибка: Convert to Curves без копии",
+  "time": "4 мин",
+  "task": "<ol><li>Работайте с <b>копией<\/b> надписи GULSHAN (<kbd>Ctrl<\/kbd>+<kbd>D<\/kbd>) — в этой пробе мы имитируем ситуацию студента, который «не сохранил копию».<\/li><li>Примените к копии <span class=\"menu\">Object → Convert to Curves<\/span> (<kbd>Ctrl<\/kbd>+<kbd>Q<\/kbd>).<\/li><li>Теперь представьте, что клиент просит написать «GULSHANA» вместо «GULSHAN»: попробуйте добавить букву Text Tool и сменить шрифт в Property Bar.<\/li><\/ol>",
+  "observe": "Какой тип объекта указан в Status Bar? Можно ли добавить букву или сменить шрифт?",
+  "predict": {
+   "q": "Можно ли добавить новую букву в надпись, переведённую в кривые?",
+   "o": [
+    "Да, просто Text Tool",
+    "Только с помощью Shape Tool",
+    "Нет — это уже не текст, букву нужно набрать заново и снова перевести в кривые"
+   ],
+   "a": 2
+  },
+  "result": "В Status Bar написано «Curve»; там, где вы щёлкаете Text Tool, создаётся новый отдельный текстовый объект, а список шрифтов неактивен.",
+  "why": "Convert to Curves превращает буквы в обычные фигуры с узлами по контурам шрифта — программа больше не воспринимает их как буквы. Это необходимо для леттеринга и типографии (шрифт не подменится), но необратимо. Поэтому сохранять исходную текстовую версию, а копию с кривыми записывать в отдельный файл (<code>…_curves.cdr<\/code>) — обязательное правило.",
+  "more": "В докере Objects перенесите исходный текст на скрытый слой «Текст_оригинал» и заблокируйте слой."
+ },
+ {
+  "t": "Леттеринг: листок внутри «G» — Weld и Trim",
+  "time": "5 мин",
+  "task": "<ol><li>Разделите переведённую в кривые надпись на буквы командой <span class=\"menu\">Object → Break Curve Apart<\/span> (<kbd>Ctrl<\/kbd>+<kbd>K<\/kbd>).<\/li><li>Поместите небольшую форму листка поверх «G». Выделите сначала листок, затем «G», удерживая <kbd>Shift<\/kbd>, и нажмите <b>Weld<\/b>.<\/li><li>Отмените действие (Undo) и в том же порядке нажмите <b>Trim<\/b>.<\/li><\/ol>",
+  "observe": "Как изменился силуэт «G» в результатах Weld и Trim? Сохранилось ли после Break Apart отверстие внутри таких букв, как «A» и «O»?",
+  "predict": {
+   "q": "Что будет, если обрезать «G» (цель) листком (источник) через Trim?",
+   "o": [
+    "Листок добавляется к «G», и получается одна форма",
+    "В «G» вырезается пустота в форме листка, а сам листок остаётся отдельным",
+    "Листок исчезает"
+   ],
+   "a": 1
+  },
+  "result": "Weld — листок сливается с «G» и становится частью буквы. Trim — в «G» появляется «негатив» (пустота) в форме листка, а сам листок остаётся сверху отдельным объектом.",
+  "why": "Weld — «сложение», Trim — «вычитание». В леттеринге используются оба: Weld — чтобы листок стал продолжением буквы, Trim — чтобы «вырезать» внутри буквы белый листок (негативное пространство). Приём негативного пространства сохраняет работоспособность логотипа и в монохроме — листку не нужен отдельный цвет. Обратите внимание: Break Curve Apart отделяет и буквы с отверстиями (внутренность «O», «A») — их нужно снова объединить командой Combine (<kbd>Ctrl<\/kbd>+<kbd>L<\/kbd>).",
+  "more": "После Trim удалите объект-листок и проверьте «G» при высоте 16 мм — виден ли вырезанный листок?"
+ },
+ {
+  "t": "Намеренная ошибка: начать без чёрного и проверка в монохроме",
+  "time": "4 мин",
+  "task": "<ol><li>Скопируйте цветную версию логотипа: цветок — розово-красный (C0 M85 Y60 K0), листок — зелёный (C75 M10 Y80 K0), надпись — тёмно-зелёный (C80 M40 Y70 K40).<\/li><li>Выделите копию и выполните <span class=\"menu\">Effects → Adjust → Desaturate<\/span> (перевод цветного логотипа в «серый»).<\/li><li>Затем сделайте все элементы другой копии <b>только чёрными<\/b> (C0 M0 Y0 K100) и сравните все три версии.<\/li><\/ol>",
+  "observe": "Различаются ли в серой версии красный цветок и тёмно-зелёная надпись? Видны ли в только чёрной версии границы цветка и листка?",
+  "predict": {
+   "q": "Что обычно происходит, если цветной логотип перевести в только чёрный?",
+   "o": [
+    "Ничего не пропадает — формы читаются так же",
+    "Части, различавшиеся только цветом, но соприкасающиеся, сливаются в одно пятно",
+    "Логотип становится невидимым"
+   ],
+   "a": 1
+  },
+  "result": "В серой версии красный и тёмно-зелёный тона получаются очень близкими; в только чёрной версии цветок и листок в местах соприкосновения сливаются в одно чёрное пятно.",
+  "why": "В цветном логотипе элементы часто различаются только <b>разницей цвета<\/b>; в печати, гравировке, факсе или одноцветной печати эта разница пропадает. Поэтому логотип сначала доводят в чёрном: если между формами есть чёткий просвет (белая линия), то и после добавления цвета логотип работает в любых условиях. Desaturate показывает, насколько близки яркости (тона) цветов — цвета со схожими тонами дают низкий контраст.",
+  "more": "В чёрной версии добавьте просвет 0,5–1 мм между цветком и листком (через Contour Inside или Trim) и снова сравните результат."
+ },
+ {
+  "t": "Проба малого размера и инверсии",
+  "time": "4 мин",
+  "task": "<ol><li>Уменьшите копию логотипа до высоты <b>16 мм<\/b> (Property Bar, при включённом замке) и посмотрите на неё, выбрав <b>100 %<\/b> в списке Zoom Levels на панели Standard.<\/li><li>Поместите ещё одну копию на тёмно-зелёный (C80 M40 Y70 K40) прямоугольник и замените все её цвета на белый/светлый (инверсия).<\/li><li><span class=\"menu\">Экспортируйте через File → Export<\/span> (<kbd>Ctrl<\/kbd>+<kbd>E<\/kbd>) → PNG, высота <b>32 px<\/b>, <b>Transparent background<\/b>, и откройте файл.<\/li><\/ol>",
+  "observe": "Какие детали пропадают первыми при 16 мм и 32 px? Читается ли надпись в инверсии?",
+  "predict": {
+   "q": "Как выглядит в PNG 32 px маленький листок внутри «G»?",
+   "o": [
+    "Чёткий и ясный",
+    "Чёткий, но цвет меняется",
+    "Превращается в размытое пятнышко в несколько пикселей или вовсе не видно"
+   ],
+   "a": 2
+  },
+  "result": "При 32 px мелкая деталь (листок, тонкие линии) оказывается в нескольких пикселях и превращается в размытое пятно; даже в печати 16 мм тонкие элементы едва видны. В инверсии тонкая надпись на тёмном фоне «съедается».",
+  "why": "При растеризации каждый пиксель получает один цвет: в логотипе высотой 32 px листок состоит из 2–3 пикселей, а его края сглаживаются (anti-aliasing) и размываются. Поэтому для малых размеров готовят упрощённую версию (только знак, без деталей). В инверсии светлый элемент на тёмном фоне оптически выглядит тоньше — иногда белую надпись нужно немного утолстить.",
+  "more": "Поместите логотип в круг (аватар соцсети), экспортируйте при 110 px и проверьте, нет ли обрезанных по углам частей."
+ }
+]
+  </script></div>
+</section>
+
+<!-- ====== Individual ====== -->
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Mustaqil ish">
+  <h2>Варианты индивидуального задания</h2>
+  <p>Образец задания из занятия студент <b>выполняет самостоятельно</b> по теме варианта, соответствующего его порядковому номеру в журнале (начиная с 11-го варианта список повторяется заново). Требования те же, что и в образце: эскизы, векторный знак, выбор шрифта, леттеринг, чёрно-белый и цветной варианты, горизонтальный/вертикальный/знак/инверсия, проверки.</p>
+  <div class="table-wrap"><div class="cap">Таблица 9.2. Варианты индивидуального задания</div><table>
+    <thead><tr><th>Вариант</th><th>Тема</th><th>Вариант</th><th>Тема</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Цветочный магазин</td><td>6</td><td>Салон красоты</td></tr>
+      <tr><td>2</td><td>Кафе</td><td>7</td><td>IT-компания</td></tr>
+      <tr><td>3</td><td>Спортивный клуб</td><td>8</td><td>Магазин сладостей</td></tr>
+      <tr><td>4</td><td>Книжный магазин</td><td>9</td><td>Мебельная мастерская</td></tr>
+      <tr><td>5</td><td>Автосалон</td><td>10</td><td>Детский центр</td></tr>
+    </tbody></table></div>
+  <div class="w-variant" data-title="Найдите свой вариант"><script type="application/json">
+  ["Цветочный магазин","Kafe","Спортивный клуб","Книжный магазин","Avtosalon","Салон красоты","IT-компания","Магазин сладостей","Мебельная мастерская","Детский центр"]
+  </script></div>
+  <div class="callout tip"><span class="ct">Направление для идеи</span><p>По своему варианту сначала запишите 3 ключевых прилагательных (например, спортивный клуб: «сильный, динамичный, командный»), затем с помощью демонстрации «Мини-бриф» из лекции 12 определите тип логотипа и характер шрифта. Спортивному клубу и кафе может подойти эмблема (Fit Text to Path), IT-компании — абстрактный знак или монограмма, детскому центру — маскот.</p></div>
+</section>
+
+<!-- ====== Baholash ====== -->
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻz-oʻzini baholash">
+  <h2>Критерии оценивания</h2>
+  <p>Проверьте свою работу сами — отметьте выполненный критерий.</p>
+  <ul class="checklist">
+    <li data-pts="1">Есть 10–15 эскизов от руки; лучший импортирован и заблокирован на слое «Эскиз»</li>
+    <li data-pts="2">Знак нарисован чистым вектором: мало плавных узлов, симметричные части сделаны через Mirror + Weld</li>
+    <li data-pts="1">Шрифт выбран в Font Playground не менее чем из 5 вариантов, его лицензия разрешает коммерческое использование</li>
+    <li data-pts="1">Пропорция знака и надписи (1,5–2,5×), расстояние и выравнивание верны; кернинг выровнен вручную</li>
+    <li data-pts="1">Леттеринг: 1–2 буквам придана индивидуальность, надпись читается</li>
+    <li data-pts="1">Сначала чёрный вариант; 2–3 цвета сохранены в палитре с CMYK и HEX</li>
+    <li data-pts="1">Горизонтальный, вертикальный, только знак и инверсный варианты — на отдельных страницах</li>
+    <li data-pts="1">Проверки: монохром, малый размер (16 мм / 32 px), разные фоны, визитка / вывеска / аватар</li>
+    <li data-pts="1">Сданы CDR, PDF и PNG с прозрачным фоном; копия с текстом, переведённым в кривые, — отдельно</li>
+  </ul>
+</section>
+
+<!-- ====== Nazorat savollari ====== -->
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Из каких этапов состоит процесс создания логотипа?</summary><p>Бриф и исследование → ключевые слова и ассоциации → эскизы от руки (не менее 20–30) → векторизация 3 лучших идей → варианты цвета и шрифта → проверка (малый размер, монохром) → презентация. В практическом задании это: эскиз → векторная форма → выбор шрифта → согласование знака и надписи → леттеринг → цвет → варианты.</p></details>
+    <details class="qa"><summary>Как создаются Artistic Text и Paragraph Text в CorelDRAW и чем они отличаются?</summary><p>Оба создаются инструментом Text Tool (F8): <b>один щелчок</b> по странице — Artistic Text, <b>протягивание рамки</b> — Paragraph Text. Artistic Text работает как графический объект: при увеличении растут и буквы, применяются эффекты (Envelope, Fit Text to Path и др.) — для надписи логотипа и заголовков. Paragraph Text — абзацный текст внутри рамки: при изменении рамки строки перераспределяются — для длинного текста.</p></details>
+    <details class="qa"><summary>Как работает команда Fit Text to Path?</summary><p>Сначала рисуют контур (окружность, дугу, кривую). Выделяют текст, выполняют команду <span class="menu">Text → Fit Text to Path</span> и указывают курсором контур — текст ложится вдоль контура. Затем в Property Bar настраивают положение текста относительно контура, расстояние, смещение (Offset) и направление (Mirror). Текст остаётся редактируемым. Применяется для круглых эмблем, печатей, этикеток и надписей по дуге вокруг знака.</p></details>
+    <details class="qa"><summary>Почему логотип сначала разрабатывают в чёрном цвете?</summary><p>Потому что сила логотипа должна быть в форме и композиции. Цвет может скрыть слабую форму; логотип, хорошо выглядящий в чёрном, работает и в печатях, факсе, газете, гравировке, одноцветной печати и инверсии (универсальность). После утверждения чёрного варианта добавляют 2–3 цвета, подходящих характеру бренда, и сохраняют их с CMYK/HEX.</p></details>
+    <details class="qa"><summary>Какие проверки проходит готовый логотип?</summary><p>Монохромный (только чёрный) вид; инверсия (на тёмном фоне); малый размер (до 16 мм и 32 px); разные фоны (белый, тёмный, фотография); примеры применения — визитка, вывеска, аватар соцсети (внутри круга). После этого работа сдаётся в виде CDR, PDF и PNG с прозрачным фоном; копия с текстом, переведённым в кривые, сохраняется отдельно.</p></details>
+  </div>
+</section>
+
+<!-- ====== O'zini tekshirish ====== -->
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Самопроверка</h2>
+  <div class="w-quiz" data-title="Самопроверка (8 вопросов)"><script type="application/json">
+  [{"q":"Тип логотипа, состоящий из графического знака и шрифтовой надписи?","o":["Комбинированный логотип","Maskot","Monogramma","Wordmark"],"a":0,"e":"Комбинированный логотип = знак + надпись. GULSHAN именно такой."},
+   {"q":"Какой текст создаётся, если протянуть рамку по странице инструментом Text Tool?","o":["Paragraph Text","Artistic Text","Curve","Text on Path"],"a":0,"e":"Щелчок — Artistic, перетаскивание — Paragraph Text."},
+   {"q":"Как быстро нарисовать симметричный знак цветка?","o":["Нарисовать половину, отразить через Mirror и объединить через Weld","Нарисовать две половины отдельно на глаз","Перевести текст в кривые","Изогнуть через Envelope"],"a":0,"e":"Mirror даёт точную симметрию, Weld делает из двух половин один контур."},
+   {"q":"Во сколько раз знак в комбинированном логотипе обычно выше надписи?","o":["В 1,5–2,5 раза","Одинаково","В 5–6 раз","В 0,5 раза"],"a":0,"e":"По образцу задания обычная пропорция — 1,5–2,5."},
+   {"q":"Команда, превращающая буквы в фигуру, редактируемую через узлы?","o":["Object → Convert to Curves (Ctrl+Q)","Text → Fit Text to Path","Text Properties (Ctrl+T)","Font Manager"],"a":0,"e":"После Convert to Curves буква становится обычной векторной фигурой."},
+   {"q":"Если шрифт логотипа переведён в кривые, требования лицензии…","o":["не отменяются — коммерческое разрешение всё равно нужно","отменяются автоматически","действуют только в PNG","нужны только при печати"],"a":0,"e":"В учебнике это отдельно подчёркнуто: Ctrl+Q не отменяет требований лицензии. Google Fonts (OFL) — безопасный источник."},
+   {"q":"До какого размера уменьшают логотип при проверке?","o":["До высоты 16 мм и 32 px","До 1 мм","Faqat A4 oʻlchamida","Только при 1080 px"],"a":0,"e":"Если детали сливаются — логотип слишком сложный, его нужно упростить."},
+   {"q":"В каких форматах сдаётся работа?","o":["CDR, PDF и PNG с прозрачным фоном","Только JPEG","Только DOCX","GIF va BMP"],"a":0,"e":"Кроме того, отдельно сохраняется копия с текстом, переведённым в кривые."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваш результат на занятии</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы и выполните упражнения.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои личные заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Печать / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="08_CorelDRAW_dasturida_vektor_obyektlar_va_shakllar_bilan_ishla.html"><small>← Предыдущее занятие</small><b>Практическое занятие 8. Работа с векторными объектами и фигурами в CorelDRAW</b></a><a class="next" href="10_CorelDRAW_dasturida_banner_va_reklama_maketi.html"><small>Следующее занятие →</small><b>Практическое занятие 10. Баннер и рекламный макет в CorelDRAW</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. по учебнику «Компьютерная графика» · Андижанский государственный университет · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' разделов'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо усвоили тему.':p>=71?'Хороший результат. Повторите вопросы, в которых допустили ошибки.':p>=56?'Удовлетворительно. Перечитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов ('+data.length+' всего)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Заново'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Соотнесение','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите на элемент в левом столбце, затем на подходящий ему элемент в правом столбце.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите из левого столбца'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Молодец!</b> Всё соотнесено. Количество ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Соотнесение'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетащите элементы или используйте кнопки ↑ ↓, чтобы расставить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Верный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> элементов на своём месте. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые термины','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Открыть все'), b=el('button','btn sm','Закрыть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Выучите горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Список всех горячих клавиш</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какая клавиша?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Нажимайте на точки, чтобы изучить');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на рисунке — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш порядковый номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш номер — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'. После повторения списка это вариант '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('вариант',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('вариант',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' баллов'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Начать</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Начать';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Начать'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитано разделов</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполнено упражнений</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат по упражнениям</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполнено практических шагов</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки в этом занятии?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Пробные задания</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполняйте каждую пробу в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Открыть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных предсказаний: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Предсказания по пробам'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Закрыть все':'Открыть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Проба '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Наблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробовать ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Учиться эффективнее, если сначала сделать предсказание. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

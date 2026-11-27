@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 1. Introduction to Graphic Design — Computer Graphics</title>
+<meta name="description" content="A poster, a logo, an app icon, a label on a tea box — behind every one of them are a clear purpose and carefully considered decisions. In this lesson, through live demos, you will learn what graphic design is, how it developed, what directions it divides into, and the “bricks” that every work is built from: composition, color, shape, typography and visual hierarchy.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="gd">
+<script type="application/json" id="lesson-meta">{"id": "M01", "kind": "maruza", "num": 1, "prog": "gd", "title": "Introduction to Graphic Design", "lead": "A poster, a logo, an app icon, a label on a tea box — behind every one of them are a clear purpose and carefully considered decisions. In this lesson, through live demos, you will learn what graphic design is, how it developed, what directions it divides into, and the “bricks” that every work is built from: composition, color, shape, typography and visual hierarchy.", "duration": "2 academic hours (80 minutes)", "goals": ["define graphic design and tell it apart from fine art", "explain the purpose of graphic design and its 5 main tasks with examples", "name the 5 periods in the history of graphic design and their key events", "tell the directions of graphic design apart and the programs used in them", "apply design elements, Gestalt principles and visual hierarchy methods in your own work", "check text and background contrast against the WCAG standard"], "plan": ["The concept of graphic design, its purpose and tasks", "Stages in the development of graphic design", "Main directions of graphic design", "The role of graphic design in modern visual communication", "The importance of composition, color, shape, typography and visual hierarchy"], "file": "01_Grafik_dizayn_faniga_kirish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">GD</span><span>Computer Graphics</span></a>
+  <span class="crumb">/ Lecture / Lecture 1</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Change theme color" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Progress: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Lecture · Graphic Design</span>
+  <h1>Introduction to Graphic Design</h1>
+  <p class="lead">A poster, a logo, an app icon, a label on a tea box — behind every one of them are a clear purpose and carefully considered decisions. In this lesson, through live demos, you will learn what graphic design is, how it developed, what directions it divides into, and the “bricks” that every work is built from: composition, color, shape, typography and visual hierarchy.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Lecture 1</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">🛠 <b>Graphic Design</b></span>
+    <span class="chip">🎓 60610100 – Information Systems and Technologies</span>
+  </div>
+  <div class="num">01</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Lesson goal and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of this lesson, you will be able to…</h4><ul class="clean"><li>define graphic design and tell it apart from fine art</li><li>explain the purpose of graphic design and its 5 main tasks with examples</li><li>name the 5 periods in the history of graphic design and their key events</li><li>tell the directions of graphic design apart and the programs used in them</li><li>apply design elements, Gestalt principles and visual hierarchy methods in your own work</li><li>check text and background contrast against the WCAG standard</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>The concept of graphic design, its purpose and tasks</li><li>Stages in the development of graphic design</li><li>Main directions of graphic design</li><li>The role of graphic design in modern visual communication</li><li>The importance of composition, color, shape, typography and visual hierarchy</li></ol></div></div></section>
+<style>
+  .m01-quote{margin:22px 0;padding:22px 26px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.16),transparent 70%);border:1px solid rgba(var(--accent-rgb),.3);position:relative}
+  .m01-quote p{margin:0;font:600 1.25rem/1.45 var(--f-display);color:var(--text)}
+  .m01-quote small{display:block;margin-top:8px;color:var(--muted)}
+  .m01-quote::before{content:"“";position:absolute;right:18px;top:-18px;font:800 6rem/1 Georgia,serif;color:rgba(var(--accent-rgb),.35)}
+  .m01-vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  @media (max-width:640px){.m01-vs{grid-template-columns:1fr}}
+  .m01-vs>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+  .m01-vs h4{margin:0 0 8px;display:flex;align-items:center;gap:10px}
+  .m01-vs h4 i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent)}
+  .m01-vs ul{margin:0;padding-left:18px;color:var(--text-2);font-size:.94rem}
+  .m01-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:600 .8rem var(--f-body);margin:2px 4px 2px 0}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Key terms</h2>
+  <p class="lead-p">Get to know the terms you will meet often in this lesson. Click a card — the definition is on the back. First try to recall the definition yourself, then check.</p>
+  <div class="w-flip" data-title="10 key terms"><script type="application/json">
+  [
+   {"t":"Graphic design","d":"The activity of designing visual solutions that use text, images, color and shape to deliver information to a target audience."},
+   {"t":"Visual communication","d":"The process of transmitting information through signs that are perceived by sight (image, color, text, symbol)."},
+   {"t":"Composition","d":"Arranging design elements into a unified, balanced and meaningfully connected system."},
+   {"t":"Visual hierarchy","d":"Ranking elements by importance and guiding the viewer’s eye in a set order."},
+   {"t":"Typography","d":"The art of choosing fonts and arranging and styling text so that it is easy to read and expressive."},
+   {"t":"Brief","d":"A task document from the client that states the project’s goal, audience, deadline and requirements."},
+   {"t":"Target audience","d":"Exactly who the message is meant for: their age, interests, needs. Every decision in a design is made with these people in mind."},
+   {"t":"Gestalt principles","d":"The laws by which the eye joins scattered elements into a whole shape: proximity, similarity, closure, continuity, figure and ground."},
+   {"t":"Contrast","d":"The difference between elements: size, color, brightness, weight. Contrast sets the important thing apart; for text, a ratio to the background of at least 4.5:1 is recommended."},
+   {"t":"White space","d":"The empty space between and around elements. It gives “breathing room”, groups things and makes the important element stand out."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Grafik dizayn tushunchasi" data-sub="1.1-mavzu">
+  <h2>The concept of graphic design, its purpose and tasks</h2>
+  <p class="lead-p">Every day — on the street, on a phone screen, at a shop counter or on a textbook page — we meet hundreds of visual messages: a poster at a bus stop, an app icon, a label on a tea box, a logo on a bank card.</p>
+  <p>Each of them was thought up and drawn by someone and made to serve a certain purpose. The field that does this work is called <strong>graphic design</strong>. Try counting how many design works you see between leaving home in the morning and reaching university: the bus number, the stop sign, the shop display, the apps on your phone, the logo on a coffee cup… In one day it comes to more than a hundred.</p>
+
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Graphic design</strong> is the activity of designing visual solutions that purposefully combine text, images, color, shape and space to deliver information to a specific audience in a way that is <em>clear, memorable and effective</em>.</p></div>
+
+  <h3>Design and fine art: what is the difference?</h3>
+  <p>It is important to tell graphic design apart from fine art. An artist creates a work first of all <strong>to express their own idea and feelings</strong>. A designer always works <strong>from a task</strong>: they work out who the message is for, what it is about, through which channel, and what result is expected.</p>
+  <div class="m01-vs">
+    <div><h4><i>🎨</i>Artist (fine art)</h4><ul><li>The idea and feelings are their own</li><li>The work makes the viewer think; many interpretations are natural</li><li>Judged by: artistic value, style, expression</li><li>Example: an oil painting of an Uzbekistan landscape</li></ul></div>
+    <div><h4><i>✎</i>Designer (graphic design)</h4><ul><li>The task comes from the client (the brief)</li><li>The message must be understood the same way and clearly</li><li>Judged by: <strong>did it do the job or not</strong></li><li>Example: a tourist poster that uses this landscape — its goal is to invite travelers</li></ul></div>
+  </div>
+  <p>That is why a design should be judged not as “beautiful” or “not beautiful”, but by the criterion <strong>“did it do the job or not”</strong>. A very beautiful poster whose phone number cannot be read is a failed design; a plain sign that leads people to the right door is a successful one.</p>
+  <div class="m01-quote"><p>Design is the relationship between content and form.</p><small>Paul Rand, American designer — author of the IBM, ABC and UPS logos</small></div>
+
+  <h3>Design is a link in the communication chain</h3>
+  <p>Graphic design is part of the communication process. The <strong>client</strong> (sender) wants to send a message, the <strong>designer</strong> turns it into a visual code, the <strong>channel</strong> (print, screen, street) delivers the message, and the <strong>audience</strong> receives it and acts or gives feedback. This chain is shown in Fig. 1.1. If any link of the chain is weak, the message does not arrive: if the brief is vague, the designer goes astray; if the channel is chosen wrongly, the audience never sees the message.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 320" role="img" aria-label="Communication chain made up of the client, designer, channel and audience">
+      <defs>
+        <linearGradient id="m01-cg" x1="0" x2="1"><stop offset="0" stop-color="#8B7CFF"/><stop offset="1" stop-color="#5EE6D0"/></linearGradient>
+        <marker id="m01-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+      </defs>
+      <g font-size="16" text-anchor="middle">
+        <!-- 1 Buyurtmachi -->
+        <rect x="20" y="70" width="160" height="150" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <circle cx="100" cy="112" r="20" fill="#FFC145"/><path d="M68 162c4-20 60-20 64 0" fill="#FFC145"/>
+        <text x="100" y="190" class="svg-text" font-weight="700">Client</text><text x="100" y="208" class="svg-muted" font-size="14">(sender)</text>
+        <!-- 2 Dizayner -->
+        <rect x="220" y="70" width="160" height="150" rx="18" fill="url(#m01-cg)"/>
+        <rect x="262" y="96" width="76" height="56" rx="6" fill="#fff" opacity=".9"/><circle cx="286" cy="118" r="10" fill="#8B7CFF"/><rect x="302" y="110" width="28" height="6" rx="3" fill="#5EE6D0"/><rect x="302" y="122" width="20" height="6" rx="3" fill="#ccc"/><rect x="270" y="136" width="60" height="6" rx="3" fill="#ccc"/>
+        <text x="300" y="190" fill="#fff" font-weight="700">Designer</text><text x="300" y="208" fill="#fff" font-size="14" opacity=".85">turns it into a visual code</text>
+        <!-- 3 Kanal -->
+        <rect x="420" y="70" width="160" height="150" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <rect x="448" y="98" width="30" height="42" rx="3" class="svg-stroke" fill="none" stroke-width="2"/><rect x="486" y="94" width="26" height="46" rx="5" class="svg-stroke" fill="none" stroke-width="2"/><rect x="520" y="104" width="34" height="24" rx="2" class="svg-stroke" fill="none" stroke-width="2"/><path d="M537 128v14" class="svg-stroke" stroke-width="2"/>
+        <text x="500" y="190" class="svg-text" font-weight="700">Channel</text><text x="500" y="208" class="svg-muted" font-size="14">print · screen · street</text>
+        <!-- 4 Auditoriya -->
+        <rect x="620" y="70" width="160" height="150" rx="18" class="svg-surface svg-stroke" stroke-width="1.5"/>
+        <g fill="#5EE6D0"><circle cx="676" cy="114" r="13"/><circle cx="724" cy="114" r="13"/><circle cx="700" cy="104" r="15"/><path d="M656 160c2-16 40-16 40 0zM704 160c2-16 40-16 40 0z"/><path d="M678 156c2-20 44-20 44 0z"/></g>
+        <text x="700" y="190" class="svg-text" font-weight="700">Audience</text><text x="700" y="208" class="svg-muted" font-size="14">receives it and acts</text>
+      </g>
+      <g style="stroke:var(--accent)" stroke-width="2.5" fill="none" marker-end="url(#m01-ar)">
+        <path d="M182 145h34"/><path d="M382 145h34"/><path d="M582 145h34"/>
+        <path d="M700 224 C700 300, 100 300, 100 224" stroke-dasharray="7 6"/>
+      </g>
+      <text x="400" y="296" text-anchor="middle" class="svg-muted" font-size="15">feedback: a purchase, a sign-up, an opinion</text>
+      <text x="400" y="40" text-anchor="middle" class="svg-text" font-size="17" font-weight="700">MESSAGE  →  VISUAL CODE  →  DELIVERY  →  RECEPTION AND ACTION</text>
+    </svg>
+    <figcaption><b>Fig. 1.1.</b> The place of graphic design in the visual communication process</figcaption>
+  </figure>
+
+  <h3>Purpose and tasks</h3>
+  <p>From this process, the <strong>main purpose</strong> of graphic design follows: to solve the client’s communication task by delivering information to the target audience <strong>correctly, quickly and effectively</strong>. This purpose is achieved through several specific tasks:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Informing</h4><p>For products such as timetables, road signs, infographics and textbook pages, the main requirement is <strong>clarity and precision</strong>. A metro map must first of all not get you lost, and only then look good.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Identification</h4><p>A logo, brand colors and fonts set an organization apart from others and help people <strong>recognize</strong> it. For example, you can tell which branch it is by seeing a bank’s color from far away.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Persuading and motivating</h4><p>An advertising poster, banner or social campaign calls the viewer to take some <strong>action</strong> (to buy, to sign up, to live a healthy lifestyle).</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Organizing</h4><p>In a newspaper, magazine, website or app interface, a large amount of information is <strong>divided into sections</strong> and made easy to find.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>Aesthetic education</h4><p>Well-thought-out design makes our surroundings beautiful and raises the <strong>visual culture</strong> of society. Taste is something that can be trained.</p></div>
+    <div class="feature"><div class="ic">★</div><h4>Remember</h4><p>One product can do several tasks: a tea package <em>makes the brand known</em>, <em>reports the contents</em> and <em>motivates</em> the buyer on the shelf.</p></div>
+  </div>
+
+  <div class="widget" id="m01-chain">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">The message path: fill in the chain</span></div>
+    <p class="w-desc">Choose a situation and watch how each link of the chain (who sends the message, what the designer creates, which channel, what the audience does) and the main task of the design change.</p>
+    <div class="seg" id="m01-ch-seg" style="margin-bottom:14px"></div>
+    <div id="m01-ch-row"></div>
+    <div class="callout tip" id="m01-ch-task" style="margin-bottom:0"><span class="ct">Main task</span><p></p></div>
+  </div>
+  <style>
+    #m01-ch-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+    @media (max-width:640px){#m01-ch-row{grid-template-columns:1fr 1fr}}
+    #m01-ch-row .nd{position:relative;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);min-height:128px;animation:m01pop .45s ease both}
+    #m01-ch-row .nd small{display:block;font:700 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+    #m01-ch-row .nd b{display:block;font:650 1rem var(--f-display);margin-bottom:4px}
+    #m01-ch-row .nd span{font-size:.86rem;color:var(--text-2)}
+    #m01-ch-row .nd.dz{background:linear-gradient(140deg,rgba(var(--accent-rgb),.25),var(--bg-2))}
+    @keyframes m01pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  </style>
+  <script>
+  (function(){
+    var S=[
+      {n:'Tea package',c:['Tea factory','wants to launch a new variety'],d:['Package and label','brand color, variety name, ingredients'],k:['Shop shelf','among hundreds of other boxes'],a:['Xaridor','recognizes it and puts it in the basket'],t:'<b>Identification</b> + <b>motivation</b>: the package must make the brand known and stop the buyer on the shelf within 2–3 seconds.'},
+      {n:'Yoʻl belgisi',c:['City administration','wants to direct drivers safely'],d:['Pictogram and sign','simple shape, high contrast'],k:['Koʻcha','roadside, in any weather'],a:['Haydovchi','understands in a second and chooses the direction'],t:'<b>Informing</b>: here clarity and precision matter more than beauty — if it is misread, an accident may happen.'},
+      {n:'Public service ad',c:['Ministry of Health','wants to call people to get vaccinated'],d:['Poster and banner','an impactful image, a clear call'],k:['Bus stop, social network','a place many people see'],a:['Ota-onalar','goes to the nearest clinic'],t:'<b>Persuading and motivating</b>: calling the viewer to a specific action — a healthy decision.'},
+      {n:'University website',c:['ADU','wants to give applicants information'],d:['Website interface','menu, sections, search'],k:['Screen','computer and smartphone'],a:['Abituriyent','quickly finds the right faculty'],t:'<b>Organizing</b>: a large amount of information is divided into sections and made easy to find.'},
+      {n:'Poster with a national pattern',c:['Cultural center','wants to invite people to the Navruz holiday'],d:['Afisha','national pattern and modern typography'],k:['City streets','visible walls'],a:['City residents','come to the event and see the beauty'],t:'<b>Aesthetic education</b> + <b>informing</b>: beautiful design enriches the city environment and raises visual culture.'}
+    ];
+    var seg=document.getElementById('m01-ch-seg'), row=document.getElementById('m01-ch-row'), task=document.querySelector('#m01-ch-task p');
+    var L=['1 · Client','2 · Designer','3 · Channel','4 · Audience'];
+    function show(i){
+      var s=S[i]; [].forEach.call(seg.children,function(b,k){b.classList.toggle('on',k===i);});
+      row.innerHTML=''; [s.c,s.d,s.k,s.a].forEach(function(x,k){ var d=document.createElement('div'); d.className='nd'+(k===1?' dz':''); d.style.animationDelay=(k*90)+'ms'; d.innerHTML='<small>'+L[k]+'</small><b>'+x[0]+'</b><span>'+x[1]+'</span>'; row.appendChild(d); });
+      task.innerHTML=s.t;
+    }
+    S.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.textContent=s.n; b.onclick=function(){show(i);}; seg.appendChild(b); });
+    show(0);
+  })();
+  </script>
+
+  <h3>Everything starts with the brief</h3>
+  <p>Every design project starts with a <strong>brief</strong>. The brief states the project’s goal, the target audience, the main idea of the message, the channels to be used, the sizes, the deadline and the budget. The clearer the brief, the less time the designer spends to reach the right result.</p>
+  <div class="table-wrap"><div class="cap">Main items of a brief (example: an Instagram post for a new café in Andijan)</div>
+    <table><thead><tr><th>Item</th><th>Question</th><th>Example answer</th></tr></thead><tbody>
+      <tr><td><b>Goal</b></td><td>Why is the project needed?</td><td>Announce the café opening, attract guests in the first week</td></tr>
+      <tr><td><b>Target audience</b></td><td>Who is it meant for?</td><td>Students and young professionals aged 18–30</td></tr>
+      <tr><td><b>Main idea</b></td><td>What is the message in one sentence?</td><td>“Opening week: a free dessert with every coffee”</td></tr>
+      <tr><td><b>Channels</b></td><td>Where will the message appear?</td><td>Instagram feed and Stories, Telegram channel</td></tr>
+      <tr><td><b>Sizes</b></td><td>What format?</td><td>1080×1080 px (post), 1080×1920 px (Stories)</td></tr>
+      <tr><td><b>Deadline</b></td><td>Until when?</td><td>5 working days, with 2 rounds of corrections</td></tr>
+      <tr><td><b>Budget</b></td><td>How much money?</td><td>The amount agreed with the client</td></tr>
+    </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Did you know?</span><p>The phrase “graphic design” was first used <strong>in 1922</strong> by the American book designer <strong>William Addison Dwiggins</strong> to describe his own work. Before that, people in this profession were called “commercial artists”, “print decorators” or “advertising artists”.</p></div>
+
+  <div class="w-tf" data-title="Quick check: topic 1.1"><script type="application/json">
+  [{"s":"A design should be judged first of all by the criterion “beautiful or not beautiful”.","a":false,"e":"The right criterion is “did it do the job or not”. Beauty matters, but it serves the task."},
+   {"s":"In the communication chain, the designer turns the message into a visual code.","a":true,"e":"The client sends the message → the designer turns it into a visual code → the channel delivers → the audience receives."},
+   {"s":"The main task of a logo and brand colors is identification.","a":true,"e":"They set an organization apart from others and help people recognize it."},
+   {"s":"The term “graphic design” was first used by Paul Rand.","a":false,"e":"The term was used in 1922 by William Addison Dwiggins. Paul Rand is famous for the definition “design is the relationship between content and form”."},
+   {"s":"The clearer the brief, the faster the designer reaches the right result.","a":true,"e":"A clear brief reduces mistakes and rework."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Rivojlanish bosqichlari" data-sub="1.2-mavzu">
+  <h2>Stages in the development of graphic design</h2>
+  <p class="lead-p">The history of graphic design can be conventionally divided into <strong>five periods</strong>. The main events are on the timeline in Fig. 1.2, and a short description of the periods is in Table 1.1.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 380" role="img" aria-label="Key events in the history of graphic design on a timeline">
+      <defs><linearGradient id="m01-tl" x1="0" x2="1"><stop offset="0" stop-color="#C08A52"/><stop offset=".3" stop-color="#E0B341"/><stop offset=".55" stop-color="#E5484D"/><stop offset=".8" stop-color="#31A8FF"/><stop offset="1" stop-color="#8B7CFF"/></linearGradient></defs>
+      <rect x="20" y="186" width="760" height="8" rx="4" fill="url(#m01-tl)"/>
+      <!-- era bands -->
+      <g font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1">
+        <text x="95" y="218" fill="#C08A52">ANCIENT PERIOD</text>
+        <text x="245" y="218" fill="#D9A21E">PRINT AND BOOK ARTS</text>
+        <text x="420" y="218" fill="#E5484D">MODERN DESIGN</text>
+        <text x="610" y="218" fill="#31A8FF">DIGITAL</text>
+        <text x="735" y="218" fill="#8B7CFF">ARTIFICIAL INTELLIGENCE</text>
+      </g>
+      <g font-size="14" text-anchor="middle">
+        <!-- events up -->
+        <g><path d="M60 186V120" class="svg-stroke" stroke-width="2"/><circle cx="60" cy="190" r="8" fill="#C08A52" stroke="#fff" stroke-width="2"/>
+          <rect x="10" y="44" width="100" height="72" rx="10" class="svg-surface"/><path d="M28 98c10-20 22-26 34-18s18 2 24-8" stroke="#C08A52" stroke-width="3" fill="none"/><circle cx="76" cy="66" r="5" fill="#C08A52"/>
+          <text x="60" y="32" class="svg-text" font-weight="700">~17,000 years ago</text></g>
+        <text x="60" y="140" class="svg-muted" font-size="13" transform="translate(0,-4)"></text>
+        <g><path d="M150 186V250" class="svg-stroke" stroke-width="2"/><circle cx="150" cy="190" r="8" fill="#C08A52" stroke="#fff" stroke-width="2"/>
+          <text x="150" y="272" class="svg-text" font-weight="700">AD 105</text><text x="150" y="292" class="svg-muted" font-size="13">Cai Lun — paper</text><text x="150" y="310" class="svg-muted" font-size="13">(China)</text></g>
+        <g><path d="M215 186V120" class="svg-stroke" stroke-width="2"/><circle cx="215" cy="190" r="8" fill="#E0B341" stroke="#fff" stroke-width="2"/>
+          <text x="215" y="58" class="svg-text" font-weight="700">mid-15th century</text><text x="215" y="78" class="svg-muted" font-size="13">Gutenberg printing</text><text x="215" y="96" class="svg-muted" font-size="13">press (Mainz)</text></g>
+        <g><path d="M285 186V250" class="svg-stroke" stroke-width="2"/><circle cx="285" cy="190" r="8" fill="#E0B341" stroke="#fff" stroke-width="2"/>
+          <text x="285" y="272" class="svg-text" font-weight="700">~1455–1535</text><text x="285" y="292" class="svg-muted" font-size="13">Behzod, Herat</text><text x="285" y="310" class="svg-muted" font-size="13">book arts school</text></g>
+        <g><path d="M370 186V120" class="svg-stroke" stroke-width="2"/><circle cx="370" cy="190" r="8" fill="#E5484D" stroke="#fff" stroke-width="2"/>
+          <text x="370" y="58" class="svg-text" font-weight="700">1919</text><text x="370" y="78" class="svg-muted" font-size="13">Bauhaus</text><text x="370" y="96" class="svg-muted" font-size="13">(Weimar, Gropius)</text></g>
+        <g><path d="M450 186V250" class="svg-stroke" stroke-width="2"/><circle cx="450" cy="190" r="8" fill="#E5484D" stroke="#fff" stroke-width="2"/>
+          <text x="450" y="272" class="svg-text" font-weight="700">1957</text><text x="450" y="292" class="svg-muted" font-size="13">Helvetica, Univers</text><text x="450" y="310" class="svg-muted" font-size="13">Swiss style</text></g>
+        <g><path d="M560 186V120" class="svg-stroke" stroke-width="2"/><circle cx="560" cy="190" r="8" fill="#31A8FF" stroke="#fff" stroke-width="2"/>
+          <text x="560" y="58" class="svg-text" font-weight="700">1984–1985</text><text x="560" y="78" class="svg-muted" font-size="13">Macintosh,</text><text x="560" y="96" class="svg-muted" font-size="13">PageMaker, PostScript</text></g>
+        <g><path d="M650 186V250" class="svg-stroke" stroke-width="2"/><circle cx="650" cy="190" r="8" fill="#31A8FF" stroke="#fff" stroke-width="2"/>
+          <text x="650" y="272" class="svg-text" font-weight="700">1987–1999</text><text x="650" y="292" class="svg-muted" font-size="13">Illustrator, CorelDRAW,</text><text x="650" y="310" class="svg-muted" font-size="13">Photoshop, InDesign</text></g>
+        <g><path d="M740 186V120" class="svg-stroke" stroke-width="2"/><circle cx="740" cy="190" r="8" fill="#8B7CFF" stroke="#fff" stroke-width="2"/>
+          <text x="740" y="58" class="svg-text" font-weight="700">2023</text><text x="740" y="78" class="svg-muted" font-size="13">Adobe Firefly,</text><text x="740" y="96" class="svg-muted" font-size="13">Generative Fill</text></g>
+      </g>
+      <text x="60" y="140" class="svg-muted" font-size="13" text-anchor="middle">Lascaux cave</text>
+      <text x="400" y="360" text-anchor="middle" class="svg-muted" font-size="14">handwork  →  mass printing  →  style and theory  →  computer  →  generative tools</text>
+    </svg>
+    <figcaption><b>Fig. 1.2.</b> Key events in the history of graphic design on a timeline</figcaption>
+  </figure>
+
+  <div class="tabs">
+    <div class="tab" data-label="Qadimgi davr">
+      <p>People’s urge to leave a visual message is very old. The images of animals in the <strong>Lascaux cave</strong> in France were painted about <strong>17,000 years ago</strong>. Later the signs became simpler and turned into <strong>pictograms and hieroglyphs</strong>, and from them into <strong>writing</strong>. In <strong>AD 105</strong> <strong>Cai Lun</strong> in China improved the method of making paper, which made it possible to write information on a light and cheap medium.</p>
+      <div class="callout note"><span class="ct">Link to today</span><p>The “toilet” and “exit” pictograms at an airport are really a continuation of that ancient idea: giving a message through a picture even to a person who does not know the language.</p></div>
+    </div>
+    <div class="tab" data-label="Bosma va kitobat">
+      <p>In the middle of the 15th century, in the city of <strong>Mainz</strong>, <strong>Johannes Gutenberg</strong> built a printing press that worked with movable metal letters. Books were no longer copied by hand but printed in hundreds of copies. Many rules about page layout, fonts and columns took shape in exactly this period.</p>
+      <p>In the same period, <strong>the art of the book in Central Asia</strong> rose to a high level. In the <strong>Herat school of book arts</strong>, calligraphers, painters of ornament, <strong>lavvohs</strong> (page decorators) and miniature artists worked together on one book. In the miniatures of <strong>Kamoliddin Behzod</strong> (about 1455–1535), the mastery of composition, color harmony and balancing text and image on the page is so high that these works are still analyzed today from a design point of view.</p>
+      <div class="callout info"><span class="ct">Think about it</span><p>A workshop in Herat was just like today’s design studio: a calligrapher (typographer), a lavvoh (layout designer), a painter of ornament (pattern designer) and a miniaturist (illustrator) worked as a team on one project.</p></div>
+    </div>
+    <div class="tab" data-label="Zamonaviy dizayn">
+      <p>In the late 19th century and the 20th century, industrial progress and <strong>color lithography</strong> turned the street poster into a mass medium. <strong>Jules Chéret, Henri de Toulouse-Lautrec and Alphonse Mucha</strong> became famous for their posters in the <strong>Art Nouveau</strong> (modern) style.</p>
+      <p>The <strong>Bauhaus</strong> school, founded <strong>in 1919</strong> in Weimar by <strong>Walter Gropius</strong>, put forward the principle <em>“form follows function”</em>: no extra decoration, geometric shapes and clear typography.</p>
+      <p>The <strong>Swiss (International) style</strong> that took shape <strong>in the 1950s</strong> made the modular grid, sans-serif fonts and asymmetric composition a standard. The <strong>Helvetica</strong> and <strong>Univers</strong> fonts, created <strong>in 1957</strong>, became symbols of this style.</p>
+    </div>
+    <div class="tab" data-label="Raqamli davr">
+      <p>With the appearance of the Apple <strong>Macintosh</strong> computer <strong>in 1984</strong>, the <strong>Aldus PageMaker</strong> program <strong>in 1985</strong> and the <strong>Adobe PostScript</strong> language, the era of <strong>desktop publishing (DTP)</strong> began: a layout was now put together on a computer, not with scissors and glue.</p>
+      <div class="table-wrap"><table><thead><tr><th>Program</th><th>Year</th><th>Place in the textbook</th></tr></thead><tbody>
+        <tr><td>Adobe Illustrator</td><td>1987</td><td>Vector graphics, logos</td></tr>
+        <tr><td>CorelDRAW</td><td>1989</td><td>Vector graphics, advertising layouts</td></tr>
+        <tr><td>Adobe Photoshop</td><td>1990</td><td>Raster images, posters, banners, animation</td></tr>
+        <tr><td>Adobe InDesign</td><td>1999</td><td>Multi-page publications</td></tr>
+      </tbody></table></div>
+      <p>These programs became the designer’s main working tools. With the spread of the internet and smartphones, new directions took shape, such as <strong>web design, app interfaces and social media graphics</strong>.</p>
+    </div>
+    <div class="tab" data-label="Sun’iy intellekt">
+      <p><strong>Since 2023</strong>, generative artificial intelligence tools have been added to graphics programs. Based on the <strong>Adobe Firefly</strong> model, <strong>Generative Fill</strong> (filling a selected area from a text prompt) appeared in Photoshop, and <strong>Generative Recolor</strong> (automatically creating color variants) in Illustrator.</p>
+      <p>These tools do not replace the designer; they quickly create sketches and variants and free the designer’s time for creative decisions. <strong>The final choice, the composition and responsibility for the content stay with the designer, as before.</strong></p>
+    </div>
+  </div>
+
+  <div class="widget" id="m01-era">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Time machine: one poster — five periods</span></div>
+    <p class="w-desc">Move the slider and watch how one poster on the theme “ANDIJAN · NAVRUZ” looks in the style of each period. On the right, the features of the period are listed.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:360px;padding:14px"><svg id="m01-era-svg" viewBox="0 0 300 400" style="width:min(100%,280px);height:auto;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)"></svg></div>
+      <div class="controls">
+        <div class="ctrl"><label>Period <output id="m01-era-o">1</output></label><input id="m01-era-r" type="range" min="0" max="4" step="1" value="0"></div>
+        <div id="m01-era-info" class="card" style="padding:16px"></div>
+        <div class="row"><button class="btn sm" type="button" id="m01-era-play">▶ Autoplay</button></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var E=[
+      {n:'Ancient period',y:'BCE – 14th century',f:['Hand-drawn sign and picture','Natural pigments: ochre, charcoal','A pictogram is understood even without knowing the language'],
+       s:'<rect width="300" height="400" fill="#C9A47A"/><rect width="300" height="400" fill="url(#m01-e-stone)" opacity=".5"/><g fill="none" stroke="#5B2E12" stroke-width="5" stroke-linecap="round"><path d="M60 170c30-30 80-30 120-10s60 10 70-10"/><path d="M90 165l-10 50M120 160l0 55M190 165l10 50M215 160l10 50"/><path d="M60 170c-12-6-18-20-10-30"/></g><circle cx="230" cy="80" r="26" fill="#9C3B12"/><g fill="#5B2E12"><circle cx="70" cy="300" r="10"/><path d="M70 312v34M70 322l-16 14M70 322l16 14M70 346l-12 22M70 346l12 22"/><circle cx="130" cy="300" r="10"/><path d="M130 312v34M130 322l-16-14M130 322l16-14M130 346l-12 22M130 346l12 22"/></g><text x="210" y="340" font-size="40" fill="#5B2E12" font-family="serif">☀ ✶</text>'},
+      {n:'Print and book arts',y:'15th–19th centuries',f:['Serif font, columns, border','Balance of text and image on the page','Patterned decoration (lavvoh’s work)'],
+       s:'<rect width="300" height="400" fill="#F3E7CC"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#8C5A1E" stroke-width="3"/><rect x="22" y="22" width="256" height="356" fill="none" stroke="#1F4E79" stroke-width="1.5"/><g fill="#1F4E79"><path d="M150 40l14 14-14 14-14-14z"/><path d="M118 54h-50M182 54h50" stroke="#C49A2C" stroke-width="2"/></g><rect x="50" y="86" width="200" height="120" rx="100" ry="10" fill="#1F4E79"/><circle cx="150" cy="146" r="30" fill="#C49A2C"/><path d="M150 116l8 30-8 30-8-30z" fill="#F3E7CC"/><text x="150" y="246" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#5B2E12">Andijan</text><text x="150" y="274" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#8C5A1E">Navruz holiday</text><g stroke="#8C5A1E" stroke-width="1.5"><path d="M50 300h90M160 300h90M50 312h90M160 312h90M50 324h90M160 324h70M50 336h70"/></g><text x="150" y="366" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#8C5A1E">❦ MMXXVI ❦</text>'},
+      {n:'Modern design',y:'1890s–1980s',f:['Bauhaus: geometric shapes, no extra decoration','Swiss style: grid, sans-serif, asymmetry','Limited red–black–white palette'],
+       s:'<rect width="300" height="400" fill="#F2EFE6"/><circle cx="200" cy="120" r="80" fill="#E5484D"/><rect x="30" y="40" width="70" height="170" fill="#111"/><path d="M140 250l60-100 60 100z" fill="#F2B705"/><rect x="30" y="230" width="240" height="4" fill="#111"/><text x="30" y="290" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="44" fill="#111" letter-spacing="-2">andijan</text><text x="30" y="322" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#E5484D">navruz 21.03</text><g font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#111"><text x="30" y="370">bobur square</text><text x="150" y="370">10:00</text><text x="230" y="370">free entry</text></g>'},
+      {n:'Digital age',y:'From 1984',f:['Layout on a computer, RGB for screens','Gradients, pixels, bright colors','Web, app, social media format'],
+       s:'<defs><linearGradient id="m01-e-dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F2A5F"/><stop offset="1" stop-color="#31A8FF"/></linearGradient></defs><rect width="300" height="400" fill="url(#m01-e-dg)"/><g fill="#fff" opacity=".12"><rect x="20" y="20" width="10" height="10"/><rect x="34" y="20" width="10" height="10"/><rect x="20" y="34" width="10" height="10"/><rect x="250" y="340" width="10" height="10"/><rect x="264" y="354" width="10" height="10"/></g><rect x="40" y="70" width="220" height="150" rx="16" fill="#fff" opacity=".12"/><circle cx="150" cy="145" r="46" fill="#7FD0FF"/><circle cx="150" cy="145" r="30" fill="#fff"/><text x="150" y="268" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="34" fill="#fff">ANDIJAN</text><text x="150" y="296" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#BFE6FF">Navruz Festival · 2026</text><rect x="85" y="322" width="130" height="38" rx="19" fill="#FFC145"/><text x="150" y="346" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="15" fill="#0F2A5F">Register</text>'},
+      {n:'Age of artificial intelligence',y:'From 2023',f:['Generative background and variants (Firefly)','Filling an area with Generative Fill','The final choice and responsibility — the designer’s'],
+       s:'<defs><radialGradient id="m01-e-ag" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#FF8AD8"/><stop offset=".45" stop-color="#8B7CFF"/><stop offset="1" stop-color="#14123A"/></radialGradient><filter id="m01-e-bl"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="300" height="400" fill="url(#m01-e-ag)"/><g filter="url(#m01-e-bl)"><circle cx="210" cy="120" r="60" fill="#5EE6D0"/><circle cx="90" cy="220" r="70" fill="#FF8AD8"/></g><path d="M40 250q40-90 110-90t110 90" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><g fill="#fff"><path d="M150 90l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><path d="M230 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".7"/></g><text x="150" y="300" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="300" font-size="40" fill="#fff" letter-spacing="6">NAVRUZ</text><text x="150" y="330" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#fff" opacity=".85" letter-spacing="4">ANDIJAN · 2026</text><rect x="20" y="364" width="120" height="20" rx="10" fill="#fff" opacity=".18"/><text x="30" y="378" font-family="Segoe UI,Arial,sans-serif" font-size="10" fill="#fff">✦ AI background + designer</text>'}
+    ];
+    var svg=document.getElementById('m01-era-svg'), r=document.getElementById('m01-era-r'), o=document.getElementById('m01-era-o'), info=document.getElementById('m01-era-info'), play=document.getElementById('m01-era-play'), t=null;
+    var stone='<defs><pattern id="m01-e-stone" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q10-8 20 0t20 0" stroke="#7a5a3a" fill="none" stroke-width="1"/><circle cx="8" cy="8" r="2" fill="#7a5a3a"/></pattern></defs>';
+    function show(i){ var e=E[i]; svg.style.opacity=0; setTimeout(function(){ svg.innerHTML=stone+e.s; svg.style.opacity=1; },120);
+      o.textContent=(i+1)+' / 5'; info.innerHTML='<div style="font:700 .75rem var(--f-body);letter-spacing:.08em;color:var(--accent);text-transform:uppercase">'+e.y+'</div><h4 style="margin:.2em 0 .5em">'+e.n+'</h4><ul class="clean" style="margin:0">'+e.f.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
+    svg.style.transition='opacity .25s';
+    r.oninput=function(){ show(+r.value); };
+    play.onclick=function(){ if(t){clearInterval(t);t=null;play.textContent='▶ Autoplay';return;} play.textContent='❚❚ Pause'; t=setInterval(function(){ r.value=(+r.value+1)%5; show(+r.value); },1800); };
+    show(0);
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">Table 1.1. Periods in the development of graphic design</div>
+    <table><thead><tr><th>Period</th><th>Time span</th><th>Main feature</th><th>Key events and names</th></tr></thead><tbody>
+      <tr><td><b>Ancient period</b></td><td>BCE – 14th century</td><td>Hand-made signs, pictures and writing</td><td>Lascaux cave, hieroglyphs, invention of paper</td></tr>
+      <tr><td><b>Print and book arts period</b></td><td>15th–19th centuries</td><td>Mass printing, rules for the book page</td><td>Gutenberg, Herat school, Behzod</td></tr>
+      <tr><td><b>Modern design period</b></td><td>1890s–1980s</td><td>Formation of the poster, style and theory</td><td>Art Nouveau, Bauhaus, Swiss style</td></tr>
+      <tr><td><b>Digital age</b></td><td>From 1984</td><td>Layout on a computer, design for screens</td><td>Macintosh, PostScript, Adobe and Corel programs</td></tr>
+      <tr><td><b>Age of artificial intelligence</b></td><td>From 2023</td><td>Collaboration with generative tools</td><td>Adobe Firefly, Generative Fill</td></tr>
+    </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Important</span><p>Some sources contain the phrase “the human brain processes images <strong>60,000 times</strong> faster than text”. This figure has <strong>no scientific basis</strong>. In an experiment by scientists of the Massachusetts Institute of Technology (MIT) <strong>in 2014</strong>, it was found that a person can recognize the content of an image when it is shown for only <strong>13 milliseconds</strong>. When you use sources, always check the numbers.</p></div>
+
+  <div class="w-quiz" data-title="Quick check: history"><script type="application/json">
+  [{"q":"Who created the printing press that worked with movable metal letters?","o":["Iogann Gutenberg","Valter Gropius","Cai Lun","Alfons Muxa"],"a":0,"e":"It was created in the middle of the 15th century in Mainz by Johannes Gutenberg."},
+   {"q":"Which school put forward the principle “form follows function”?","o":["Bauhaus (1919, Weimar)","Herat school of book arts","Art Nouveau","Swiss style"],"a":0,"e":"The Bauhaus school was founded in 1919 by Walter Gropius."},
+   {"q":"With which events did the era of desktop publishing (DTP) begin?","o":["Macintosh (1984), PageMaker and PostScript (1985)","Photoshop (1990) and InDesign (1999)","Helvetica and Univers (1957)","Adobe Firefly (2023)"],"a":0,"e":"After these three events, a layout was put together on a computer, not with scissors and glue."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Asosiy yoʻnalishlar" data-sub="1.3-mavzu">
+  <h2>Main directions of graphic design</h2>
+  <p class="lead-p">Today’s graphic design divides into several specialized directions (Fig. 1.3). Most designers specialize deeply in one or two of them, but they must also know the basics of the rest, because one brand usually needs a <strong>logo, banner, brochure and package at the same time</strong>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 500" role="img" aria-label="The seven main directions of graphic design around a central circle">
+      <defs><radialGradient id="m01-hub" cx=".5" cy=".4"><stop offset="0" stop-color="#A99BFF"/><stop offset="1" stop-color="#6A58F0"/></radialGradient></defs>
+      <g class="svg-stroke" stroke-width="2" stroke-dasharray="3 5">
+        <path d="M400 245L400 70"/><path d="M400 245L624 120"/><path d="M400 245L684 280"/><path d="M400 245L540 400"/><path d="M400 245L260 400"/><path d="M400 245L116 280"/><path d="M400 245L176 120"/>
+      </g>
+      <circle cx="400" cy="245" r="74" fill="url(#m01-hub)"/>
+      <text x="400" y="239" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">GRAPHIC</text>
+      <text x="400" y="263" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">DESIGN</text>
+      <g font-size="15" text-anchor="middle">
+        <g transform="translate(400,62)"><circle r="40" fill="#FF9A00"/><path d="M-14 -12h28v8h-18v6h14v8h-14v14h-10z" fill="#fff"/><text x="56" y="-6" text-anchor="start" class="svg-text" font-weight="700">Branding</text><text x="56" y="13" text-anchor="start" class="svg-muted" font-size="13">logo, brand style</text></g>
+        <g transform="translate(624,120)"><circle r="40" fill="#E5484D"/><path d="M-18 -8l26-12v40l-26-12h-6v-16z" fill="#fff"/><path d="M14 -8q8 8 0 16" stroke="#fff" stroke-width="3" fill="none"/><text y="60" class="svg-text" font-weight="700">Advertising design</text><text y="78" class="svg-muted" font-size="13">poster, banner, billboard</text></g>
+        <g transform="translate(684,280)"><circle r="40" fill="#FF3D7F"/><path d="M-20 -14h18q2 0 2 2v28q-2-2-4-2h-16zM20 -14h-18q-2 0-2 2v28q2-2 4-2h16z" fill="#fff"/><text y="60" class="svg-text" font-weight="700">Publishing design</text><text y="78" class="svg-muted" font-size="13">book, magazine, newspaper</text></g>
+        <g transform="translate(540,400)"><circle r="40" fill="#F2B705"/><path d="M-14 16l4-12 20-20 8 8-20 20z" fill="#fff"/><text y="60" class="svg-text" font-weight="700">Illustration</text><text y="78" class="svg-muted" font-size="13">icon, infographic</text></g>
+        <g transform="translate(260,400)"><circle r="40" fill="#31A8FF"/><rect x="-12" y="-20" width="24" height="40" rx="5" fill="#fff"/><rect x="-8" y="-14" width="16" height="22" rx="2" fill="#31A8FF"/><text y="60" class="svg-text" font-weight="700">Digital design</text><text y="78" class="svg-muted" font-size="13">SMM, web, interface</text></g>
+        <g transform="translate(116,280)"><circle r="40" fill="#8B7CFF"/><path d="M-8 -14l22 14-22 14z" fill="#fff"/><text y="60" class="svg-text" font-weight="700">Motion design</text><text y="78" class="svg-muted" font-size="13">GIF, video graphics</text></g>
+        <g transform="translate(176,120)"><circle r="40" fill="#3DD68C"/><path d="M0 -20l18 9v22l-18 9-18-9v-22z" fill="#fff"/><path d="M-18 -11l18 9 18-9M0 -2v22" stroke="#3DD68C" stroke-width="2" fill="none"/><text y="60" class="svg-text" font-weight="700">Packaging design</text><text y="78" class="svg-muted" font-size="13">box, label, tag</text></g>
+      </g>
+    </svg>
+    <figcaption><b>Fig. 1.3.</b> Main directions of graphic design</figcaption>
+  </figure>
+
+  <p>Certain programs are used more in each direction. The four main programs studied in this textbook and their tasks are compared in Table 1.2.</p>
+  <div class="table-wrap"><div class="cap">Table 1.2. Directions of graphic design and the programs used in them</div>
+    <table><thead><tr><th>Direction</th><th>Typical products</th><th>Main programs</th></tr></thead><tbody>
+      <tr><td><b>Branding</b></td><td>Logo, brand style, brand book</td><td>Adobe Illustrator, CorelDRAW</td></tr>
+      <tr><td><b>Advertising design</b></td><td>Poster, banner, flyer, billboard</td><td>Adobe Photoshop, CorelDRAW</td></tr>
+      <tr><td><b>Publishing design</b></td><td>Book, magazine, newspaper, brochure</td><td>Adobe InDesign</td></tr>
+      <tr><td><b>Illustration</b></td><td>Vector drawing, icon, infographic</td><td>Adobe Illustrator</td></tr>
+      <tr><td><b>Digital design</b></td><td>SMM graphics, web banner, interface mockup</td><td>Adobe Photoshop, Figma</td></tr>
+      <tr><td><b>Motion design</b></td><td>Animated GIF, video graphics</td><td>Adobe Photoshop (Timeline), After Effects</td></tr>
+      <tr><td><b>Packaging design</b></td><td>Box, label, tag</td><td>Adobe Illustrator, CorelDRAW</td></tr>
+    </tbody></table></div>
+
+  <div class="callout note"><span class="ct">Why exactly these programs?</span><p>Logos and packaging are used at different sizes (from a business card to a billboard), so they are drawn in <strong>vector</strong> programs (Illustrator, CorelDRAW) that enlarge without losing quality. A poster or banner based on a photograph is made in <strong>raster</strong> Photoshop. A multi-page text publication is prepared in InDesign, which was created specially for page layout.</p></div>
+
+  <div class="widget" id="m01-sort">
+    <div class="w-head"><span class="w-badge">Game</span><span class="w-title">Put the product in its direction</span><span class="w-score" id="m01-sort-sc"></span></div>
+    <p class="w-desc">Which direction does the product shown above belong to? Press the matching button. After each answer, the program that is used is shown.</p>
+    <div id="m01-sort-card"></div>
+    <div id="m01-sort-btns"></div>
+    <div class="fb" id="m01-sort-fb"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="m01-sort-re">↻ Start again</button></div>
+  </div>
+  <style>
+    #m01-sort-card{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line);margin-bottom:12px;min-height:96px}
+    #m01-sort-card .ico{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:2rem;background:rgba(var(--accent-rgb),.14)}
+    #m01-sort-card b{font:700 1.15rem var(--f-display);display:block}
+    #m01-sort-card small{color:var(--muted)}
+    #m01-sort-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+    #m01-sort-btns button{padding:10px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .9rem var(--f-body);cursor:pointer;transition:.15s}
+    #m01-sort-btns button:hover{border-color:var(--accent)}
+    #m01-sort-btns button.ok{background:rgba(61,220,151,.18);border-color:var(--ok)}
+    #m01-sort-btns button.no{background:rgba(255,107,122,.16);border-color:var(--bad)}
+  </style>
+  <script>
+  (function(){
+    var D=['Brending','Advertising design','Publishing design','Illyustratsiya','Digital design','Motion-dizayn','Packaging design'];
+    var P={'Brending':'Adobe Illustrator, CorelDRAW','Advertising design':'Adobe Photoshop, CorelDRAW','Publishing design':'Adobe InDesign','Illyustratsiya':'Adobe Illustrator','Digital design':'Adobe Photoshop, Figma','Motion-dizayn':'Photoshop (Timeline), After Effects','Packaging design':'Adobe Illustrator, CorelDRAW'};
+    var Q=[['🏷️','Logo and brand book for a university','Brending'],['🪧','A 3×6 m billboard on a city street','Advertising design'],['📚','Layout of the “Computer Graphics” textbook','Publishing design'],['🧃','A peach juice box','Packaging design'],['📱','Payment screen of a bank app','Digital design'],['🎞️','An animated GIF banner on a website','Motion-dizayn'],['📊','An infographic about the cotton harvest','Illyustratsiya'],['📰','The front page of a regional newspaper','Publishing design'],['🍬','A candy wrapper (label)','Packaging design'],['📸','A promotion post for Instagram','Digital design']];
+    var i=0,got=0,lock=false, card=document.getElementById('m01-sort-card'), bx=document.getElementById('m01-sort-btns'), fb=document.getElementById('m01-sort-fb'), sc=document.getElementById('m01-sort-sc');
+    function sh(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+    D.forEach(function(d){ var b=document.createElement('button'); b.type='button'; b.textContent=d; b.onclick=function(){pick(b,d);}; bx.appendChild(b); });
+    function show(){ fb.className='fb'; [].forEach.call(bx.children,function(b){b.className='';});
+      if(i>=Q.length){ card.innerHTML='<div class="ico">🏆</div><div><b>Result: '+got+' / '+Q.length+'</b><small>'+(got>=8?'Excellent! You tell the directions apart well.':'Look over Table 1.2 once more and try again.')+'</small></div>'; return; }
+      card.innerHTML='<div class="ico">'+Q[i][0]+'</div><div><small>'+(i+1)+' / '+Q.length+'</small><b>'+Q[i][1]+'</b></div>'; lock=false; }
+    function pick(b,d){ if(lock||i>=Q.length) return; lock=true; var r=Q[i][2]; var ok=d===r; if(ok)got++;
+      b.className=ok?'ok':'no'; if(!ok)[].forEach.call(bx.children,function(x){ if(x.textContent===r) x.className='ok'; });
+      fb.className='fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?'✓ Correct! ':'✗ This is <b>'+r+'</b>. ')+'Main programs: '+P[r]+'.';
+      sc.textContent=got+' / '+Q.length; setTimeout(function(){i++;show();},1500); }
+    document.getElementById('m01-sort-re').onclick=function(){ sh(Q); i=0; got=0; sc.textContent=''; show(); };
+    sh(Q); show();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Practical tip</span><p>The lessons in the textbook are built in exactly this order: first raster images, posters, banners and animation in <strong>Photoshop</strong>, then vector graphics, logos and brand books in <strong>Illustrator</strong> and <strong>CorelDRAW</strong>, and finally multi-page publications in <strong>InDesign</strong>. This way, by the end of the year every student has a <strong>portfolio</strong> that covers all the directions.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Vizual kommunikatsiyadagi oʻrni" data-sub="1.4-mavzu">
+  <h2>The role of graphic design in modern visual communication</h2>
+  <p class="lead-p">A modern person receives most information <strong>through a screen</strong>. In Uzbekistan too, government services, banking, trade and education are moving more and more to digital platforms.</p>
+  <p>In such an environment, a message must catch the user’s attention <strong>within a few seconds</strong>, otherwise it is swiped down in the feed. That is why the role of graphic design keeps growing. When you scroll through an Instagram feed, which post do you stop at? Usually it is one that is clear, bright and understood at a glance.</p>
+  <p>The role of graphic design in visual communication is clearly seen in the following aspects:</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">₿</div><h4>In the economy</h4><p>A well-known brand <strong>is sold at a higher price</strong> than an unknown product of the same quality; tidy packaging and advertising raise sales.</p></div>
+    <div class="feature"><div class="ic">⚖</div><h4>In the life of the state and society</h4><p>Public service ads, election materials, road signs and navigation systems deliver important information to citizens.</p></div>
+    <div class="feature"><div class="ic">✎</div><h4>In education</h4><p>Infographics, diagrams and a well-laid-out textbook help you understand a complex topic quickly — just like this interactive lesson.</p></div>
+    <div class="feature"><div class="ic">⌘</div><h4>In digital services</h4><p>How convenient an app or website interface is decides <strong>whether the user keeps going</strong> with the service.</p></div>
+    <div class="feature" style="grid-column:1/-1"><div class="ic">❋</div><h4>In culture</h4><p>Using national patterns, calligraphy and miniature traditions in modern design shows <strong>national identity</strong> and introduces it to the world. For example, if the abr patterns of Margilan atlas are used in a modern brand or packaging design, the product at once looks Uzbek and memorable.</p></div>
+  </div>
+
+  <h3>The designer’s responsibility and professional ethics</h3>
+  <p>At the same time, the designer’s responsibility also grows. A modern designer’s professional ethics include the following:</p>
+  <div class="dodont">
+    <div class="do"><h4>Professional ethics</h4><ul><li><strong>Respecting copyright</strong> — using licensed or your own images and fonts</li><li>Giving truthful, verified information</li><li><strong>Taking users with limited abilities into account</strong> — for example, enough contrast between text and background</li></ul></div>
+    <div class="dont"><h4>Not acceptable</h4><ul><li>Using someone else’s image, font or logo without permission</li><li>Spreading false or misleading messages</li><li>Unreadable solutions, such as light gray text on a light gray background</li></ul></div>
+  </div>
+
+  <div class="callout note"><span class="ct">Note</span><p>In text design for screens, a <strong>contrast ratio of at least 4.5:1</strong> between background and text color is recommended (the international <strong>WCAG</strong> guidelines). You can check this ratio instantly in Adobe Color or online contrast checkers — or in the checker below.</p></div>
+
+  <div class="widget" id="m01-wcag">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Contrast checker (WCAG)</span></div>
+    <p class="w-desc">Choose the text and background color. The ratio ranges from 1:1 (the same color) to 21:1 (black and white). For normal text ≥ 4.5:1 is required, for a large heading (24 px and bigger) ≥ 3:1.</p>
+    <div class="demo">
+      <div class="stage" id="m01-wc-st" style="min-height:240px;padding:20px;place-items:stretch">
+        <div style="display:grid;align-content:center;gap:8px">
+          <div style="font:800 1.9rem/1.1 var(--f-display)">Andijan Book Festival</div>
+          <div style="font-size:1rem;line-height:1.5">Free entry. May 15, 10:00, Bobur Park. We are waiting for all book lovers!</div>
+          <div style="font-size:.78rem;opacity:1">More: small note text</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="row" style="gap:16px"><div class="ctrl"><label>Text</label><input type="color" id="m01-wc-fg" value="#9a9a9a"></div><div class="ctrl"><label>Background</label><input type="color" id="m01-wc-bg" value="#ffffff"></div><button class="btn sm" type="button" id="m01-wc-sw" style="align-self:end">⇄ Swap</button></div>
+        <div style="font:800 2.4rem var(--f-display)" id="m01-wc-r">—</div>
+        <div id="m01-wc-res" style="display:grid;gap:6px"></div>
+        <div class="seg" id="m01-wc-pre"><button type="button" data-f="#9a9a9a" data-b="#ffffff">Light gray</button><button type="button" data-f="#ffffff" data-b="#FFC145">White / yellow</button><button type="button" data-f="#1F2A44" data-b="#F5F0E6">Dark blue / cream</button><button type="button" data-f="#ffffff" data-b="#C62828">White / red</button></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var fg=document.getElementById('m01-wc-fg'), bg=document.getElementById('m01-wc-bg'), st=document.getElementById('m01-wc-st'), r=document.getElementById('m01-wc-r'), res=document.getElementById('m01-wc-res');
+    function lum(h){ var c=[1,3,5].map(function(i){ var v=parseInt(h.substr(i,2),16)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; }
+    function badge(ok,t){ return '<div style="display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:'+(ok?'rgba(61,220,151,.14)':'rgba(255,107,122,.14)')+';border:1px solid '+(ok?'var(--ok)':'var(--bad)')+'"><span>'+t+'</span><b style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?'✓ pass':'✗ not enough')+'</b></div>'; }
+    function upd(){ var a=lum(fg.value), b=lum(bg.value), k=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05); st.style.background=bg.value; st.style.color=fg.value;
+      r.textContent=k.toFixed(2).replace('.',',')+' : 1'; res.innerHTML=badge(k>=4.5,'Normal text (≥ 4.5:1)')+badge(k>=3,'Large heading (≥ 3:1)')+badge(k>=7,'Enhanced level AAA (≥ 7:1)'); }
+    fg.oninput=bg.oninput=upd;
+    document.getElementById('m01-wc-sw').onclick=function(){ var t=fg.value; fg.value=bg.value; bg.value=t; upd(); };
+    [].forEach.call(document.querySelectorAll('#m01-wc-pre button'),function(b){ b.onclick=function(){ fg.value=b.dataset.f; bg.value=b.dataset.b; [].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);}); upd(); }; });
+    upd();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Quick check: topics 1.3–1.4"><script type="application/json">
+  [{"s":"Layouts of multi-page books and magazines are mostly prepared in Adobe InDesign.","a":true,"e":"According to Table 1.2, the main program for publishing design is Adobe InDesign."},
+   {"s":"It is enough for a designer to know just one direction; the basics of the others are not necessary.","a":false,"e":"One brand needs a logo, banner, brochure and package at the same time, so it is necessary to know the basics of the other directions."},
+   {"s":"According to the WCAG recommendation, the contrast between normal text and background should be at least 4.5:1.","a":true,"e":"This is needed to take users with limited abilities (for example, with weak eyesight) into account."},
+   {"s":"Any font found on the internet can be used freely in a commercial project.","a":false,"e":"Respecting copyright is a requirement of professional ethics; the font license must be checked."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Elementlar va iyerarxiya" data-sub="1.5-mavzu">
+  <h2>The importance of composition, color, shape, typography and visual hierarchy</h2>
+  <p class="lead-p">Every design work is built from several simple “bricks”. They are called <strong>design elements</strong>: <strong>point, line, shape, color, texture and space</strong> (Fig. 1.4). The designer combines these elements according to certain principles.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Six design elements: point, line, shape, color, texture, space">
+      <defs>
+        <pattern id="m01-tx" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2E2A4F"/><path d="M0 0v12" stroke="#8B7CFF" stroke-width="4"/></pattern>
+        <linearGradient id="m01-col" x1="0" x2="1"><stop offset="0" stop-color="#FF5A5F"/><stop offset=".33" stop-color="#FFC145"/><stop offset=".66" stop-color="#3DD68C"/><stop offset="1" stop-color="#31A8FF"/></linearGradient>
+      </defs>
+      <g font-size="16" text-anchor="middle">
+        <g transform="translate(20,30)"><rect width="110" height="170" rx="16" class="svg-surface svg-stroke"/><circle cx="55" cy="85" r="9" style="fill:var(--accent)"/><text x="55" y="210" class="svg-text" font-weight="700">Point</text><text x="55" y="232" class="svg-muted" font-size="13">the smallest unit</text></g>
+        <g transform="translate(150,30)"><rect width="110" height="170" rx="16" class="svg-surface svg-stroke"/><path d="M20 120 L90 50" style="stroke:var(--accent)" stroke-width="5" stroke-linecap="round"/><path d="M20 140h70" class="svg-stroke" stroke-width="3"/><path d="M20 40q20 30 35 0t35 0" fill="none" stroke="#5EE6D0" stroke-width="3"/><text x="55" y="210" class="svg-text" font-weight="700">Line</text><text x="55" y="232" class="svg-muted" font-size="13">direction, movement</text></g>
+        <g transform="translate(280,30)"><rect width="110" height="170" rx="16" class="svg-surface svg-stroke"/><rect x="18" y="40" width="34" height="34" fill="#31A8FF"/><circle cx="76" cy="57" r="18" fill="#FFC145"/><path d="M55 90l20 40H35z" fill="#FF5A5F"/><path d="M80 100q20-10 14 14t-20 20q-12-20 6-34z" fill="#3DD68C"/><text x="55" y="210" class="svg-text" font-weight="700">Shape</text><text x="55" y="232" class="svg-muted" font-size="13">geometric, organic</text></g>
+        <g transform="translate(410,30)"><rect width="110" height="170" rx="16" class="svg-surface svg-stroke"/><circle cx="55" cy="85" r="44" fill="url(#m01-col)"/><text x="55" y="210" class="svg-text" font-weight="700">Color</text><text x="55" y="232" class="svg-muted" font-size="13">mood, emphasis</text></g>
+        <g transform="translate(540,30)"><rect width="110" height="170" rx="16" class="svg-surface svg-stroke"/><rect x="15" y="40" width="80" height="90" rx="10" fill="url(#m01-tx)"/><text x="55" y="210" class="svg-text" font-weight="700">Texture</text><text x="55" y="232" class="svg-muted" font-size="13">feel of a surface</text></g>
+        <g transform="translate(670,30)"><rect width="110" height="170" rx="16" class="svg-surface svg-stroke"/><rect x="15" y="30" width="80" height="110" rx="6" fill="none" class="svg-stroke" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="45" y="72" width="20" height="20" rx="3" style="fill:var(--accent)"/><text x="55" y="210" class="svg-text" font-weight="700">Space</text><text x="55" y="232" class="svg-muted" font-size="13">“breathing room”, separation</text></g>
+      </g>
+      <text x="400" y="290" text-anchor="middle" class="svg-muted" font-size="15">Elements  +  principles (balance, contrast, rhythm, alignment, proportion)  =  composition</text>
+    </svg>
+    <figcaption><b>Fig. 1.4.</b> Basic elements of graphic design</figcaption>
+  </figure>
+
+  <div class="tabs">
+    <div class="tab" data-label="Kompozitsiya">
+      <p><strong>Composition</strong> is arranging elements inside the format in a unified, balanced and meaningfully connected way. In a good composition, the place of every element is justified: what stands in the center and what at the edge, which elements are grouped, and how much space is left between them are all thought out in advance.</p>
+      <p>The main tools of composition:</p>
+      <div class="grid c3">
+        <div class="feature"><div class="ic">⚖</div><h4>Balance</h4><p><b>Symmetric</b> — equal around an axis (formal, stable); <b>asymmetric</b> — different elements are evened out by their “weight” (dynamic, modern).</p></div>
+        <div class="feature"><div class="ic">◐</div><h4>Contrast</h4><p>The difference between big and small, dark and light, thick and thin sets the important element apart.</p></div>
+        <div class="feature"><div class="ic">≋</div><h4>Rhythm and repetition</h4><p>Repeating elements at a steady pace gives unity and movement (for example, the atlas pattern).</p></div>
+        <div class="feature"><div class="ic">⫴</div><h4>Alignment</h4><p>When elements are aligned to a common line, a feeling of order and trust appears.</p></div>
+        <div class="feature"><div class="ic">φ</div><h4>Proportion</h4><p>The size relation of parts to each other and to the whole (for example, the golden ratio ≈ 1:1.618).</p></div>
+      </div>
+    </div>
+    <div class="tab" data-label="Rang">
+      <p><strong>Color</strong> is the element that <strong>affects the viewer fastest</strong>. It creates a mood (<span style="color:#FF7A45;font-weight:700">warm colors</span> — activity, <span style="color:#31A8FF;font-weight:700">cool colors</span> — calm), picks out the important part and makes the brand known.</p>
+      <p>Colors for screens are prepared in the <strong>RGB</strong> model, and for print in <strong>CMYK</strong>. This topic is covered in detail in Lecture 3.</p>
+      <div class="row" style="gap:8px;margin:10px 0"><span style="flex:1;min-width:60px;height:46px;border-radius:10px;background:#E5484D"></span><span style="flex:1;min-width:60px;height:46px;border-radius:10px;background:#FF8A3D"></span><span style="flex:1;min-width:60px;height:46px;border-radius:10px;background:#FFC145"></span><span style="flex:1;min-width:60px;height:46px;border-radius:10px;background:#3DD68C"></span><span style="flex:1;min-width:60px;height:46px;border-radius:10px;background:#31A8FF"></span><span style="flex:1;min-width:60px;height:46px;border-radius:10px;background:#6A58F0"></span></div>
+      <p style="font-size:.9rem;color:var(--muted)">← warm: energy, passion, urgency · · · cool: trust, calm, technology →</p>
+    </div>
+    <div class="tab" data-label="Shakl">
+      <p><strong>Shape</strong> can be <strong>geometric</strong> (square, circle, triangle) or <strong>organic</strong> (free, natural).</p>
+      <div class="grid c3">
+        <div class="feature"><div class="ic">■</div><h4>Square</h4><p>Stability and trust. That is why <b>banks</b> often have a rectangle in their logos.</p></div>
+        <div class="feature"><div class="ic">●</div><h4>Circle</h4><p>Wholeness and a friendly attitude. There are many round shapes in <b>social services</b>.</p></div>
+        <div class="feature"><div class="ic">▲</div><h4>Triangle</h4><p>Movement and direction. Warning signs, sports brands.</p></div>
+      </div>
+    </div>
+    <div class="tab" data-label="Tipografiya">
+      <p><strong>Typography</strong> is how text looks. By writing the same text in different fonts, you can make it look formal, modern, child-friendly or luxurious.</p>
+      <div class="grid c2">
+        <div class="card" style="margin:0"><div style="font:400 1.6rem 'Times New Roman',Georgia,serif">Andijan</div><small style="color:var(--muted)"><b>Serif</b> (Times New Roman) — tradition, formality</small></div>
+        <div class="card" style="margin:0"><div style="font:600 1.6rem Arial,'Segoe UI',sans-serif">Andijan</div><small style="color:var(--muted)"><b>Sans-serif</b> (Arial, Inter) — modernity, simplicity</small></div>
+        <div class="card" style="margin:0"><div style="font:italic 400 1.7rem 'Segoe Script','Brush Script MT',cursive">Andijan</div><small style="color:var(--muted)"><b>Script</b> — elegance, a personal tone</small></div>
+        <div class="card" style="margin:0"><div style="font:900 1.6rem Impact,'Arial Black',sans-serif;letter-spacing:.06em">ANDIJAN</div><small style="color:var(--muted)"><b>Decorative (display)</b> — headline, emphasis</small></div>
+      </div>
+      <div class="callout warn" style="margin-top:14px"><span class="ct">Rule</span><p>In one project it is recommended to use <strong>two, at most three</strong> font families. More fonts give an impression of disorder and “amateurism”.</p></div>
+    </div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">Table 1.3. How design elements affect the viewer</div>
+    <table><thead><tr><th>Element</th><th>What it expresses</th><th>Example of use</th></tr></thead><tbody>
+      <tr><td><b>Horizontal line</b></td><td>Calm, stability</td><td>A line that separates sections</td></tr>
+      <tr><td><b>Diagonal line</b></td><td>Movement, dynamics</td><td>A poster for a sports competition</td></tr>
+      <tr><td><b><span style="color:#E5484D">●</span> Red</b></td><td>Urgency, energy, passion</td><td>A “sale” tag, a warning</td></tr>
+      <tr><td><b><span style="color:#31A8FF">●</span> Blue</b></td><td>Trust, calm, technology</td><td>A bank or IT company logo</td></tr>
+      <tr><td><b>Serif font</b></td><td>Tradition, formality, reliability</td><td>Book text, an official document</td></tr>
+      <tr><td><b>Sans-serif font</b></td><td>Modernity, simplicity</td><td>An app interface, a road sign</td></tr>
+      <tr><td><b>A lot of white space</b></td><td>Luxury, order, “breathing room”</td><td>An ad for a premium product</td></tr>
+    </tbody></table></div>
+
+  <div class="widget" id="m01-mood">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Elements create a mood</span></div>
+    <p class="w-desc">Change the line direction, color, shape, font and white space — and read below, based on Table 1.3, what feeling one “ANDIJAN” card gives.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:14px"><svg id="m01-mood-svg" viewBox="0 0 320 320" style="width:min(100%,300px);height:auto;border-radius:12px"></svg></div>
+      <div class="controls">
+        <div><div class="ctrl"><label>Line</label></div><div class="seg" data-k="ln"><button class="on" type="button">Horizontal</button><button type="button">Diagonal</button></div></div>
+        <div><div class="ctrl"><label>Color</label></div><div class="seg" data-k="cl"><button class="on" type="button">Blue</button><button type="button">Red</button></div></div>
+        <div><div class="ctrl"><label>Shape</label></div><div class="seg" data-k="sh"><button class="on" type="button">Square</button><button type="button">Circle</button><button type="button">Triangle</button></div></div>
+        <div><div class="ctrl"><label>Font</label></div><div class="seg" data-k="ft"><button class="on" type="button">Sans-serif</button><button type="button">Serif</button></div></div>
+        <div class="ctrl"><label>White space <output id="m01-mood-so">medium</output></label><input type="range" id="m01-mood-sp" min="0" max="2" step="1" value="1"></div>
+      </div>
+    </div>
+    <div class="callout info" style="margin:14px 0 0"><span class="ct">Impression</span><p id="m01-mood-txt"></p></div>
+  </div>
+  <script>
+  (function(){
+    var st={ln:0,cl:0,sh:0,ft:0,sp:1}, svg=document.getElementById('m01-mood-svg'), txt=document.getElementById('m01-mood-txt'), so=document.getElementById('m01-mood-so'), sp=document.getElementById('m01-mood-sp');
+    var W={ln:['horizontal line — <b>calm and stability</b>','diagonal lines — <b>movement and dynamics</b>'],cl:['blue — <b>trust, technology</b>','red — <b>energy, urgency</b>'],sh:['square — <b>stability and trust</b>','circle — <b>wholeness and a friendly attitude</b>','triangle — <b>movement and direction</b>'],ft:['sans-serif font — <b>modernity</b>','serif font — <b>tradition and formality</b>'],sp:['little white space — an impression of a <b>dense, noisy, cheaper-looking design</b>','medium white space — <b>order</b>','a lot of white space — <b>luxury and “breathing room”</b> (premium)']};
+    function draw(){
+      var c=st.cl?['#C62828','#FFE3DE','#E5484D']:['#0F3D7A','#E3EEFF','#31A8FF'], s=[1.25,1,0.62][st.sp], cx=160, cy=128, R=58*s, sh='';
+      if(st.sh===0) sh='<rect x="'+(cx-R)+'" y="'+(cy-R)+'" width="'+(2*R)+'" height="'+(2*R)+'" rx="4" fill="'+c[2]+'"/>';
+      else if(st.sh===1) sh='<circle cx="'+cx+'" cy="'+cy+'" r="'+R*1.08+'" fill="'+c[2]+'"/>';
+      else sh='<path d="M'+cx+' '+(cy-R*1.1)+'L'+(cx+R*1.15)+' '+(cy+R*0.9)+'L'+(cx-R*1.15)+' '+(cy+R*0.9)+'z" fill="'+c[2]+'"/>';
+      var ln=st.ln?'<g stroke="'+c[0]+'" stroke-width="5" opacity=".55"><path d="M-10 320L120 190"/><path d="M200 330L330 200"/><path d="M230 -10L330 90"/></g>':'<g stroke="'+c[0]+'" stroke-width="4" opacity=".55"><path d="M30 '+(232+(1-s)*10)+'H290"/></g>';
+      var fs=[44,38,28][st.sp], ff=st.ft?"Georgia,'Times New Roman',serif":"'Segoe UI',Arial,sans-serif", fw=st.ft?'400':'800';
+      var dense=st.sp===0?'<g font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="'+c[0]+'"><text x="14" y="26">NEW!</text><text x="250" y="26">-30%</text><text x="14" y="306">+998 74 000 00 00</text><text x="236" y="306">FREE</text></g>':'';
+      svg.innerHTML='<rect width="320" height="320" fill="'+c[1]+'"/>'+ln+sh+'<text x="160" y="'+(st.sp===2?282:272)+'" text-anchor="middle" font-family="'+ff+'" font-weight="'+fw+'" font-size="'+fs+'" fill="'+c[0]+'" letter-spacing="'+(st.sp===2?6:1)+'">ANDIJON</text>'+dense;
+      so.textContent=['little','oʻrtacha','large'][st.sp];
+      txt.innerHTML='On this card: '+[W.ln[st.ln],W.cl[st.cl],W.sh[st.sh],W.ft[st.ft],W.sp[st.sp]].join('; ')+'. Elementlar bir-biriga mos kelganda xabar yaxlit va ishonarli boʻladi.';
+    }
+    [].forEach.call(document.querySelectorAll('#m01-mood .seg'),function(sg){ var k=sg.dataset.k; [].forEach.call(sg.children,function(b,i){ b.onclick=function(){ st[k]=i; [].forEach.call(sg.children,function(x,j){x.classList.toggle('on',j===i);}); draw(); }; }); });
+    sp.oninput=function(){ st.sp=+sp.value; draw(); };
+    draw();
+  })();
+  </script>
+
+  <h3>Visual hierarchy</h3>
+  <p><strong>Visual hierarchy</strong> subordinates all the elements above to one purpose: <strong>guiding the viewer’s eye in the right order</strong>. Looking at a poster, a person sees first the largest or brightest element, then the text close to it, and then the details.</p>
+  <p>Fig. 1.5 compares two posters with the same text: on the left all lines are the same, so none of them draws attention; on the right a clear reading order is created with size, color and space.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 440" role="img" aria-label="Two posters, without and with hierarchy">
+      <g font-family="Segoe UI, sans-serif">
+        <!-- Left poster -->
+        <rect x="70" y="30" width="270" height="360" rx="10" fill="#F4F4F4" stroke="#CFCFCF"/>
+        <g font-size="15" fill="#555" text-anchor="middle">
+          <text x="205" y="110">Andijan State University</text>
+          <text x="205" y="140">Graphic design exhibition</text>
+          <text x="205" y="170">Student works</text>
+          <text x="205" y="200">November 20, 14:00</text>
+          <text x="205" y="230">Main building, 1st floor</text>
+          <text x="205" y="260">Free entry</text>
+          <text x="205" y="290">More: adu.uz</text>
+        </g>
+        <!-- eye path left -->
+        <g style="stroke:var(--bad)" stroke-width="2" fill="none" stroke-dasharray="4 4" opacity=".8"><path d="M110 100L300 150L100 200L310 230L120 280L290 120"/></g>
+        <text x="205" y="420" text-anchor="middle" class="svg-muted" font-size="16">✗ Everything is the same — the eye gets lost</text>
+        <!-- Right poster -->
+        <rect x="460" y="30" width="270" height="360" rx="10" fill="#14123A"/>
+        <rect x="460" y="30" width="270" height="8" fill="#5EE6D0"/>
+        <text x="484" y="72" font-size="11" fill="#A9A6D6" letter-spacing="1">ANDIJAN STATE UNIVERSITY</text>
+        <text x="484" y="140" font-size="40" font-weight="800" fill="#fff">GRAPHIC</text>
+        <text x="484" y="184" font-size="40" font-weight="800" fill="#8B7CFF">DESIGN</text>
+        <text x="484" y="214" font-size="15" fill="#fff">exhibition · student works</text>
+        <text x="484" y="268" font-size="22" font-weight="700" fill="#5EE6D0">November 20, 14:00</text>
+        <text x="484" y="292" font-size="14" fill="#C9C6F0">Main building, 1st floor</text>
+        <rect x="484" y="320" width="120" height="34" rx="17" fill="#FFC145"/><text x="544" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#14123A">Free entry</text>
+        <text x="706" y="374" text-anchor="end" font-size="11" fill="#8E8BBF">adu.uz</text>
+        <g font-size="13" font-weight="800" text-anchor="middle">
+          <circle cx="748" cy="150" r="13" style="fill:var(--accent)"/><text x="748" y="155" fill="#fff">1</text>
+          <circle cx="748" cy="262" r="13" style="fill:var(--accent)"/><text x="748" y="267" fill="#fff">2</text>
+          <circle cx="748" cy="337" r="13" style="fill:var(--accent)"/><text x="748" y="342" fill="#fff">3</text>
+        </g>
+        <text x="595" y="420" text-anchor="middle" class="svg-muted" font-size="16">✓ Heading → date → action</text>
+      </g>
+    </svg>
+    <figcaption><b>Fig. 1.5.</b> The importance of visual hierarchy: the same text in two solutions</figcaption>
+  </figure>
+
+  <p>The main ways to create hierarchy:</p>
+  <ol class="num-list">
+    <li><strong>Size</strong> — the important element is larger.</li>
+    <li><strong>Color and contrast</strong> — the important element is brighter.</li>
+    <li><strong>Position</strong> — the top and the left part are read first (in languages written left to right).</li>
+    <li><strong>White space</strong> — an element with empty space around it stands out.</li>
+    <li><strong>Font weight</strong> — bold writing catches the eye before regular writing.</li>
+  </ol>
+  <p>Usually a <strong>three-level hierarchy</strong> is enough: <span class="m01-pill">1 · heading</span><span class="m01-pill">2 · main information</span><span class="m01-pill">3 · extra details</span>. If there are more levels, the difference between them is no longer noticeable.</p>
+
+  <div class="widget" id="m01-hier">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Hierarchy panel</span></div>
+    <p class="w-desc">The poster on the left is “flat” right now — all lines are the same. Turn on the five ways one by one and see how the poster starts to “speak”. The “Blur” button is the squint test: even when the text is unreadable, what do you see first?</p>
+    <div class="demo">
+      <div class="stage" style="min-height:400px;padding:16px"><div id="m01-hp"></div></div>
+      <div class="controls">
+        <label class="m01-sw"><input type="checkbox" data-k="size"> <span>Size</span></label>
+        <label class="m01-sw"><input type="checkbox" data-k="color"> <span>Color and contrast</span></label>
+        <label class="m01-sw"><input type="checkbox" data-k="pos"> <span>Position (left alignment)</span></label>
+        <label class="m01-sw"><input type="checkbox" data-k="space"> <span>White space (grouping)</span></label>
+        <label class="m01-sw"><input type="checkbox" data-k="weight"> <span>Font weight</span></label>
+        <div class="row"><button class="btn sm" type="button" id="m01-h-all">Turn all on</button><button class="btn sm" type="button" id="m01-h-blur">◌ Blur test</button></div>
+        <div class="ctrl"><label>Hierarchy strength <output id="m01-h-o">0 / 5</output></label><div style="height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden"><i id="m01-h-bar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:.3s"></i></div></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .m01-sw{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.92rem}
+    .m01-sw input{accent-color:var(--accent);width:18px;height:18px}
+    #m01-hp{width:min(100%,280px);aspect-ratio:3/4;border-radius:10px;padding:22px;display:flex;flex-direction:column;background:#F4F4F4;color:#555;font-family:'Segoe UI',Arial,sans-serif;transition:filter .4s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    #m01-hp div{transition:all .35s;text-align:center;font-size:13px;line-height:1.5}
+    #m01-hp.pos div{text-align:left}
+    #m01-hp.blur{filter:blur(5px)}
+    #m01-hp.color{background:#14123A;color:#B9B6E6}
+    #m01-hp.color .t1{color:#fff}#m01-hp.color .t2{color:#8B7CFF}#m01-hp.color .d1{color:#5EE6D0}
+    #m01-hp.color .cta{background:#FFC145;color:#14123A}
+    #m01-hp .cta{align-self:center;padding:2px 12px;border-radius:999px}
+    #m01-hp.pos .cta{align-self:flex-start}
+    #m01-hp.size .t1,#m01-hp.size .t2{font-size:30px;line-height:1.05}
+    #m01-hp.size .d1{font-size:17px}
+    #m01-hp.weight .t1,#m01-hp.weight .t2,#m01-hp.weight .d1,#m01-hp.weight .cta{font-weight:800}
+    #m01-hp.space .g2{margin-top:auto}#m01-hp.space .g3{margin-top:16px}
+    #m01-hp.space .g1{margin-bottom:6px}
+    #m01-hp .k{font-size:11px;letter-spacing:.1em}
+  </style>
+  <script>
+  (function(){
+    var p=document.getElementById('m01-hp'), boxes=document.querySelectorAll('#m01-hier input[type=checkbox]'), o=document.getElementById('m01-h-o'), bar=document.getElementById('m01-h-bar');
+    p.innerHTML='<div class="g1"><div class="k">Andijan State University</div></div><div class="g1b"><div class="t1">Graphic</div><div class="t2">design</div><div>exhibition · student works</div></div><div class="g2"><div class="d1">November 20, 14:00</div><div>Main building, 1st floor</div></div><div class="g3" style="display:flex;flex-direction:column"><div class="cta">Free entry</div><div style="font-size:11px;margin-top:4px">More: adu.uz</div></div>';
+    function upd(){ var n=0; [].forEach.call(boxes,function(b){ p.classList.toggle(b.dataset.k,b.checked); if(b.checked)n++; }); o.textContent=n+' / 5'; bar.style.width=(n*20)+'%'; }
+    [].forEach.call(boxes,function(b){ b.onchange=upd; });
+    document.getElementById('m01-h-all').onclick=function(){ var all=[].every.call(boxes,function(b){return b.checked;}); [].forEach.call(boxes,function(b){b.checked=!all;}); this.textContent=all?'Turn all on':'Hammasini oʻchirish'; upd(); };
+    document.getElementById('m01-h-blur').onclick=function(){ p.classList.toggle('blur'); this.classList.toggle('primary'); };
+    upd();
+  })();
+  </script>
+
+  <h3>Gestalt principles</h3>
+  <p>When grouping elements, the <strong>Gestalt principles</strong> of human perception help a lot. In the early 20th century they were studied by the German psychologists <strong>Max Wertheimer, Kurt Koffka and Wolfgang Köhler</strong>. The eye tends to automatically <strong>join scattered elements into a whole shape</strong> (Fig. 1.6). “Gestalt” is the German word <em>Gestalt</em>, meaning “whole shape, image”.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Five Gestalt principles: proximity, similarity, closure, continuity, figure and ground">
+      <g font-size="15" text-anchor="middle">
+        <!-- Proximity -->
+        <g transform="translate(16,20)"><rect width="140" height="200" rx="14" class="svg-surface svg-stroke"/>
+          <g style="fill:var(--accent)"><circle cx="30" cy="60" r="9"/><circle cx="52" cy="60" r="9"/><circle cx="30" cy="82" r="9"/><circle cx="52" cy="82" r="9"/><circle cx="30" cy="104" r="9"/><circle cx="52" cy="104" r="9"/>
+          <circle cx="92" cy="60" r="9"/><circle cx="114" cy="60" r="9"/><circle cx="92" cy="82" r="9"/><circle cx="114" cy="82" r="9"/><circle cx="92" cy="104" r="9"/><circle cx="114" cy="104" r="9"/></g>
+          <text x="70" y="150" class="svg-muted" font-size="13">2 groups visible</text>
+          <text x="70" y="236" class="svg-text" font-weight="700">Proximity</text></g>
+        <!-- Similarity -->
+        <g transform="translate(172,20)"><rect width="140" height="200" rx="14" class="svg-surface svg-stroke"/>
+          <g><circle cx="30" cy="60" r="9" fill="#FFC145"/><circle cx="56" cy="60" r="9" style="fill:var(--accent)"/><circle cx="82" cy="60" r="9" fill="#FFC145"/><circle cx="108" cy="60" r="9" style="fill:var(--accent)"/>
+          <circle cx="30" cy="86" r="9" fill="#FFC145"/><circle cx="56" cy="86" r="9" style="fill:var(--accent)"/><circle cx="82" cy="86" r="9" fill="#FFC145"/><circle cx="108" cy="86" r="9" style="fill:var(--accent)"/>
+          <circle cx="30" cy="112" r="9" fill="#FFC145"/><circle cx="56" cy="112" r="9" style="fill:var(--accent)"/><circle cx="82" cy="112" r="9" fill="#FFC145"/><circle cx="108" cy="112" r="9" style="fill:var(--accent)"/></g>
+          <text x="70" y="150" class="svg-muted" font-size="13">columns appear</text>
+          <text x="70" y="236" class="svg-text" font-weight="700">Similarity</text></g>
+        <!-- Closure -->
+        <g transform="translate(328,20)"><rect width="140" height="200" rx="14" class="svg-surface svg-stroke"/>
+          <g fill="none" style="stroke:var(--accent)" stroke-width="6" stroke-linecap="round"><path d="M70 40 A44 44 0 0 1 112 74"/><path d="M110 98 A44 44 0 0 1 60 127"/><path d="M38 116 A44 44 0 0 1 32 64"/></g>
+          <text x="70" y="160" class="svg-muted" font-size="13">the circle gets “filled in”</text>
+          <text x="70" y="236" class="svg-text" font-weight="700">Closure</text></g>
+        <!-- Continuity -->
+        <g transform="translate(484,20)"><rect width="140" height="200" rx="14" class="svg-surface svg-stroke"/>
+          <path d="M14 120 C50 30, 90 30, 126 120" fill="none" style="stroke:var(--accent)" stroke-width="5"/><path d="M14 50 C50 140, 90 140, 126 50" fill="none" stroke="#5EE6D0" stroke-width="5"/>
+          <text x="70" y="160" class="svg-muted" font-size="13">2 smooth curves</text>
+          <text x="70" y="236" class="svg-text" font-weight="700">Continuity</text></g>
+        <!-- Figure-ground -->
+        <g transform="translate(640,20)"><rect width="140" height="200" rx="14" class="svg-surface svg-stroke"/>
+          <rect x="20" y="24" width="100" height="120" rx="6" class="svg-text"/>
+          <path d="M42 24 C42 50, 58 52, 58 66 C58 78, 48 80, 48 92 C48 110, 60 118, 54 144 L86 144 C80 118, 92 110, 92 92 C92 80, 82 78, 82 66 C82 52, 98 50, 98 24 Z" style="fill:var(--accent)"/>
+          <text x="70" y="168" class="svg-muted" font-size="13">vase or 2 faces?</text>
+          <text x="70" y="236" class="svg-text" font-weight="700">Figure and ground</text></g>
+      </g>
+      <text x="400" y="284" text-anchor="middle" class="svg-muted" font-size="15">The eye automatically joins scattered elements into a whole shape</text>
+    </svg>
+    <figcaption><b>Fig. 1.6.</b> Gestalt principles</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">⁘</div><h4>Proximity</h4><p>Elements placed close to each other are seen as one group. A picture and its caption standing side by side are based on this.</p></div>
+    <div class="feature"><div class="ic">◉</div><h4>Similarity</h4><p>Elements with the same color, shape or size are perceived as related. All buttons on a website having the same color relies on this principle.</p></div>
+    <div class="feature"><div class="ic">◌</div><h4>Closure</h4><p>The eye fills in a shape that is not fully drawn by itself. Many logos use this effect with empty space and broken lines.</p></div>
+    <div class="feature"><div class="ic">∿</div><h4>Continuity</h4><p>The gaze moves smoothly along a line or curve. This principle is used to control the reading direction.</p></div>
+    <div class="feature" style="grid-column:1/-1"><div class="ic">◧</div><h4>Figure and ground</h4><p>The eye separates the image from the background. A famous picture in which you can see two faces or one vase is an example. The “hidden” signs in logos are also based on this (for example, an arrow hidden in the space between letters).</p></div>
+  </div>
+
+  <div class="widget" id="m01-gest">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Gestalt lab</span></div>
+    <p class="w-desc">Choose a principle and move the slider. See with your own eyes how 24 dots “turn” into groups, shapes or a line.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px"><svg id="m01-g-svg" viewBox="0 0 320 260" style="width:100%;max-width:400px;height:auto"></svg></div>
+      <div class="controls">
+        <div class="seg" id="m01-g-seg"><button class="on" type="button">Proximity</button><button type="button">Similarity</button><button type="button">Closure</button><button type="button">Continuity</button></div>
+        <div class="ctrl"><label id="m01-g-l">Strength <output id="m01-g-o">0</output></label><input id="m01-g-r" type="range" min="0" max="100" value="0"></div>
+        <p id="m01-g-t" style="margin:0;color:var(--text-2);font-size:.93rem"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m01-g-svg'), r=document.getElementById('m01-g-r'), o=document.getElementById('m01-g-o'), t=document.getElementById('m01-g-t'), seg=document.getElementById('m01-g-seg'), mode=0;
+    var T=['Change the distance between the dots: when the columns come close in pairs, the eye sees them as <b>3 groups</b> — even though no line is drawn.','The distance is the same, only the color changes. As the strength grows, dots of the same color look joined into <b>rows</b>.','The gap in the circle’s line grows. Even if half of the line disappears, the eye sees <b>a filled-in circle</b>.','Scattered dots line up along a curve — the gaze makes a <b>smooth movement</b> along them.'];
+    var L=['Grouping (proximity)','Color difference','Size of the gap','Aligning to a line'];
+    var rnd=[]; for(var i=0;i<24;i++) rnd.push([30+Math.random()*260,30+Math.random()*200]);
+    function draw(){ var k=+r.value/100, h='', acc=getComputedStyle(document.body).getPropertyValue('--accent').trim()||'#8B7CFF';
+      if(mode===0){ for(var c=0;c<6;c++){ for(var rr=0;rr<4;rr++){ var g=Math.floor(c/2), inG=c%2; var x0=45+c*46, x1=60+g*100+inG*30; var x=x0+(x1-x0)*k; h+='<circle cx="'+x+'" cy="'+(55+rr*50)+'" r="11" fill="'+acc+'"/>'; } } }
+      else if(mode===1){ for(var c2=0;c2<6;c2++){ for(var r2=0;r2<4;r2++){ var col=r2%2? 'rgb('+Math.round(139+(255-139)*k)+','+Math.round(124+(193-124)*k)+','+Math.round(255+(69-255)*k)+')':acc; h+='<circle cx="'+(45+c2*46)+'" cy="'+(55+r2*50)+'" r="11" fill="'+col+'"/>'; } } }
+      else if(mode===2){ var gap=k*0.55, n=6; for(var s=0;s<n;s++){ var a0=s/n*Math.PI*2, a1=a0+(1-gap)*Math.PI*2/n; var R=90; h+='<path d="M'+(160+R*Math.cos(a0))+' '+(130+R*Math.sin(a0))+' A'+R+' '+R+' 0 0 1 '+(160+R*Math.cos(a1))+' '+(130+R*Math.sin(a1))+'" fill="none" stroke="'+acc+'" stroke-width="10" stroke-linecap="round"/>'; } }
+      else { rnd.forEach(function(p,i){ var u=i/23, tx=30+u*260, ty=130+Math.sin(u*Math.PI*2)*80; var x=p[0]+(tx-p[0])*k, y=p[1]+(ty-p[1])*k; h+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+acc+'"/>'; }); }
+      svg.innerHTML=h; o.textContent=r.value+'%'; }
+    [].forEach.call(seg.children,function(b,i){ b.onclick=function(){ mode=i; [].forEach.call(seg.children,function(x,j){x.classList.toggle('on',j===i);}); t.innerHTML=T[i]; document.getElementById('m01-g-l').firstChild.nodeValue=L[i]+' '; r.value=0; draw(); }; });
+    r.oninput=draw; t.innerHTML=T[0]; document.getElementById('m01-g-l').firstChild.nodeValue=L[0]+' '; draw();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Practical tip</span><p>To check your own work, step back and <strong>squint</strong> or blur the image (Photoshop: <span class="menu">Filter → Blur → Gaussian Blur</span>). You will clearly see what catches the eye first even when the text becomes unreadable. If something other than the most important message is seen first, rethink the hierarchy. The <b>Blur test</b> button in the “Hierarchy panel” above does exactly this.</p></div>
+
+  <div class="w-quiz" data-title="Quick check: topic 1.5"><script type="application/json">
+  [{"q":"Which Gestalt principle is the idea that all buttons on a website have the same color based on?","o":["Oʻxshashlik","Yaqinlik","Yopiqlik","Continuity"],"a":0,"e":"Elements with the same color, shape or size are perceived as related."},
+   {"q":"According to Table 1.3, what does a diagonal line express?","o":["Movement, dynamics","Calm, stability","Luxury, order","Tradition, formality"],"a":0,"e":"A diagonal line means movement, which is why it is used a lot in sports posters."},
+   {"q":"How many font families are recommended in one project?","o":["Two, at most three","Only one","At least five","There is no limit"],"a":0,"e":"Many fonts bring disorder; 2–3 families are enough."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Review</h2>
+  <p class="lead-p">Tie together what you have learned in the lesson: match a term with its definition, match a period with its event, and put the historical events in the correct order.</p>
+  <div class="w-match" data-title="Term and definition"><script type="application/json">
+  [["Brif","A task document stating the project’s goal, audience, deadline and requirements"],["Kompozitsiya","Arranging elements in a unified, balanced and meaningfully connected way"],["Visual hierarchy","Guiding the viewer’s eye in order of importance"],["Tipografiya","The art of choosing fonts and arranging text so that it is readable and expressive"],["Yopiqlik","The eye fills in a shape that is not fully drawn by itself"],["Yaqinlik","Elements close to each other are seen as one group"],["Identifikatsiya","A logo and brand colors make an organization known"]]
+  </script></div>
+  <div class="w-match" data-title="Period and event"><script type="application/json">
+  [["Ancient period","Lascaux cave, hieroglyphs, invention of paper"],["Print and book arts period","Gutenberg, Herat school, Behzod"],["Modern design period","Art Nouveau, Bauhaus, Swiss style"],["Digital age","Macintosh, PostScript, Adobe and Corel programs"],["Age of artificial intelligence","Adobe Firefly, Generative Fill"]]
+  </script></div>
+  <div class="w-order" data-title="Put the historical events in chronological order"><script type="application/json">
+  ["Images in the Lascaux cave (~17,000 years ago)","Cai Lun improved the method of making paper (AD 105)","Gutenberg’s printing press (mid-15th century)","The Bauhaus school was founded (1919)","The Helvetica and Univers fonts (1957)","Apple Macintosh (1984)","Adobe Photoshop (1990)","Generative Fill (from 2023)"]
+  </script></div>
+  <div class="w-order" data-title="The logical path of a design project"><script type="application/json">
+  ["Get the brief from the client","Define the target audience and the channel","Choose the elements: color, shape, font","Build the composition and hierarchy","Check with the blur test","Deliver to the audience and evaluate the result"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+  <h2>Final test</h2>
+  <p class="lead-p">12 questions. After each answer, read the explanation — for the questions you got wrong, go back to the relevant section.</p>
+  <div class="w-quiz" data-title="Final test — Lecture 1"><script type="application/json">
+  [
+   {"q":"What mainly distinguishes graphic design from fine art?","o":["The designer always works from a task, with the audience and the result in mind","The designer works only on a computer","Color is not used in design","Design works are never beautiful"],"a":0,"e":"An artist expresses their own idea, while a designer works by working out who the message is for, what it is about, through which channel, and what result is expected."},
+   {"q":"How did Paul Rand define design?","o":["The relationship between content and form","Form follows function","Less is more","Color is the most important element"],"a":0,"e":"“Form follows function” is a Bauhaus principle; Paul Rand said “the relationship between content and form”."},
+   {"q":"Which link in the visual communication chain delivers the message?","o":["The channel (print, screen, street)","Buyurtmachi","Dizayner","Brif"],"a":0,"e":"Client → designer (visual code) → channel (delivery) → audience."},
+   {"q":"Which task of graphic design is the main one for an infographic and a road sign?","o":["Informing","Identifikatsiya","Aesthetic education","Persuading and motivating"],"a":0,"e":"The main requirement for such products is clarity and precision."},
+   {"q":"Who used the phrase “graphic design” in 1922?","o":["Uilyam Addison Dviggins","Pol Rend","Valter Gropius","Iogann Gutenberg"],"a":0,"e":"The American book designer W. A. Dwiggins called his own work this."},
+   {"q":"Who was a “lavvoh” in the Herat school of book arts?","o":["A page decorator","Xattot","Musavvir","A book binder"],"a":0,"e":"Lavvohs decorated the page; the calligrapher did the writing, the miniaturist did the miniature."},
+   {"q":"Which feature is NOT typical of the Swiss (International) style?","o":["Extra patterns and decorative serif fonts","Modular grid","Sans-serif fonts","Asymmetric composition"],"a":0,"e":"The Swiss style made the grid, sans-serif and asymmetry a standard; extra decoration is foreign to it."},
+   {"q":"Which program appeared in 1990?","o":["Adobe Photoshop","Adobe Illustrator","CorelDRAW","Adobe InDesign"],"a":0,"e":"Illustrator — 1987, CorelDRAW — 1989, Photoshop — 1990, InDesign — 1999."},
+   {"q":"How should you treat the phrase “the brain processes images 60,000 times faster than text” found in some sources?","o":["It has no scientific basis; always check numbers","It was proven by MIT","In fact it is 13,000 times","It applies only to children"],"a":0,"e":"In 2014, MIT scientists found that a person can recognize the content of an image in 13 milliseconds, but the figure “60,000 times” has no basis."},
+   {"q":"In which programs are logos and packaging mainly prepared?","o":["Adobe Illustrator, CorelDRAW","Adobe InDesign","After Effects","Faqat Photoshop"],"a":0,"e":"They are drawn in vector programs so that they do not lose quality at different sizes (Table 1.2)."},
+   {"q":"According to WCAG, what is the recommended minimum contrast ratio between normal text and background?","o":["4,5:1","1,5:1","2:1","10:1"],"a":0,"e":"4.5:1 is the minimum recommendation for normal text; 3:1 for large headings."},
+   {"q":"Find the answer that is <b>not</b> a way to create hierarchy.","o":["Writing all text at the same size","Differing the size of elements","Using color and contrast","Separating with white space"],"a":0,"e":"If everything is the same, nothing draws attention (the left poster in Fig. 1.5)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Review questions</h2>
+  <p class="lead-p">First put together an answer yourself, orally or in writing, then click the question and compare with the sample answer.</p>
+  <div class="qa-list">
+    <details class="qa"><summary>Define the concept of graphic design. How does it differ from fine art?</summary><p><b>Graphic design</b> is the activity of designing visual solutions that purposefully combine text, images, color, shape and space to deliver information to a specific audience in a clear, memorable and effective way. An artist creates a work first of all to express their own idea and feelings. A designer always works <b>from a task</b>: they work out who the message is for, what it is about, through which channel, and what result is expected. That is why a design work is judged not by “beautiful or not”, but by the criterion “did it do the job or not”. In Paul Rand’s words: “design is the relationship between content and form”.</p></details>
+    <details class="qa"><summary>List the main tasks of graphic design and give an example for each.</summary><p>The main purpose is to deliver information to the target audience correctly, quickly and effectively. The tasks: <b>1) Informing</b> – a timetable, a road sign, an infographic, a textbook page (requirement: clarity, precision). <b>2) Identification</b> – a logo, brand colors and fonts (sets the organization apart, makes it known). <b>3) Persuading and motivating</b> – an advertising poster, a banner, a social campaign (calling to buy, to sign up, to live a healthy lifestyle). <b>4) Organizing</b> – a newspaper, a magazine, a website, an app interface (dividing information into sections). <b>5) Aesthetic education</b> – well-thought-out design makes the surroundings beautiful and raises visual culture.</p></details>
+    <details class="qa"><summary>Name the periods in the history of graphic design and the key events of each period.</summary><p><b>Ancient period</b> (BCE – 14th century): images in the Lascaux cave (~17,000 years ago), pictograms and hieroglyphs, writing; AD 105 – Cai Lun improved the method of making paper. <b>Print and book arts period</b> (15th–19th centuries): Gutenberg’s printing press with movable metal letters (Mainz); the Herat school of book arts, the miniatures of Kamoliddin Behzod. <b>Modern design period</b> (1890–1980): color lithography, Chéret, Toulouse-Lautrec, Mucha – Art Nouveau; 1919 – Bauhaus (Gropius, “form follows function”); the 1950s – the Swiss style, 1957 – Helvetica and Univers. <b>Digital age</b> (from 1984): Macintosh, 1985 – PageMaker and PostScript (desktop publishing); Illustrator 1987, CorelDRAW 1989, Photoshop 1990, InDesign 1999; web, apps, SMM. <b>Age of artificial intelligence</b> (from 2023): Adobe Firefly, Generative Fill, Generative Recolor – the responsibility stays with the designer.</p></details>
+    <details class="qa"><summary>Which directions of graphic design do you know, and what programs are used in them?</summary><p><b>Branding</b> (logo, brand style, brand book) – Illustrator, CorelDRAW. <b>Advertising design</b> (poster, banner, flyer, billboard) – Photoshop, CorelDRAW. <b>Publishing design</b> (book, magazine, newspaper, brochure) – InDesign. <b>Illustration</b> (vector drawing, icon, infographic) – Illustrator. <b>Digital design</b> (SMM graphics, web banner, interface mockup) – Photoshop, Figma. <b>Motion design</b> (animated GIF, video graphics) – Photoshop (Timeline), After Effects. <b>Packaging design</b> (box, label, tag) – Illustrator, CorelDRAW.</p></details>
+    <details class="qa"><summary>What is visual hierarchy and by which methods can it be created?</summary><p><b>Visual hierarchy</b> is ranking elements by importance and guiding the viewer’s eye in a set order. A person sees first the largest or brightest element, then the text close to it, then the details. The methods: <b>size</b> (the important element is larger), <b>color and contrast</b> (brighter), <b>position</b> (the top and the left part are read first), <b>white space</b> (an element with empty space around it stands out), <b>font weight</b>. Usually three levels are enough: heading, main information, extra details. The way to check is to squint or blur with Gaussian Blur.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Independent work</h2>
+  <p><strong>Independent study topic 1</strong> of the course syllabus – “The formation of graphic design, stages of its development and modern trends” (6 hours). The work is added to the portfolio.</p>
+  <ol class="num-list">
+    <li>Photograph 10 outdoor ads, packages or logos in your city, classify them by the directions of graphic design, and write in a table which task each one does (information, identification, motivation, organizing, aesthetics).</li>
+    <li>Choose one work or event from each period in Table 1.1 and prepare a one-page “timeline” infographic.</li>
+    <li>Analyze the hierarchy of one of the works you photographed: in what order does the eye move? Apply the blur test and write the result in 3–4 sentences.</li>
+  </ol>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>Summary</h2>
+  <div class="takeaways">
+    <div><b>Design is a task</b>Graphic design is not for beauty but for delivering information to the audience correctly, quickly and effectively. The criterion: was the task done?</div>
+    <div><b>Communication chain</b>Client → designer → channel → audience. Everything starts with a clear brief.</div>
+    <div><b>5 tasks</b>Informing, identification, persuading and motivating, organizing, aesthetic education.</div>
+    <div><b>5 periods</b>Ancient → print and book arts (Gutenberg, Behzod) → modern (Bauhaus, Swiss) → digital (1984) → artificial intelligence (2023).</div>
+    <div><b>Direction = program</b>Branding and packaging — Illustrator/CorelDRAW; advertising — Photoshop; publishing — InDesign.</div>
+    <div><b>Elements and principles</b>Point, line, shape, color, texture, space — combined with balance, contrast, rhythm, alignment and proportion.</div>
+    <div><b>Hierarchy</b>Size, color, position, white space, weight; three levels are enough. Check with the blur test.</div>
+    <div><b>Responsibility</b>Copyright, truthful messages and a contrast of at least 4.5:1 — professional ethics.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Your result in the lesson</h2>
+  <p style="color:var(--text-2);margin:0">Results are saved in this browser. Read all the sections and complete the exercises.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Print / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><span class="ph"></span><a class="next" href="02_Adobe_Photoshop_dasturida_interfeys_va_qatlamlar_bilan_ishla.html"><small>Next lesson →</small><b>Lecture 2. Working with the interface and layers in Adobe Photoshop</b></a></nav>
+<footer class="foot">Based on the textbook “Computer Graphics” by Djuraboyev M.K., Hakimov B.M. · Andijan State University · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' sections'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Check your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'A good result. Look again at the questions you got wrong.':p>=56?'Satisfactory. Read the topic through once more.':'Read the topic again and take the test once more.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' correct answers (out of '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Retake</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'False')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Again'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pair');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click the item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('First choose from the left column'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ordering','Put in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Drag the items or use the ↑ ↓ buttons to put them in the correct order, then click “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Excellent.':'<b>'+got+' / '+data.length+'</b> items are in place. Rearrange the ones marked red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ordering'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Open all'), b=el('button','btn sm','Close all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>List of all shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which key?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>In a row: <b>'+streak+'</b></span><span>Record: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Learn by clicking the dots');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Choose a dot</b><p>Click the numbered dots on the picture — the role of each element appears here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' learned'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual task','Find your variant');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the class register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g. 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your variant — number '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+', with the list repeating, corresponds to variant '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' points'):(n+' / '+items.length+' done'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' pts</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Resume';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time is up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall score in exercises</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all results and marks in this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Trials</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Do each trial in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Open all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Done: <b>'+d+' / '+data.length+'</b>'+(p?' · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Trial predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Close all':'Open all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Trial '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — do it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why does this happen? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Learning is more effective if you predict first. Open the explanation anyway?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

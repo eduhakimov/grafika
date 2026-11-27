@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Graphics — Interactive Lessons</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+
+.hub-hero .kicker{display:inline-flex;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3);position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 70px}
+.hub-hero{margin:34px 0 26px;padding:clamp(28px,5vw,60px);border-radius:32px;border:1px solid var(--line);position:relative;overflow:hidden;background:var(--surface)}
+.hub-hero .blobs{position:absolute;inset:0;pointer-events:none}
+.hub-hero .blobs i{position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(70px);opacity:.45}
+.hub-hero h1{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800;line-height:1.02;margin:16px 0;position:relative;max-width:14ch}
+.hub-hero h1 span{background:linear-gradient(90deg,#31A8FF,#FF9A00,#3DD68C,#FF3D7F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub-hero p{position:relative;color:var(--text-2);font-size:1.1rem;max-width:60ch}
+.hub-hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 28px}
+.progs div{padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.progs b{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 1rem var(--f-display);color:#0B0D14;flex:none}
+.progs span{font-size:.9rem;color:var(--text-2)}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 18px;position:sticky;top:58px;z-index:20;padding:10px 0;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px)}
+.toolbar input{flex:1;min-width:220px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit}
+.group-h{display:flex;align-items:baseline;gap:14px;margin:38px 0 16px}
+.group-h h2{font-size:1.7rem} .group-h span{color:var(--muted)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.lcard{--c:139,124,255;display:flex;flex-direction:column;padding:20px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(var(--c),.13),var(--surface) 55%);text-decoration:none;color:var(--text);transition:.25s;position:relative;overflow:hidden}
+.lcard:hover{transform:translateY(-4px);border-color:rgba(var(--c),.6);box-shadow:0 14px 40px rgba(var(--c),.15)}
+.lcard[data-prog=ps]{--c:49,168,255}.lcard[data-prog=ai]{--c:255,154,0}.lcard[data-prog=cdr]{--c:61,214,140}.lcard[data-prog=id]{--c:255,61,127}
+.lc-top{display:flex;justify-content:space-between;align-items:center}
+.lc-badge{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgb(var(--c));color:#0B0D14;font:800 .85rem var(--f-display)}
+.lc-no{font:800 2.2rem/1 var(--f-display);color:transparent;-webkit-text-stroke:1.2px rgba(var(--c),.6)}
+.lcard h3{font-size:1.08rem;margin:14px 0 6px;line-height:1.3}
+.lcard p{margin:0;color:var(--text-2);font-size:.88rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lc-foot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;color:var(--muted)}
+.lc-prog{flex:1;max-width:90px;height:5px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.lc-prog i{display:block;height:100%;width:0;background:rgb(var(--c))}
+.lcard.hide{display:none}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:40px}
+</style><meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="gd">
+<header class="topbar"><a class="brand" href="index.html"><span class="logo">CG</span><span>Computer Graphics</span></a><span class="crumb">/ Interactive lessons</span>
+<div class="actions"><button class="icon-btn" id="themeBtn" type="button" aria-label="Mode">☀</button></div></header>
+<div class="wrap">
+<section class="hub-hero"><div class="blobs"><i style="background:#31A8FF;left:-60px;top:-60px"></i><i style="background:#FF3D7F;right:-40px;top:20px"></i><i style="background:#FF9A00;left:40%;bottom:-140px"></i></div>
+<span class="kicker">ADU · Department of Computer Engineering · 2026–2027</span>
+<h1>Computer <span>graphics</span></h1>
+<p>Interactive lessons based on the textbook “Computer Graphics”: 15 lectures and 21 practical classes. Each lesson has theory, pictures, interface maps, quizzes, simulators and step-by-step practical tasks — you can learn on your own, even without a teacher.</p>
+<div class="meta"><span class="chip">📘 <b>15</b> lectures</span><span class="chip">🛠 <b>21</b> practical classes</span><span class="chip">🎓 60610100 – Information Systems and Technologies</span><span class="chip">✍ Djuraboyev M.K., Hakimov B.M.</span></div>
+</section>
+<div class="progs"><div><b style="background:#8B7CFF">GD</b><span>Graphic design theory</span></div><div><b style="background:#31A8FF">Ps</b><span>Adobe Photoshop</span></div><div><b style="background:#FF9A00">Ai</b><span>Adobe Illustrator</span></div><div><b style="background:#3DD68C">Cd</b><span>CorelDRAW</span></div><div><b style="background:#FF3D7F">Id</b><span>Adobe InDesign</span></div></div>
+<div class="toolbar"><input id="q" type="search" placeholder="Search by topic or program…"><div class="seg" id="flt"><button class="on" data-p="">All</button><button data-p="ps">Ps</button><button data-p="ai">Ai</button><button data-p="cdr">CorelDRAW</button><button data-p="id">InDesign</button><button data-p="gd">Theory</button></div></div>
+<div class="group-h"><h2>Lectures</h2><span>15 topics · 1_Maruza_darslari</span></div>
+<div class="lgrid"><a class="lcard" data-prog="gd" data-id="M01" data-q="grafik dizayn faniga kirish grafik dizayn" href="1_Maruza_darslari/01_Grafik_dizayn_faniga_kirish.html">
+  <div class="lc-top"><span class="lc-badge">GD</span><span class="lc-no">01</span></div>
+  <h3>Introduction to Graphic Design</h3>
+  <p>Posters, logos, app icons, the label on a tea box — behind all of them are a clear purpose and carefully considered decisions. In this lesson you will learn what graphic design is, how it developed and what directions it has, and you will explore the “building blocks” of any work — composition, color, shape, typography and visual hierarchy — through live demonstrations.</p>
+  <div class="lc-foot"><span>Graphic design</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="M02" data-q="adobe photoshop dasturida interfeys va qatlamlar bilan ishlash adobe photoshop" href="1_Maruza_darslari/02_Adobe_Photoshop_dasturida_interfeys_va_qatlamlar_bilan_ishla.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">02</span></div>
+  <h3>Working with the Interface and Layers in Adobe Photoshop</h3>
+  <p>You will learn to read the Photoshop 2026 window like a “map”, recognize the main tools, and work non-destructively with the foundation of any design — layers, masks and Layer Styles.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="M03" data-q="adobe photoshop dasturida rang nazariyasi va effektlar adobe photoshop" href="1_Maruza_darslari/03_Adobe_Photoshop_dasturida_rang_nazariyasi_va_effektlar.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">03</span></div>
+  <h3>Color Theory and Effects in Adobe Photoshop</h3>
+  <p>Color is a designer’s most powerful tool. In this lesson, through live demonstrations, you will learn how color appears, why screen and print colors differ, how to build a harmonious palette, and how to control color in Photoshop with adjustment layers, blending modes and filters.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="M04" data-q="adobe photoshop dasturida poster dizayni adobe photoshop" href="1_Maruza_darslari/04_Adobe_Photoshop_dasturida_poster_dizayni.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">04</span></div>
+  <h3>Poster Design in Adobe Photoshop</h3>
+  <p>A poster on the street must grab attention in a few seconds and deliver its message. In this lesson, through live demonstrations, you will learn poster types, composition grids, the visual center, color and font harmony, and how to prepare a poster for print in Photoshop.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="M05" data-q="adobe photoshop dasturida vizual metafora va semiotika adobe photoshop" href="1_Maruza_darslari/05_Adobe_Photoshop_dasturida_vizual_metafora_va_semiotika.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">05</span></div>
+  <h3>Visual Metaphor and Semiotics in Adobe Photoshop</h3>
+  <p>A leaf inside a light bulb says “green energy” without a single word. In this lesson you will learn how signs carry meaning (semiotics), how a new idea is born from two images (visual metaphor), and how to create it in Photoshop through photomontage.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="M06" data-q="adobe photoshop dasturida animatsiyalar bilan ishlash adobe photoshop" href="1_Maruza_darslari/06_Adobe_Photoshop_dasturida_animatsiyalar_bilan_ishlash.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">06</span></div>
+  <h3>Working with Animation in Adobe Photoshop</h3>
+  <p>Bring a still image to life: using frames, delay, tween and keyframes, you will learn to create a bouncing ball, an animated banner and a GIF sticker — all in Photoshop’s Timeline panel.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="M07" data-q="adobe photoshop dasturida banner dizayni adobe photoshop" href="1_Maruza_darslari/07_Adobe_Photoshop_dasturida_banner_dizayni.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">07</span></div>
+  <h3>Banner Design in Adobe Photoshop</h3>
+  <p>A user looks at a banner for only 1–2 seconds. You will learn to design digital and print banners that deliver the message in that moment, adapt them to standard sizes and export them correctly.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ai" data-id="M08" data-q="adobe illustrator dasturiga kirish va uning interfeysi adobe illustrator" href="1_Maruza_darslari/08_Adobe_Illustrator_dasturiga_kirish_va_uning_interfeysi.html">
+  <div class="lc-top"><span class="lc-badge">Ai</span><span class="lc-no">08</span></div>
+  <h3>Introduction to Adobe Illustrator and Its Interface</h3>
+  <p>The first step into the world of vector graphics: why a logo stays sharp at both 2 cm and 5 meters, how a Bézier curve “lives”, and what is where in the Illustrator 2026 window — you will try it all by hand.</p>
+  <div class="lc-foot"><span>Adobe Illustrator</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ai" data-id="M09" data-q="adobe illustrator dasturida qurilmalar qatori hamda ular bilan ishlash adobe illustrator" href="1_Maruza_darslari/09_Adobe_Illustrator_dasturida_qurilmalar_qatori_hamda_ular_bil.html">
+  <div class="lc-top"><span class="lc-badge">Ai</span><span class="lc-no">09</span></div>
+  <h3>The Toolbar and Working with Tools in Adobe Illustrator</h3>
+  <p>The Illustrator toolbar is a designer’s “toolbox”. In this lesson, in live demonstrations, you will try by hand selecting, drawing with the Pen, building complex shapes with Pathfinder and Shape Builder, and precisely transforming and aligning objects.</p>
+  <div class="lc-foot"><span>Adobe Illustrator</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ai" data-id="M10" data-q="adobe illustrator dasturida brand book hamda eksport turlari adobe illustrator" href="1_Maruza_darslari/10_Adobe_Illustrator_dasturida_Brand_Book_hamda_eksport_turlari.html">
+  <div class="lc-top"><span class="lc-badge">Ai</span><span class="lc-no">10</span></div>
+  <h3>Brand Book and Export Types in Adobe Illustrator</h3>
+  <p>How is a brand recognized in the same way from a shop counter to a mobile app icon? In this lesson you will study the structure of a Brand Book, logo clear space and color systems (Pantone, CMYK, RGB, HEX) in live demonstrations, and learn to export correctly from Illustrator to AI, EPS, PDF, SVG and PNG.</p>
+  <div class="lc-foot"><span>Adobe Illustrator</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="cdr" data-id="M11" data-q="coreldraw dasturida vektor grafikasi va shakllar coreldraw" href="1_Maruza_darslari/11_CorelDRAW_dasturida_vektor_grafikasi_va_shakllar.html">
+  <div class="lc-top"><span class="lc-badge">Cd</span><span class="lc-no">11</span></div>
+  <h3>Vector Graphics and Shapes in CorelDRAW</h3>
+  <p>You will get to know CorelDRAW, the “workhorse” of advertising agencies and print shops: you will read the interface, draw parametric shapes, control nodes, build complex shapes with Weld/Trim/Intersect, and set up color, outline and transparency at a professional level.</p>
+  <div class="lc-foot"><span>CorelDRAW</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="cdr" data-id="M12" data-q="coreldraw dasturida matn va logotip dizayni coreldraw" href="1_Maruza_darslari/12_CorelDRAW_dasturida_matn_va_logotip_dizayni.html">
+  <div class="lc-top"><span class="lc-badge">Cd</span><span class="lc-no">12</span></div>
+  <h3>Text and Logo Design in CorelDRAW</h3>
+  <p>A letter is the building block of a logo. In this lesson you will learn to work with text in CorelDRAW professionally, tell logo types apart, and follow the path from an idea to a finished mark step by step.</p>
+  <div class="lc-foot"><span>CorelDRAW</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="cdr" data-id="M13" data-q="coreldraw dasturida banner va reklama dizayni coreldraw" href="1_Maruza_darslari/13_CorelDRAW_dasturida_banner_va_reklama_dizayni.html">
+  <div class="lc-top"><span class="lc-badge">Cd</span><span class="lc-no">13</span></div>
+  <h3>Banner and Advertising Design in CorelDRAW</h3>
+  <p>A driver looks at a billboard for only 3 seconds. You will learn how to design an ad that delivers its message in those 3 seconds, lay it out in CorelDRAW and hand it over to the print shop without errors.</p>
+  <div class="lc-foot"><span>CorelDRAW</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="M14" data-q="adobe indesign dasturida tipografiya asoslari adobe indesign" href="1_Maruza_darslari/14_Adobe_InDesign_dasturida_tipografiya_asoslari.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">14</span></div>
+  <h3>Typography Basics in Adobe InDesign</h3>
+  <p>A reader doesn’t notice good typography — they simply enjoy reading the text. In this lecture you will learn font groups and anatomy, points and picas, text frames in InDesign, character and paragraph settings, and styles that update the whole publication in one click.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="M15" data-q="adobe indesign dasturida grid, maket va broshyura dizayni adobe indesign" href="1_Maruza_darslari/15_Adobe_InDesign_dasturida_grid_maket_va_broshyura_dizayni.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">15</span></div>
+  <h3>Grid, Layout and Brochure Design in Adobe InDesign</h3>
+  <p>The invisible grid is the “skeleton” of every beautiful magazine, catalog and brochure. In this lesson you will build a grid, manage hundreds of pages at once with Parent pages, see booklet folding types live, and prepare a publication for the print shop without errors.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a></div>
+<div class="group-h"><h2>Practical classes</h2><span>21 classes · 2_Amaliy_mashgulotlar</span></div>
+<div class="lgrid"><a class="lcard" data-prog="gd" data-id="A01" data-q="grafik dizayn asoslari va yoʻnalishlari bilan tanishuv grafik dizayn" href="2_Amaliy_mashgulotlar/01_Grafik_dizayn_asoslari_va_yonalishlari_bilan_tanishuv.html">
+  <div class="lc-top"><span class="lc-badge">GD</span><span class="lc-no">01</span></div>
+  <h3>Introduction to the Basics and Directions of Graphic Design</h3>
+  <p>A designer’s first professional skill is the ability to see. In this class you will tell ready-made design samples apart by direction, analyze them as annotated diagrams using six criteria, and rate them with a 1–5 point table.</p>
+  <div class="lc-foot"><span>Graphic design</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="A02" data-q="adobe photoshop interfeysi va qatlamlar bilan ishlash adobe photoshop" href="2_Amaliy_mashgulotlar/02_Adobe_Photoshop_interfeysi_va_qatlamlar_bilan_ishlash.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">02</span></div>
+  <h3>Adobe Photoshop Interface and Working with Layers</h3>
+  <p>You will customize your workspace and assemble a layered 1080×1350 px advertising collage for a local product: mask, Smart Object, Drop Shadow, Clipping Mask and adjustment layer — all in one practical task.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="A03" data-q="rang nazariyasi asosida murakkab kompozitsiya yaratish adobe photoshop" href="2_Amaliy_mashgulotlar/03_Rang_nazariyasi_asosida_murakkab_kompozitsiya_yaratish.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">03</span></div>
+  <h3>Creating a Complex Composition Based on Color Theory</h3>
+  <p>Three different moods from one photo: “warm evening”, “cool morning” and “retro poster”. You will learn in practice to control color with adjustment layers and blending modes, extract a palette from a photo and place the result nicely on an A4 sheet.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ai" data-id="A04" data-q="adobe illustrator interfeysi va ishchi maydonni sozlash adobe illustrator" href="2_Amaliy_mashgulotlar/04_Adobe_Illustrator_interfeysi_va_ishchi_maydonni_sozlash.html">
+  <div class="lc-top"><span class="lc-badge">Ai</span><span class="lc-no">04</span></div>
+  <h3>Adobe Illustrator Interface and Workspace Setup</h3>
+  <p>A poster, flyer, business card and Instagram post in one file — four different artboards with the correct bleed and color mode. Then you will create a customized workspace and a reusable .ait template.</p>
+  <div class="lc-foot"><span>Adobe Illustrator</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ai" data-id="A05" data-q="adobe illustrator instrumentlari va geometrik shakllar bilan ishlash adobe illustrator" href="2_Amaliy_mashgulotlar/05_Adobe_Illustrator_instrumentlari_va_geometrik_shakllar_bilan.html">
+  <div class="lc-top"><span class="lc-badge">Ai</span><span class="lc-no">05</span></div>
+  <h3>Working with Adobe Illustrator Tools and Geometric Shapes</h3>
+  <p>How is a professional pictogram born from a circle, a rectangle and a few lines? With shape tools, the Pen Tool, Pathfinder and Shape Builder you will build a “cloudy rain” weather icon from scratch.</p>
+  <div class="lc-foot"><span>Adobe Illustrator</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ai" data-id="A06" data-q="adobe illustrator’da vektorli illyustratsiya va ikonalar toʻplami adobe illustrator" href="2_Amaliy_mashgulotlar/06_Adobe_Illustratorda_vektorli_illyustratsiya_va_ikonalar_topl.html">
+  <div class="lc-top"><span class="lc-badge">Ai</span><span class="lc-no">06</span></div>
+  <h3>Vector Illustration and an Icon Set in Adobe Illustrator</h3>
+  <p>You will design a set of 8 icons in a single style based on a keyline grid: try the pixel grid, stroke width and optical balance in live demonstrations, then export the set as SVG and PNG at 1x/2x/3x.</p>
+  <div class="lc-foot"><span>Adobe Illustrator</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ai" data-id="A07" data-q="brend-buk elementlarini yaratish va fayllarni eksport qilish adobe illustrator" href="2_Amaliy_mashgulotlar/07_Brend_buk_elementlarini_yaratish_va_fayllarni_eksport_qilish.html">
+  <div class="lc-top"><span class="lc-badge">Ai</span><span class="lc-no">07</span></div>
+  <h3>Creating Brand Book Elements and Exporting Files</h3>
+  <p>You have a logo — now you turn it into a “law”: you will create an 8-page mini brand book, set the clear space and minimum size, work with Global colors, and hand over to the client an orderly brand package in AI, EPS, SVG, PDF and PNG formats.</p>
+  <div class="lc-foot"><span>Adobe Illustrator</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="cdr" data-id="A08" data-q="coreldraw dasturida vektor obyektlar va shakllar bilan ishlash coreldraw" href="2_Amaliy_mashgulotlar/08_CorelDRAW_dasturida_vektor_obyektlar_va_shakllar_bilan_ishla.html">
+  <div class="lc-top"><span class="lc-badge">Cd</span><span class="lc-no">08</span></div>
+  <h3>Working with Vector Objects and Shapes in CorelDRAW</h3>
+  <p>From simple rectangles, circles and triangles you will assemble a flat-style mountain landscape: a fir tree with Weld, a snow cap with Intersect, a ridge with Trim, depth with color — and hand in the work with an orderly Objects structure.</p>
+  <div class="lc-foot"><span>CorelDRAW</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="cdr" data-id="A09" data-q="coreldraw dasturida logotip va matn bilan ishlash coreldraw" href="2_Amaliy_mashgulotlar/09_CorelDRAW_dasturida_logotip_va_matn_bilan_ishlash.html">
+  <div class="lc-top"><span class="lc-badge">Cd</span><span class="lc-no">09</span></div>
+  <h3>Working with Logo and Text in CorelDRAW</h3>
+  <p>Today you will create the combined “GULSHAN” logo for a flower shop, from sketch to finished files: you will choose a font, place the text along an arc, give the letters lettering treatment and put the logo through tests.</p>
+  <div class="lc-foot"><span>CorelDRAW</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="cdr" data-id="A10" data-q="coreldraw dasturida banner va reklama maketi coreldraw" href="2_Amaliy_mashgulotlar/10_CorelDRAW_dasturida_banner_va_reklama_maketi.html">
+  <div class="lc-top"><span class="lc-badge">Cd</span><span class="lc-no">10</span></div>
+  <h3>Banner and Advertising Layout in CorelDRAW</h3>
+  <p>A roll-up banner at an exhibition and an A5 flyer handed out by hand — one brand, two formats. In this class you will learn to divide an ad layout into zones, calculate bleed and the safe area, and prepare the layout correctly for the print shop and social media.</p>
+  <div class="lc-foot"><span>CorelDRAW</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="A11" data-q="adobe indesign’da tipografiya va matn bloklari bilan ishlash adobe indesign" href="2_Amaliy_mashgulotlar/11_Adobe_InDesignda_tipografiya_va_matn_bloklari_bilan_ishlash.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">11</span></div>
+  <h3>Working with Typography and Text Blocks in Adobe InDesign</h3>
+  <p>You will lay out from scratch the “Reading Culture” article page for a student magazine: two columns, a baseline grid, an initial, a lead and six styles. At the end you will see with your own eyes how changing the body text style by a single number updates the whole article at once.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="A12" data-q="adobe indesign’da grid tizimi va sahifa maketi adobe indesign" href="2_Amaliy_mashgulotlar/12_Adobe_InDesignda_grid_tizimi_va_sahifa_maketi.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">12</span></div>
+  <h3>Grid System and Page Layout in Adobe InDesign</h3>
+  <p>We build the grid not “by eye” but with a calculator: calculating every millimeter of an A4 magazine page, we assemble a travel magazine spread on the “Silk Road” theme on a 6-column modular grid.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="A13" data-q="adobe indesign’da koʻp sahifali broshyura yaratish adobe indesign" href="2_Amaliy_mashgulotlar/13_Adobe_InDesignda_kop_sahifali_broshyura_yaratish.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">13</span></div>
+  <h3>Creating a Multi-Page Brochure in Adobe InDesign</h3>
+  <p>From the flatplan to the print shop: we assemble an 8-page A5 information brochure with Parent pages, automatic page numbers, a styles system and a QR code, then print it with Print Booklet and check it by folding it with your own hands.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="A14" data-q="adobe photoshop’da poster va vizual kompozitsiya yaratish adobe photoshop" href="2_Amaliy_mashgulotlar/14_Adobe_Photoshopda_poster_va_vizual_kompozitsiya_yaratish.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">14</span></div>
+  <h3>Creating a Poster and Visual Composition in Adobe Photoshop</h3>
+  <p>From an idea to thumbnail sketches, and from sketches to a finished A3 social poster: in this class you go through the full work cycle — concept, grid, visual hierarchy and Photoshop 2026 tools.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="ps" data-id="A15" data-q="photoshop’da vizual metafora va semiotik belgilar asosida kompozitsiya adobe photoshop" href="2_Amaliy_mashgulotlar/15_Photoshopda_vizual_metafora_va_semiotik_belgilar_asosida_kom.html">
+  <div class="lc-top"><span class="lc-badge">Ps</span><span class="lc-no">15</span></div>
+  <h3>Composition Based on Visual Metaphor and Semiotic Signs in Photoshop</h3>
+  <p>Combine two familiar images to give birth to a third — a new meaning. In this class you will create a conceptual poster that tells an idea without words, only in the language of imagery.</p>
+  <div class="lc-foot"><span>Adobe Photoshop</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="A16" data-q="adobe indesign’da interaktiv pdf hujjat yaratish adobe indesign" href="2_Amaliy_mashgulotlar/16_Adobe_InDesignda_interaktiv_PDF_hujjat_yaratish.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">16</span></div>
+  <h3>Creating an Interactive PDF Document in Adobe InDesign</h3>
+  <p>A document for the screen, not for paper: we create an electronic catalog with navigation using hyperlinks, bookmarks and buttons with states, export it as an Interactive PDF and test it in different viewers.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="gd" data-id="A17" data-q="portfolio sahifalari dizayni grafik dizayn" href="2_Amaliy_mashgulotlar/17_Portfolio_sahifalari_dizayni.html">
+  <div class="lc-top"><span class="lc-badge">GD</span><span class="lc-no">17</span></div>
+  <h3>Portfolio Pages Design</h3>
+  <p>From the works you created during the course, you choose the strongest 8 and present them on portfolio pages in a single style as “problem → process → result” case studies, then prepare the portfolio as a PDF and for Behance.</p>
+  <div class="lc-foot"><span>Graphic design</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="gd" data-id="A18" data-q="tayyor dizaynlarni tahlil qilish va tanqidiy baholash grafik dizayn" href="2_Amaliy_mashgulotlar/18_Tayyor_dizaynlarni_tahlil_qilish_va_tanqidiy_baholash.html">
+  <div class="lc-top"><span class="lc-badge">GD</span><span class="lc-no">18</span></div>
+  <h3>Analyzing and Critically Evaluating Finished Designs</h3>
+  <p>From describing to evaluating: in this class you score design works with a six-criteria rubric, compare the results on a radar chart, and learn to give constructive criticism that helps improve the work without offending the author.</p>
+  <div class="lc-foot"><span>Graphic design</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="gd" data-id="A19" data-q="yakuniy loyiha va uning taqdimoti grafik dizayn" href="2_Amaliy_mashgulotlar/19_Yakuniy_loyiha_va_uning_taqdimoti.html">
+  <div class="lc-top"><span class="lc-badge">GD</span><span class="lc-no">19</span></div>
+  <h3>The Final Project and Its Presentation</h3>
+  <p>Combine everything you learned during the course into one real project: from the brief, through the stages of design thinking, to finished products, orderly files and a convincing 10-minute defense.</p>
+  <div class="lc-foot"><span>Graphic design</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="A20" data-q="adobe indesign’da gazeta sahifalarini maketlash adobe indesign" href="2_Amaliy_mashgulotlar/20_Adobe_InDesignda_gazeta_sahifalarini_maketlash.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">20</span></div>
+  <h3>Laying Out Newspaper Pages in Adobe InDesign</h3>
+  <p>A newspaper is the art of strict rules and clear hierarchy. Based on a modular grid, we place the nameplate, headlines, columns, photo and footer to create the A3 front page of a university newspaper.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a><a class="lcard" data-prog="id" data-id="A21" data-q="adobe indesign’da jurnal muqovasi va ichki sahifalari adobe indesign" href="2_Amaliy_mashgulotlar/21_Adobe_InDesignda_jurnal_muqovasi_va_ichki_sahifalari.html">
+  <div class="lc-top"><span class="lc-badge">Id</span><span class="lc-no">21</span></div>
+  <h3>Magazine Cover and Inside Pages in Adobe InDesign</h3>
+  <p>A cover that grabs attention in 3 seconds on a kiosk shelf and inside pages in a single style: masthead, teasers, spread, pull quote, infographic — all based on Parent pages. As an extra topic, we will also learn to create images with generative AI.</p>
+  <div class="lc-foot"><span>Adobe InDesign</span><span class="lc-prog"><i></i></span></div>
+</a></div>
+<div class="howto">
+<div class="feature"><div class="ic">1</div><h4>Read</h4><p>Read the sections in order. The table of contents on the left marks the sections you have read.</p></div>
+<div class="feature"><div class="ic">2</div><h4>Try it</h4><p>Reinforce the concepts with interactive demonstrations, interface maps and flip cards.</p></div>
+<div class="feature"><div class="ic">3</div><h4>Do it</h4><p>In the practical classes, do the steps in the program and click the “Done” button.</p></div>
+<div class="feature"><div class="ic">4</div><h4>Check</h4><p>Assess yourself with quizzes, matching exercises and simulators. Your result is saved in the browser.</p></div>
+</div>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. “Computer Graphics”. Textbook. – Andijan: ADU, 2026</footer>
+</div>
+<script>
+(function(){var r=document.documentElement;document.getElementById('themeBtn').onclick=function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('kg26:theme',t)}catch(e){}};
+var cards=[].slice.call(document.querySelectorAll('.lcard')),q=document.getElementById('q'),p='';
+function f(){var s=q.value.trim().toLowerCase();cards.forEach(function(c){c.classList.toggle('hide',!((!p||c.dataset.prog===p)&&(!s||c.dataset.q.indexOf(s)>-1)))})}
+q.addEventListener('input',f);[].slice.call(document.querySelectorAll('#flt button')).forEach(function(b){b.onclick=function(){[].slice.call(document.querySelectorAll('#flt button')).forEach(function(x){x.classList.remove('on')});b.classList.add('on');p=b.dataset.p;f()}});
+cards.forEach(function(c){try{var s=JSON.parse(localStorage.getItem('kg26:'+c.dataset.id+':seen')||'{}'),t=JSON.parse(localStorage.getItem('kg26:'+c.dataset.id+':secTotal')||'0');var n=Object.keys(s).length;if(t)c.querySelector('.lc-prog i').style.width=Math.min(100,n/t*100)+'%'}catch(e){}});})();
+</script></body></html>

@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 15. Grid, layout and brochure design in Adobe InDesign — Computer Graphics</title>
+<meta name="description" content="The invisible grid is the “skeleton” of every beautiful magazine, catalog and brochure. In this lesson you will build a grid, manage hundreds of pages at once with Parent pages, see how leaflets fold, and prepare a publication for the print shop without errors.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="id">
+<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "id", "title": "Grid, layout and brochure design in Adobe InDesign", "lead": "The invisible grid is the “skeleton” of every beautiful magazine, catalog and brochure. In this lesson you will build a grid, manage hundreds of pages at once with Parent pages, see how leaflets fold, and prepare a publication for the print shop without errors.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the modular grid and its elements (margin, column, gutter, module, baseline grid) and tell the grid types apart", "set up the parameters of a new InDesign document correctly (Intent, Facing Pages, Columns, Margins, Bleed and Slug)", "create Parent pages and add automatic page numbers and a chapter running header", "describe the ways a leaflet can fold and why a stitched brochure has a multiple of 4 pages", "design a multi-page brochure step by step", "get a publication ready for print with Preflight, Links, Package and PDF export"], "plan": ["The modular grid and its elements", "Setting up the document, margins, columns and guides in InDesign", "Parent (Master) pages and page numbers", "Types of brochures and designing a multi-page publication", "Preparing a publication for print: Preflight, Package and export"], "file": "15_Adobe_InDesign_dasturida_grid_maket_va_broshyura_dizayni.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Id</span><span>Computer Graphics</span></a>\n  <span class="crumb">/ Lecture / Lecture 15</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Change theme color" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Progress: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Lecture · Adobe InDesign</span>
+  <h1>Grid, layout and brochure design in Adobe InDesign</h1>
+  <p class="lead">The invisible grid is the “skeleton” of every beautiful magazine, catalog and brochure. In this lesson you will build a grid, manage hundreds of pages at once with Parent pages, see how leaflets fold, and prepare a publication for the print shop without errors.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Lecture 15</b></span>\n    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>\n    <span class="chip">🛠 <b>Adobe InDesign</b></span>\n    <span class="chip">🎓 60610100 – Information Systems and Technologies</span>
+  </div>
+  <div class="num">15</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the modular grid and its elements (margin, column, gutter, module, baseline grid) and tell the grid types apart</li><li>set up the parameters of a new InDesign document correctly (Intent, Facing Pages, Columns, Margins, Bleed and Slug)</li><li>create Parent pages and add automatic page numbers and a chapter running header</li><li>describe the ways a leaflet can fold and why a stitched brochure has a multiple of 4 pages</li><li>design a multi-page brochure step by step</li><li>get a publication ready for print with Preflight, Links, Package and PDF export</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>The modular grid and its elements</li><li>Setting up the document, margins, columns and guides in InDesign</li><li>Parent (Master) pages and page numbers</li><li>Types of brochures and designing a multi-page publication</li><li>Preparing a publication for print: Preflight, Package and export</li></ol></div></div></section>
+<style>
+  #m15-gb .stage, #m15-pp .stage, #m15-fold .stage{min-height:320px}
+  .m15-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.84rem;color:var(--text-2)}
+  .m15-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .m15-read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .m15-read div{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.8rem;color:var(--text-2)}
+  .m15-read b{display:block;font:700 1rem var(--f-mono);color:var(--text)}
+  @media (max-width:640px){.sec .menu{white-space:normal;overflow-wrap:anywhere}}
+  .m15-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+  .m15-mini .feature svg{width:100%;height:auto;display:block;margin-bottom:10px}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Key terms</h2>
+  <p class="lead-p">Layout design has its own “language”. Click a card to see the definition on the back. First the 6 terms from the textbook, then extra terms you often meet in practice.</p>
+  <div class="w-flip" data-title="11 key terms"><script type="application/json">
+  [
+   {"t":"Modular grid","d":"A helper system that divides a page into equal cells (modules) using columns and rows."},
+   {"t":"Margin","d":"The empty area between the page edge and the main text area (Top, Bottom, Inside, Outside)."},
+   {"t":"Gutter","d":"The space between columns or modules. Usually 4–6 mm (12–18 pt)."},
+   {"t":"Parent page","d":"A template page that holds elements repeated on several pages (running header, number, logo); formerly called <b>Master Page</b>."},
+   {"t":"Broshyura","d":"An informational or advertising publication of several pages, with a cover or folded."},
+   {"t":"Preflight","d":"Checking a document for technical errors (fonts, images, overset text, RGB color) before sending it to print."},
+   {"t":"Module","d":"The cell where a column and a row intersect. An image, heading or text block occupies a whole number of modules."},
+   {"t":"Baseline Grid","d":"Horizontal lines that align the text lines in all columns; the step equals the leading."},
+   {"t":"Bleed","d":"An extra area beyond the page edge (usually 3 mm) so that no white line is left when the sheet is trimmed."},
+   {"t":"Facing Pages","d":"A pair of left and right pages — spread mode; the margins are then called Inside/Outside."},
+   {"t":"Package","d":"A command that gathers the document with all fonts, linked images, IDML and PDF into one folder."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Modulli setka" data-sub="15.1-mavzu">
+  <h2>The modular grid and its elements</h2>
+  <p class="lead-p">When you leaf through a newspaper or a good magazine, everything seems to be “in its place”. This is no accident: under every page lies an invisible net — the <strong>grid</strong>.</p>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>The modular grid</strong> is an invisible helper structure used to place text and images on a page in an orderly way. It divides the page into <strong>columns</strong>, <strong>rows</strong> and the cells where they cross — <strong>modules</strong>.</p></div>
+  <p>A grid lets the designer place elements <strong>by clear rules</strong> instead of “by eye”, so multi-page publications look unified and balanced. An analogy: picture the rows of stalls at the Andijan bazaar — every shop takes one “cell” of the same size, and a big shop takes two or three cells. Shoppers do not get lost, because there is order. A grid creates exactly this kind of order on the page.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Order</h4><p>Elements line up along the same lines instead of landing at random — the eye “reads” them easily.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Consistency</h4><p>Even in a 100-page catalog, every page looks like it belongs to the same “family”.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Speed</h4><p>Decisions get easier: an image is 2 or 4 modules — the question “how many millimeters?” disappears.</p></div>
+  </div>
+
+  <h3>History of the grid: the Swiss school</h3>
+  <div class="timeline">
+    <div class="tl"><span class="yr">1950s</span><h4>The Swiss graphic design school</h4><p>The idea of the modular grid was developed in Switzerland in the mid-20th century. This movement is also known as the “International Typographic Style”: clean grotesque typefaces, asymmetric composition, a strict grid.</p></div>
+    <div class="tl"><span class="yr">Emil Ruder</span><h4>Typography and the grid</h4><p>A teacher of the Basel school; he promoted combining typography with the grid and seeing white space as an element of composition.</p></div>
+    <div class="tl"><span class="yr">Josef Müller-Brockmann</span><h4>Theorist of the grid system</h4><p>A Zurich designer who used mathematically precise grids in his posters and books.</p></div>
+    <div class="tl"><span class="yr">1981</span><h4>“Grid Systems in Graphic Design”</h4><p>Müller-Brockmann’s book <em>Grid Systems in Graphic Design</em> was published. It is still one of the main guides in the field.</p></div>
+  </div>
+
+  <h3>Basic elements of the grid</h3>
+  <p>The basic elements of the grid are shown in Figure 15.1: on the left a simple <strong>column</strong> grid, on the right a <strong>modular</strong> grid where columns and rows cross.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 420" role="img" aria-label="Elements of a column grid and a modular grid">
+      <defs>
+        <pattern id="m15-blp" width="10" height="9" patternUnits="userSpaceOnUse"><line x1="0" y1="8.5" x2="10" y2="8.5" stroke="#5EB8FF" stroke-width=".7" opacity=".55"/></pattern>
+        <filter id="m15-sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity=".25"/></filter>
+      </defs>
+      <!-- chap: ustunli -->
+      <rect x="40" y="40" width="230" height="320" rx="4" fill="#FFFFFF" filter="url(#m15-sh)"/>
+      <rect x="66" y="70" width="182" height="250" fill="none" stroke="#FF3D7F" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <g fill="#FF3D7F" opacity=".13"><rect x="66" y="70" width="54" height="250"/><rect x="130" y="70" width="54" height="250"/><rect x="194" y="70" width="54" height="250"/></g>
+      <g fill="#C9CEDB"><rect x="66" y="78" width="182" height="14" rx="2" fill="#2B2F3D"/><rect x="66" y="100" width="118" height="70" rx="3" fill="#7FB3FF"/></g>
+      <g stroke="#9AA1B5" stroke-width="3" stroke-linecap="round">
+        <path d="M70 184h46M70 194h46M70 204h40M70 214h46M70 224h46M70 234h30M134 184h46M134 194h46M134 204h46M134 214h38M198 104h46M198 114h46M198 124h46M198 134h40M198 144h46M198 154h46M198 164h44M198 174h46M198 184h46M198 194h30"/>
+      </g>
+      <text x="155" y="390" text-anchor="middle" font-size="16" font-weight="700" class="svg-text">Column grid</text>
+      <!-- oʻng: modulli -->
+      <rect x="530" y="40" width="230" height="320" rx="4" fill="#FFFFFF" filter="url(#m15-sh)"/>
+      <rect x="556" y="70" width="182" height="250" fill="url(#m15-blp)"/>
+      <g fill="#FF3D7F" opacity=".16">
+        <rect x="556" y="70" width="54" height="56"/><rect x="620" y="70" width="54" height="56"/><rect x="684" y="70" width="54" height="56"/>
+        <rect x="556" y="134" width="54" height="56"/><rect x="620" y="134" width="54" height="56"/><rect x="684" y="134" width="54" height="56"/>
+        <rect x="556" y="198" width="54" height="56"/><rect x="620" y="198" width="54" height="56"/><rect x="684" y="198" width="54" height="56"/>
+        <rect x="556" y="262" width="54" height="58"/><rect x="620" y="262" width="54" height="58"/><rect x="684" y="262" width="54" height="58"/>
+      </g>
+      <rect x="556" y="70" width="118" height="120" rx="3" fill="#FFB547" opacity=".9"/>
+      <rect x="684" y="70" width="54" height="56" fill="none" stroke="#FF3D7F" stroke-width="2.4"/>
+      <rect x="556" y="70" width="182" height="250" fill="none" stroke="#FF3D7F" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="645" y="390" text-anchor="middle" font-size="16" font-weight="700" class="svg-text">Modular grid</text>
+      <!-- yorliqlar -->
+      <g font-size="14.5" class="svg-text">
+        <g style="stroke:var(--accent)" stroke-width="1.4" fill="none">
+          <path d="M155 55H296"/><path d="M157 260H296"/><path d="M125 300H296"/><path d="M53 250V340H296"/>
+          <path d="M711 98H504"/><path d="M610 150H504"/><path d="M556 226H504"/><path d="M610 290H504"/><path d="M645 340H504"/>
+        </g>
+        <g style="fill:var(--accent)"><circle cx="155" cy="55" r="4"/><circle cx="157" cy="260" r="4"/><circle cx="125" cy="300" r="4"/><circle cx="53" cy="250" r="4"/><circle cx="711" cy="98" r="4"/><circle cx="610" cy="150" r="4"/><circle cx="556" cy="226" r="4"/><circle cx="610" cy="290" r="4"/><circle cx="645" cy="340" r="4"/></g>
+        <g font-weight="600"><text x="302" y="60">Top margin</text><text x="302" y="265">Column</text><text x="302" y="305">Gutter</text><text x="302" y="345">Inside margin</text>
+        <text x="498" y="103" text-anchor="end">Module</text><text x="498" y="155" text-anchor="end">Image 2×2</text><text x="498" y="231" text-anchor="end">Row</text><text x="498" y="295" text-anchor="end">Baseline grid</text><text x="498" y="345" text-anchor="end">Bottom margin</text></g>
+      </g>
+    </svg>
+    <figcaption><b>Figure 15.1.</b> Elements of a column grid and a modular grid</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">M</div><h4>Margins</h4><p>The top, bottom, <b>inside</b> (binding side) and <b>outside</b> areas. In a multi-page publication the inside margin is made a little larger than the outside one because of stitching and folding — otherwise the text slips into the “depth” of the binding.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Columns</h4><p>Vertical lanes where text sits. A book usually has <b>1–2</b>, a magazine <b>3–4</b>, a newspaper <b>5–6</b> columns. The narrower the column, the shorter the line and the faster the reading.</p></div>
+    <div class="feature"><div class="ic">G</div><h4>Gutter</h4><p>The space between columns; usually <b>4–6 mm (12–18 pt)</b>. A gutter that is too narrow “glues” the lines of neighboring columns together, one that is too wide splits the page.</p></div>
+    <div class="feature"><div class="ic">R</div><h4>Rows and modules</h4><p>Horizontal divisions and the cells where they cross the columns. An image, heading or text block takes one or several modules (1×1, 2×2, 4×2 …).</p></div>
+    <div class="feature"><div class="ic">B</div><h4>Baseline grid</h4><p>Horizontal lines that align the lines in all columns; the step is set equal to the body text <b>leading</b> (for example, 12 pt for 10/12 pt text).</p></div>
+    <div class="feature"><div class="ic">+</div><h4>Why does the baseline matter?</h4><p>When lines in neighboring columns sit at the same height, the text on the back of the sheet does not show through and get in the way, and the page looks clean.</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">Table 15.1. Types of grids</div>
+    <table><thead><tr><th>Grid type</th><th>Structure</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><b>Manuscript</b> (single column)</td><td>One large text area</td><td>Books, reports, fiction</td></tr>
+      <tr><td><b>Column</b></td><td>2–6 vertical columns</td><td>Magazines, newspapers, leaflets, web pages</td></tr>
+      <tr><td><b>Modular</b></td><td>Cells where columns and rows cross</td><td>Catalogs, brochures, calendars, infographics</td></tr>
+      <tr><td><b>Hierarchical</b></td><td>Free blocks that adapt to the content</td><td>Posters, web home screens</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="m15-mini">
+    <div class="feature"><svg viewBox="0 0 120 160"><rect x="4" y="4" width="112" height="152" rx="4" class="svg-surface svg-stroke"/><rect x="20" y="20" width="80" height="120" rx="2" style="fill:var(--accent)" opacity=".22"/><g class="svg-stroke" stroke-width="3" stroke-linecap="round"><path d="M26 32h68M26 42h68M26 52h60M26 62h68M26 72h68M26 82h52M26 92h68M26 102h68M26 112h64M26 122h40"/></g></svg><h4>Manuscript</h4><p>One wide block — for long, uninterrupted reading.</p></div>
+    <div class="feature"><svg viewBox="0 0 120 160"><rect x="4" y="4" width="112" height="152" rx="4" class="svg-surface svg-stroke"/><g style="fill:var(--accent)" opacity=".22"><rect x="16" y="20" width="26" height="120"/><rect x="47" y="20" width="26" height="120"/><rect x="78" y="20" width="26" height="120"/></g><rect x="16" y="24" width="57" height="10" rx="2" class="svg-text"/></svg><h4>Column</h4><p>Vertical lanes — the basis of magazines and newspapers.</p></div>
+    <div class="feature"><svg viewBox="0 0 120 160"><rect x="4" y="4" width="112" height="152" rx="4" class="svg-surface svg-stroke"/><g style="fill:var(--accent)" opacity=".22"><rect x="16" y="20" width="26" height="36"/><rect x="47" y="20" width="26" height="36"/><rect x="78" y="20" width="26" height="36"/><rect x="16" y="62" width="26" height="36"/><rect x="47" y="62" width="26" height="36"/><rect x="78" y="62" width="26" height="36"/><rect x="16" y="104" width="26" height="36"/><rect x="47" y="104" width="26" height="36"/><rect x="78" y="104" width="26" height="36"/></g><rect x="16" y="20" width="57" height="78" rx="2" fill="#FFB547"/></svg><h4>Modular</h4><p>Cells — for catalogs, calendars and infographics.</p></div>
+    <div class="feature"><svg viewBox="0 0 120 160"><rect x="4" y="4" width="112" height="152" rx="4" class="svg-surface svg-stroke"/><rect x="14" y="16" width="92" height="56" rx="3" fill="#7FB3FF"/><rect x="14" y="80" width="60" height="14" rx="2" class="svg-text"/><rect x="14" y="100" width="40" height="40" rx="3" style="fill:var(--accent)" opacity=".5"/><rect x="62" y="100" width="44" height="18" rx="3" fill="#FFB547"/></svg><h4>Hierarchical</h4><p>Blocks follow the content — posters, a web home screen.</p></div>
+  </div>
+
+  <div class="widget" id="m15-gb">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Modular grid builder (A4 spread)</span></div>
+    <p class="w-desc">Use the sliders to change the margin, column, row and gutter values. Then pick a block type at the top and <b>click two cells in a row</b> on the spread (the first and the last module) — the block “snaps” exactly to the modules. If you change the grid, the blocks adapt automatically: that is the power of a grid!</p>
+    <div class="row" style="margin-bottom:12px">
+      <div class="seg" id="m15-gb-mode"><button class="on" data-m="img">🖼 Image</button><button data-m="head">H Heading</button><button data-m="text">≡ Text</button><button data-m="del">✕ Delete</button></div>
+      <button class="btn sm" id="m15-gb-demo" type="button">Sample layout</button>
+      <button class="btn sm" id="m15-gb-clr" type="button">Clear</button>
+    </div>
+    <div class="demo">
+      <div class="stage" style="padding:10px"><svg id="m15-gb-svg" viewBox="-12 -12 444 321" style="width:100%;height:auto;touch-action:manipulation"></svg></div>
+      <div class="controls">
+        <div class="ctrl"><label>Columns <output id="m15-o-c">6</output></label><input id="m15-c" type="range" min="1" max="12" value="6"></div>
+        <div class="ctrl"><label>Rows <output id="m15-o-r">4</output></label><input id="m15-r" type="range" min="1" max="8" value="4"></div>
+        <div class="ctrl"><label>Gutter, mm <output id="m15-o-g">5</output></label><input id="m15-g" type="range" min="0" max="12" value="5"></div>
+        <div class="ctrl"><label>Top / Bottom, mm <output id="m15-o-tb">20 / 25</output></label><input id="m15-t" type="range" min="8" max="40" value="20"><input id="m15-b" type="range" min="8" max="40" value="25"></div>
+        <div class="ctrl"><label>Inside / Outside, mm <output id="m15-o-io">20 / 15</output></label><input id="m15-i" type="range" min="8" max="40" value="20"><input id="m15-x" type="range" min="8" max="40" value="15"></div>
+        <label class="row" style="font-size:.88rem;color:var(--text-2)"><input type="checkbox" id="m15-bl"> Baseline grid (12 pt ≈ 4.23 mm)</label>
+        <div class="m15-read" id="m15-read"></div>
+      </div>
+    </div>
+    <p class="m15-legend" style="margin-top:12px"><span><i style="background:#FF3D7F;opacity:.4"></i>module</span><span><i style="background:#7FB3FF"></i>image</span><span><i style="background:#2B2F3D"></i>heading</span><span><i style="background:#B9BFCC"></i>text</span><span id="m15-gb-hint" style="color:var(--accent)">Click the first cell…</span></p>
+  </div>
+  <script>
+  (function(){
+    var NS='http://www.w3.org/2000/svg', svg=document.getElementById('m15-gb-svg');
+    var W=210,H=297,P={c:6,r:4,g:5,t:20,b:25,i:20,x:15,bl:false}, mode='img', first=null;
+    var blocks=[];
+    var ids=['c','r','g','t','b','i','x'];
+    function $(id){return document.getElementById(id);}
+    function geo(page){ // page 0 = chap, 1 = oʻng
+      var ox=page*W, left=page===0?P.x:P.i, tw=W-P.i-P.x, th=H-P.t-P.b;
+      var cw=(tw-(P.c-1)*P.g)/P.c, rh=(th-(P.r-1)*P.g)/P.r;
+      return {ox:ox,x0:ox+left,y0:P.t,tw:tw,th:th,cw:cw,rh:rh};
+    }
+    function cell(g,c,r){return {x:g.x0+c*(g.cw+P.g),y:g.y0+r*(g.rh+P.g)};}
+    function mk(tag,a){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);return e;}
+    function draw(){
+      svg.innerHTML='';
+      var defs=mk('defs',{}); svg.appendChild(defs);
+      for(var p=0;p<2;p++){
+        var g=geo(p);
+        svg.appendChild(mk('rect',{x:g.ox,y:0,width:W,height:H,fill:'#fff'}));
+        svg.appendChild(mk('rect',{x:g.x0,y:g.y0,width:g.tw,height:g.th,fill:'none',stroke:'#FF3D7F','stroke-width':.7,'stroke-dasharray':'3 2'}));
+        if(P.bl){ for(var y=g.y0+4.233;y<=g.y0+g.th+.01;y+=4.233) svg.appendChild(mk('line',{x1:g.x0,x2:g.x0+g.tw,y1:y,y2:y,stroke:'#5EB8FF','stroke-width':.35,opacity:.8})); }
+        for(var c=0;c<P.c;c++) for(var r=0;r<P.r;r++){
+          var q=cell(g,c,r), cl=mk('rect',{x:q.x,y:q.y,width:Math.max(g.cw,.5),height:Math.max(g.rh,.5),fill:'#FF3D7F','fill-opacity':.12,stroke:'#FF3D7F','stroke-opacity':.35,'stroke-width':.4,style:'cursor:pointer'});
+          if(first&&first.p===p&&first.c===c&&first.r===r){cl.setAttribute('fill-opacity',.45);}
+          (function(p,c,r){cl.addEventListener('click',function(){pick(p,c,r);});})(p,c,r);
+          svg.appendChild(cl);
+        }
+      }
+      blocks.forEach(function(bk){
+        var g=geo(bk.p), c0=Math.min(bk.c0,P.c-1), c1=Math.min(bk.c1,P.c-1), r0=Math.min(bk.r0,P.r-1), r1=Math.min(bk.r1,P.r-1);
+        var a=cell(g,c0,r0), z=cell(g,c1,r1), x=a.x, y=a.y, w=z.x+g.cw-a.x, h=z.y+g.rh-a.y;
+        var grp=mk('g',{style:'pointer-events:'+(mode==='del'?'auto':'none')+';cursor:pointer'});
+        if(bk.t==='img'){ grp.appendChild(mk('rect',{x:x,y:y,width:w,height:h,fill:'#7FB3FF'}));
+          grp.appendChild(mk('path',{d:'M'+x+' '+(y+h)+' L'+(x+w*.35)+' '+(y+h*.45)+' L'+(x+w*.55)+' '+(y+h*.7)+' L'+(x+w*.72)+' '+(y+h*.52)+' L'+(x+w)+' '+(y+h)+'Z',fill:'#3D6FD1',opacity:.8}));
+          grp.appendChild(mk('circle',{cx:x+w*.75,cy:y+h*.25,r:Math.min(w,h)*.1,fill:'#FFE07A'})); }
+        else if(bk.t==='head'){ grp.appendChild(mk('rect',{x:x,y:y,width:w,height:h,fill:'#fff'}));
+          var lh=Math.min(10,h/3); for(var k=0;k<2&&(k+1)*lh*1.25<h;k++) grp.appendChild(mk('rect',{x:x,y:y+k*lh*1.3,width:w*(k?0.6:1),height:lh,rx:1,fill:'#2B2F3D'})); }
+        else { grp.appendChild(mk('rect',{x:x,y:y,width:w,height:h,fill:'#fff'}));
+          for(var yy=y+3;yy<y+h-.5;yy+=4.233) grp.appendChild(mk('line',{x1:x,x2:x+w*(Math.random()<.15?.6:1),y1:yy,y2:yy,stroke:'#B9BFCC','stroke-width':2.2})); }
+        grp.addEventListener('click',function(){ if(mode==='del'){blocks.splice(blocks.indexOf(bk),1);draw();} });
+        svg.appendChild(grp);
+      });
+      svg.appendChild(mk('line',{x1:W,x2:W,y1:0,y2:H,stroke:'#9AA1B5','stroke-width':.8}));
+      var t=mk('text',{x:W/2,y:H+12,'text-anchor':'middle','font-size':8,'class':'svg-muted'}); t.textContent='left page (2)'; svg.appendChild(t);
+      var t2=mk('text',{x:W*1.5,y:H+12,'text-anchor':'middle','font-size':8,'class':'svg-muted'}); t2.textContent='right page (3)'; svg.appendChild(t2);
+      var t3=mk('text',{x:W,y:-4,'text-anchor':'middle','font-size':7,'class':'svg-muted'}); t3.textContent='tikuv'; svg.appendChild(t3);
+      read();
+    }
+    function f(n){return (Math.round(n*100)/100).toString().replace('.',',');}
+    function read(){
+      var g=geo(0), lines=Math.floor(g.th/4.233);
+      $('m15-read').innerHTML='<div><b>'+f(g.tw)+' mm</b>text area width<br>210 − '+P.i+' − '+P.x+'</div><div><b>'+f(g.th)+' mm</b>text area height<br>297 − '+P.t+' − '+P.b+'</div><div><b>'+f(g.cw)+' mm</b>column width<br>('+f(g.tw)+' − '+(P.c-1)+'×'+P.g+') / '+P.c+'</div><div><b>'+f(g.rh)+' mm</b>module height<br>≈ '+Math.floor(g.rh/4.233)+' lines of text</div><div style="grid-column:1/-1"><b>'+lines+' lines</b>on the baseline grid (12 pt step)'+(g.cw<12?' · <span style="color:var(--bad)">column too narrow!</span>':'')+'</div>';
+      $('m15-o-c').textContent=P.c; $('m15-o-r').textContent=P.r; $('m15-o-g').textContent=P.g; $('m15-o-tb').textContent=P.t+' / '+P.b; $('m15-o-io').textContent=P.i+' / '+P.x;
+    }
+    function pick(p,c,r){
+      if(mode==='del') return;
+      if(!first||first.p!==p){ first={p:p,c:c,r:r}; $('m15-gb-hint').textContent='Now click the last cell (on the same page)…'; draw(); return; }
+      blocks.push({p:p,t:mode,c0:Math.min(first.c,c),c1:Math.max(first.c,c),r0:Math.min(first.r,r),r1:Math.max(first.r,r)});
+      first=null; $('m15-gb-hint').textContent='Block added. Click the first cell again…'; draw();
+    }
+    ids.forEach(function(k){ $('m15-'+k).addEventListener('input',function(){ P[k]=+this.value; first=null; draw(); }); });
+    $('m15-bl').addEventListener('change',function(){P.bl=this.checked;draw();});
+    [].forEach.call(document.querySelectorAll('#m15-gb-mode button'),function(b){ b.addEventListener('click',function(){ [].forEach.call(document.querySelectorAll('#m15-gb-mode button'),function(x){x.classList.remove('on');}); b.classList.add('on'); mode=b.getAttribute('data-m'); first=null; $('m15-gb-hint').textContent=mode==='del'?'Click a block to delete it':'Click the first cell…'; draw(); }); });
+    $('m15-gb-demo').addEventListener('click',function(){
+      blocks=[{p:0,t:'img',c0:0,c1:3,r0:0,r1:1},{p:0,t:'head',c0:4,c1:5,r0:0,r1:0},{p:0,t:'text',c0:4,c1:5,r0:1,r1:1},{p:0,t:'text',c0:0,c1:1,r0:2,r1:3},{p:0,t:'text',c0:2,c1:3,r0:2,r1:3},{p:0,t:'text',c0:4,c1:5,r0:2,r1:3},
+              {p:1,t:'head',c0:0,c1:5,r0:0,r1:0},{p:1,t:'img',c0:0,c1:1,r0:1,r1:2},{p:1,t:'text',c0:2,c1:5,r0:1,r1:2},{p:1,t:'img',c0:0,c1:5,r0:3,r1:3}];
+      ['c','r'].forEach(function(k){P[k]=k==='c'?6:4;$('m15-'+k).value=P[k];}); draw(); });
+    $('m15-gb-clr').addEventListener('click',function(){blocks=[];first=null;draw();});
+    draw();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Practical tip</span><p>Load the sample layout and change the number of columns from 6 to 12: the blocks now take half of the page. That is why the grid must be settled <b>before the layout</b> — changing it later breaks the whole composition.</p></div>
+
+  <div class="w-tf" data-title="Quick check: the grid"><script type="application/json">
+  [{"s":"The idea of the modular grid was developed in the Swiss graphic design school in the mid-20th century.","a":true,"e":"Josef Müller-Brockmann and Emil Ruder were leading figures of this school."},
+   {"s":"In a multi-page publication the outside margin is usually larger than the inside margin.","a":false,"e":"The opposite: the <b>inside</b> (binding side) margin is made a bit larger because of stitching and folding."},
+   {"s":"A newspaper usually uses 5–6 columns.","a":true,"e":"A book has 1–2 columns, a magazine 3–4, a newspaper 5–6."},
+   {"s":"The baseline grid step is set equal to the heading font size.","a":false,"e":"The step is set equal to the <b>body text leading</b> (for example, 12 pt)."},
+   {"s":"The modular grid is the best fit for catalogs and calendars.","a":true,"e":"Table 15.1: modular grid — catalogs, brochures, calendars, infographics."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Hujjat va setkani sozlash" data-sub="15.2-mavzu">
+  <h2>Setting up the document, margins, columns and guides in InDesign</h2>
+  <p class="lead-p">A grid is not “born” on paper but in the program. In InDesign it starts right in the new-document window — so you need to fill in every field of this window with understanding.</p>
+  <p>A new publication is created in the <span class="menu">File → New → Document</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) window. Click the numbers on the mock-up below — you will see what each field is for.</p>
+
+  <div class="w-hotspot" data-title="The New Document window">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Mock-up of the InDesign New Document window">
+      <rect width="1000" height="600" fill="#1E1E1E"/>
+      <rect x="0" y="0" width="1000" height="44" fill="#2B2B2B"/>
+      <text x="24" y="28" fill="#E6E6E6" font-size="16" font-family="Segoe UI,sans-serif" font-weight="600">New Document</text>
+      <g font-family="Segoe UI,sans-serif" font-size="14">
+        <g fill="#BDBDBD"><text x="40" y="78">Recent</text><text x="120" y="78">Saved</text><text x="200" y="78" fill="#fff">Print</text><text x="260" y="78">Web</text><text x="320" y="78">Mobile</text></g>
+        <rect x="196" y="86" width="44" height="3" fill="#FF3D7F"/>
+        <g>
+          <rect x="40" y="110" width="130" height="150" rx="6" fill="#2B2B2B" stroke="#FF3D7F" stroke-width="2"/><rect x="78" y="128" width="54" height="76" fill="#fff"/><text x="105" y="232" fill="#fff" text-anchor="middle">A4</text><text x="105" y="250" fill="#9A9A9A" text-anchor="middle" font-size="12">210 × 297 mm</text>
+          <rect x="190" y="110" width="130" height="150" rx="6" fill="#2B2B2B"/><rect x="236" y="138" width="40" height="56" fill="#fff"/><text x="255" y="232" fill="#ddd" text-anchor="middle">A5</text><text x="255" y="250" fill="#9A9A9A" text-anchor="middle" font-size="12">148 × 210 mm</text>
+          <rect x="340" y="110" width="130" height="150" rx="6" fill="#2B2B2B"/><rect x="372" y="132" width="66" height="70" fill="#fff"/><text x="405" y="232" fill="#ddd" text-anchor="middle">Letter</text><text x="405" y="250" fill="#9A9A9A" text-anchor="middle" font-size="12">8,5 × 11 in</text>
+        </g>
+      </g>
+      <!-- oʻng panel -->
+      <rect x="560" y="44" width="440" height="556" fill="#2B2B2B"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#BDBDBD">
+        <text x="584" y="78" fill="#9A9A9A" font-size="11" letter-spacing="1">PRESET DETAILS</text>
+        <rect x="584" y="88" width="392" height="28" rx="3" fill="#1E1E1E"/><text x="594" y="107" fill="#fff">Untitled-1</text>
+        <text x="584" y="140">Width</text><rect x="584" y="146" width="150" height="26" rx="3" fill="#1E1E1E"/><text x="594" y="164" fill="#fff">210 mm</text>
+        <text x="760" y="140">Units</text><rect x="760" y="146" width="100" height="26" rx="3" fill="#1E1E1E"/><text x="770" y="164" fill="#fff">Millimeters ▾</text>
+        <text x="584" y="194">Height</text><rect x="584" y="200" width="150" height="26" rx="3" fill="#1E1E1E"/><text x="594" y="218" fill="#fff">297 mm</text>
+        <text x="760" y="194">Orientation</text><rect x="760" y="202" width="18" height="24" fill="#FF3D7F"/><rect x="788" y="207" width="24" height="18" fill="none" stroke="#9A9A9A"/>
+        <text x="584" y="250">Pages</text><rect x="584" y="256" width="70" height="26" rx="3" fill="#1E1E1E"/><text x="594" y="274" fill="#fff">8</text>
+        <rect x="676" y="260" width="16" height="16" rx="3" fill="#FF3D7F"/><text x="680" y="273" fill="#fff" font-size="12">✓</text><text x="700" y="273" fill="#fff">Facing Pages</text>
+        <text x="584" y="306">Start #</text><rect x="584" y="312" width="70" height="26" rx="3" fill="#1E1E1E"/><text x="594" y="330" fill="#fff">1</text>
+        <text x="760" y="306">Primary Text Frame</text><rect x="760" y="316" width="16" height="16" rx="3" fill="none" stroke="#9A9A9A"/>
+        <text x="584" y="362">Columns</text><rect x="584" y="368" width="70" height="26" rx="3" fill="#1E1E1E"/><text x="594" y="386" fill="#fff">6</text>
+        <text x="676" y="362">Column Gutter</text><rect x="676" y="368" width="100" height="26" rx="3" fill="#1E1E1E"/><text x="686" y="386" fill="#fff">5 mm</text>
+        <text x="584" y="418">Margins</text>
+        <rect x="584" y="424" width="80" height="26" rx="3" fill="#1E1E1E"/><text x="592" y="442" fill="#fff" font-size="12">Top 20</text>
+        <rect x="672" y="424" width="90" height="26" rx="3" fill="#1E1E1E"/><text x="680" y="442" fill="#fff" font-size="12">Bottom 25</text>
+        <rect x="770" y="424" width="86" height="26" rx="3" fill="#1E1E1E"/><text x="778" y="442" fill="#fff" font-size="12">Inside 20</text>
+        <rect x="864" y="424" width="94" height="26" rx="3" fill="#1E1E1E"/><text x="872" y="442" fill="#fff" font-size="12">Outside 15</text>
+        <text x="962" y="442" fill="#9A9A9A" font-size="15">⛓</text>
+        <text x="584" y="480" fill="#fff">▸ Bleed and Slug</text>
+        <text x="604" y="502" fill="#9A9A9A" font-size="12">Bleed: 3 mm · 3 mm · 3 mm · 3 mm   Slug: 0</text>
+        <rect x="584" y="540" width="120" height="34" rx="17" fill="none" stroke="#9A9A9A"/><text x="644" y="562" text-anchor="middle" fill="#ddd">Margins…</text>
+        <rect x="720" y="540" width="100" height="34" rx="17" fill="#FF3D7F"/><text x="770" y="562" text-anchor="middle" fill="#fff" font-weight="700">Create</text>
+        <rect x="836" y="540" width="100" height="34" rx="17" fill="none" stroke="#9A9A9A"/><text x="886" y="562" text-anchor="middle" fill="#ddd">Close</text>
+      </g>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#6F6F6F"><text x="40" y="300">Document Intent: the Print / Web / Mobile tabs are at the top</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":26,"y":9,"t":"1 · Intent (purpose)","d":"<b>Print</b>, <b>Web</b> or <b>Mobile</b>. For printed material choose Print — the unit is mm and the color mode is CMYK. If you choose Web/Mobile, the unit switches to px."},
+     {"x":16.5,"y":20,"t":"Preset","d":"Ready-made formats: A4 – 210×297 mm, A5 – 148×210 mm, Letter and others. Click one and Width/Height fill in automatically."},
+     {"x":97.5,"y":27,"t":"2 · Width / Height","d":"The page size. For example, A4 – 210×297 mm, A5 – 148×210 mm. The unit is chosen from the Units list."},
+     {"x":86,"y":35.5,"t":"Orientation","d":"The direction: Portrait (upright) or Landscape (wide)."},
+     {"x":97.5,"y":45,"t":"3 · Pages and Facing Pages","d":"The number of pages and the open-spread mode (a pair of left and right pages). Turn on <b>Facing Pages</b> for books, magazines and brochures — then the margins are called <b>Inside/Outside</b> instead of Left/Right."},
+     {"x":97.5,"y":54.5,"t":"Start Page #","d":"The number of the first page. If you give an even number (for example 2), the document starts on a left page and pages 2–3 become a spread right away."},
+     {"x":97.5,"y":63,"t":"4 · Columns and Column Gutter","d":"The number of columns and the space between them (gutter). This creates the column guides."},
+     {"x":97.5,"y":68.5,"t":"5 · Margins","d":"The Top, Bottom, Inside and Outside margins. When the chain icon (⛓) on the right is on, all four are equal; <b>when it is off</b>, you can set each one separately."},
+     {"x":97.5,"y":81,"t":"6 · Bleed and Slug","d":"<b>Bleed</b> – an extra area for elements that run to the edge in print (usually 3 mm). <b>Slug</b> – a trimmed-off area for service information (client, date, version)."},
+     {"x":77,"y":87,"t":"Create","d":"The document is created. Later you can change these parameters through Layout → Margins and Columns and File → Document Setup."}]
+    </script>
+  </div>
+
+  <ol class="num-list">
+    <li><b>Intent</b> – Print, Web or Mobile. For printed material choose <b>Print</b>.</li>
+    <li><b>Width/Height</b> and <b>Orientation</b> – the page size (for example, A4 – 210×297 mm, A5 – 148×210 mm) and its direction.</li>
+    <li><b>Pages</b> and <b>Facing Pages</b> – the number of pages and the open-spread mode (a pair of left and right pages). Turn on Facing Pages for books, magazines and brochures.</li>
+    <li><b>Columns</b> and <b>Column Gutter</b> – the number of columns and the space between them.</li>
+    <li><b>Margins</b> – the Top, Bottom, Inside and Outside margins. If the chain icon is turned off, each can be set separately.</li>
+    <li><b>Bleed and Slug</b> – an extra area for elements that run to the edge in print (usually 3 mm) and an area for service information.</li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Bleed, trim line and margin">
+      <rect x="250" y="20" width="300" height="290" rx="2" fill="none" stroke="#3DA9FC" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <rect x="262" y="32" width="276" height="266" fill="#fff"/>
+      <rect x="250" y="20" width="300" height="110" fill="#FF3D7F" opacity=".85"/>
+      <rect x="262" y="32" width="276" height="266" fill="none" stroke="#111" stroke-width="1.6"/>
+      <rect x="290" y="150" width="220" height="125" fill="none" stroke="#B566FF" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <g stroke="#B9BFCC" stroke-width="5" stroke-linecap="round"><path d="M296 166h200M296 182h208M296 198h190M296 214h208M296 230h170M296 246h200"/></g>
+      <text x="300" y="90" fill="#fff" font-size="26" font-weight="800">BROCHURE</text>
+      <g stroke="#111" stroke-width="1.3" class="svg-stroke"><path d="M262 4v12M538 4v12M246 32h-14M246 298h-14M262 314v12M538 314v12M554 32h14M554 298h14" style="stroke:var(--text)"/></g>
+      <g font-size="15">
+        <path d="M580 40h-30" style="stroke:#3DA9FC" stroke-width="1.5"/><text x="588" y="45" class="svg-text">Bleed (3 mm) — the background goes this far</text>
+        <path d="M580 120h-42" style="stroke:var(--text)" stroke-width="1.5"/><text x="588" y="125" class="svg-text">Trim — the cutting line</text>
+        <path d="M580 200h-70" style="stroke:#B566FF" stroke-width="1.5"/><text x="588" y="205" class="svg-text">Margin — border of the</text>
+        <text x="588" y="225" class="svg-muted" font-size="13">safe text area</text>
+        <path d="M220 10l30 0" style="stroke:var(--text)" stroke-width="1.2"/><text x="20" y="15" class="svg-text">Crop marks — trim</text><text x="20" y="35" class="svg-muted" font-size="13">marks (in PDF export)</text>
+        <text x="20" y="160" class="svg-text" font-weight="700">Why bleed?</text>
+        <text x="20" y="184" class="svg-muted" font-size="13">When a stack of paper is trimmed,</text>
+        <text x="20" y="202" class="svg-muted" font-size="13">the knife can shift by 0.5–1 mm.</text>
+        <text x="20" y="220" class="svg-muted" font-size="13">If the background does not go past the edge,</text>
+        <text x="20" y="238" class="svg-muted" font-size="13">a white strip is left.</text>
+      </g>
+    </svg>
+    <figcaption><b>Extra diagram.</b> How the bleed, the trim line and the margins sit relative to each other</figcaption>
+  </figure>
+
+  <h3>Changing the grid in an existing document and building a modular grid</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Margins and columns</h4><p>In an existing document these parameters are changed with the <span class="menu">Layout → Margins and Columns</span> command. If a Parent page is open, the change spreads to all pages based on that parent.</p></div>
+    <div class="card"><h4 style="margin-top:0">Modular grid: Create Guides</h4><p>In the <span class="menu">Layout → Create Guides</span> window you enter the number of rows (<b>Rows</b>) and columns (<b>Columns</b>) and the spacing (<b>Gutter</b>); if you pick <b>Fit Guides to: Margins</b>, the guides fit the area inside the margins (with Page — the whole page).</p></div>
+    <div class="card"><h4 style="margin-top:0">Baseline grid</h4><p>Its step is set in <span class="menu">Edit → Preferences → Grids</span> (Start, Relative To: Top Margin, Increment Every: 12 pt) and it is shown with <span class="menu">View → Grids &amp; Guides → Show Baseline Grid</span> (<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>’</kbd>).</p></div>
+    <div class="card"><h4 style="margin-top:0">“Snapping” text to the baseline grid</h4><p>The <b>Align to Baseline Grid</b> button at the bottom of the Paragraph panel aligns the lines of a paragraph to the baseline grid lines. It is usually added to the “Body text” paragraph style.</p></div>
+  </div>
+
+  <div class="callout tip"><span class="ct">Practical tip</span><p>In projects where the page size may change (for example, an A4 and an A5 version from one layout) use the <b>Liquid Layout</b> rules, and in blocks whose amount of text changes use the <b>Flex Layout</b> feature of InDesign 2026 — then elements adapt to the grid automatically.</p></div>
+
+  <div class="w-kbd" data-title="InDesign shortcut trainer"><script type="application/json">
+  [{"k":"Ctrl+N","d":"New document (File → New → Document)"},
+   {"k":"Alt+Ctrl+’","d":"Show/hide the baseline grid (Show Baseline Grid)"},
+   {"k":"F12","d":"Open the Pages panel"},
+   {"k":"Alt+Shift+Ctrl+N","d":"Insert the current page number marker (Current Page Number)"},
+   {"k":"Ctrl+Shift+Click","d":"“Release” a parent element on a document page (override)"},
+   {"k":"Ctrl+D","d":"Place a file (File → Place)"},
+   {"k":"F","d":"Rectangle Frame Tool — image frame"},
+   {"k":"W","d":"Preview mode: view without guides"},
+   {"k":"Alt+Ctrl+W","d":"Open the Text Wrap panel"},
+   {"k":"Alt+Shift+Ctrl+C","d":"Fill Frame Proportionally — fill the frame with the image proportionally"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Parent sahifalar" data-sub="15.3-mavzu">
+  <h2>Parent (Master) pages and page numbers</h2>
+  <p class="lead-p">Imagine you put a running header and a number on every page of a 64-page magazine by hand, and then the client asks you to replace the logo… A Parent page solves this job in <b>one place</b>.</p>
+  <p>In a multi-page publication some elements repeat on every page: the <strong>page number</strong>, the <strong>running header</strong> (publication or chapter name), the <strong>logo</strong>, a <strong>background line</strong>. To avoid placing them on every page separately, <strong>Parent pages</strong> are used (in earlier versions of InDesign — <em>Master Pages</em>). Parent pages are shown at the top (1) of the <b>Pages</b> panel (<kbd>F12</kbd>) and document pages at the bottom (2) (Figure 15.2).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 440" role="img" aria-label="The Pages panel: parent and document pages">
+      <g font-family="Segoe UI,sans-serif">
+        <rect x="180" y="10" width="440" height="420" rx="8" fill="#2B2B2B"/>
+        <rect x="180" y="10" width="440" height="34" rx="8" fill="#323232"/><rect x="180" y="30" width="440" height="14" fill="#323232"/>
+        <text x="198" y="32" fill="#EDEDED" font-size="14" font-weight="600">Pages</text><text x="596" y="32" fill="#AAA" font-size="16">≡</text>
+        <!-- parents -->
+        <rect x="190" y="54" width="420" height="96" fill="#262626"/>
+        <text x="204" y="78" fill="#CFCFCF" font-size="13">[None]</text>
+        <rect x="204" y="90" width="30" height="40" fill="#fff"/><rect x="236" y="90" width="30" height="40" fill="#fff"/>
+        <text x="276" y="116" fill="#CFCFCF" font-size="13">A-Parent</text>
+        <g fill="#FF3D7F"><rect x="208" y="94" width="18" height="2"/><rect x="240" y="94" width="18" height="2"/><rect x="206" y="124" width="4" height="3"/><rect x="258" y="124" width="4" height="3"/></g>
+        <rect x="370" y="90" width="30" height="40" fill="#fff"/><rect x="402" y="90" width="30" height="40" fill="#fff"/><rect x="370" y="90" width="62" height="40" fill="#FF3D7F" opacity=".75"/>
+        <text x="442" y="116" fill="#CFCFCF" font-size="13">B-Parent</text>
+        <rect x="190" y="152" width="420" height="6" fill="#3A3A3A"/><rect x="380" y="153" width="40" height="4" rx="2" fill="#666"/>
+        <!-- pages -->
+        <g font-size="12" fill="#CFCFCF" text-anchor="middle">
+          <rect x="406" y="176" width="44" height="60" fill="#fff"/><rect x="406" y="176" width="44" height="60" fill="#FF3D7F" opacity=".75"/><text x="414" y="188" fill="#fff" font-size="10">B</text><text x="428" y="254">1</text>
+          <rect x="316" y="270" width="44" height="60" fill="#fff"/><rect x="362" y="270" width="44" height="60" fill="#fff"/><text x="324" y="282" fill="#777" font-size="10">A</text><text x="370" y="282" fill="#777" font-size="10">A</text><text x="361" y="348">2–3</text>
+          <rect x="420" y="270" width="44" height="60" fill="#fff"/><rect x="466" y="270" width="44" height="60" fill="#fff"/><text x="428" y="282" fill="#777" font-size="10">A</text><text x="474" y="282" fill="#777" font-size="10">A</text><text x="465" y="348">4–5</text>
+          <rect x="316" y="362" width="44" height="44" fill="#fff"/><rect x="362" y="362" width="44" height="44" fill="#fff"/><text x="361" y="420" fill="#888">6–7 …</text>
+          <rect x="460" y="270" width="54" height="64" fill="none" stroke="#5EA8FF" stroke-width="2"/>
+        </g>
+        <rect x="180" y="400" width="440" height="30" fill="#323232"/>
+        <text x="198" y="420" fill="#AAA" font-size="12">8 Pages in 5 Spreads</text>
+        <text x="520" y="421" fill="#AAA" font-size="14">▣  ＋  🗑</text>
+      </g>
+      <g font-size="15">
+        <circle cx="120" cy="102" r="18" style="fill:var(--accent)"/><text x="120" y="108" text-anchor="middle" fill="#fff" font-weight="800" font-size="17">1</text>
+        <path d="M140 102h50" style="stroke:var(--accent)" stroke-width="2"/>
+        <text x="20" y="140" class="svg-text" font-weight="700">Parent pages</text><text x="20" y="160" class="svg-muted" font-size="13">templates (A, B …)</text>
+        <circle cx="120" cy="300" r="18" style="fill:var(--accent)"/><text x="120" y="306" text-anchor="middle" fill="#fff" font-weight="800" font-size="17">2</text>
+        <path d="M140 300h170" style="stroke:var(--accent)" stroke-width="2"/>
+        <text x="20" y="338" class="svg-text" font-weight="700">Document pages</text><text x="20" y="358" class="svg-muted" font-size="13">by spreads</text>
+        <text x="640" y="190" class="svg-text" font-weight="700">B-Parent</text><text x="640" y="210" class="svg-muted" font-size="13">applied to the cover</text>
+        <path d="M636 196h-180" style="stroke:var(--accent)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="640" y="290" class="svg-text" font-weight="700">The letter “A”</text><text x="640" y="310" class="svg-muted" font-size="13">shows which parent</text><text x="640" y="328" class="svg-muted" font-size="13">was applied</text>
+        <text x="640" y="380" class="svg-text" font-weight="700">Selected spread</text><text x="640" y="400" class="svg-muted" font-size="13">blue frame</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 15.2.</b> The Pages panel: parent and document pages</figcaption>
+  </figure>
+
+  <h3>How to work with Parent pages</h3>
+  <ol class="num-list">
+    <li>In the Pages panel double-click <b>A-Parent</b> to open it, and place the running header, logo and other repeating elements on it.</li>
+    <li>Draw a small text frame for the page number and run <span class="menu">Type → Insert Special Character → Markers → Current Page Number</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>). On the parent you will see the letter <b>“A”</b>, and on the document pages the real number.</li>
+    <li>For other kinds of pages (for example, a chapter opener) create a <b>B-Parent</b> with the <b>New Parent</b> command from the panel menu; it can be built on A-Parent through <b>Based on Parent</b> (then a change in A is inherited by B too).</li>
+    <li>To apply a parent to a page, drag its icon onto the page or use the <b>Apply Parent to Pages</b> command (for example, “To Pages: 1, 8”).</li>
+    <li>If you need to change a parent element on a document page, hold <kbd>Ctrl</kbd>+<kbd>Shift</kbd> and click it (<b>override</b>) — the element becomes editable on that page only.</li>
+  </ol>
+
+  <div class="widget" id="m15-pp">
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">The Pages panel: applying a parent and numbering</span></div>
+    <p class="w-desc">1) Choose a parent at the top, then click a page thumbnail below — the parent is applied to that page. 2) Select a page and look at the running header and automatic number in the view on the right. 3) With “Override” change the running header on this page only. 4) Switch the numbering section.</p>
+    <div class="demo">
+      <div class="stage" style="display:block;place-items:stretch;justify-items:stretch;padding:0;background:#2B2B2B;border-color:#3A3A3A">
+        <div style="padding:10px 12px;background:#323232;color:#eee;font:600 .85rem var(--f-body)">Pages <span style="float:right;color:#999" id="m15-pp-cnt"></span></div>
+        <div id="m15-pp-par" style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:4px solid #3A3A3A"></div>
+        <div id="m15-pp-pages" style="padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:220px"></div>
+        <div style="display:flex;gap:8px;padding:8px 12px;background:#323232;flex-wrap:wrap">
+          <button class="btn sm" type="button" id="m15-pp-add">＋ Page</button>
+          <button class="btn sm" type="button" id="m15-pp-del">🗑 Last</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div id="m15-pp-view" style="display:flex;justify-content:center"></div>
+        <div class="row"><button class="btn sm" type="button" id="m15-pp-ov">Ctrl+Shift+Click: override</button><button class="btn sm" type="button" id="m15-pp-edA">Change the A-Parent running header</button></div>
+        <div class="ctrl"><label>Numbering &amp; Section Options</label>
+          <select id="m15-pp-sec"><option value="0">All Arabic numerals, from 1</option><option value="1">The cover is not counted: “1” starts on page 2</option><option value="2">Pages 1–2 in Roman numerals (i, ii), then 1, 2, 3…</option></select></div>
+        <p id="m15-pp-msg" style="margin:0;font-size:.88rem;color:var(--text-2)"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var parents={'N':{n:'[None]'},'A':{n:'A-Parent'},'B':{n:'B-Parent'}};
+    var hdr={A:'IPAK YOʻLI · 2026'};
+    var pages=['B','A','A','A','A','A','A','B'], ov={}, cur='A', sel=1, sec=0;
+    function label(i){ // i — 0 asosli indeks
+      if(sec===1) return i===0?'—':String(i);
+      if(sec===2) return i<2?['i','ii'][i]:String(i-1);
+      return String(i+1);
+    }
+    function thumb(i){
+      var p=pages[i], d=document.createElement('div');
+      d.style.cssText='width:46px;height:64px;background:#fff;position:relative;cursor:pointer;outline:'+(i===sel?'2px solid #5EA8FF':'none')+';outline-offset:2px';
+      if(p==='B') d.innerHTML='<div style="position:absolute;inset:0;background:#FF3D7F;opacity:.8"></div>';
+      if(p==='A') d.innerHTML='<div style="position:absolute;left:5px;right:5px;top:5px;height:2px;background:#FF3D7F"></div><div style="position:absolute;bottom:4px;'+(i%2?'left':'right')+':4px;width:5px;height:4px;background:#333"></div>';
+      d.innerHTML+='<span style="position:absolute;top:2px;left:3px;font:700 9px sans-serif;color:'+(p==='B'?'#fff':'#888')+'">'+(p==='N'?'':p)+'</span>';
+      d.title=(i+1)+'-sahifa';
+      d.onclick=function(){ if(pages[i]!==cur && cur!==null){ pages[i]=cur; msg(parents[cur].n+' → '+(i+1)+'-page: applied.'); } sel=i; render(); };
+      var w=document.createElement('div'); w.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px';
+      w.appendChild(d); var t=document.createElement('span'); t.style.cssText='font:600 11px var(--f-body);color:#ccc'; t.textContent=label(i); w.appendChild(t); return w;
+    }
+    function msg(s){ $('m15-pp-msg').innerHTML=s; }
+    function render(){
+      var par=$('m15-pp-par'); par.innerHTML='';
+      ['N','A','B'].forEach(function(k){ var b=document.createElement('button'); b.type='button';
+        b.style.cssText='display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:7px;border:1px solid '+(cur===k?'#FF3D7F':'#444')+';background:'+(cur===k?'rgba(255,61,127,.18)':'#262626')+';color:#ddd;font:600 12px var(--f-body);cursor:pointer';
+        b.innerHTML=(k==='N'?'':'<span style="display:inline-block;width:14px;height:18px;background:'+(k==='B'?'#FF3D7F':'#fff')+'"></span>')+parents[k].n;
+        b.onclick=function(){cur=k;render();}; par.appendChild(b); });
+      var pg=$('m15-pp-pages'); pg.innerHTML='';
+      // yoymalar: 1-sahifa yakka oʻngda
+      var r=document.createElement('div'); r.style.cssText='display:flex;gap:2px;margin-left:50px'; r.appendChild(thumb(0)); pg.appendChild(r);
+      for(var i=1;i<pages.length;i+=2){ r=document.createElement('div'); r.style.cssText='display:flex;gap:2px'+(i+1>=pages.length?';margin-right:48px':''); r.appendChild(thumb(i)); if(i+1<pages.length) r.appendChild(thumb(i+1)); pg.appendChild(r); }
+      $('m15-pp-cnt').textContent=pages.length+' Pages';
+      view();
+    }
+    function view(){
+      var p=pages[sel], left=sel%2===1, h=ov[sel]!=null?ov[sel]:hdr.A, num=label(sel);
+      var html='<div style="width:180px;height:250px;background:#fff;position:relative;box-shadow:0 8px 26px rgba(0,0,0,.35);border-radius:2px;overflow:hidden;color:#222;font-family:var(--f-body)">';
+      if(p==='B') html+='<div style="position:absolute;inset:0;background:linear-gradient(160deg,#FF3D7F,#7B2BFF)"></div><div style="position:absolute;left:16px;bottom:30px;color:#fff;font:800 22px var(--f-display);line-height:1.05">IPAK<br>YOʻLI</div><div style="position:absolute;left:16px;top:16px;color:#fff;font:600 10px var(--f-body);opacity:.85">Cover · no number</div>';
+      if(p==='A'){ html+='<div style="position:absolute;left:16px;right:16px;top:12px;font:700 8px var(--f-body);letter-spacing:.12em;color:'+(ov[sel]!=null?'#0A84D6':'#FF3D7F')+';text-align:'+(left?'left':'right')+'">'+h+'</div><div style="position:absolute;left:16px;right:16px;top:24px;height:1.5px;background:#FF3D7F"></div>';
+        html+='<div style="position:absolute;left:16px;right:16px;top:36px;bottom:34px;background:repeating-linear-gradient(#fff 0 6px,#E3E6EE 6px 8px)"></div>';
+        html+='<div style="position:absolute;bottom:12px;'+(left?'left':'right')+':16px;font:800 12px var(--f-mono);color:#222">'+num+'</div>'; }
+      if(p==='N') html+='<div style="position:absolute;inset:0;display:grid;place-items:center;color:#999;font:600 11px var(--f-body);text-align:center;padding:20px">[None] — no parent elements</div>';
+      html+='</div>';
+      $('m15-pp-view').innerHTML=html;
+    }
+    $('m15-pp-add').onclick=function(){ if(pages.length>=16){msg('16 pages are enough for the demonstration.');return;} pages.splice(pages.length-1,0,'A'); msg('A new page was added with A-Parent. The numbers shifted automatically!'); render(); };
+    $('m15-pp-del').onclick=function(){ if(pages.length<=2)return; pages.splice(pages.length-2,1); if(sel>=pages.length)sel=pages.length-1; msg('The page was deleted — the numbers were recalculated automatically again.'); render(); };
+    $('m15-pp-ov').onclick=function(){ if(pages[sel]!=='A'){msg('Override works only on a page with A-Parent elements. Apply A-Parent first.');return;} ov[sel]='SPECIAL PAGE · '+(sel+1); msg('<b>Override:</b> the running header on page '+(sel+1)+': changed only here (blue). The other pages keep following the parent.'); view(); };
+    $('m15-pp-edA').onclick=function(){ hdr.A=hdr.A.indexOf('IPAK')===0?'TRAVEL MAGAZINE · №4':'IPAK YOʻLI · 2026'; msg('A-Parent changed → the running header was updated on <b>all</b> A-pages at once (except the overridden ones).'); view(); };
+    $('m15-pp-sec').onchange=function(){ sec=+this.value; msg(['Ordinary numbering.','Section: Start Page Numbering at 1 — from page 2. The cover has no number.','Two sections: Style: i, ii, iii… and from page 3 a new section 1, 2, 3…'][sec]); render(); };
+    msg('Select a page. The current parent: A-Parent.');
+    render();
+  })();
+  </script>
+
+  <h3>Page numbering and the automatic running header</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">№</div><h4>Numbering &amp; Section Options</h4><p>The numbering order is changed in the <span class="menu">Layout → Numbering &amp; Section Options</span> window: for example, the cover and contents pages can be numbered with <b>Roman numerals</b> and the main text with Arabic numerals <b>from 1</b>. Each new order is a separate <b>section</b> (Section).</p></div>
+    <div class="feature"><div class="ic">T</div><h4>Text Variables (Running Header)</h4><p>To show the chapter name in the running header automatically, <b>Text Variables</b> are used: <span class="menu">Type → Text Variables → Define</span> → <b>Running Header (Paragraph Style)</b>, and the “Chapter heading” style is chosen. Whichever chapter is on the page, its name appears in the running header.</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Note</span><p>The letter “A” on a Parent page is not a mistake: it is a <b>marker</b>, a sign meaning “the number of this page goes here”. If you type “1” there as ordinary text, “1” will appear on all pages!</p></div>
+
+  <div class="w-quiz" data-title="Quick check: document and parent"><script type="application/json">
+  [{"q":"Which option is turned on in the New Document window for books, magazines and brochures?","o":["Facing Pages","Primary Text Frame","Intent: Web","Orientation: Landscape"],"a":0,"e":"Facing Pages creates a pair of left and right pages — a spread."},
+   {"q":"Which marker is needed to place an automatic number on a Parent page?","o":["Current Page Number","Next Page Number","Section Marker","Running Header"],"a":0,"e":"Type → Insert Special Character → Markers → Current Page Number (Alt+Shift+Ctrl+N)."},
+   {"q":"What do you do to edit a parent element on just one document page?","o":["Hold Ctrl+Shift and click the element (override)","Parent oʻchiriladi","Copy the element and paste it again","Run Apply Parent to Pages"],"a":0,"e":"Override “releases” the element on this page; the other pages do not change."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Broshyura turlari" data-sub="15.4-mavzu">
+  <h2>Types of brochures and designing a multi-page publication</h2>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>brochure</strong> is a multi-page publication that gives detailed information about an organization, a product or an event.</p></div>
+  <p>In printing two main types are distinguished:</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Leaflet (booklet)</h4><p>A publication made of <b>one folded sheet</b>. For example, a three-panel “guide” on an A4 sheet for a sanatorium or a museum. No stitching — only folding.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Multi-page brochure</h4><p>A publication <b>stitched from several sheets</b>: the sheets are nested inside one another and stitched in the middle with a staple (saddle stitch). For example, a 16-page brochure about a faculty.</p></div>
+  </div>
+  <p>Leaflets come in several kinds according to how they fold (Figure 15.3):</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 470" role="img" aria-label="Leaflet folding types">
+      <defs>
+        <linearGradient id="m15-pa" x1="0" x2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF8AB0"/></linearGradient>
+        <linearGradient id="m15-pb" x1="0" x2="1"><stop offset="0" stop-color="#FFE1EC"/><stop offset="1" stop-color="#FFF5F9"/></linearGradient>
+      </defs>
+      <g font-size="15">
+        <!-- 1 bifold -->
+        <g transform="translate(20,20)">
+          <rect width="240" height="200" rx="14" class="svg-surface"/>
+          <g transform="translate(30,40)"><rect width="70" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="70" width="70" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><path d="M70 -8v106" stroke="#FF3D7F" stroke-dasharray="4 3"/></g>
+          <g transform="translate(190,40)"><path d="M0 0 L22 10 L22 100 L0 90Z" fill="url(#m15-pa)"/><path d="M0 0 L-6 8 L-6 98 L0 90Z" fill="#C21E57"/></g>
+          <text x="20" y="160" class="svg-text" font-weight="700">Bifold</text>
+          <text x="20" y="182" class="svg-muted" font-size="13">1 fold · 4 panels (2+2)</text>
+        </g>
+        <!-- 2 roll -->
+        <g transform="translate(280,20)">
+          <rect width="240" height="200" rx="14" class="svg-surface"/>
+          <g transform="translate(20,40)"><rect width="50" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="50" width="50" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="100" width="47" height="90" fill="#FFD0E0" stroke="#FF3D7F"/><path d="M50 -8v106M100 -8v106" stroke="#FF3D7F" stroke-dasharray="4 3"/><text x="104" y="-12" font-size="11" class="svg-muted">−2…3 mm</text></g>
+          <g transform="translate(180,40)"><path d="M0 0 h40 v90 h-40Z" fill="url(#m15-pa)"/><path d="M40 4 a16 16 0 0 1 0 82" fill="none" stroke="#C21E57" stroke-width="3"/><path d="M8 10 h30" stroke="#fff" stroke-width="2" opacity=".6"/></g>
+          <text x="20" y="160" class="svg-text" font-weight="700">Roll-fold</text>
+          <text x="20" y="182" class="svg-muted" font-size="13">panels roll inward</text>
+        </g>
+        <!-- 3 Z -->
+        <g transform="translate(540,20)">
+          <rect width="240" height="200" rx="14" class="svg-surface"/>
+          <g transform="translate(20,40)"><rect width="48" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="48" width="48" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="96" width="48" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><path d="M48 -8v106M96 -8v106" stroke="#FF3D7F" stroke-dasharray="4 3"/></g>
+          <path d="M180 60 l20 20 l-20 20 l20 20 l-20 20" fill="none" stroke="#FF3D7F" stroke-width="5" stroke-linejoin="round"/>
+          <text x="20" y="160" class="svg-text" font-weight="700">Z-fold</text>
+          <text x="20" y="182" class="svg-muted" font-size="13">alternately, in a “Z” shape</text>
+        </g>
+        <!-- 4 gate -->
+        <g transform="translate(20,245)">
+          <rect width="240" height="200" rx="14" class="svg-surface"/>
+          <g transform="translate(20,40)"><rect width="36" height="90" fill="#FFD0E0" stroke="#FF3D7F"/><rect x="36" width="72" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="108" width="36" height="90" fill="#FFD0E0" stroke="#FF3D7F"/><path d="M36 -8v106M108 -8v106" stroke="#FF3D7F" stroke-dasharray="4 3"/></g>
+          <g transform="translate(176,40)"><rect width="50" height="90" fill="url(#m15-pa)"/><path d="M25 0v90" stroke="#fff" stroke-width="2"/></g>
+          <text x="20" y="160" class="svg-text" font-weight="700">Gate fold</text>
+          <text x="20" y="182" class="svg-muted" font-size="13">the two outer panels to the center</text>
+        </g>
+        <!-- 5 accordion -->
+        <g transform="translate(280,245)">
+          <rect width="240" height="200" rx="14" class="svg-surface"/>
+          <g transform="translate(16,40)"><rect width="34" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="34" width="34" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="68" width="34" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><rect x="102" width="34" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><path d="M34 -8v106M68 -8v106M102 -8v106" stroke="#FF3D7F" stroke-dasharray="4 3"/></g>
+          <path d="M170 60 l14 18 l-14 18 l14 18 l-14 18 l14 18" fill="none" stroke="#FF3D7F" stroke-width="4" stroke-linejoin="round"/>
+          <text x="20" y="160" class="svg-text" font-weight="700">Accordion</text>
+          <text x="20" y="182" class="svg-muted" font-size="13">a Z-fold with 4+ panels</text>
+        </g>
+        <!-- 6 parallel / cross -->
+        <g transform="translate(540,245)">
+          <rect width="240" height="200" rx="14" class="svg-surface"/>
+          <g transform="translate(20,40)"><rect width="120" height="90" fill="url(#m15-pb)" stroke="#FF3D7F"/><path d="M60 -8v106" stroke="#FF3D7F" stroke-dasharray="4 3"/><path d="M-8 45h136" stroke="#7B5CFF" stroke-dasharray="4 3"/></g>
+          <g transform="translate(176,62)"><rect width="44" height="46" fill="url(#m15-pa)"/><path d="M0 46 l6 -6 h38" fill="none" stroke="#fff" opacity=".7"/></g>
+          <text x="20" y="160" class="svg-text" font-weight="700">Cross fold</text>
+          <text x="20" y="182" class="svg-muted" font-size="13">two perpendicular folds</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Figure 15.3.</b> Leaflet folding types</figcaption>
+  </figure>
+
+  <div class="widget" id="m15-fold">
+    <div class="w-head"><span class="w-badge">3D animation</span><span class="w-title">How does a leaflet fold?</span></div>
+    <p class="w-desc">Choose a folding type and click “▶ Fold” or drag the slider. The pink side is the <b>outer</b> face of the sheet, the white side is the <b>inner</b> one. Notice that in the roll-fold the panel that goes inside is narrower.</p>
+    <div class="row" style="margin-bottom:12px"><div class="seg" id="m15-fold-t"><button class="on" data-t="bi">Bifold</button><button data-t="roll">Trifold (roll)</button><button data-t="z">Z-fold</button><button data-t="gate">Gate fold</button></div></div>
+    <div class="demo">
+      <div class="stage" style="perspective:1100px;min-height:300px"><div id="m15-fold-sc" style="position:relative;transform-style:preserve-3d;transform:rotateX(18deg);transition:transform .3s"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Folding progress <output id="m15-fold-o">0%</output></label><input id="m15-fold-r" type="range" min="0" max="100" value="0"></div>
+        <div class="row"><button class="btn primary sm" id="m15-fold-play" type="button">▶ Fold</button><button class="btn sm" id="m15-fold-back" type="button">↺ Unfold</button></div>
+        <div class="card" id="m15-fold-info" style="font-size:.9rem;margin:0"></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #m15-fold-sc .pn{position:absolute;top:0;height:150px;transform-style:preserve-3d}
+    #m15-fold-sc .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;font:800 1.2rem var(--f-display);border:1px solid rgba(0,0,0,.12)}
+    #m15-fold-sc .fc.f{background:linear-gradient(160deg,#fff,#F3F4F8);color:#C21E57}
+    #m15-fold-sc .fc.b{background:linear-gradient(160deg,#FF3D7F,#E01F63);color:#fff;transform:rotateY(180deg)}
+    #m15-fold-sc .fc small{display:block;font:600 .62rem var(--f-body);opacity:.75;text-align:center}
+  </style>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var sc=$('m15-fold-sc'), rng=$('m15-fold-r'), out=$('m15-fold-o'), type='bi', anim=null;
+    var T={
+      bi:{w:[90,90],base:0,info:'<b>Bifold</b>: the sheet is folded once in the middle → 4 panels (cover, 2 inner, back). The simplest and cheapest; for menus, invitations, small catalogs.'},
+      roll:{w:[80,80,76],base:0,info:'<b>Roll-fold</b>: an A4 sheet in 3 parts. First the right panel goes inside, then the middle panel closes over it. The panel that folds inward is made <b>2–3 mm narrower</b> than the others (here 76 against 80), otherwise its edges stick out when folded.'},
+      z:{w:[76,76,76],base:0,info:'<b>Z-fold</b>: the panels fold forward and back in turn and look like the letter “Z” from the side. All panels are <b>the same</b> width; handy for a sequential story, a map, a route.'},
+      gate:{w:[50,100,50],base:1,info:'<b>Gate fold</b>: the two outer panels (each half the width of the center panel) close inward toward the center — when opened, a large picture appears like a “gate”. For presentations and premium products.'}
+    };
+    function face(n,lbl){return '<div class="fc f">'+n+'<small>'+lbl+'</small></div><div class="fc b">'+n+'′<small>outer</small></div>';}
+    function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+    function build(t){
+      var d=T[type], W=d.w, total=W.reduce(function(a,b){return a+b;},0), i;
+      sc.style.width=total+'px'; sc.style.height='150px'; sc.innerHTML='';
+      var left=0; for(i=0;i<d.base;i++) left+=W[i];
+      var base=document.createElement('div'); base.className='pn'; base.style.cssText='width:'+W[d.base]+'px;left:'+left+'px'; base.innerHTML=face(d.base+1,'inner'); sc.appendChild(base);
+      var ang={};
+      if(type==='bi'){ ang[1]=-178*ease(t); }
+      if(type==='roll'){ ang[2]=-178*ease(t*2); ang[1]=-176*ease(t*2-1); }
+      if(type==='z'){ ang[1]=176*ease(t); ang[2]=-176*ease(t); }
+      if(type==='gate'){ ang[0]=178*ease(t); ang[2]=-178*ease(t); }
+      var par=base;
+      for(var j=d.base+1;j<W.length;j++){ var p=document.createElement('div'); p.className='pn'; p.style.cssText='width:'+W[j]+'px;left:'+W[j-1]+'px;transform-origin:0 50%;transform:translateZ(.5px) rotateY('+(ang[j]||0)+'deg)'; p.innerHTML=face(j+1,'inner'); par.appendChild(p); par=p; }
+      par=base;
+      for(var k=d.base-1;k>=0;k--){ var q=document.createElement('div'); q.className='pn'; q.style.cssText='width:'+W[k]+'px;left:'+(-W[k])+'px;transform-origin:100% 50%;transform:translateZ(.5px) rotateY('+(ang[k]||0)+'deg)'; q.innerHTML=face(k+1,'inner'); par.appendChild(q); par=q; }
+      var shift=type==='gate'?0:(total-W[0])/2*ease(t);
+      var sw=sc.parentNode.clientWidth||400, z=Math.min(1.6,(sw-40)/total);
+      sc.style.transform='scale('+z.toFixed(3)+') rotateX(18deg) translateX('+shift+'px)';
+    }
+    function set(v){ rng.value=v; out.textContent=Math.round(v)+'%'; build(v/100); }
+    rng.oninput=function(){ if(anim){cancelAnimationFrame(anim);anim=null;} set(+rng.value); };
+    function play(to){ if(anim) cancelAnimationFrame(anim); var from=+rng.value, st=null, dur=1600*Math.abs(to-from)/100+1;
+      function step(ts){ if(!st)st=ts; var k=Math.min(1,(ts-st)/dur); set(from+(to-from)*k); if(k<1) anim=requestAnimationFrame(step); else anim=null; }
+      anim=requestAnimationFrame(step); }
+    $('m15-fold-play').onclick=function(){play(100);};
+    $('m15-fold-back').onclick=function(){play(0);};
+    [].forEach.call(document.querySelectorAll('#m15-fold-t button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('#m15-fold-t button'),function(x){x.classList.remove('on');}); b.classList.add('on'); type=b.getAttribute('data-t'); $('m15-fold-info').innerHTML=T[type].info; set(0); }; });
+    $('m15-fold-info').innerHTML=T[type].info; set(0);
+  })();
+  </script>
+
+  <div class="callout warn"><span class="ct">Important</span><p>In a roll-fold leaflet the panel that folds inward is made <b>2–3 mm narrower</b> than the others, otherwise its edges stick out when folded. For example, for A4 (297 mm): 100 + 100 + 97 mm.</p></div>
+
+  <h3>Why does a stitched brochure have a multiple of 4 pages?</h3>
+  <p>The number of pages in a stitched brochure must be a <b>multiple of 4</b> (8, 12, 16, …), because one sheet folded in the middle gives <b>4 pages</b>: 2 on the front and 2 on the back. That is why the print shop lays the pages out not in reading order but in <b>printer spreads</b> — this is called <b>imposition</b>. Check it yourself in the demo below.</p>
+
+  <div class="widget" id="m15-imp">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Page imposition (Saddle Stitch imposition)</span></div>
+    <p class="w-desc">Choose the number of pages. See which pages land on the <b>front</b> and <b>back</b> of each printed sheet. If you click a sheet, it is highlighted in the “reader view”. Choose a number that is not a multiple of 4 and watch what happens.</p>
+    <div class="row" style="margin-bottom:12px"><div class="ctrl" style="flex:1;min-width:220px"><label>Number of pages <output id="m15-imp-o">8</output></label><input id="m15-imp-n" type="range" min="4" max="24" step="2" value="8"></div></div>
+    <div id="m15-imp-warn"></div>
+    <div id="m15-imp-sheets" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px"></div>
+    <p style="margin:14px 0 6px;font-size:.88rem;color:var(--text-2)"><b>Reader view</b> (spreads). The pages of the selected sheet are highlighted:</p>
+    <div id="m15-imp-read" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+  </div>
+  <style>
+    #m15-imp .sh{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px;cursor:pointer;transition:.2s}
+    #m15-imp .sh.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+    #m15-imp .sh h5{margin:0 0 8px;font:700 .82rem var(--f-display);color:var(--text-2)}
+    #m15-imp .pr{display:flex;gap:2px;margin-bottom:6px;align-items:center}
+    #m15-imp .pr span.t{width:44px;font-size:.72rem;color:var(--muted)}
+    #m15-imp .pg{flex:1;height:44px;background:#fff;color:#222;display:grid;place-items:center;font:800 1rem var(--f-mono);border-radius:2px}
+    #m15-imp .pg.bl{background:repeating-linear-gradient(45deg,#eee 0 5px,#fff 5px 10px);color:#aaa}
+    #m15-imp .rs{display:flex;gap:1px}
+    #m15-imp .rs div{width:30px;height:42px;background:#fff;color:#333;font:700 .75rem var(--f-mono);display:grid;place-items:center;border-radius:1px;transition:.2s}
+    #m15-imp .rs div.hl{background:var(--accent);color:#fff}
+    #m15-imp .rs div.nil{background:transparent}
+  </style>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var sel=0;
+    function draw(){
+      var n=+$('m15-imp-n').value, N=Math.ceil(n/4)*4, blanks=N-n; $('m15-imp-o').textContent=n;
+      $('m15-imp-warn').innerHTML=blanks?'<div class="callout bad" style="margin:0 0 12px"><span class="ct">Not a multiple of 4!</span><p>'+n+' pages → the print shop pads it to <b>'+N+'</b> pages: at the end there will be '+blanks+' blank page(s) (hatched). Either cut the content to '+(N-4)+' pages, or pad it to '+N+' pages.</p></div>':'<div class="callout tip" style="margin:0 0 12px"><span class="ct">Correct</span><p>'+n+' = 4 × '+(N/4)+' → '+(N/4)+' sheets, each printed double-sided and nested inside one another.</p></div>';
+      var sheets=N/4; if(sel>=sheets) sel=0;
+      var h='';
+      function pg(p){ return '<div class="pg'+(p>n?' bl':'')+'">'+(p>n?'·':p)+'</div>'; }
+      for(var k=0;k<sheets;k++){
+        var fL=N-2*k, fR=2*k+1, bL=2*k+2, bR=N-2*k-1;
+        h+='<div class="sh'+(k===sel?' on':'')+'" data-k="'+k+'"><h5>'+(k+1)+'-sheet '+(k===0?'(outermost)':k===sheets-1?'(innermost)':'')+'</h5><div class="pr"><span class="t">front</span>'+pg(fL)+pg(fR)+'</div><div class="pr"><span class="t">back</span>'+pg(bL)+pg(bR)+'</div></div>';
+      }
+      $('m15-imp-sheets').innerHTML=h;
+      [].forEach.call(document.querySelectorAll('#m15-imp .sh'),function(s){ s.onclick=function(){ sel=+s.getAttribute('data-k'); draw(); }; });
+      var mine=[N-2*sel,2*sel+1,2*sel+2,N-2*sel-1], r='';
+      r+='<div class="rs"><div class="nil"></div><div class="'+(mine.indexOf(1)>=0?'hl':'')+'">1</div></div>';
+      for(var p=2;p<N;p+=2) r+='<div class="rs"><div class="'+(mine.indexOf(p)>=0?'hl':'')+'">'+(p>n?'·':p)+'</div><div class="'+(mine.indexOf(p+1)>=0?'hl':'')+'">'+(p+1>n?'·':p+1)+'</div></div>';
+      r+='<div class="rs"><div class="'+(mine.indexOf(N)>=0?'hl':'')+'">'+(N>n?'·':N)+'</div><div class="nil"></div></div>';
+      $('m15-imp-read').innerHTML=r;
+    }
+    $('m15-imp-n').oninput=draw; draw();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Did you know?</span><p>The sum of the two page numbers on the front of each sheet is always <b>N + 1</b> (in an 8-page brochure: 8+1, 2+7, 6+3, 4+5 = 9). This is how printers quickly check an imposition. InDesign does it automatically through <span class="menu">File → Print Booklet</span>.</p></div>
+
+  <h3>Steps for designing a multi-page brochure</h3>
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Concept and structure</div><p>Plan the purpose, the audience, the number of pages and what goes on each spread (the page plan — <b>flatplan</b>). For example: “Andijan State University – for applicants”, 12 pages, page 1 the cover, 2–3 the rector’s address and history, 4–9 the faculties…</p></div></li>
+    <li><div class="st-card"><div class="st-title">Document and grid</div><p>Create a document with <b>Facing Pages</b> turned on, the margins, columns and a modular grid (topic 15.2).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Parent pages and styles</div><p>Prepare the running header, the numbers, and the <b>Paragraph</b> and <b>Character Styles</b> in advance. Styles are the “parent” for text: change one in one place and the whole publication updates.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Placing the content</div><p>Flow the text in with <b>Place</b> (<kbd>Ctrl</kbd>+<kbd>D</kbd>), put the images (PSD, AI, TIFF, JPEG) into frames, and fit them with the <span class="menu">Object → Fitting</span> commands (Fill Frame Proportionally, Fit Content Proportionally, Center Content).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Cover</div><p>The cover (page 1) and the back cover (last page) need special attention — they are the brochure’s <b>“face”</b>. On the cover: the title, the main image, the logo; on the back: contacts, address, a QR code.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Checking and approval</div><p>Check the spelling (<span class="menu">Edit → Spelling</span>), the styles, the image quality and the print requirements. Agree a PDF proof with the client.</p></div></li>
+  </ol>
+
+  <div class="w-tf" data-title="Quick check: the brochure"><script type="application/json">
+  [{"s":"A leaflet is a publication made of one folded sheet.","a":true,"e":"A brochure, on the other hand, is a multi-page publication stitched from several sheets."},
+   {"s":"In a roll-fold leaflet the panel that folds inward is made 2–3 mm wider than the others.","a":false,"e":"It is made <b>narrower</b> — otherwise its edges stick out when folded."},
+   {"s":"A stitched brochure can have 10 pages.","a":false,"e":"10 is not a multiple of 4: the print shop pads it to 12 pages (2 blank pages)."},
+   {"s":"The cover and the back cover are the “face” of the brochure.","a":true,"e":"They need special attention."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Bosmaga tayyorlash" data-sub="15.5-mavzu">
+  <h2>Preparing a publication for print: Preflight, Package and export</h2>
+  <p class="lead-p">Looking good on screen is only half the job. In the print shop a single missing font or an RGB image can ruin thousands of copies. InDesign shows you this risk in advance.</p>
+  <p>InDesign <b>continuously</b> checks the document: the <b style="color:var(--ok)">green circle</b> in the bottom-left corner of the window means there are no errors, and the <b style="color:var(--bad)">red circle</b> means there is a problem. The <span class="menu">Window → Output → Preflight</span> panel lists the errors (a missing font or image, overset text, a low-resolution image, an RGB color and so on), and clicking any of them jumps to the right page.</p>
+
+  <div class="widget" id="m15-pf">
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">The Preflight panel: fix the errors</span></div>
+    <p class="w-desc">The document has 5 errors. Click each error — the cause and the way to fix it appear. Click “Fix”. When everything is fixed the circle turns green and export is allowed.</p>
+    <div class="demo">
+      <div class="stage" style="display:block;place-items:stretch;justify-items:stretch;padding:0;background:#2B2B2B;border-color:#3A3A3A;color:#ddd">
+        <div style="padding:10px 12px;background:#323232;font:600 .85rem var(--f-body)">Preflight <span style="float:right;color:#999">Profile: [Basic] (working)</span></div>
+        <div id="m15-pf-list" style="padding:6px 0"></div>
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1E1E1E;font:600 .82rem var(--f-body)"><span id="m15-pf-dot" style="width:12px;height:12px;border-radius:50%;background:#FF5A5A;box-shadow:0 0 8px #FF5A5A"></span><span id="m15-pf-st"></span></div>
+      </div>
+      <div class="controls">
+        <div class="card" id="m15-pf-info" style="margin:0;font-size:.92rem"></div>
+        <button class="btn primary" id="m15-pf-exp" type="button" disabled>File → Export → Adobe PDF (Print)</button>
+        <button class="btn sm" id="m15-pf-rs" type="button">↺ Start over</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var E=[
+      {g:'FONTS',t:'Missing font: “Montserrat Bold”',p:2,why:'The font used in the document is not installed on the computer — InDesign replaces it with a pink background.',fix:'Replace it with an installed font through <span class="menu">Type → Find/Replace Font</span>, or install the font.'},
+      {g:'LINKS',t:'Missing link: “cover_photo.psd”',p:1,why:'The image file was moved or deleted — a red “?” icon in the Links panel.',fix:'Point to the file’s new location with <span class="menu">Window → Links</span> → <b>Relink</b>.'},
+      {g:'TEXT',t:'Overset text (1)',p:5,why:'The text does not fit in the frame — a red “+” on the edge of the frame. Part of the text will not be printed!',fix:'Enlarge the frame, flow the text into the next frame, or shorten it.'},
+      {g:'IMAGES',t:'Image resolution: 96 ppi < 300',p:4,why:'The image’s <b>Effective PPI</b> is low — it will print blurry and “pixelated”.',fix:'Place a high-resolution original or use the image at a smaller size (Effective PPI ≈ 300).'},
+      {g:'COLOR',t:'Colour space: RGB not allowed',p:3,why:'Print uses CMYK inks; RGB colors change unexpectedly during conversion.',fix:'Convert the color to CMYK in Swatches; convert the image to CMYK in Photoshop, or control the conversion in a PDF/X export.'}
+    ], fixed={}, cur=0;
+    function render(){
+      var l='', n=0; E.forEach(function(e,i){ if(fixed[i]) return; n++;
+        l+='<div data-i="'+i+'" style="display:flex;gap:8px;align-items:center;padding:8px 12px;cursor:pointer;font:500 .84rem var(--f-body);background:'+(i===cur?'#3D5A80':'transparent')+'"><span style="color:#FF7A7A">●</span><span style="flex:1"><b style="color:#aaa;font-size:.72rem">'+e.g+'</b><br>'+e.t+'</span><span style="color:#999;font-size:.75rem">'+e.p+'-p.</span></div>'; });
+      if(!n) l='<div style="padding:30px 12px;text-align:center;color:#8BE0A8;font:600 .9rem var(--f-body)">✓ No errors</div>';
+      $('m15-pf-list').innerHTML=l;
+      [].forEach.call(document.querySelectorAll('#m15-pf-list [data-i]'),function(d){ d.onclick=function(){cur=+d.getAttribute('data-i');render();}; });
+      var dot=$('m15-pf-dot'); dot.style.background=n?'#FF5A5A':'#3DDC97'; dot.style.boxShadow='0 0 8px '+(n?'#FF5A5A':'#3DDC97');
+      $('m15-pf-st').textContent=n?(n+' errors'):'No errors';
+      $('m15-pf-exp').disabled=!!n;
+      if(n && (fixed[cur]||cur==null)){ for(var i=0;i<E.length;i++) if(!fixed[i]){cur=i;break;} return render(); }
+      if(n){ var e=E[cur]; $('m15-pf-info').innerHTML='<b>'+e.t+'</b> <span style="color:var(--muted)">('+e.p+'-page)</span><p style="margin:.5em 0"><b>Cause:</b> '+e.why+'</p><p style="margin:.5em 0"><b>Fix:</b> '+e.fix+'</p><button class="btn sm primary" type="button" id="m15-pf-fx">✓ Fix</button>'; $('m15-pf-fx').onclick=function(){fixed[cur]=1;render();}; }
+      else $('m15-pf-info').innerHTML='<b style="color:var(--ok)">The document is ready for print!</b><p style="margin:.5em 0">Now gather a folder with <b>File → Package</b> and export to <b>PDF/X-4</b>.</p>';
+    }
+    $('m15-pf-exp').onclick=function(){ $('m15-pf-info').innerHTML='<b>Export Adobe PDF</b><p style="margin:.5em 0">Preset: <b>PDF/X-4:2008</b> · Marks and Bleeds: ☑ Crop Marks · ☑ Use Document Bleed Settings (3 mm)</p><p style="margin:.5em 0;color:var(--ok)">✓ brochure_print.pdf created</p>'; };
+    $('m15-pf-rs').onclick=function(){fixed={};cur=0;render();};
+    render();
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">Table 15.2. The main steps in preparing for print</div>
+    <table><thead><tr><th>Step</th><th>Command</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Checking linked files</td><td><span class="menu">Window → Links</span></td><td>Missing (<b>Missing</b>) and changed (<b>Modified</b>) images are found</td></tr>
+      <tr><td>Checking colors</td><td><span class="menu">Window → Output → Separations Preview</span></td><td>The CMYK channels and the total ink amount are shown</td></tr>
+      <tr><td>Packaging</td><td><span class="menu">File → Package</span></td><td>The document, fonts, images, IDML and PDF are gathered into one folder</td></tr>
+      <tr><td>Print PDF</td><td><span class="menu">File → Export → Adobe PDF (Print)</span></td><td>PDF/X-1a or PDF/X-4, with bleed and crop marks</td></tr>
+      <tr><td>Interactive PDF</td><td><span class="menu">File → Export → Adobe PDF (Interactive)</span></td><td>An on-screen version with links, buttons and navigation</td></tr>
+      <tr><td>Imposing brochure pages</td><td><span class="menu">File → Print Booklet</span></td><td>The pages are laid out in the right pairs for stitching</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="tabs">
+    <div class="tab" data-label="PDF/X-1a">
+      <p><b>PDF/X-1a</b> — an old, very “strict” print standard: all colors are converted to CMYK (or Spot), transparency is flattened, fonts are fully embedded. The safest choice for old print equipment.</p>
+    </div>
+    <div class="tab" data-label="PDF/X-4">
+      <p><b>PDF/X-4</b> — the modern standard: transparency and layers are kept, and it works with ICC color profiles. Most print shops today recommend it; it is also chosen in Practical class 13.</p>
+    </div>
+    <div class="tab" data-label="Interactive">
+      <p><b>Adobe PDF (Interactive)</b> — for the screen: RGB, links, buttons, page-turn effects. For an e-catalog or a brochure shared on a website. It is not sent to the print shop!</p>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Structure of the Package folder">
+      <g font-size="15">
+        <g transform="translate(40,30)">
+          <path d="M0 18 a8 8 0 0 1 8 -8 h70 l14 14 h150 a8 8 0 0 1 8 8 v190 a8 8 0 0 1 -8 8 h-234 a8 8 0 0 1 -8 -8z" style="fill:var(--accent)" opacity=".9"/>
+          <text x="20" y="80" fill="#fff" font-weight="800" font-size="20">Brochure</text><text x="20" y="104" fill="#fff" font-size="20" font-weight="800">Folder</text>
+          <text x="20" y="140" fill="#fff" font-size="13" opacity=".9">File → Package</text>
+        </g>
+        <path d="M300 130 h60" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#m15-ar)"/>
+        <defs><marker id="m15-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+        <g transform="translate(380,20)">
+          <rect width="380" height="44" rx="10" class="svg-surface"/><text x="16" y="28" class="svg-text">📄 broshyura.indd</text><text x="364" y="28" text-anchor="end" class="svg-muted" font-size="13">main document</text>
+          <rect y="52" width="380" height="44" rx="10" class="svg-surface"/><text x="16" y="80" class="svg-text">📄 broshyura.idml</text><text x="364" y="80" text-anchor="end" class="svg-muted" font-size="13">for older versions</text>
+          <rect y="104" width="380" height="44" rx="10" class="svg-surface"/><text x="16" y="132" class="svg-text">📄 broshyura.pdf</text><text x="364" y="132" text-anchor="end" class="svg-muted" font-size="13">control copy</text>
+          <rect y="156" width="380" height="44" rx="10" class="svg-surface"/><text x="16" y="184" class="svg-text">📁 Document fonts</text><text x="364" y="184" text-anchor="end" class="svg-muted" font-size="13">fonts</text>
+          <rect y="208" width="380" height="44" rx="10" class="svg-surface"/><text x="16" y="236" class="svg-text">📁 Links</text><text x="364" y="236" text-anchor="end" class="svg-muted" font-size="13">PSD, AI, TIFF, JPEG</text>
+          <text x="0" y="276" class="svg-muted" font-size="13">+ Instructions.txt — instructions for the print shop</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Extra diagram.</b> The folder structure gathered by File → Package</figcaption>
+  </figure>
+
+  <div class="callout warn"><span class="ct">Important</span><p>Do not keep only the PDF for the print shop — also keep the folder gathered with <span class="menu">File → Package</span>. If a correction is needed later, all the fonts and images will be in one place. When handing over fonts, check that their <b>license</b> allows it.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>The <b>IDML</b> (InDesign Markup Language) format lets you open a document in older versions of InDesign. If a colleague has an earlier version of the program, send the file as <span class="menu">File → Save As → InDesign CS4 or later (IDML)</span>.</p></div>
+
+  <div class="w-quiz" data-title="Quick check: preparing for print"><script type="application/json">
+  [{"q":"What does the red circle in the bottom-left corner of the InDesign window mean?","o":["Preflight has found a problem","The document is not saved","There is no internet","The document is ready for print"],"a":0,"e":"Green — no errors, red — there is a problem."},
+   {"q":"Where do you see the CMYK channels and the total ink amount?","o":["Window → Output → Separations Preview","Window → Links","File → Package","Edit → Spelling"],"a":0,"e":"Separations Preview — a view of the color separations."},
+   {"q":"Which command gathers the document, fonts and images into one folder?","o":["File → Package","File → Print Booklet","File → Export","Window → Links"],"a":0,"e":"Package also gathers the IDML and the PDF."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Review</h2>
+  <div class="w-match" data-title="Term and task"><script type="application/json">
+  [["Gutter","The space between columns (4–6 mm)"],
+   ["Baseline Grid","Aligns the lines in all columns to one line"],
+   ["Bleed","An extra 3 mm area for elements that run to the edge"],
+   ["Parent page","A template for repeating elements"],
+   ["Preflight","A technical check before print"],
+   ["Package","Gathering the document, fonts and images into one folder"],
+   ["Print Booklet","Laying out the pages in the right pairs for stitching"],
+   ["IDML","A format for older InDesign versions"]]
+  </script></div>
+  <div class="w-order" data-title="Steps of brochure design"><script type="application/json">
+  ["Concept and structure: make a flatplan","Document and grid: Facing Pages, margins, columns","Parent pages and Paragraph/Character Styles","Placing the content: Place, Object → Fitting","Preparing the cover and the back cover","Checking: spelling, styles, image quality","Preflight, Package and PDF/X export"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+  <h2>Final test</h2>
+  <div class="w-quiz" data-title="Final test (12 questions)"><script type="application/json">
+  [{"q":"Who is the author of the book “Grid Systems in Graphic Design”?","o":["Iozef Myuller-Brokman","Emil Ruder","Pol Rend","Yan Chixold"],"a":0,"e":"The book was published in 1981 and is still one of the main guides."},
+   {"q":"How many columns does a magazine usually have?","o":["3–4","1–2","5–6","8–12"],"a":0,"e":"A book has 1–2, a magazine 3–4, a newspaper 5–6 columns."},
+   {"q":"What is the baseline grid step set equal to?","o":["The body text leading","The gutter value","The column width","The margin value"],"a":0,"e":"For example, for 10/12 pt text the step is 12 pt."},
+   {"q":"Which type of grid suits catalogs, calendars and infographics?","o":["Modulli","Manuskript","Ustunli","Iyerarxik"],"a":0,"e":"Table 15.1: modular grid — cells where columns and rows cross."},
+   {"q":"Which command creates a modular grid (rows and columns) in an existing document?","o":["Layout → Create Guides","Layout → Margins and Columns","File → Document Setup","View → Show Rulers"],"a":0,"e":"Create Guides: Rows, Columns, Gutter, Fit Guides to: Margins."},
+   {"q":"How many mm is the bleed usually?","o":["3 mm","0.5 mm","10 mm","25 mm"],"a":0,"e":"3 mm — so that no white line is left if the trim shifts."},
+   {"q":"Which key opens the Pages panel?","o":["F12","F7","F5","F11"],"a":0,"e":"F12 — Pages. Parents are at the top, document pages at the bottom."},
+   {"q":"What are Master Pages called in current versions of InDesign?","o":["Parent Pages","Main Pages","Template Pages","Base Pages"],"a":0,"e":"Formerly Master Pages, now — Parent."},
+   {"q":"What is used to show the chapter name in the running header automatically?","o":["Text Variables (Running Header)","Current Page Number","Numbering & Section Options","Paragraph Rules"],"a":0,"e":"Running Header shows in the running header the text of the chosen style found on the page."},
+   {"q":"A stitched brochure must have a number of pages that is a multiple of what?","o":["4","2","3","6"],"a":0,"e":"Each folded sheet gives 4 pages."},
+   {"q":"How is the inward-folding panel made in a roll-fold leaflet?","o":["2–3 mm narrower than the others","2–3 mm wider than the others","Equal to the others","Twice as wide"],"a":0,"e":"Otherwise its edges stick out when folded."},
+   {"q":"Which command prints the pages laid out in the right pairs for stitching?","o":["File → Print Booklet","File → Package","File → Export → Adobe PDF (Interactive)","Window → Output → Preflight"],"a":0,"e":"Print Booklet does the imposition automatically."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Review questions</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>What is the modular grid and what elements does it have? What types of grids do you know?</summary><p>The modular grid is an invisible helper structure used to place text and images on a page in an orderly way; it divides the page into columns, rows and the cells where they cross — modules. Its elements: <b>margins</b> (top, bottom, inside, outside; in a multi-page publication the inside margin is larger), <b>columns</b> (1–2 in a book, 3–4 in a magazine, 5–6 in a newspaper), <b>gutter</b> (4–6 mm, 12–18 pt), <b>rows and modules</b>, <b>baseline grid</b> (its step equals the leading). The types: manuscript (single column – books, reports), column (2–6 columns – magazines, newspapers, leaflets, web), modular (catalogs, brochures, calendars, infographics), hierarchical (posters, web home screens). The idea was developed in the Swiss school (Müller-Brockmann, Ruder).</p></details>
+    <details class="qa"><summary>What parameters are set when you create a new document in InDesign? Why are Facing Pages and Bleed needed?</summary><p>In the <span class="menu">File → New → Document</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) window: Intent (Print/Web/Mobile), Width/Height and Orientation, Pages and Facing Pages, Columns and Column Gutter, Margins (Top, Bottom, Inside, Outside; separately if the chain is off), Bleed and Slug. <b>Facing Pages</b> creates a pair of left and right pages — a spread; it is turned on for books, magazines and brochures, and the margins become inside/outside. <b>Bleed</b> (usually 3 mm) is an extra area for backgrounds and images that run to the edge: even if the knife shifts a little when trimming, no white line is left. The parameters can be changed later with Layout → Margins and Columns.</p></details>
+    <details class="qa"><summary>What do Parent (Master) pages do? How is automatic page numbering done?</summary><p>A Parent page is a template for repeating elements such as the page number, running header, logo and a background line; changing it once updates all the pages based on it. It sits at the top of the Pages panel (<kbd>F12</kbd>). Numbering: a small text frame is drawn on A-Parent and <span class="menu">Type → Insert Special Character → Markers → Current Page Number</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>) is inserted — the parent shows “A” and the pages show the real number. A new parent is made with New Parent (with Based on Parent), it is applied by dragging or Apply Parent to Pages, and a separate change is made with <kbd>Ctrl</kbd>+<kbd>Shift</kbd> override. The numbering order (Roman/Arabic, start) is set in <span class="menu">Layout → Numbering &amp; Section Options</span>, and the chapter name with Text Variables (Running Header).</p></details>
+    <details class="qa"><summary>What types of leaflets and brochures are there? Why is the number of pages in a stitched brochure a multiple of 4?</summary><p>Printing distinguishes two main types: a <b>leaflet</b> made of one folded sheet and a <b>multi-page brochure</b> stitched from several sheets. By folding, leaflets are: bifold, roll-fold (the inner panel is 2–3 mm narrower), Z-fold, gate fold, accordion and cross fold. In a stitched brochure each sheet folded in the middle gives 4 pages (2 on the front, 2 on the back), so the number of pages is 8, 12, 16…; otherwise blank pages are left.</p></details>
+    <details class="qa"><summary>How are Preflight, Links, Package and PDF export carried out when preparing a publication for print?</summary><p><b>Preflight</b>: the circle in the bottom-left corner (green – no errors, red – there are some); the <span class="menu">Window → Output → Preflight</span> panel lists missing fonts/images, overset text, low resolution, RGB colors, and clicking jumps to the right page. <b>Links</b> (<span class="menu">Window → Links</span>): Missing and Modified images are found and fixed with Relink/Update. Colors – Separations Preview. <b>Package</b> (<span class="menu">File → Package</span>): the document, fonts, images, IDML and PDF go into one folder (check the font license). <b>PDF</b>: <span class="menu">File → Export → Adobe PDF (Print)</span> – PDF/X-1a or PDF/X-4, with bleed and crop marks; for the screen – Adobe PDF (Interactive). For a test – File → Print Booklet.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>Summary</h2>
+  <div class="takeaways">
+    <div><b>The grid is the skeleton of a layout</b>Columns, rows, gutter and margins place elements by a rule, not by eye.</div>
+    <div><b>Four kinds of grid</b>Manuscript, column, modular, hierarchical — chosen by the type of publication.</div>
+    <div><b>The document window is the foundation</b>Set Intent, size, Facing Pages, Columns, Margins and a 3 mm Bleed correctly from the start.</div>
+    <div><b>Parent = once, everywhere</b>The running header and Current Page Number go on the parent; the exception is override.</div>
+    <div><b>Leaflet ≠ brochure</b>A leaflet is folded (bifold, roll, Z, gate), a brochure is stitched and has a multiple of 4 pages.</div>
+    <div><b>A project starts with a flatplan</b>16 pages without a plan is chaos; with a plan — a unified publication.</div>
+    <div><b>Before print — Preflight</b>A green circle, Links in OK status, a Package folder and PDF/X — a professional hand-over.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Your result in this lesson</h2>
+  <p style="color:var(--text-2);margin:0">Results are saved in this browser. Read all the sections and complete the exercises.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Print / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><a class="prev" href="14_Adobe_InDesign_dasturida_tipografiya_asoslari.html"><small>← Previous lesson</small><b>Lecture 14. Typography basics in Adobe InDesign</b></a><span class="ph"></span></nav>
+<footer class="foot">Based on the textbook “Computer Graphics” by Djuraboyev M.K., Hakimov B.M. · Andijan State University · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' sections'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Quiz','Check your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Quiz'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'A good result. Go back over the questions you got wrong.':p>=56?'Satisfactory. Read the topic once more.':'Read the topic again and take the test once more.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' correct answers (out of '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Try again</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'False')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Retry'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pair');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click an item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Choose from the left column first'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Sequencing','Put them in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Arrange the items in the correct order by dragging them or with the ↑ ↓ buttons, then press “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Excellent.':'<b>'+got+' / '+data.length+'</b> items are in place. Move the ones marked in red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Sequencing'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Open all'), b=el('button','btn sm','Close all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>List of all shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Keys</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which keys?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>In a row: <b>'+streak+'</b></span><span>Record: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Learn by clicking the dots');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Select a dot</b><p>Click the numbered dots on the picture — the purpose of each element appears here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+'explored'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual task','Find your variant');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the class register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g. 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your variant — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' (the list repeats cyclically: your number corresponds to variant '+(k+1)+').</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' pts'):(n+' / '+items.length+' done'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' pt</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Continue';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time is up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall score in the exercises</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all the results and marks in this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Do each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Open all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Done: <b>'+d+' / '+data.length+'</b>'+(p?' · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Experiment predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Close all':'Open all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Experiment '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — do it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is that? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Predicting first makes learning more effective. Open the explanation anyway?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

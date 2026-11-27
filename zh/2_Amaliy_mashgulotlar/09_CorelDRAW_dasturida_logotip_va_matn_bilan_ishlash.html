@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实践课 9. 在 CorelDRAW 中制作标志与处理文字 — 计算机图形学</title>
+<meta name="description" content="今天你将为一家花店制作「GULSHAN」组合标志，从草图一直做到成品文件：选字体、让文字沿弧线排列、给字母做字体设计，并对标志进行测试。">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="cdr">
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "cdr", "title": "在 CorelDRAW 中制作标志与处理文字", "lead": "今天你将为一家花店制作「GULSHAN」组合标志，从草图一直做到成品文件：选字体、让文字沿弧线排列、给字母做字体设计，并对标志进行测试。", "duration": "2 学时（80 分钟）", "goals": ["在 CorelDRAW 中用文字和图形元素制作组合标志", "用 Font Playground 选出符合品牌气质的字体", "用 Fit Text to Path 和 Convert to Curves 让文字与图形协调统一", "制作标志的横向、竖向、仅图标和反色版本", "在单色、小尺寸和不同背景下测试标志，并以 CDR/PDF/PNG 格式提交"], "plan": ["标志的制作流程与要求", "在 CorelDRAW 中处理文字的方法", "示例任务：由文字和图形组成的组合标志", "检查并提交标志"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或数位板，以及课上提供的图片和字体文件。", "file": "09_CorelDRAW_dasturida_logotip_va_matn_bilan_ishlash.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Cd</span><span>计算机图形学</span></a>
+  <span class="crumb">/ 实践课 / 实践课 9</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题颜色" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">掌握进度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">实践课 · CorelDRAW</span>
+  <h1>在 CorelDRAW 中制作标志与处理文字</h1>
+  <p class="lead">今天你将为一家花店制作「GULSHAN」组合标志，从草图一直做到成品文件：选字体、让文字沿弧线排列、给字母做字体设计，并对标志进行测试。</p>
+  <div class="meta">
+    <span class="chip">📘 <b>实践课 9</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">🛠 <b>CorelDRAW</b></span>
+    <span class="chip">🎓 60610100 – 信息系统与技术</span>
+  </div>
+  <div class="num">09</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课，你将能够……</h4><ul class="clean"><li>在 CorelDRAW 中用文字和图形元素制作组合标志</li><li>用 Font Playground 选出符合品牌气质的字体</li><li>用 Fit Text to Path 和 Convert to Curves 让文字与图形协调统一</li><li>制作标志的横向、竖向、仅图标和反色版本</li><li>在单色、小尺寸和不同背景下测试标志，并以 CDR/PDF/PNG 格式提交</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>标志的制作流程与要求</li><li>在 CorelDRAW 中处理文字的方法</li><li>示例任务：由文字和图形组成的组合标志</li><li>检查并提交标志</li></ol></div></div><div class="callout note"><span class="ct">所需设备与软件</span><p>个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 中的软件（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或数位板，以及课上提供的图片和字体文件。</p></div></section>
+<style>
+.a09-note{font-size:.9rem;color:var(--text-2);padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.a09-note b{color:var(--text)}
+@media (max-width:640px){.sec .menu{white-space:normal}}
+.a09-ok{color:var(--ok)!important}.a09-bad{color:var(--bad)!important}.a09-warn{color:var(--warn)!important}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>核心术语</h2>
+  <p class="lead-p">上课前先复习主要术语——点击卡片查看。</p>
+  <div class="w-flip" data-title="主要术语"><script type="application/json">
+  [
+   {"t":"组合标志","d":"由图形符号和文字组成的标志类型，是新品牌最通用的选择。"},
+   {"t":"Fit Text to Path","d":"让文字沿任意曲线或图形轮廓排列的命令（<span class=\"menu\">Text → Fit Text to Path</span>）。"},
+   {"t":"Convert to Curves","d":"把文字或图形转换为可编辑的曲线（<kbd>Ctrl</kbd>+<kbd>Q</kbd>）。"},
+   {"t":"Lettering","d":"把字母当作独特的图形来绘制，而不是单纯用字体打字。"},
+   {"t":"Font Playground","d":"CorelDRAW 的泊坞窗，可以把同一段文字用不同字体并排对比。"},
+   {"t":"Weld","d":"Shaping 操作：把多个对象合并成一个完整轮廓（例如拼合对称图标的两半）。"},
+   {"t":"Inversiya","d":"用于深色背景的标志版本：通常是白色或浅色的图标和文字。"},
+   {"t":"OFL litsenziyasi","d":"SIL Open Font License——大多数 Google Fonts 字体都采用这一许可，即使用于商业标志也可以免费使用。"}
+  ]
+  </script></div>
+</section>
+
+<!-- ====== Nazariya 9.1 ====== -->
+<section class="sec" data-tocuz="Logotip yaratish jarayoni" data-sub="9.1-mavzu">
+  <h2>标志的制作流程与要求</h2>
+  <p class="lead-p">讲座 12 已讲过标志的类型及其要求。今天的实践课，你将亲手体会这些要求。</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">◯</div><h4>简洁</h4><p>一眼就能看懂，也能凭记忆画出来。</p></div>
+    <div class="feature"><div class="ic">★</div><h4>易记</h4><p>有辨识度，不会和竞争对手的标志混淆。</p></div>
+    <div class="feature"><div class="ic">⇲</div><h4>通用性</h4><p>在任何尺寸和背景下都适用：从 16 px 到大型广告牌，白底深底皆可。</p></div>
+    <div class="feature"><div class="ic">∞</div><h4>经久耐看</h4><p>不依赖流行趋势，多年都不会过时。</p></div>
+    <div class="feature"><div class="ic">✓</div><h4>契合内容</h4><p>契合品牌业务和受众：花店需要优雅、自然的形象。</p></div>
+  </div>
+
+  <h3>工作步骤</h3>
+  <p>制作标志通常包括以下几个步骤：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 170" role="img" aria-label="标志制作流程链">
+      <defs><marker id="a09-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <g id="a09-chain">
+          <rect x="6" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="56" y="76" font-size="14" font-weight="700" class="svg-text">需求简报与</text><text x="56" y="95" font-size="14" font-weight="700" class="svg-text">调研</text>
+          <rect x="120" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="170" y="76" font-size="14" font-weight="700" class="svg-text">关键词、</text><text x="170" y="95" font-size="13" class="svg-muted">联想</text>
+          <rect x="234" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="284" y="76" font-size="14" font-weight="700" class="svg-text">手绘草图</text><text x="284" y="95" font-size="13" class="svg-muted">至少 20–30 张</text>
+          <rect x="348" y="40" width="100" height="80" rx="14" class="svg-surface" style="stroke:var(--accent)" stroke-width="2"/><text x="398" y="76" font-size="14" font-weight="700" class="svg-text">矢量化</text><text x="398" y="95" font-size="13" class="svg-muted">最好的 3 个</text>
+          <rect x="462" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="512" y="76" font-size="14" font-weight="700" class="svg-text">颜色与字体</text><text x="512" y="95" font-size="13" class="svg-muted">方案</text>
+          <rect x="576" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="626" y="76" font-size="14" font-weight="700" class="svg-text">测试</text><text x="626" y="95" font-size="13" class="svg-muted">小尺寸、单色</text>
+          <rect x="690" y="40" width="104" height="80" rx="14" style="fill:var(--accent)"/><text x="742" y="86" font-size="15" font-weight="800" fill="#0B0D14">展示</text>
+        </g>
+        <g style="stroke:var(--accent)" stroke-width="2" marker-end="url(#a09-ar)"><path d="M106 80 h12"/><path d="M220 80 h12"/><path d="M334 80 h12"/><path d="M448 80 h12"/><path d="M562 80 h12"/><path d="M676 80 h12"/></g>
+        <text x="400" y="152" font-size="13" class="svg-muted">简报 → 关键词 → 草图 → 将 3 个创意矢量化 → 颜色与字体 → 测试 → 展示</text>
+      </g>
+    </svg>
+    <figcaption><b>示意图。</b> 标志制作流程链（对应主题 9.1）</figcaption>
+  </figure>
+  <div class="callout tip"><span class="ct">为什么要画 20–30 张草图？</span><p>最初的 5–10 个想法几乎总是「人人都想得到」的方案（对花店来说就是一朵普通的玫瑰）。真正独特的创意通常在画到第 15–20 张草图之后才会出现。草图只是 1–2 分钟的快速涂画，不必好看。</p></div>
+</section>
+
+<!-- ====== Nazariya 9.2 ====== -->
+<section class="sec" data-tocuz="Matn vositalari" data-sub="9.2-mavzu">
+  <h2>在 CorelDRAW 中处理文字的方法</h2>
+  <div class="table-wrap"><div class="cap">表 9.1. 制作标志用的文字工具和命令</div><table>
+    <thead><tr><th>工具 / 命令</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>Text Tool (<kbd>F8</kbd>)</td><td>单击——Artistic Text，拖动——Paragraph Text</td></tr>
+      <tr><td><span class="menu">Text → Text Properties</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)</td><td>字体、字号、字距、行距</td></tr>
+      <tr><td>在文字上使用 Shape Tool（<kbd>F10</kbd>）</td><td>单独移动、旋转每个字母；用箭头调整字母间距</td></tr>
+      <tr><td><span class="menu">Text → Fit Text to Path</span></td><td>让文字沿圆或曲线排列</td></tr>
+      <tr><td><span class="menu">Object → Convert to Curves</span> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)</td><td>把字母变成可通过节点编辑的图形</td></tr>
+      <tr><td>Envelope Tool</td><td>让文字按「封套」形状弯曲</td></tr>
+      <tr><td>Font Playground / Font Manager</td><td>对比并管理字体</td></tr>
+    </tbody></table></div>
+
+  <div class="w-hotspot" data-title="制作标志：CorelDRAW 窗口">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="CorelDRAW 窗口布局">
+      <rect width="1000" height="600" fill="#2B2B2B"/>
+      <rect width="1000" height="30" fill="#1E1E1E"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#D8D8D8"><text x="14" y="20">File</text><text x="54" y="20">Edit</text><text x="94" y="20">View</text><text x="140" y="20">Layout</text><text x="196" y="20" fill="#3DD68C" font-weight="700">Object</text><text x="254" y="20">Effects</text><text x="312" y="20">Bitmaps</text><text x="372" y="20" fill="#3DD68C" font-weight="700">Text</text><text x="414" y="20">Table</text><text x="460" y="20">Tools</text><text x="508" y="20">Window</text><text x="570" y="20">Help</text></g>
+      <rect y="30" width="1000" height="38" fill="#3A3A3A"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#E6E6E6">
+        <rect x="14" y="38" width="170" height="22" rx="3" fill="#232323"/><text x="22" y="54">Comfortaa Bold ▾</text>
+        <rect x="192" y="38" width="64" height="22" rx="3" fill="#232323"/><text x="200" y="54">48 pt ▾</text>
+        <g fill="#4A4A4A"><rect x="270" y="38" width="26" height="22" rx="3"/><rect x="300" y="38" width="26" height="22" rx="3"/><rect x="330" y="38" width="26" height="22" rx="3"/><rect x="360" y="38" width="26" height="22" rx="3"/></g>
+        <path d="M276 49 h14 M306 44 v10 h14 M336 54 l7-10 7 10z M366 44 h14 v10 h-14z" stroke="#ddd" fill="none" stroke-width="1.5"/>
+        <text x="400" y="54" fill="#aaa">Mirror · Weld · Trim · Intersect</text>
+      </g>
+      <rect y="68" width="46" height="506" fill="#262626"/>
+      <g stroke="#ccc" fill="none" stroke-width="1.6">
+        <path d="M17 84 l0 18 5 -4 4 8 3 -1 -4 -8 6 0z" fill="#ddd" stroke="none"/>
+        <path d="M14 128 l14 14 M14 142 l7 -7"/><circle cx="28" cy="128" r="3" fill="#ddd"/>
+        <path d="M12 180 C18 160 28 160 34 180"/><circle cx="12" cy="180" r="2.5" fill="#ccc"/><circle cx="34" cy="180" r="2.5" fill="#ccc"/>
+        <path d="M14 222 l10 -12 10 12 -10 6z"/>
+        <rect x="13" y="250" width="20" height="16" rx="2"/>
+        <circle cx="23" cy="296" r="9"/>
+        <rect x="9" y="320" width="28" height="28" rx="5" fill="#3DD68C" stroke="none"/>
+        <path d="M14 386 q9 -16 18 0 q-9 16 -18 0z"/>
+      </g>
+      <text x="16" y="341" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#0B0D14">A</text>
+      <rect x="46" y="68" width="680" height="506" fill="#4A4A4A"/>
+      <rect x="96" y="96" width="580" height="450" fill="#FFFFFF"/>
+      <!-- sketch layer -->
+      <g opacity=".35" stroke="#777" fill="none" stroke-width="1.4"><path d="M190 300 c-20 -60 30 -110 70 -100 c40 -10 90 40 70 100 c-10 40 -60 60 -70 60 c-10 0 -60 -20 -70 -60z"/><path d="M215 255 c10 -30 60 -30 60 20"/></g>
+      <!-- logo -->
+      <g transform="translate(260,300)">
+        <path d="M0 -70 C30 -70 50 -40 40 -10 C30 20 10 30 0 40 C-10 30 -30 20 -40 -10 C-50 -40 -30 -70 0 -70Z" fill="#E2394F"/>
+        <path d="M0 -70 C8 -40 8 -10 0 40 C-8 -10 -8 -40 0 -70Z" fill="#B0123A"/>
+        <path d="M0 40 C-6 70 -30 80 -50 76 C-40 60 -20 50 0 40Z M0 40 C6 70 30 80 50 76 C40 60 20 50 0 40Z" fill="#2E9E5B"/>
+        <g fill="#2D7DFF"><rect x="-4" y="-74" width="8" height="8"/><rect x="36" y="-14" width="8" height="8"/><rect x="-44" y="-14" width="8" height="8"/><rect x="-4" y="36" width="8" height="8"/></g>
+      </g>
+      <text x="340" y="320" font-family="Segoe UI,sans-serif" font-size="58" font-weight="700" fill="#1F4D3A" letter-spacing="3">GULSHAN</text>
+      <rect x="336" y="268" width="310" height="66" fill="none" stroke="#3DD68C" stroke-dasharray="4 3"/>
+      <!-- docker -->
+      <rect x="726" y="68" width="242" height="506" fill="#2F2F2F"/>
+      <rect x="726" y="68" width="242" height="30" fill="#3A3A3A"/><text x="738" y="88" font-family="Segoe UI,sans-serif" font-size="13" fill="#eee">Objects</text>
+      <g font-family="Segoe UI,sans-serif" font-size="12.5" fill="#cfcfcf">
+        <rect x="734" y="108" width="226" height="28" rx="3" fill="#3D5A80"/><text x="744" y="127" fill="#fff">▾ Layer 1</text>
+        <text x="760" y="156">◆ GULSHAN (Artistic Text)</text>
+        <text x="760" y="180">◆ 花朵图标 (Curve)</text>
+        <rect x="734" y="194" width="226" height="28" rx="3" fill="#3A3A3A"/><text x="744" y="213">▾ 草图</text><text x="934" y="213" fill="#FFC145">🔒</text>
+        <text x="760" y="242">▣ eskiz.jpg (Bitmap)</text>
+        <rect x="726" y="300" width="242" height="30" fill="#3A3A3A"/><text x="738" y="320" fill="#eee">Font Playground</text>
+        <text x="740" y="356" font-size="18" font-weight="700" fill="#fff">GULSHAN</text>
+        <text x="740" y="388" font-size="18" fill="#fff" font-family="Georgia,serif">GULSHAN</text>
+        <text x="740" y="420" font-size="18" fill="#fff" font-style="italic" font-family="Georgia,serif">Gulshan</text>
+        <text x="740" y="452" font-size="18" fill="#fff" font-family="Consolas,monospace">GULSHAN</text>
+      </g>
+      <rect x="968" y="68" width="32" height="506" fill="#262626"/>
+      <g><rect x="974" y="76" width="20" height="20" fill="#fff"/><rect x="974" y="100" width="20" height="20" fill="#000"/><rect x="974" y="124" width="20" height="20" fill="#E2394F"/><rect x="974" y="148" width="20" height="20" fill="#2E9E5B"/><rect x="974" y="172" width="20" height="20" fill="#1F4D3A"/><rect x="974" y="196" width="20" height="20" fill="#F6C1C9"/></g>
+      <rect y="574" width="1000" height="26" fill="#1E1E1E"/><text x="12" y="592" font-family="Segoe UI,sans-serif" font-size="12" fill="#aaa">Curve on Layer 1 · Nodes: 8 · Fill: C0 M85 Y60 K0</text>
+    </svg>
+    <script type="application/json">
+    [{"x":19.6,"y":3,"t":"Object 菜单","d":"<span class=\"menu\">Object → Convert to Curves</span>（<kbd>Ctrl</kbd>+<kbd>Q</kbd>）、Shaping（Weld、Trim）、编组。"},
+     {"x":38.6,"y":3,"t":"Text 菜单","d":"<span class=\"menu\">Text → Fit Text to Path</span>、<span class=\"menu\">Text Properties</span>（<kbd>Ctrl</kbd>+<kbd>T</kbd>）。"},
+     {"x":9.8,"y":8.2,"t":"字体和字号（Property Bar）","d":"选中文字后，在这里更改字体和字号。"},
+     {"x":32.6,"y":8.2,"t":"Mirror 和 Shaping 按钮","d":"对称图标：画出一半，用 Mirror 镜像，再用 Weld 合并。"},
+     {"x":2.3,"y":21.3,"t":"Shape Tool (F10)","d":"平滑节点，单独移动字母。"},
+     {"x":2.3,"y":29.3,"t":"Bezier (B) / Pen (P)","d":"用曲线勾出草图的轮廓。"},
+     {"x":2.3,"y":55.6,"t":"Text Tool (F8)","d":"输入名称：单击——Artistic Text。"},
+     {"x":2.3,"y":64.3,"t":"Envelope Tool","d":"让文字按封套形状弯曲。"},
+     {"x":22,"y":40,"t":"已锁定的草图图层","d":"导入的草图显示得较淡，而且因为已锁定，不会被误移动。"},
+     {"x":26,"y":36,"t":"矢量图标的节点","d":"曲线上的节点要少——图形才会平滑，文件也更轻。"},
+     {"x":49,"y":50,"t":"标志文字","d":"Artistic Text；先用选好的字体输入，再用 Ctrl+Q 转换为曲线。"},
+     {"x":85,"y":35,"t":"Objects docker","d":"图层：「草图」图层已锁定（🔒），标志元素各自单独命名。"},
+     {"x":85,"y":53,"t":"Font Playground","d":"把同一个词用 5–6 种字体并排对比。"},
+     {"x":98.4,"y":24,"t":"文档调色板","d":"标志的颜色（CMYK 和 HEX）保存在这里。"}]
+    </script>
+  </div>
+
+  <div class="callout warn"><span class="ct">重要</span><p>请确认标志中使用的字体的<b>许可证允许商业使用</b>。<b>Google Fonts</b>（<b>OFL</b> 许可证）是免费且安全的来源。标志中的字母最终会转成曲线，但这<b>并不会取消许可证的要求</b>。</p></div>
+
+  <div class="widget" id="a09-fp">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">Font Playground 模拟器：为 GULSHAN 选字体</span></div>
+    <p class="w-desc">像 CorelDRAW 的 Font Playground 一样，把同一个词用不同字体对比。花店的气质是<b>柔和、优雅、自然</b>。点击一种字体：会显示关于它是否合适、易读性以及 oʻ/gʻ 字符的点评。也可以试试调整字号和 tracking。</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:14px;place-items:stretch"><div id="a09-fp-list" style="display:grid;gap:8px;min-width:0"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>文字</label><input class="inp" id="a09-fp-t" value="GULSHAN" maxlength="20" style="width:100%"></div>
+        <div class="ctrl"><label>字号 <output id="a09-fp-o1">34 px</output></label><input id="a09-fp-s" type="range" min="16" max="56" value="34"></div>
+        <div class="ctrl"><label>Tracking <output id="a09-fp-o2">60</output></label><input id="a09-fp-tr" type="range" min="-50" max="300" step="10" value="60"></div>
+        <label style="font-size:.88rem"><input type="checkbox" id="a09-fp-uz"> 用「Gʻoʻza, Oʻzbekiston」测试</label>
+        <div class="a09-note" id="a09-fp-n">请选择字体。</div>
+      </div>
+    </div>
+  </div>
+  <style>#a09-fp-list .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;min-width:0;overflow:hidden}
+  #a09-fp-list .it.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+  #a09-fp-list .sm{font:600 .7rem var(--f-mono);color:var(--muted);flex:none}
+  #a09-fp-list .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);min-width:0}
+  @media (max-width:640px){#a09-fp-list .it{flex-direction:column;align-items:flex-start}#a09-fp-list .tx{max-width:100%}}</style>
+  <script>
+  (function(){
+    var F=[
+     {n:'圆体无衬线',f:"'Segoe UI Variable Display','Segoe UI',Verdana,sans-serif",w:600,sc:3,e:'柔和、亲切、现代。与圆润的花朵图标在形状上相配。<b>合适</b>——小尺寸下也清晰易读。'},
+     {n:'优雅的衬线体',f:"Georgia,'Times New Roman',serif",w:400,sc:3,e:'优雅、经典、有「高级感」。<b>非常适合</b>花店；细衬线在很小的尺寸下可能消失——请在 16 mm 时检查。'},
+     {n:'手写体（script）',f:"'Segoe Script','Brush Script MT','Comic Sans MS',cursive",w:400,it:1,sc:2,e:'富有情感，像手写。与花的气质相符，但<b>用大写字母书写时难以辨认</b>，小尺寸下还会糊成一片。只适合短名称和小写字母。'},
+     {n:'严谨的几何体',f:"Bahnschrift,'Arial Narrow',Arial,sans-serif",w:700,sc:2,e:'技术感强、严肃、偏冷。适合 IT 公司或汽车展厅；放在圆润的花朵图标旁，<b>形状上不够协调</b>。'},
+     {n:'等宽字体',f:"Consolas,'Courier New',monospace",w:700,sc:1,e:'给人「代码」和技术的联想。<b>不适合</b>花店。'},
+     {n:'装饰性粗体',f:"Impact,'Arial Black',sans-serif",w:900,sc:1,e:'厚重、张扬，带有运动/促销的气息。与优雅的花卉形象<b>相冲突</b>；放在纤细的图标旁会破坏视觉重量的平衡。'}
+    ];
+    var list=document.getElementById('a09-fp-list'),t=document.getElementById('a09-fp-t'),s=document.getElementById('a09-fp-s'),tr=document.getElementById('a09-fp-tr'),uz=document.getElementById('a09-fp-uz'),n=document.getElementById('a09-fp-n'),sel=-1;
+    function stars(k){return '<span style="color:var(--warn)">'+'★★★'.slice(0,k)+'</span><span style="opacity:.35">'+'★★★'.slice(0,3-k)+'</span>';}
+    function esc(x){return x.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+    function render(){list.innerHTML='';var txt=uz.checked?'Gʻoʻza, Oʻzbekiston':(t.value||'GULSHAN');
+      F.forEach(function(f,i){var d=document.createElement('div');d.className='it'+(i===sel?' on':'');d.innerHTML='<span class="tx" style="font-family:'+f.f.replace(/"/g,"'")+';font-weight:'+f.w+';font-style:'+(f.it?'italic':'normal')+';font-size:'+s.value+'px;letter-spacing:'+(tr.value/1000)+'em">'+esc(txt)+'</span><span class="sm">'+f.n+'<br>'+stars(f.sc)+'</span>';d.addEventListener('click',function(){sel=i;render();});list.appendChild(d);});
+      document.getElementById('a09-fp-o1').textContent=s.value+' px';document.getElementById('a09-fp-o2').textContent=tr.value;
+      if(sel>-1){var f=F[sel];n.innerHTML='<b>'+f.n+'</b> — 匹配度：<span class="'+(f.sc===3?'a09-ok':f.sc===2?'a09-warn':'a09-bad')+'">'+stars(f.sc)+'</span><br>'+f.e+(uz.checked?'<br><span class="a09-warn">注意：</span>oʻ/gʻ 符号（U+02BB）必须正确显示，不应该出现「?」或方块来代替撇号。':'');}}
+    [t,s,tr,uz].forEach(function(x){x.addEventListener('input',render);x.addEventListener('change',render);});
+    render();
+  })();
+  </script>
+</section>
+
+<!-- ====== 9.3 Namunaviy topshiriq ====== -->
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="9.3-mavzu">
+  <h2>示例任务：「GULSHAN」组合标志</h2>
+  <p class="lead-p">本课将为花店制作组合标志<b>「GULSHAN」</b>。制作步骤见图 9.1。每完成一步，请点击「已完成」按钮。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 440" role="img" aria-label="制作 GULSHAN 标志的步骤">
+      <defs>
+        <linearGradient id="a09-pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0566B"/><stop offset="1" stop-color="#B0123A"/></linearGradient>
+        <path id="a09-f-arc" d="M600 360 A60 60 0 0 1 720 360"/>
+        <g id="a09-flower">
+          <path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z"/>
+          <path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z"/>
+        </g>
+      </defs>
+      <g font-family="Segoe UI,sans-serif">
+        <!-- row 1 -->
+        <g class="svg-surface svg-stroke"><rect x="8" y="8" width="190" height="200" rx="14"/><rect x="206" y="8" width="190" height="200" rx="14"/><rect x="404" y="8" width="190" height="200" rx="14"/><rect x="602" y="8" width="190" height="200" rx="14"/>
+        <rect x="8" y="224" width="190" height="200" rx="14"/><rect x="206" y="224" width="190" height="200" rx="14"/><rect x="404" y="224" width="388" height="200" rx="14"/></g>
+        <!-- 1 sketch -->
+        <g transform="translate(103,100)" fill="none" style="stroke:var(--muted)" stroke-width="1.6" stroke-linecap="round">
+          <path d="M-2 -40 c20 -2 30 18 22 36 c-6 14 -16 20 -20 26 c-6 -6 -16 -12 -22 -26 c-8 -18 2 -38 20 -36"/>
+          <path d="M0 -38 c-3 20 -1 40 0 58" stroke-dasharray="3 3"/>
+          <path d="M-60 -40 q8 -10 16 0 q-8 10 -16 0" /><path d="M48 -44 c8 4 10 14 4 22" /><path d="M44 30 q6 -12 14 -6"/>
+        </g>
+        <text x="103" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">1. 草图</text>
+        <text x="103" y="195" text-anchor="middle" font-size="12" class="svg-muted">10–15 张，选出最好的</text>
+        <!-- 2 vector -->
+        <g transform="translate(301,96)">
+          <use href="#a09-flower" fill="none" style="stroke:var(--text)" stroke-width="2"/>
+          <path d="M0 -34 V20" style="stroke:var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <g style="fill:var(--accent)"><rect x="-3.5" y="-37.5" width="7" height="7"/><rect x="16.5" y="-7.5" width="7" height="7"/><rect x="-23.5" y="-7.5" width="7" height="7"/><rect x="-3.5" y="16.5" width="7" height="7"/><rect x="-29.5" y="34.5" width="7" height="7"/><rect x="22.5" y="34.5" width="7" height="7"/></g>
+        </g>
+        <text x="301" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">2. 矢量图形</text>
+        <text x="301" y="195" text-anchor="middle" font-size="12" class="svg-muted">Bezier + Mirror + Weld</text>
+        <!-- 3 font -->
+        <g text-anchor="middle"><text x="499" y="56" font-size="21" font-weight="700" class="svg-text" opacity=".45" font-family="Impact,sans-serif">GULSHAN</text>
+        <text x="499" y="88" font-size="21" class="svg-text" opacity=".45" font-family="Consolas,monospace">GULSHAN</text>
+        <rect x="420" y="98" width="158" height="34" rx="8" style="fill:var(--accent)" opacity=".18"/>
+        <text x="499" y="122" font-size="22" font-weight="600" class="svg-text" letter-spacing="2">GULSHAN</text>
+        <text x="499" y="150" font-size="21" class="svg-text" opacity=".45" font-family="Georgia,serif">GULSHAN</text></g>
+        <text x="499" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">3. 选择字体</text>
+        <text x="499" y="195" text-anchor="middle" font-size="12" class="svg-muted">Font Playground：5–6 种</text>
+        <!-- 4 combine -->
+        <g transform="translate(650,86) scale(.8)"><use href="#a09-flower" fill="url(#a09-pt)"/></g>
+        <text x="672" y="94" font-size="18" font-weight="700" class="svg-text" letter-spacing="1">GULSHAN</text>
+        <path d="M624 52 v66" stroke="#FFC145" stroke-width="2"/><path d="M778 81 v14" stroke="#FFC145" stroke-width="2"/>
+        <text x="618" y="138" font-size="11.5" fill="#FFC145">图标 ≈ 1.5–2.5 × 文字</text>
+        <text x="697" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">4. 协调统一</text>
+        <text x="697" y="195" text-anchor="middle" font-size="12" class="svg-muted">比例、沿弧线</text>
+        <!-- 5 lettering -->
+        <g transform="translate(103,300)">
+          <path d="M14 -24 A26 26 0 1 0 22 10 V0 H4" fill="none" style="stroke:var(--text)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M8 -4 C14 -18 28 -22 38 -18 C34 -6 22 0 8 -4Z" fill="#2E9E5B"/>
+        </g>
+        <text x="103" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">5. 字体设计</text>
+        <text x="103" y="411" text-anchor="middle" font-size="12" class="svg-muted">「G」里加一片叶子</text>
+        <!-- 6 colour -->
+        <g transform="translate(301,292)">
+          <g transform="translate(-44,0) scale(.7)"><use href="#a09-flower" style="fill:var(--text)"/></g>
+          <path d="M-14 -10 h28 M6 -16 l8 6 -8 6" fill="none" style="stroke:var(--accent)" stroke-width="2"/>
+          <g transform="translate(44,0) scale(.7)"><use href="#a09-flower" fill="url(#a09-pt)"/></g>
+          <g transform="translate(-60,42)"><rect width="34" height="18" rx="4" fill="#E2394F"/><rect x="40" width="34" height="18" rx="4" fill="#2E9E5B"/><rect x="80" width="34" height="18" rx="4" fill="#1F4D3A"/></g>
+        </g>
+        <text x="301" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">6. 颜色</text>
+        <text x="301" y="411" text-anchor="middle" font-size="12" class="svg-muted">先用黑色 → 再用 2–3 种颜色</text>
+        <!-- 7 variants -->
+        <g transform="translate(436,236) scale(.85)">
+          <rect width="170" height="70" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(26,36) scale(.6)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <text x="50" y="44" font-size="20" font-weight="700" fill="#1F4D3A" letter-spacing="1">GULSHAN</text>
+          <rect x="180" y="0" width="80" height="110" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(220,40) scale(.7)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <text x="220" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#1F4D3A">GULSHAN</text>
+          <rect x="270" y="0" width="80" height="80" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(310,40) scale(.8)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <rect x="0" y="80" width="170" height="70" rx="8" fill="#1F4D3A"/>
+          <g transform="translate(26,116) scale(.6)"><use href="#a09-flower" fill="#FFFFFF"/></g>
+          <text x="50" y="124" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="1">GULSHAN</text>
+          <circle cx="310" cy="128" r="30" fill="#F6C1C9"/>
+          <g transform="translate(310,130) scale(.6)"><use href="#a09-flower" fill="#B0123A"/></g>
+        </g>
+        <text x="598" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">7. 版本</text>
+        <text x="598" y="411" text-anchor="middle" font-size="12" class="svg-muted">横向 · 竖向 · 图标 · 反色 · 头像</text>
+      </g>
+    </svg>
+    <figcaption><b>图 9.1。</b> 制作标志的步骤</figcaption>
+  </figure>
+
+  <div class="timer" data-min="50" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">画草图并放入 CorelDRAW</div>
+      <p>在纸上根据对<b>花、叶子和字母「G」</b>的联想画出<b> 10–15 张草图</b>：花朵里的「G」、叶子形状的「G」、花萼、郁金香、玫瑰花苞等等。用手机把最好的一张<b>拍下来</b>（从正上方拍，不要有阴影）。</p>
+      <p>在 CorelDRAW 中执行 <span class="menu">File → New</span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>）：A4、<b>CMYK</b>、300 dpi。然后用 <span class="menu">File → Import</span>（<kbd>Ctrl</kbd>+<kbd>I</kbd>）放入草图图片。在 <span class="menu">Window → Dockers → Objects</span> 泊坞窗中，为草图新建一个单独的<b>「草图」</b>图层，把图片移到该图层上，并将图层<b>锁定</b>（锁形图标）。用 <b>Transparency</b> 把图片的不透明度降到 50–60 %，就更方便在上面描画。</p>
+      <p><b>结果：</b>页面上有一张淡淡的草图，不会被误移动。</p></div></li>
+    <li><div class="st-card"><div class="st-title">绘制矢量图形</div>
+      <p>在新建的<b>「标志」</b>图层上，用 <b>Bezier</b>（<kbd>B</kbd>）或 <b>Pen</b>（<kbd>P</kbd>）工具勾出草图的轮廓。每条曲线用的节点要少：花瓣的一侧用 3–4 个节点就够了。</p>
+      <p>用 <b>Shape Tool</b>（<kbd>F10</kbd>）平滑节点：选中节点，在 Property Bar 中把类型设为 <b>Smooth</b> 或 <b>Symmetrical</b>；用 <b>Reduce nodes</b> 去掉多余的节点。<b>曲线上的节点要少</b>——这样图形平滑，文件也轻。</p>
+      <p>要做<b>对称图形</b>，先画出一半，用 <kbd>Ctrl</kbd>+<kbd>C</kbd>、<kbd>Ctrl</kbd>+<kbd>V</kbd> 复制，再用 Property Bar 中的 <b>Mirror horizontally</b> 按钮翻转，把两半拼合在一起，同时选中两者，用 <b>Weld</b>（Property Bar 或 <span class="menu">Object → Shaping → Weld</span>）合并成一个对象。</p></div></li>
+    <li><div class="st-card"><div class="st-title">选择字体</div>
+      <p>用 <b>Text Tool</b>（<kbd>F8</kbd>）在页面上单击一次，输入名称 <b>GULSHAN</b>（Artistic Text）。打开 <span class="menu">Window → Dockers → Font Playground</span>，把同一个词用 <b>5–6 种字体</b>进行对比。</p>
+      <p>选一款与图标气质相配的字体——<b>柔和、优雅或现代</b>。可以参考你在上面「Font Playground 模拟器」中的分析：在圆润的花朵图标旁，更圆润的字体看起来更好。别忘了检查许可证（例如 Google Fonts，OFL）。</p>
+      <p>对于全大写的文字，在 <b>Text Properties</b>（<kbd>Ctrl</kbd>+<kbd>T</kbd>）中把 tracking 稍微加大（+50…+150），并用 <b>Shape</b> 工具（<kbd>F10</kbd>）或 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd>/<kbd>←</kbd> 凭目测调整「UL」「SH」等字母对之间的字偶间距（kerning）。</p></div></li>
+    <li><div class="st-card"><div class="st-title">协调图标与文字</div>
+      <p>找到图标与文字的大小比例：<b>通常图标的高度是文字的 1.5–2.5 倍</b>。把它们横向摆放，用 <span class="menu">Object → Align and Distribute</span>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>）按垂直居中对齐（或按 <kbd>C</kbd> 键）。图标和文字之间的距离设为一个字母的宽度。</p>
+      <p>如有需要，让文字绕着图标<b>沿弧线</b>排列：用 Ellipse 工具（<kbd>F7</kbd>）画一个圆，选中文字，执行 <span class="menu">Text → Fit Text to Path</span>，然后单击这个圆。在 Property Bar 中调整文字与轮廓的距离和偏移。可以先在下面的演示里试试比例和弧线。</p></div></li>
+    <li><div class="st-card"><div class="st-title">字体设计：让字母更有个性</div>
+      <p>把文字的副本保存在页面之外或一个隐藏图层上。然后用 <span class="menu">Object → Convert to Curves</span>（<kbd>Ctrl</kbd>+<kbd>Q</kbd>）把原文字转换为曲线。</p>
+      <p>给<b> 1–2 个字母</b>加上个性——例如在<b>「G」里加一个叶子元素</b>：用 <b>Shape</b> 工具（<kbd>F10</kbd>）缩短「G」的尾巴，画一个叶子形状放进去，再用 Weld 或 Trim 合并。因为名字里没有「A」，也可以把「U」做成像花瓣萼片的样子。不要做得过头：1–2 处点缀就够了，否则文字会变得难以辨认。</p></div></li>
+    <li><div class="st-card"><div class="st-title">上色</div>
+      <p>先只用<b>黑色</b>（C0 M0 Y0 K100）把标志做完。如果图形在黑色下看起来很有力，就继续下一步。</p>
+      <p>然后选一套<b> 2–3 种颜色的配色</b>，例如：花——玫瑰红（C0 M85 Y60 K0 / #E2394F），叶子——绿色（C75 M10 Y80 K0 / #2E9E5B），文字——深绿色（C80 M40 Y70 K40 / #1F4D3A）。把每种颜色连同它的 <b>CMYK 和 HEX</b> 值一起存入文档调色板（<span class="menu">Window → Dockers → Color Styles</span>，或把颜色拖进 Document Palette）。</p></div></li>
+    <li><div class="st-card"><div class="st-title">制作各种版本</div>
+      <p>给文档添加页面（<span class="menu">Layout → Insert Page</span>），并在不同的页面上分别制作：<b>横向</b>（图标在左）、<b>竖向</b>（图标在上）、<b>仅图标</b>和<b>反色</b>（深色背景上用白色或浅色）。给页面命名：「横向」「竖向」「图标」「反色」。</p></div></li>
+  </ol>
+
+  <div class="widget" id="a09-cmp">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">GULSHAN 组合器：比例、弧线与字体设计</span></div>
+    <p class="w-desc">提前试一试第 4–5 步。调整图标与文字的比例（建议 1.5–2.5），选择排版，让文字沿弧线排列（Fit Text to Path），并在「G」里加上叶子。还可以检查配色和反色效果。</p>
+    <div class="demo">
+      <div class="stage" id="a09-cmp-st" style="min-height:300px;background:#FFFFFF;transition:background .3s"><svg id="a09-cmp-svg" viewBox="0 0 420 300" style="width:100%;max-width:540px;height:auto" role="img" aria-label="GULSHAN 标志组合器"></svg></div>
+      <div class="controls">
+        <div class="seg" id="a09-cmp-l"><button class="on" type="button" data-l="h">横向</button><button type="button" data-l="v">竖向</button><button type="button" data-l="a">沿弧线</button><button type="button" data-l="m">仅图标</button></div>
+        <div class="ctrl"><label>图标高度 / 文字高度 <output id="a09-cmp-o">2,0×</output></label><input id="a09-cmp-r" type="range" min="0.8" max="3.5" step="0.1" value="2"></div>
+        <div class="seg" id="a09-cmp-p"><button class="on" type="button" data-p="0">玫瑰</button><button type="button" data-p="1">郁金香</button><button type="button" data-p="2">薰衣草</button><button type="button" data-p="3">单色</button></div>
+        <div class="row"><label style="font-size:.88rem"><input type="checkbox" id="a09-cmp-g"> 「G」里加叶子（字体设计）</label><label style="font-size:.88rem"><input type="checkbox" id="a09-cmp-i"> 反色（深色背景）</label></div>
+        <div class="a09-note" id="a09-cmp-n"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var PAL=[{f:'#E2394F',d:'#B0123A',l:'#2E9E5B',t:'#1F4D3A',bg:'#1F4D3A',n:'玫瑰：C0 M85 Y60 K0 #E2394F · C75 M10 Y80 K0 #2E9E5B · C80 M40 Y70 K40 #1F4D3A'},{f:'#F28C28',d:'#C2410C',l:'#4D9A3A',t:'#3B2A1A',bg:'#3B2A1A',n:'郁金香：C0 M55 Y90 K0 #F28C28 · C70 M15 Y95 K0 #4D9A3A · C40 M60 Y80 K70 #3B2A1A'},{f:'#8E6BD8',d:'#5B3FA8',l:'#6FA36B',t:'#2E2550',bg:'#2E2550',n:'薰衣草：C50 M60 Y0 K0 #8E6BD8 · C60 M15 Y70 K5 #6FA36B · C90 M90 Y20 K40 #2E2550'},{f:'#111111',d:'#111111',l:'#111111',t:'#111111',bg:'#111111',n:'单色：只用 K100——没有颜色，图形依然有力吗？'}];
+    var svg=document.getElementById('a09-cmp-svg'),st=document.getElementById('a09-cmp-st'),r=document.getElementById('a09-cmp-r'),g=document.getElementById('a09-cmp-g'),inv=document.getElementById('a09-cmp-i'),n=document.getElementById('a09-cmp-n'),L='h',P=0;
+    function seg(id,cb){var bs=document.querySelectorAll('#'+id+' button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b);});cb(b);upd();});});}
+    seg('a09-cmp-l',function(b){L=b.dataset.l;});seg('a09-cmp-p',function(b){P=+b.dataset.p;});
+    [r,g,inv].forEach(function(x){x.addEventListener('input',upd);x.addEventListener('change',upd);});
+    function flower(x,y,h,c){var k=h/74;return '<g transform="translate('+x+','+y+') scale('+k.toFixed(3)+')"><path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z" fill="'+c.f+'"/><path d="M0 -34 C5 -18 5 0 0 20 C-5 0 -5 -18 0 -34Z" fill="'+c.d+'" opacity=".55"/><path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z" fill="'+c.l+'"/></g>';}
+    function word(x,y,size,anchor,c){var t='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="\'Segoe UI Variable Display\',\'Segoe UI\',sans-serif" font-weight="650" font-size="'+size+'" letter-spacing="'+(size*0.08).toFixed(1)+'" fill="'+c.t+'">GULSHAN</text>';
+      if(g.checked){var w=size*0.72;var gx=anchor==='start'?x:(anchor==='middle'?x-size*3.05:x);t+='<path d="M'+(gx+w*0.55)+' '+(y-size*0.38)+' C'+(gx+w*0.75)+' '+(y-size*0.78)+' '+(gx+w*1.15)+' '+(y-size*0.82)+' '+(gx+w*1.35)+' '+(y-size*0.7)+' C'+(gx+w*1.2)+' '+(y-size*0.45)+' '+(gx+w*0.9)+' '+(y-size*0.32)+' '+(gx+w*0.55)+' '+(y-size*0.38)+'Z" fill="'+c.l+'"/>';}
+      return t;}
+    function upd(){var c=Object.assign({},PAL[P]);if(inv.checked){c={f:P===3?'#fff':'#FFD3DA',d:P===3?'#fff':'#FFFFFF',l:P===3?'#fff':'#BFE8C9',t:'#FFFFFF'};st.style.background=PAL[P].bg;}else st.style.background='#FFFFFF';
+      var k=+r.value,cap=26,h=cap*k,out='';document.getElementById('a09-cmp-o').textContent=k.toFixed(1).replace('.',',')+'×';
+      if(L==='h'){var tw=cap*0.72/0.72*5.6+18,tot=h*0.8+16+tw,x0=Math.max(8,(420-tot)/2);out=flower(x0+h*0.4,150,h,c)+word(x0+h*0.8+16,150+cap/2,36,'start',c);}
+      else if(L==='v'){var top=(300-(h+18+cap))/2;out=flower(210,top+h/2+4,h,c)+word(210,top+h+18+cap,34,'middle',c);}
+      else if(L==='a'){out='<defs><path id="a09-cmp-arc" d="M90 170 A120 120 0 0 1 330 170"/></defs>'+flower(210,170,Math.min(h,120),c)+'<text font-family="\'Segoe UI\',sans-serif" font-weight="650" font-size="30" letter-spacing="6" fill="'+c.t+'"><textPath href="#a09-cmp-arc" startOffset="50%" text-anchor="middle">GULSHAN</textPath></text><text x="210" y="262" text-anchor="middle" font-family="\'Segoe UI\',sans-serif" font-size="13" letter-spacing="5" fill="'+c.t+'">花店</text>';}
+      else out=flower(210,150,Math.min(h*1.4,170),c);
+      svg.innerHTML=out;
+      var m=[];
+      if(L==='h'||L==='v')m.push(k>=1.5&&k<=2.5?'<span class="a09-ok">✓ 比例 '+k.toFixed(1).replace('.',',')+'× — 在推荐范围内（1.5–2.5）。</span>':(k<1.5?'<span class="a09-warn">! 图标太小——文字过于抢眼。</span>':'<span class="a09-warn">! 图标太大——文字被「淹没」了。</span>'));
+      if(L==='a')m.push('<span class="a09-ok">✓ Fit Text to Path：文字沿弧线环绕图标——接近徽章的构图。</span>');
+      if(L==='m')m.push('<span class="a09-ok">✓ 「仅图标」版本——用于应用图标和头像。</span>');
+      if(g.checked&&L!=='m'&&L!=='a')m.push('<span class="a09-ok">✓ 字体设计：「G」里加了一片叶子——处理 1–2 个字母就够了。</span>');
+      m.push('<span style="font:600 .78rem var(--f-mono)">'+PAL[P].n+'</span>');
+      if(inv.checked)m.push('<span class="a09-ok">✓ 反色：深色背景上用浅色图标和白色文字。</span>');
+      n.innerHTML=m.join('<br>');}
+    upd();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">实用提示</span><p><b>马上在小尺寸下</b>检查标志：把它缩小到高度 <b>16 mm</b> 和 <b>32 px</b>。如果细节糊在一起，说明标志太复杂——请简化。</p></div>
+
+  <div class="w-kbd" data-title="本课快捷键练习"><script type="application/json">
+  [{"k":"F8","d":"Text Tool——输入名称"},
+   {"k":"F10","d":"Shape Tool——平滑节点、移动字母"},
+   {"k":"B","d":"Bezier 工具"},
+   {"k":"P","d":"Pen 工具"},
+   {"k":"Ctrl+I","d":"导入草图图片"},
+   {"k":"Ctrl+Q","d":"Convert to Curves——把文字转换为曲线"},
+   {"k":"Ctrl+T","d":"Text Properties——字体、字距和行距"},
+   {"k":"F7","d":"Ellipse——为弧线画一个圆"},
+   {"k":"Ctrl+Shift+A","d":"Align and Distribute——对齐"}]
+  </script></div>
+
+  <h3>常见错误</h3>
+  <div class="dodont">
+    <div class="do"><h4>正确做法</h4><ul>
+      <li>锁定草图图层，在单独的图层上绘制</li>
+      <li>曲线上节点少而平滑</li>
+      <li>用 Mirror + Weld 做对称</li>
+      <li>按 Ctrl+Q 之前先保存文字的副本</li>
+      <li>先用黑色做完</li>
+      <li>把颜色连同 CMYK 和 HEX 存入调色板</li>
+    </ul></div>
+    <div class="dont"><h4>错误做法</h4><ul>
+      <li>没锁定草图，结果不小心移动了它</li>
+      <li>每 5 mm 一个节点——轮廓「锯齿状」、不平整</li>
+      <li>凭目测分别画两半——对称性会被破坏</li>
+      <li>没留副本就把文字转成曲线——出错后无法修改</li>
+      <li>一上来就加渐变和阴影</li>
+      <li>使用许可证不明的字体</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 解决办法</span><p><b>错误：</b>在 32 px 时花朵图标变成了一个红色的斑点。<b>原因：</b>花瓣里有细线和小颗粒。<b>解决办法：</b>去掉内部细节或把它们加粗，让图标的轮廓保持完整。</p></div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 解决办法</span><p><b>错误：</b>在另一台电脑上，标志文字用了另一种字体打开。<b>原因：</b>那台电脑没有安装这种字体，而且文字没有转换为曲线。<b>解决办法：</b>在要提交的副本中，用 <kbd>Ctrl</kbd>+<kbd>Q</kbd> 转换所有文字；可编辑的副本另外保存。</p></div>
+  <div class="callout bad"><span class="ct">错误 → 原因 → 解决办法</span><p><b>错误：</b>沿弧线的文字是倒着的（朝下）。<b>原因：</b>文字被放在了圆的下半部分，或方向反了。<b>解决办法：</b>使用 Property Bar 中的 <b>Mirror text</b>（水平/垂直）按钮，或用 Offset 把文字移到弧线的上方。</p></div>
+</section>
+
+<!-- ====== 9.4 ====== -->
+<section class="sec" data-tocuz="Tekshirish va topshirish" data-sub="9.4-mavzu">
+  <h2>检查并提交标志</h2>
+  <p>标志要通过以下测试：<b>单色</b>（仅黑色）外观；<b>反色</b>；<b>小尺寸</b>；<b>不同背景</b>（白色、深色、照片）；<b>应用示例</b>（名片、店招、社交网络头像——放在圆形里）。</p>
+
+  <div class="widget" id="a09-mk">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">标志测试台（样机）</span></div>
+    <p class="w-desc">选择测试类型——标志会被「放进」相应的场景。每通过一项测试就标记一下：通过全部 7 项测试的标志就可以提交了。</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:14px"><svg id="a09-mk-svg" viewBox="0 0 400 260" style="width:100%;max-width:520px;height:auto" role="img" aria-label="标志测试样机"></svg></div>
+      <div class="controls">
+        <div id="a09-mk-b" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px"></div>
+        <div class="a09-note" id="a09-mk-n"></div>
+      </div>
+    </div>
+  </div>
+  <style>#a09-mk-b button{padding:9px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .84rem var(--f-body);cursor:pointer;text-align:left}#a09-mk-b button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.15)}#a09-mk-b button.ok::after{content:" ✓";color:var(--ok)}</style>
+  <script>
+  (function(){
+    function fl(x,y,s,f,d,l){return '<g transform="translate('+x+','+y+') scale('+s+')"><path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z" fill="'+f+'"/><path d="M0 -34 C5 -18 5 0 0 20 C-5 0 -5 -18 0 -34Z" fill="'+d+'" opacity=".55"/><path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z" fill="'+l+'"/></g>';}
+    function logo(x,y,s,c1,c2,c3,tc){return fl(x,y,s,c1,c2,c3)+'<text x="'+(x+30*s)+'" y="'+(y+10*s)+'" font-family="\'Segoe UI\',sans-serif" font-weight="650" font-size="'+(34*s)+'" letter-spacing="'+(2.5*s)+'" fill="'+tc+'">GULSHAN</text>';}
+    var col=['#E2394F','#B0123A','#2E9E5B','#1F4D3A'];
+    var T=[
+     {n:'Monoxrom',s:function(){return '<rect width="400" height="260" fill="#fff"/>'+logo(70,130,1.4,'#111','#111','#111','#111');},e:'仅黑色（K100）：没有颜色，图形还能被认出来吗？用于印章、传真、报纸。'},
+     {n:'Inversiya',s:function(){return '<rect width="400" height="260" fill="#1F4D3A"/>'+logo(70,130,1.4,'#fff','#fff','#fff','#fff');},e:'深色背景上的白色标志。纤细的元素不能被光「吞没」而消失。'},
+     {n:'Kichik oʻlcham',s:function(){var o='<rect width="400" height="260" fill="#fff"/>';[[60,0.25],[130,0.4],[220,0.6],[320,0.9]].forEach(function(a){o+=fl(a[0],130,a[1],col[0],col[1],col[2])+'<text x="'+a[0]+'" y="200" text-anchor="middle" font-size="11" fill="#666" font-family="monospace">'+Math.round(a[1]*74)+' px</text>';});return o;},e:'缩小到 16 mm 和 32 px。如果细节糊在一起——就简化。'},
+     {n:'照片背景',s:function(){return '<defs><linearGradient id="a09-ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C1C9"/><stop offset=".5" stop-color="#9BC59D"/><stop offset="1" stop-color="#3E6B48"/></linearGradient></defs><rect width="400" height="260" fill="url(#a09-ph)"/><circle cx="80" cy="60" r="40" fill="#fff" opacity=".35"/><circle cx="330" cy="200" r="60" fill="#1F4D3A" opacity=".3"/><rect x="40" y="90" width="320" height="80" rx="14" fill="#fff" opacity=".85"/>'+logo(70,130,1.2,col[0],col[1],col[2],col[3]);},e:'在色彩杂乱的照片上，标志可能需要加白色底板或使用反色版本。'},
+     {n:'Vizitka',s:function(){return '<rect width="400" height="260" fill="#E9E4DA"/><g transform="translate(70,40) rotate(-4)"><rect width="260" height="150" rx="6" fill="#fff" stroke="#ccc"/>'+logo(26,62,0.75,col[0],col[1],col[2],col[3])+'<text x="26" y="112" font-size="11" fill="#555" font-family="Segoe UI,sans-serif">安集延市，Bobur Shoh 街</text><text x="26" y="128" font-size="11" fill="#555" font-family="Segoe UI,sans-serif">+998 (74) 000-00-00</text></g>';},e:'在 90×50 mm 的名片上，标志约为 15–20 mm——够清晰吗？周围有足够的留白吗？'},
+     {n:'Peshtaxta',s:function(){return '<rect width="400" height="260" fill="#C9D3DC"/><rect x="0" y="40" width="400" height="90" fill="#1F4D3A"/><rect x="0" y="130" width="400" height="130" fill="#8A6D55"/><rect x="40" y="150" width="140" height="110" fill="#BFD7E6" stroke="#5c4636" stroke-width="5"/><rect x="220" y="150" width="140" height="110" fill="#BFD7E6" stroke="#5c4636" stroke-width="5"/>'+logo(80,88,1.2,'#FFB3BF','#fff','#BFE8C9','#fff');},e:'店铺招牌（灯箱）：远处的易读性、反色版本。'},
+     {n:'头像（圆形）',s:function(){return '<rect width="400" height="260" fill="#F2F2F2"/><circle cx="200" cy="120" r="80" fill="#F6C1C9"/>'+fl(200,124,1.5,col[0],col[1],col[2])+'<text x="200" y="232" text-anchor="middle" font-size="14" fill="#333" font-family="Segoe UI,sans-serif" font-weight="600">gulshan_andijon</text>';},e:'社交网络头像是放在圆形里的。横向标志放不下，所以使用「仅图标」版本。'}
+    ];
+    var svg=document.getElementById('a09-mk-svg'),bx=document.getElementById('a09-mk-b'),n=document.getElementById('a09-mk-n'),seen={};
+    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.n;b.addEventListener('click',function(){go(i);});bx.appendChild(b);});
+    function go(i){svg.innerHTML=T[i].s();seen[i]=1;Array.prototype.forEach.call(bx.children,function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('ok',!!seen[j]);});var c=Object.keys(seen).length;n.innerHTML='<b>'+T[i].n+':</b> '+T[i].e+'<br><span class="'+(c===T.length?'a09-ok':'a09-warn')+'">已完成测试：'+c+' / '+T.length+(c===T.length?' ——标志已可提交！':'')+'</span>';}
+    go(0);
+  })();
+  </script>
+
+  <h3>保存并提交文件</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">CDR</div><h4>工作文件</h4><p>包含所有页面（版本）、图层和可编辑文字。文件名：<code>Familiya_A09_Gulshan.cdr</code></p></div>
+    <div class="feature"><div class="ic">PDF</div><h4>展示与印刷</h4><p><span class="menu">File → Publish to PDF</span>：所有版本页面放在同一个文件里。文件名：<code>Familiya_A09_Gulshan.pdf</code></p></div>
+    <div class="feature"><div class="ic">PNG</div><h4>透明背景的位图</h4><p><span class="menu">File → Export</span>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）→ PNG，<b>Transparent background</b>。每个版本单独导出：<code>…_gorizontal.png</code>、<code>…_inversiya.png</code></p></div>
+  </div>
+  <div class="callout warn"><span class="ct">重要</span><p>提交之前，另外保存一份<b>所有文字都已转换为曲线的副本</b>（例如 <code>Familiya_A09_Gulshan_curves.cdr</code>）。原始的可编辑文件也要保留。</p></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>试验练习</h2>
+  <p class="lead-p">请在 CorelDRAW 中，在 GULSHAN 标志的副本上或单独的页面上完成下面 10 个试验。每个试验都先预测结果，再在软件里验证，并与说明对照。在「故意犯错」的试验中，先看到错误，再与正确做法比较。</p>
+  <div class="w-trials" data-title="关于标志和文字的 10 个试验"><script type="application/json">
+[
+ {
+  "t": "Artistic Text 与 Paragraph Text",
+  "time": "3 分钟",
+  "task": "用 <ol><li><b>Text Tool<\/b>（<kbd>F8<\/kbd>）在页面上<b>单击一次<\/b>，输入 GULSHAN。<\/li><li>再用 Text Tool <b>拖出<\/b>一个文本框，也在里面输入 GULSHAN。<\/li><li>用 Pick Tool 拖动角上的控制点，把两个对象都放大。<\/li><\/ol>",
+  "observe": "放大后，哪一个的字母本身变大了，哪一个只是文本框变大了？",
+  "predict": {
+   "q": "如果拖动角点放大 Paragraph Text 的文本框，会发生什么？",
+   "o": [
+    "字母也会变大",
+    "文本框变大，字母大小不变",
+    "文字变成曲线"
+   ],
+   "a": 1
+  },
+  "result": "Artistic Text 像图形对象一样缩放——字号会变大。Paragraph Text 只有文本框变大，文字在框内重新排列。",
+  "why": "Artistic Text 是「图形文字」，适用于短文字、标题和标志：它能像图形一样拉伸，并可配合 Fit Text to Path 和 Envelope 使用。Paragraph Text 是文本框（容器）中的长文本：用于分栏和换行。标志上的文字必须始终是 Artistic Text。",
+  "more": "选中 Paragraph Text，执行 <span class=\"menu\">Text → Convert to Artistic Text<\/span>（<kbd>Ctrl<\/kbd>+<kbd>F8<\/kbd>），然后再检查一遍两者的区别。"
+ },
+ {
+  "t": "Font Playground：一个词——六种字体",
+  "time": "4 分钟",
+  "task": "打开 <ol><li><span class=\"menu\">Window → Dockers → Font Playground<\/span>。<\/li><li>在示例文字框中输入 <b>GULSHAN<\/b> 和 <b>Gulshan oʻgʻil<\/b>。<\/li><li>把 5–6 种字体（2 种衬线体、2 种无衬线体、2 种手写体）加入列表，并把字号滑块拖到最小。<\/li><\/ol>",
+  "observe": "哪些字体正确显示了「oʻ」和「gʻ」这两个字符？哪一种在小尺寸下变得难以辨认？",
+  "predict": {
+   "q": "小尺寸下，哪一类字体通常最先变得难以辨认？",
+   "o": [
+    "细手写体（script）",
+    "粗无衬线体",
+    "普通衬线体"
+   ],
+   "a": 0
+  },
+  "result": "细手写体在小尺寸下会糊在一起；有些字体里没有「ʻ」符号，或被别的字符替代。",
+  "why": "手写体的字母相连，笔画细，粗细变化大——缩小后细的部分就会消失。考虑到标志可能缩小到 16 mm，必须在优雅和易读之间取得平衡。对于乌兹别克语拉丁字母，必须检查字体里是否有 U+02BB（ʻ）这个字符——否则名称里会出现方块或别的字符。",
+  "more": "把你选中的 2 种字体从 Font Playground 拖到页面上，在图标旁边对比它们。"
+ },
+ {
+  "t": "Tracking：全大写文字的字母间距",
+  "time": "3 分钟",
+  "task": "<ol><li>选中 GULSHAN 文字，打开 <b>Text Properties<\/b>（<kbd>Ctrl<\/kbd>+<kbd>T<\/kbd>）。<\/li><li>依次把 Character Spacing（tracking）的值改为 <b>0 → 100 → 300 → −50<\/b>。<\/li><li>把每种状态都复制一份，上下排列。<\/li><\/ol>",
+  "observe": "在哪个数值下，文字看起来最整齐、最「透气」？−50 时会怎样？",
+  "predict": {
+   "q": "全大写的标志文字通常适合什么样的 tracking？",
+   "o": [
+    "负值（−50）——字母要紧凑",
+    "略微为正（+50…+150）",
+    "非常大（+300 及以上）"
+   ],
+   "a": 1
+  },
+  "result": "+50…+150 时文字节奏均匀、容易阅读；+300 时字母「散开」，单词失去整体感；−50 时字母相互碰到。",
+  "why": "字体的默认间距是按小写字母设计的。全由大写字母组成的单词，字母方正而「沉重」，所以需要多一点空气感。Tracking 给整个单词加上同样的间距；而调整个别字母对（UL、SH）要靠 kerning——这是下一个试验。",
+  "more": "也在小写的「gulshan」上试一下 +100，并解释为什么在这里它显得多余。"
+ },
+ {
+  "t": "用 Shape Tool 处理文字：移动单个字母与 kerning",
+  "time": "4 分钟",
+  "task": "<ol><li>用 <b>Shape Tool<\/b>（<kbd>F10<\/kbd>）选中 GULSHAN 文字——每个字母下面会出现一个小方块节点。<\/li><li>点击「U」的节点，在 Property Bar 中把它旋转 15°，并稍微向上移一点。<\/li><li>再用 Text Tool 把光标放在「U」和「L」之间，多按几次 <kbd>Ctrl<\/kbd>+<kbd>Shift<\/kbd>+<kbd>←<\/kbd>。<\/li><\/ol>",
+  "observe": "旋转字母之后，还能用 Text Tool 编辑文字吗？kerning 改变的是哪一对字母？",
+  "predict": {
+   "q": "用 Shape Tool 旋转字母后，文字处于什么状态？",
+   "o": [
+    "文字变成曲线",
+    "文字仍然可编辑——即使改动字母，旋转也会保留",
+    "所有字母都以相同方式旋转"
+   ],
+   "a": 1
+  },
+  "result": "只有「U」被旋转和移动，文字依然是文字——字体和字母都还可以更改。Kerning 只缩小「U」和「L」之间的间距。",
+  "why": "在 CorelDRAW 中，Shape Tool 可以给每个字符单独设置属性（偏移、旋转、颜色、字体），但对象仍然是文字。这是做字体设计前一种安全的试验方式：在 Convert to Curves 之前，一切都可以还原。Kerning 调整的是两个具体字母之间的视觉间隙，而 tracking 作用于整个单词。",
+  "more": "用 Shape Tool 拖动文字右侧的小箭头（文字控制点），可以一次性改变所有字母之间的间距。"
+ },
+ {
+  "t": "Fit Text to Path：让文字沿圆排列",
+  "time": "4 分钟",
+  "task": "<ol><li>用 Ellipse 工具（<kbd>F7<\/kbd>）<kbd>按住 Ctrl<\/kbd>画一个 60 mm 的圆。<\/li><li>选中 GULSHAN 文字，选择 <span class=\"menu\">Text → Fit Text to Path<\/span>，把光标移到圆的<b>上方<\/b>并单击。<\/li><li>在 Property Bar 中把 <b>Distance from path<\/b> 的值从 0 改为 3 mm，并试试 <b>Mirror Text<\/b>（水平/垂直）按钮。<\/li><\/ol>",
+  "observe": "文字出现在圆的哪一侧、朝哪个方向？按下 Mirror 后字母去了哪里？",
+  "predict": {
+   "q": "想让文字在圆的下半部分也能正常阅读，应该怎么做？",
+   "o": [
+    "把圆旋转 180° 就够了",
+    "对文字按 Ctrl+Q",
+    "放在下半部分，再用 Mirror Text 把它移到内侧"
+   ],
+   "a": 2
+  },
+  "result": "文字沿圆的外侧按顺时针方向展开。在下半部分它看起来是倒的；Mirror Text 会把它移到圆的内侧，使它从左到右可读。",
+  "why": "Fit Text to Path 会把文字的基线沿路径展开，并遵循路径的方向。圆形路径是顺时针的，所以在下半段弧线上字母会「头朝下」。旋转圆只会移动起点，解决不了问题。文字与路径保持关联：改动圆，文字也会跟着变。",
+  "more": "要把文字与路径分离，执行 <span class=\"menu\">Object → Break Text Apart<\/span>（<kbd>Ctrl<\/kbd>+<kbd>K<\/kbd>）并删除这个圆。"
+ },
+ {
+  "t": "图标与文字的比例：1:1、2:1、4:1",
+  "time": "3 分钟",
+  "task": "<ol><li>把花朵图标和 GULSHAN 文字横向摆放；把文字大写字母的高度设为 10 mm。<\/li><li>依次把图标高度设为 <b>10 mm<\/b>、<b>20 mm<\/b>、<b>40 mm<\/b>（在 Property Bar 中，开启锁定比例）。<\/li><li>每次都用 <kbd>Ctrl<\/kbd>+<kbd>Shift<\/kbd>+<kbd>A<\/kbd> 按垂直居中对齐，并把三个方案并排放好。<\/li><\/ol>",
+  "observe": "哪个方案里图标和文字看起来是一个整体的标志？哪个方案里一个元素「压」住了另一个？",
+  "predict": {
+   "q": "通常哪种比例看起来最均衡？",
+   "o": [
+    "2:1（图标的高度是文字的 2 倍）",
+    "1:1",
+    "4:1"
+   ],
+   "a": 0
+  },
+  "result": "1:1 da belgi zaif va yozuvga «yopishgan» koʻrinadi, 4:1 da yozuv mayda izohga aylanadi; 2:1 atrofida (1,5–2,5) ikki element muvozanatda.",
+  "why": "图标是标志中最容易被记住的部分，应该最先吸引目光；文字则让人读出名称。图标比文字大 1.5–2.5 倍时，层次分明，而文字在小尺寸下依然能读。在 4:1 时，如果把标志缩小到 16 mm，文字只剩 4 mm，就看不清了。",
+  "more": "把图标和文字之间的间距设为一个「G」的宽度，然后减半再对比。"
+ },
+ {
+  "t": "故意犯错：没留副本就 Convert to Curves",
+  "time": "4 分钟",
+  "task": "<ol><li>在 GULSHAN 文字的<b>副本<\/b>上操作（<kbd>Ctrl<\/kbd>+<kbd>D<\/kbd>）——这个试验模拟的是「没保存副本」的学生的情况。<\/li><li>对副本执行 <span class=\"menu\">Object → Convert to Curves<\/span>（<kbd>Ctrl<\/kbd>+<kbd>Q<\/kbd>）。<\/li><li>现在假设客户要求把「GULSHAN」改成「GULSHANA」：试着用 Text Tool 加一个字母，并在 Property Bar 中更换字体。<\/li><\/ol>",
+  "observe": "Status Bar 中显示的对象类型是什么？能添加字母或更换字体吗？",
+  "predict": {
+   "q": "转换为曲线的文字还能再加新字母吗？",
+   "o": [
+    "可以，直接用 Text Tool",
+    "只能用 Shape Tool",
+    "不能——它已经不是文字了，必须重新输入这个字母并再次转换为曲线"
+   ],
+   "a": 2
+  },
+  "result": "Status Bar 中显示「Curve」；在用 Text Tool 单击的位置会新建一个独立的文字对象，字体列表是灰色不可用的。",
+  "why": "Convert to Curves 会把字母变成沿字体轮廓生成的普通节点图形——软件不再把它们当作字母。这对字体设计和印刷厂是必要的（字体不会被替换），但无法撤销。所以，保留原始的文字版本，并把曲线版副本另存为单独的文件（<code>…_curves.cdr<\/code>）是必须遵守的规则。",
+  "more": "在 Objects 泊坞窗中，把原始文字移到隐藏的「原始文字」图层，并锁定该图层。"
+ },
+ {
+  "t": "字体设计：「G」里加叶子——Weld 与 Trim",
+  "time": "5 分钟",
+  "task": "<ol><li>用 <span class=\"menu\">Object → Break Curve Apart<\/span>（<kbd>Ctrl<\/kbd>+<kbd>K<\/kbd>）把转换为曲线的文字拆成单个字母。<\/li><li>把一个小叶子形状放在「G」上面。先选叶子，再按住 <kbd>Shift<\/kbd> 选「G」，然后点击 <b>Weld<\/b>。<\/li><li>撤销（Undo），再按同样的顺序点击 <b>Trim<\/b>。<\/li><\/ol>",
+  "observe": "在 Weld 和 Trim 的结果中，「G」的轮廓有什么变化？Break Apart 之后，「A」「O」这类字母里面的孔还在吗？",
+  "predict": {
+   "q": "如果用叶子（源对象）对「G」（目标对象）执行 Trim，会怎样？",
+   "o": [
+    "叶子并入「G」，成为一个图形",
+    "「G」上被挖出一个叶子形状的空缺，叶子本身仍是独立的对象",
+    "叶子消失了"
+   ],
+   "a": 1
+  },
+  "result": "Weld——叶子与「G」融合，成为字母的一部分。Trim——「G」上出现叶子形状的「负形」（空缺），而叶子本身作为独立对象留在上面。",
+  "why": "Weld 是「加」，Trim 是「减」。字体设计中两者都会用到：想让叶子成为字母的延伸就用 Weld，想在字母里「刻」出一片白色的叶子（负空间）就用 Trim。负空间的做法让标志在单色下也依然成立——叶子不需要单独的颜色。注意：Break Curve Apart 也会把带孔的字母（「O」「A」的内部）拆开——需要用 Combine（<kbd>Ctrl<\/kbd>+<kbd>L<\/kbd>）重新合并。",
+  "more": "Trim 之后删除叶子对象，并在 16 mm 高度下检查「G」——被挖出的叶子还看得见吗？"
+ },
+ {
+  "t": "故意犯错：不先用黑色，以及单色测试",
+  "time": "4 分钟",
+  "task": "<ol><li>复制标志的彩色版本：花——玫瑰红（C0 M85 Y60 K0），叶子——绿色（C75 M10 Y80 K0），文字——深绿色（C80 M40 Y70 K40）。<\/li><li>选中副本，执行 <span class=\"menu\">Effects → Adjust → Desaturate<\/span>（把彩色标志变成「灰色」）。<\/li><li>再把另一份副本的所有元素都改成<b>纯黑色<\/b>（C0 M0 Y0 K100），并对比这三个版本。<\/li><\/ol>",
+  "observe": "在灰度版本中，红色的花和深绿色的文字能区分开吗？在纯黑版本中，花和叶子的边界还看得见吗？",
+  "predict": {
+   "q": "把彩色标志转成纯黑色时，通常会发生什么？",
+   "o": [
+    "什么都不会丢——图形的辨识度不变",
+    "原本只靠颜色区分、却相互接触的部分会糊成一个斑块",
+    "标志变得看不见"
+   ],
+   "a": 1
+  },
+  "result": "灰度版本中，红色和深绿色的明度非常接近；纯黑版本中，花和叶子相接的地方会融成一个黑色斑块。",
+  "why": "在彩色标志里，元素常常只靠<b>颜色差异<\/b>来区分；在印章、雕刻、传真或单色印刷中，这种差异就消失了。所以标志要先用黑色做完：如果图形之间有清楚的间隙（白线），那么加上颜色后，标志在任何条件下都能正常使用。Desaturate 能显示颜色的明度（色调）有多接近——色调相近的颜色对比度很低。",
+  "more": "在黑色版本里，给花和叶子之间加 0.5–1 mm 的间隙（用 Contour Inside 或 Trim），然后再对比一次结果。"
+ },
+ {
+  "t": "小尺寸与反色测试",
+  "time": "4 分钟",
+  "task": "<ol><li>把标志的一份副本缩小到 <b>16 mm<\/b> 高度（在 Property Bar 中，开启锁定比例），并在 Standard 工具栏的 Zoom Levels 列表中选择 <b>100 %<\/b> 来查看。<\/li><li>把另一份副本放在深绿色（C80 M40 Y70 K40）矩形上，并把它所有的颜色改成白色/浅色（反色）。<\/li><li><span class=\"menu\">用 File → Export<\/span>（<kbd>Ctrl<\/kbd>+<kbd>E<\/kbd>）→ PNG 导出，高度 <b>32 px<\/b>，勾选 <b>Transparent background<\/b>，然后打开这个文件。<\/li><\/ol>",
+  "observe": "在 16 mm 和 32 px 时，哪些细节最先消失？反色版本中的文字还看得清吗？",
+  "predict": {
+   "q": "在 32 px 的 PNG 中，「G」里的小叶子是什么样子？",
+   "o": [
+    "清晰锐利",
+    "清晰，但颜色会变",
+    "变成只有几个像素的模糊斑点，或者根本看不见"
+   ],
+   "a": 2
+  },
+  "result": "在 32 px 时，微小的细节（叶子、细线）只剩几个像素，变成模糊的斑点；即使在 16 mm 的印刷中，细小元素也几乎看不见。在反色版本中，深色背景上的细文字会被「吃掉」。",
+  "why": "转换为位图时，每个像素只有一种颜色：在 32 px 高的标志里，叶子只有 2–3 个像素，边缘会被平滑（anti-aliasing）而变模糊。所以小尺寸要准备一个简化版本（只有图标，不带细节）。在反色版本中，浅色元素放在深色背景上，视觉上会显得更细——有时需要把白色文字稍微加粗。",
+  "more": "把标志放进一个圆里（社交网络头像），以 110 px 导出，并检查边角处有没有被裁掉的部分。"
+ }
+]
+  </script></div>
+</section>
+
+<!-- ====== Individual ====== -->
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Mustaqil ish">
+  <h2>个人作业的各个选题</h2>
+  <p>每位学生按自己在班级名册中的序号，对应选题，<b>独立完成</b>课上的示例任务（从第 11 个选题起，列表从头循环）。要求与示例任务相同：草图、矢量图标、选字体、字体设计、黑白版与彩色版、横向/竖向/图标/反色版本、测试。</p>
+  <div class="table-wrap"><div class="cap">表 9.2. 个人作业选题</div><table>
+    <thead><tr><th>选题</th><th>主题</th><th>选题</th><th>主题</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>花店</td><td>6</td><td>美容院</td></tr>
+      <tr><td>2</td><td>咖啡馆</td><td>7</td><td>IT 公司</td></tr>
+      <tr><td>3</td><td>体育俱乐部</td><td>8</td><td>甜品店</td></tr>
+      <tr><td>4</td><td>书店</td><td>9</td><td>家具作坊</td></tr>
+      <tr><td>5</td><td>汽车展厅</td><td>10</td><td>儿童中心</td></tr>
+    </tbody></table></div>
+  <div class="w-variant" data-title="找到你的选题"><script type="application/json">
+  ["花店","Kafe","体育俱乐部","书店","Avtosalon","美容院","IT 公司","甜品店","家具作坊","儿童中心"]
+  </script></div>
+  <div class="callout tip"><span class="ct">创意方向</span><p>针对你的选题，先写出 3 个关键形容词（例如体育俱乐部：「有力、动感、团队感」），再利用讲座 12 中的「迷你简报」演示来确定标志类型和字体气质。体育俱乐部和咖啡馆可能适合徽章式标志（Fit Text to Path），IT 公司适合抽象图形或字母组合，儿童中心适合吉祥物。</p></div>
+</section>
+
+<!-- ====== Baholash ====== -->
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻz-oʻzini baholash">
+  <h2>评分标准</h2>
+  <p>请自己检查作业——勾选已经做到的标准。</p>
+  <ul class="checklist">
+    <li data-pts="1">有 10–15 张手绘草图；最好的一张已导入并锁定在「草图」图层上</li>
+    <li data-pts="2">图标是干净的矢量图形：节点少而平滑，对称部分用 Mirror + Weld 完成</li>
+    <li data-pts="1">字体是在 Font Playground 中从至少 5 个选项里选出的，其许可证允许商业使用</li>
+    <li data-pts="1">图标与文字的比例（1.5–2.5 倍）、间距和对齐正确；kerning 已手动调整</li>
+    <li data-pts="1">字体设计：1–2 个字母有个性处理，文字依然易读</li>
+    <li data-pts="1">先做黑色版本；2–3 种颜色已连同 CMYK 和 HEX 存入调色板</li>
+    <li data-pts="1">横向、竖向、仅图标和反色版本分别放在不同的页面上</li>
+    <li data-pts="1">测试：单色、小尺寸（16 mm / 32 px）、不同背景、名片 / 店招 / 头像</li>
+    <li data-pts="1">已提交 CDR、PDF 和透明背景 PNG；文字转曲线的副本另存为单独文件</li>
+  </ul>
+</section>
+
+<!-- ====== Nazorat savollari ====== -->
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>复习思考题</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>标志的制作过程包括哪些步骤？</summary><p>需求简报与调研 → 关键词与联想 → 手绘草图（至少 20–30 张）→ 将最好的 3 个创意矢量化 → 颜色与字体方案 → 测试（小尺寸、单色）→ 展示。在实践任务里则是：草图 → 矢量图形 → 选字体 → 协调图标与文字 → 字体设计 → 上色 → 制作各版本。</p></details>
+    <details class="qa"><summary>在 CorelDRAW 中如何创建 Artistic Text 和 Paragraph Text？它们有什么区别？</summary><p>两者都用 Text Tool（F8）创建：在页面上<b>单击一次</b>是 Artistic Text，<b>拖出文本框</b>是 Paragraph Text。Artistic Text 的工作方式像图形对象：放大时字母也跟着变大，并且可以应用各种效果（Envelope、Fit Text to Path 等）——用于标志文字和标题。Paragraph Text 是文本框里的段落文字：文本框变化时，各行会重新分布——用于长文本。</p></details>
+    <details class="qa"><summary>Fit Text to Path 命令是怎么工作的？</summary><p>先画出路径（圆、弧线、曲线）。选中文字，执行 <span class="menu">Text → Fit Text to Path</span> 命令，再用光标指向路径——文字就会沿路径排列。然后在 Property Bar 中调整文字相对于路径的位置、距离、偏移（Offset）和方向（Mirror）。文字仍然可以编辑。它用于圆形徽章、印章、标签以及图标周围的弧形文字。</p></details>
+    <details class="qa"><summary>为什么标志要先用黑色来设计？</summary><p>因为标志的力量应该来自图形和构图。颜色可能掩盖薄弱的图形；而在黑色下就好看的标志，在印章、传真、报纸、雕刻、单色印刷和反色中同样适用（通用性）。黑色版本确认后，再加入 2–3 种符合品牌气质的颜色，并连同 CMYK/HEX 一起保存。</p></details>
+    <details class="qa"><summary>做好的标志要通过哪些测试？</summary><p>单色（仅黑色）外观；反色（深色背景上）；小尺寸（缩小到 16 mm 和 32 px）；不同背景（白色、深色、照片）；应用示例——名片、店招、社交网络头像（放在圆形里）。之后以 CDR、PDF 和透明背景 PNG 格式提交作品；文字转曲线的副本另外保存。</p></details>
+  </div>
+</section>
+
+<!-- ====== O'zini tekshirish ====== -->
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>自测</h2>
+  <div class="w-quiz" data-title="自测（8 道题）"><script type="application/json">
+  [{"q":"由图形符号和文字组成的标志类型是什么？","o":["组合标志","Maskot","Monogramma","Wordmark"],"a":0,"e":"组合标志 = 图标 + 文字。GULSHAN 正是这样的标志。"},
+   {"q":"用 Text Tool 在页面上拖出一个文本框，会创建哪种文字？","o":["Paragraph Text","Artistic Text","Curve","Text on Path"],"a":0,"e":"单击——Artistic，拖动——Paragraph Text。"},
+   {"q":"快速画出对称花朵图标的方法是什么？","o":["画出一半，用 Mirror 镜像，再用 Weld 合并","凭目测分别画两半","把文字转换为曲线","用 Envelope 弯曲"],"a":0,"e":"Mirror 能得到精确的对称，Weld 把两半变成一个轮廓。"},
+   {"q":"在组合标志中，图标的高度通常是文字的几倍？","o":["1.5–2.5 倍","相等","5–6 倍","0.5 倍"],"a":0,"e":"按示例任务，常用比例是 1.5–2.5。"},
+   {"q":"把字母变成可通过节点编辑的图形的命令是什么？","o":["Object → Convert to Curves (Ctrl+Q)","Text → Fit Text to Path","Text Properties (Ctrl+T)","Font Manager"],"a":0,"e":"Convert to Curves 之后，字母就成了普通的矢量图形。"},
+   {"q":"如果把标志的字体转换成曲线，许可证的要求……","o":["并不会取消——仍然需要商业使用的授权","会自动取消","只对 PNG 有效","只在印刷时才需要"],"a":0,"e":"教材中特别强调：Ctrl+Q 不会取消许可证的要求。Google Fonts（OFL）是安全的来源。"},
+   {"q":"测试标志时要把它缩小到多大？","o":["缩小到高度 16 mm 和 32 px","缩小到 1 mm","Faqat A4 oʻlchamida","只看 1080 px"],"a":0,"e":"如果细节糊在一起——说明标志太复杂，需要简化。"},
+   {"q":"作品要以哪些格式提交？","o":["CDR、PDF 和透明背景的 PNG","只提交 JPEG","只提交 DOCX","GIF va BMP"],"a":0,"e":"此外，文字转曲线的副本也要另外保存。"}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>你在本课的成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在这个浏览器中。请读完所有部分并完成练习。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的个人笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="08_CorelDRAW_dasturida_vektor_obyektlar_va_shakllar_bilan_ishla.html"><small>← 上一课</small><b>实践课 8. 在 CorelDRAW 中处理矢量对象和图形</b></a><a class="next" href="10_CorelDRAW_dasturida_banner_va_reklama_maketi.html"><small>下一课 →</small><b>实践课 10. 在 CorelDRAW 中制作横幅和广告版面</b></a></nav>
+<footer class="foot">Djuraboyev M.K.、Hakimov B.M. 根据教材《计算机图形学》编写 · 安集延国立大学 · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'部分'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 个部分'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('标签 '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">问题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>错误。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一题'); var nextBtn=el('button','btn sm primary','下一题 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'下一题 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'太棒了！你已经很好地掌握了这个主题。':p>=71?'成绩不错。请回头看看答错的题目。':p>=56?'还算及格。请再读一遍这个主题。':'请重新阅读这个主题，再做一遍测试。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 个正确答案（'+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩： '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'对 / 错','这个说法对吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">对</button><button class="btn sm" type="button" data-v="0">错</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'对':'错')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'对/错'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 重试'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'配对','找出配对');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点击左列中的一项，再点击右列中与之匹配的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列中选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太好了！</b> 全部配对完成。错误次数： '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','按正确顺序排列');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项，或用 ↑ ↓ 按钮把它们排成正确的顺序，然后点击「检查」。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ 打乱顺序'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新调整标红的那几项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'核心术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱顺序'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>所有快捷键列表</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">是哪个键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确： <b>'+right+'</b> / '+total+'</span><span>连续答对： <b>'+streak+'</b></span><span>最高纪录： <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面示意图','点击圆点来学习');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图上带编号的圆点——这里会显示每个元素的作用。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人作业','找到你的选题');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在班级名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的序号是 '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' ，列表循环后对应选题 '+(k+1)+'。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('选题',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('选题',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读部分</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成的实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">试验练习</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'每个试验都要在软件里动手做：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>说明</b>，写下你自己的结论。所有标记都保存在这个浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确： <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'试验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>试验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手做</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——说明</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和说明</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习效果会更好。你还是要打开说明吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практическое занятие 13. Создание многостраничной брошюры в Adobe InDesign — Компьютерная графика</title>
+<meta name="description" content="От флэтплана до типографии: мы соберём 8-страничную информационную брошюру формата A5 с родительскими страницами (Parent), автоматической нумерацией, системой стилей и QR-кодом, затем напечатаем её через Print Booklet и сложим своими руками, чтобы проверить.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="id">
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "Практика", "num": 13, "prog": "id", "title": "Создание многостраничной брошюры в Adobe InDesign", "lead": "От флэтплана до типографии: мы соберём 8-страничную информационную брошюру формата A5 с родительскими страницами (Parent), автоматической нумерацией, системой стилей и QR-кодом, затем напечатаем её через Print Booklet и сложим своими руками, чтобы проверить.", "duration": "2 академических часа (80 минут)", "goals": ["составлять флэтплан брошюры и планировать распределение разворотов и родительских страниц", "создавать A-Parent и B-Parent и добавлять автоматический номер страницы и колонтитул", "подготовить стили Paragraph, Character и Object Styles и систему CMYK Swatches", "создавать и обновлять автоматическое оглавление (Table of Contents)", "вставлять векторный QR-код через Object → Generate QR Code", "подготовить брошюру к печати через Preflight, Links, PDF/X-4, Print Booklet и Package"], "plan": ["Планирование структуры брошюры", "Родительские страницы, нумерация и система стилей", "Образец задания: информационная брошюра на 8 страниц", "Подготовка брошюры к печати"], "equipment": "Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, файлы изображений и шрифтов, выданные для занятия.", "file": "13_Adobe_InDesignda_kop_sahifali_broshyura_yaratish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Id</span><span>Компьютерная графика</span></a>
+  <span class="crumb">/ Практическое занятие / Практическое занятие 13</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цвет темы" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Освоено: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Практическое занятие · Adobe InDesign</span>
+  <h1>Создание многостраничной брошюры в Adobe InDesign</h1>
+  <p class="lead">От флэтплана до типографии: мы соберём 8-страничную информационную брошюру формата A5 с родительскими страницами (Parent), автоматической нумерацией, системой стилей и QR-кодом, затем напечатаем её через Print Booklet и сложим своими руками, чтобы проверить.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Практическое занятие 13</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">🛠 <b>Adobe InDesign</b></span>
+    <span class="chip">🎓 60610100 – Информационные системы и технологии</span>
+  </div>
+  <div class="num">13</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Цель и план занятия</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу занятия вы сможете…</h4><ul class="clean"><li>составлять флэтплан брошюры и планировать распределение разворотов и родительских страниц</li><li>создавать A-Parent и B-Parent и добавлять автоматический номер страницы и колонтитул</li><li>подготовить стили Paragraph, Character и Object Styles и систему CMYK Swatches</li><li>создавать и обновлять автоматическое оглавление (Table of Contents)</li><li>вставлять векторный QR-код через Object → Generate QR Code</li><li>подготовить брошюру к печати через Preflight, Links, PDF/X-4, Print Booklet и Package</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Планирование структуры брошюры</li><li>Родительские страницы, нумерация и система стилей</li><li>Образец задания: информационная брошюра на 8 страниц</li><li>Подготовка брошюры к печати</li></ol></div></div><div class="callout note"><span class="ct">Необходимое оборудование и программы</span><p>Персональный компьютер (Windows 10/11 или macOS), программы Adobe Creative Cloud (Photoshop, Illustrator, InDesign) или CorelDRAW Graphics Suite, мышь или графический планшет, файлы изображений и шрифтов, выданные для занятия.</p></div></section>
+<style>
+  @media (max-width:640px){.sec .menu{white-space:normal;overflow-wrap:anywhere}}
+  #a13-fp .fpg{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:center}
+  #a13-fp .spr{display:flex;flex-direction:column;align-items:center;gap:6px}
+  #a13-fp .spr .pp{display:flex;gap:2px}
+  #a13-fp .pg{width:74px;height:104px;border-radius:3px;background:#fff;color:#222;position:relative;cursor:pointer;border:2px solid transparent;transition:.15s;overflow:hidden}
+  #a13-fp .pg.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.25)}
+  #a13-fp .pg .ph{position:absolute;left:0;right:0;top:0;padding:3px 5px;font:700 9px var(--f-body);color:#fff}
+  #a13-fp .pg .ct{position:absolute;left:5px;right:5px;top:22px;font:600 9px/1.25 var(--f-body);color:#333}
+  #a13-fp .pg .nm{position:absolute;bottom:3px;font:800 10px var(--f-mono)}
+  #a13-fp .lbl{font:600 .75rem var(--f-body);color:var(--muted)}
+  #a13-fp .nil{width:74px;height:104px}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Ключевые понятия</h2>
+  <p class="lead-p">4 термина из учебника и ещё 4 понятия, которые нужны для работы над брошюрой.</p>
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
+  [
+   {"t":"Flatplan","d":"Схема-план издания, на которой показаны все страницы и их содержание."},
+   {"t":"Секция (Section)","d":"Часть документа с отдельным порядком нумерации страниц. <span class=\"menu\">Layout → Numbering &amp; Section Options</span>"},
+   {"t":"Print Booklet","d":"Команда, которая печатает страницы в правильных парах для сшивания."},
+   {"t":"Object Style","d":"Сохранённый набор форматирования для фреймов и фигур (обводка, заливка, Text Wrap, Fitting…)."},
+   {"t":"Saddle Stitch","d":"Способ, при котором листы вкладываются друг в друга и сшиваются скобой по линии сгиба. «2-up» — 2 страницы на листе."},
+   {"t":"Tint","d":"Процент светлоты цвета Swatch (например, более светлый тон 30 %) — дополнительный оттенок без создания нового цвета."},
+   {"t":"Table of Contents","d":"Оглавление, автоматически создаваемое на основе заданных Paragraph Style. <span class=\"menu\">Layout → Table of Contents</span>"},
+   {"t":"PDF/X-4","d":"Современный стандарт PDF для печати: сохраняет прозрачность и работает с цветовыми профилями."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Flatplan" data-sub="13.1-mavzu">
+  <h2>Планирование структуры брошюры</h2>
+  <p class="lead-p">В лекции 15 были рассмотрены типы брошюр и этапы проектирования. Теперь применим их на практике — и всё начинается с плана на одном листе.</p>
+  <p>Перед началом работы составляется <strong>флэтплан</strong> — план с содержанием всех страниц. Он точно показывает, какие страницы образуют <b>разворот</b>, какая <b>родительская страница</b> используется на какой странице и как <b>распределяются</b> материалы. Аналогия: перед свадебным столом вы планируете, какое блюдо куда поставить, — иначе плов и десерты окажутся на одной тарелке.</p>
+  <p>Образец флэтплана сшитой брошюры на 8 страниц показан на рис. 13.1. <b>Страница 1 (обложка)</b> выглядит как одиночная правая страница, страницы <b>2–3, 4–5, 6–7</b> образуют развороты, а <b>страница 8</b> — задняя обложка.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="Флэтплан брошюры на 8 страниц">
+      <defs><linearGradient id="a13-cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#7B2BFF"/></linearGradient></defs>
+      <g font-family="Segoe UI,sans-serif">
+        <!-- 1 -->
+        <g transform="translate(30,40)">
+          <rect x="0" y="0" width="80" height="112" rx="3" fill="url(#a13-cv)"/>
+          <text x="8" y="22" fill="#fff" font-size="10" font-weight="700">B-Parent</text>
+          <text x="8" y="70" fill="#fff" font-size="13" font-weight="800">ОБЛОЖКА</text>
+          <text x="8" y="88" fill="#fff" font-size="9" opacity=".85">заголовок, логотип, изображение</text>
+          <text x="40" y="134" text-anchor="middle" font-size="15" font-weight="800" class="svg-text">1</text>
+        </g>
+        <!-- spreads -->
+        <g transform="translate(150,40)">
+          <rect width="80" height="112" fill="#fff"/><rect x="82" width="80" height="112" fill="#fff"/>
+          <rect x="6" y="6" width="68" height="2" fill="#FF3D7F"/><rect x="88" y="6" width="68" height="2" fill="#FF3D7F"/>
+          <text x="6" y="20" fill="#999" font-size="9">A-Parent</text><text x="88" y="20" fill="#999" font-size="9">A-Parent</text>
+          <text x="6" y="44" fill="#222" font-size="11" font-weight="700">Содержание</text>
+          <g fill="#C9CEDB"><rect x="6" y="52" width="60" height="3"/><rect x="6" y="60" width="54" height="3"/><rect x="6" y="68" width="60" height="3"/></g>
+          <text x="88" y="44" fill="#222" font-size="11" font-weight="700">Вступление</text>
+          <g fill="#C9CEDB"><rect x="88" y="52" width="66" height="3"/><rect x="88" y="60" width="66" height="3"/><rect x="88" y="68" width="50" height="3"/></g>
+          <text x="81" y="134" text-anchor="middle" font-size="15" font-weight="800" class="svg-text">2–3</text>
+        </g>
+        <g transform="translate(350,40)">
+          <rect width="80" height="112" fill="#fff"/><rect x="82" width="80" height="112" fill="#fff"/>
+          <rect x="6" y="6" width="68" height="2" fill="#FF3D7F"/><rect x="88" y="6" width="68" height="2" fill="#FF3D7F"/>
+          <rect x="6" y="26" width="150" height="40" fill="#E9A85C"/>
+          <text x="6" y="82" fill="#222" font-size="11" font-weight="700">Раздел 1</text>
+          <rect x="100" y="76" width="56" height="28" fill="#FFD0E0"/>
+          <text x="81" y="134" text-anchor="middle" font-size="15" font-weight="800" class="svg-text">4–5</text>
+        </g>
+        <g transform="translate(550,40)">
+          <rect width="80" height="112" fill="#fff"/><rect x="82" width="80" height="112" fill="#fff"/>
+          <rect x="6" y="6" width="68" height="2" fill="#FF3D7F"/><rect x="88" y="6" width="68" height="2" fill="#FF3D7F"/>
+          <rect x="88" y="26" width="68" height="56" fill="#5BA4D9"/>
+          <text x="6" y="36" fill="#222" font-size="11" font-weight="700">Раздел 2</text>
+          <rect x="6" y="76" width="60" height="28" fill="#FFD0E0"/>
+          <text x="81" y="134" text-anchor="middle" font-size="15" font-weight="800" class="svg-text">6–7</text>
+        </g>
+        <!-- 8 -->
+        <g transform="translate(30,190)">
+          <rect x="0" y="0" width="80" height="112" rx="3" fill="url(#a13-cv)"/>
+          <text x="8" y="22" fill="#fff" font-size="10" font-weight="700">B-Parent</text>
+          <text x="8" y="58" fill="#fff" font-size="11" font-weight="800">ЗАДНЯЯ</text>
+          <text x="8" y="72" fill="#fff" font-size="11" font-weight="800">ОБЛОЖКА</text>
+          <rect x="44" y="80" width="26" height="26" fill="#fff"/><path d="M47 83h8v8h-8zM59 83h8v8h-8zM47 95h8v8h-8zM60 96h3v3h-3zM64 100h3v3h-3z" fill="#222"/>
+          <text x="40" y="134" text-anchor="middle" font-size="15" font-weight="800" class="svg-text">8</text>
+        </g>
+      </g>
+      <g font-size="14">
+        <rect x="150" y="200" width="16" height="16" rx="3" fill="url(#a13-cv)"/><text x="174" y="213" class="svg-text">B-Parent — обложки, без номера, полный фон (до bleed)</text>
+        <rect x="150" y="228" width="16" height="16" rx="3" fill="#fff" stroke="#FF3D7F"/><text x="174" y="241" class="svg-text">A-Parent — внутренние страницы: колонтитул, номер, нижняя линия</text>
+        <rect x="150" y="256" width="16" height="16" rx="3" fill="#E9A85C"/><text x="174" y="269" class="svg-text">крупное изображение</text>
+        <rect x="290" y="256" width="16" height="16" rx="3" fill="#FFD0E0"/><text x="314" y="269" class="svg-text">цветной информационный блок (на каждом развороте)</text>
+        <text x="150" y="298" class="svg-muted" font-size="13">1 — одиночная правая страница · 2–3, 4–5, 6–7 — развороты · 8 — задняя обложка (одиночная левая)</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 13.1.</b> Флэтплан брошюры на 8 страниц</figcaption>
+  </figure>
+
+  <div class="widget" id="a13-fp">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Конструктор флэтплана</span></div>
+    <p class="w-desc">Составьте план своей брошюры. Выберите число страниц (только кратное 4!). Нажмите на страницу и назначьте ей содержание и родительскую страницу. Конструктор сам объединяет развороты в пары и показывает ошибки (A-Parent на обложке, нет цветного блока на развороте…).</p>
+    <div class="row" style="margin-bottom:14px"><div class="seg" id="a13-fp-n"><button data-n="4">4</button><button class="on" data-n="8">8</button><button data-n="12">12</button><button data-n="16">16</button></div><span style="font-size:.86rem;color:var(--text-2)">стр.</span></div>
+    <div class="fpg" id="a13-fp-grid"></div>
+    <div class="grid c2" style="margin-top:16px">
+      <div class="card" style="margin:0">
+        <div style="font:700 .9rem var(--f-display);margin-bottom:8px" id="a13-fp-sel">Страница</div>
+        <div class="ctrl"><label>Parent</label><div class="seg" id="a13-fp-par"><button data-p="N">[None]</button><button data-p="A">A-Parent</button><button data-p="B">B-Parent</button></div></div>
+        <div class="ctrl" style="margin-top:10px"><label>Содержание</label><select id="a13-fp-ct"><option>Обложка</option><option>Оглавление</option><option>Вступление</option><option>Текст + крупное изображение</option><option>Текст + цветной блок</option><option>Изображение + цветной блок</option><option>Инфографика</option><option>Контакты + QR-код</option></select></div>
+      </div>
+      <div class="card" style="margin:0" id="a13-fp-rep"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var N=8, pages=[], sel=0;
+    function def(n){ var a=[]; for(var i=1;i<=n;i++){ var c, p='A'; if(i===1){c='Обложка';p='B';} else if(i===n){c='Контакты + QR-код';p='B';} else if(i===2){c='Mundarija';} else if(i===3){c='Вступление';} else c=(i%2===0)?'Текст + крупное изображение':'Текст + цветной блок'; a.push({c:c,p:p}); } return a; }
+    function pg(i){ var d=pages[i], el=document.createElement('div'); el.className='pg'+(i===sel?' on':'');
+      var bg=d.p==='B'?'linear-gradient(160deg,#FF3D7F,#7B2BFF)':'#fff';
+      el.style.background=bg;
+      el.innerHTML=(d.p==='A'?'<div class="ph" style="color:#FF3D7F;border-bottom:1.5px solid #FF3D7F;margin:0 5px;padding:4px 0 2px">A · колонтитул</div>':d.p==='B'?'<div class="ph">B-Parent</div>':'<div class="ph" style="color:#aaa">[None]</div>')+'<div class="ct" style="color:'+(d.p==='B'?'#fff':'#333')+'">'+d.c+'</div>'+(d.p==='A'?'<div class="nm" style="'+(i%2?'left':'right')+':5px;color:#222">'+(i+1)+'</div>':'');
+      el.onclick=function(){sel=i;render();}; return el; }
+    function render(){
+      var G=$('a13-fp-grid'); G.innerHTML='';
+      function spr(arr,lbl){ var s=document.createElement('div'); s.className='spr'; var pp=document.createElement('div'); pp.className='pp'; arr.forEach(function(x){ if(x===null){var n=document.createElement('div');n.className='nil';pp.appendChild(n);} else pp.appendChild(pg(x)); }); s.appendChild(pp); var l=document.createElement('div'); l.className='lbl'; l.textContent=lbl; s.appendChild(l); G.appendChild(s); }
+      spr([null,0],'1 · обложка');
+      for(var i=1;i<N-1;i+=2) spr([i,i+1],(i+1)+'–'+(i+2)+' · разворот');
+      spr([N-1,null],N+' · задняя обложка');
+      var d=pages[sel]; $('a13-fp-sel').textContent='Стр. '+(sel+1);
+      [].forEach.call(document.querySelectorAll('#a13-fp-par button'),function(b){b.classList.toggle('on',b.getAttribute('data-p')===d.p);});
+      $('a13-fp-ct').value=d.c;
+      // tahlil
+      var w=[];
+      [0,N-1].forEach(function(k){ if(pages[k].p==='A') w.push((k+1)+'-я страница (обложка) с A-Parent — колонтитул и номер не должны быть видны на обложке. Примените B-Parent или [None].'); });
+      for(var j=1;j<N-1;j++){ if(pages[j].p!=='A') w.push((j+1)+'-я страница — внутренняя, но A-Parent не применён — номер не появится.'); }
+      for(var s=1;s<N-1;s+=2){ var cs=[pages[s].c,pages[s+1].c].join(' '); if(s>=3 && !/rangli blok|Infografika/.test(cs)) w.push((s+1)+'–'+(s+2)+' — на развороте нет цветного информационного блока.'); if(s>=3 && !/rasm|Infografika/i.test(cs)) w.push((s+1)+'–'+(s+2)+' — на развороте нет крупного изображения.'); }
+      if(pages[1].c!=='Mundarija' && N>4) w.push('По заданию оглавление должно быть на 2-й странице.');
+      if(pages[N-1].c!=='Контакты + QR-код') w.push('На задней обложке должны быть контактные данные и QR-код.');
+      $('a13-fp-rep').innerHTML='<div style="font:700 .9rem var(--f-display);margin-bottom:6px">Анализ флэтплана</div><p style="margin:0 0 6px;font-size:.86rem;color:var(--text-2)">'+N+' стр. = '+(N/4)+' листов · '+((N-2)/2)+' разворотов · 2 одиночные обложки</p>'+(w.length?'<ul class="clean" style="margin:0;font-size:.85rem;color:var(--warn)">'+w.slice(0,5).map(function(x){return '<li>⚠ '+x+'</li>';}).join('')+'</ul>':'<p style="margin:0;color:var(--ok);font-weight:600">✓ План верный: обложки на B-Parent, внутренние страницы на A-Parent, на каждом развороте есть изображение и цветной блок.</p>');
+    }
+    [].forEach.call(document.querySelectorAll('#a13-fp-par button'),function(b){ b.onclick=function(){ pages[sel].p=b.getAttribute('data-p'); render(); }; });
+    $('a13-fp-ct').onchange=function(){ pages[sel].c=this.value; render(); };
+    [].forEach.call(document.querySelectorAll('#a13-fp-n button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('#a13-fp-n button'),function(x){x.classList.remove('on');}); b.classList.add('on'); N=+b.getAttribute('data-n'); pages=def(N); sel=0; render(); }; });
+    pages=def(N); render();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-tocuz="Parent va uslublar" data-sub="13.2-mavzu">
+  <h2>Родительские страницы, нумерация и система стилей</h2>
+  <p class="lead-p">Хорошая брошюра — это «система»: всё, что повторяется, создаётся один раз и используется везде.</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">A</div><h4>A-Parent – для внутренних страниц</h4><p>Колонтитул (название брошюры), номер страницы (<b>Current Page Number</b>), нижняя линия. На левой и правой страницах номер находится у внешнего края.</p></div>
+    <div class="feature"><div class="ic">B</div><h4>B-Parent – для обложек</h4><p>С полным фоном, <b>без номера</b>. К обложке можно вообще не применять родительскую страницу (<b>[None]</b>).</p></div>
+    <div class="feature"><div class="ic">§</div><h4>Секции</h4><p><span class="menu">Layout → Numbering &amp; Section Options</span>: например, начать нумерацию со 2-й страницы или не учитывать обложку.</p></div>
+    <div class="feature"><div class="ic">¶</div><h4>Стили</h4><p>Стили <b>Paragraph</b>, <b>Character</b> и <b>Object Styles</b> готовятся заранее; их можно импортировать из другого документа командой <b>Load All Text Styles</b>.</p></div>
+    <div class="feature"><div class="ic">◐</div><h4>Swatches</h4><p>Цвета бренда сохраняются с названиями как <b>CMYK</b>; дополнительные оттенки получают через <b>Tint</b> (процент светлоты).</p></div>
+    <div class="feature"><div class="ic">↻</div><h4>Зачем нужна система?</h4><p>Если заказчик скажет: «Заголовки должны быть синее», вы измените один Swatch или один стиль — и 8 (или 80) страниц обновятся мгновенно.</p></div>
+  </div>
+
+  <div class="widget" id="a13-sty">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">Как работает система стилей и Swatches</span></div>
+    <p class="w-desc">Слева — две страницы брошюры. Измените шрифт стиля «Заголовок», Swatch «Фирменный цвет» и Tint: <b>все</b> заголовки и цветные блоки обновятся одновременно. Отформатируйте один заголовок «вручную» — увидите, что он выпал из системы (знак «+» в Paragraph Styles).</p>
+    <div class="demo">
+      <div class="stage" style="padding:14px"><div id="a13-sty-pg" style="display:flex;gap:2px;width:100%;max-width:420px"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Paragraph Style «Заголовок» — шрифт</label><div class="seg" id="a13-sty-f"><button class="on" data-f="Bahnschrift,Segoe UI,sans-serif">Гротеск</button><button data-f="Georgia,serif">Антиква</button><button data-f="Consolas,monospace">Mono</button></div></div>
+        <div class="ctrl"><label>Размер заголовка, pt <output id="a13-sty-so">18</output></label><input id="a13-sty-s" type="range" min="12" max="28" value="18"></div>
+        <div class="ctrl"><label>Swatch «Фирменный цвет» (CMYK)</label><div class="row" id="a13-sty-c"></div></div>
+        <div class="ctrl"><label>Tint цветного блока <output id="a13-sty-to">25%</output></label><input id="a13-sty-t" type="range" min="10" max="100" step="5" value="25"></div>
+        <div class="row"><button class="btn sm" type="button" id="a13-sty-ov">Ручное форматирование заголовка 2</button><button class="btn sm" type="button" id="a13-sty-cl">Clear Overrides</button></div>
+        <div id="a13-sty-panel" style="font:500 .84rem var(--f-body);border:1px solid var(--line);border-radius:10px;overflow:hidden"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var C=[{n:'ADU Koʻk',cmyk:'C90 M60 Y0 K0',h:'#1F5FBF'},{n:'Розовый',cmyk:'C0 M85 Y20 K0',h:'#E8336F'},{n:'Zumrad',cmyk:'C80 M0 Y60 K0',h:'#1BA57A'},{n:'Toʻq sariq',cmyk:'C0 M50 Y95 K0',h:'#F08A1C'}];
+    var st={f:'Bahnschrift,Segoe UI,sans-serif',s:18,c:0,t:25,ov:false};
+    function tint(hex,t){ var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16); function m(x){return Math.round(255-(255-x)*t/100);} return 'rgb('+m(r)+','+m(g)+','+m(b)+')'; }
+    function render(){
+      var col=C[st.c].h, tc=tint(col,st.t);
+      function H(txt,i){ var ov=st.ov&&i===1; return '<div style="font:800 '+(ov?14:st.s*0.62)+'px/1.1 '+(ov?'Comic Sans MS,cursive':st.f)+';color:'+(ov?'#7A7A7A':col)+';margin:0 0 5px">'+txt+'</div>'; }
+      function L(n){ var o=''; for(var i=0;i<n;i++) o+='<div style="height:3px;border-radius:1px;background:#C9CEDB;margin:4px 0;width:'+(i===n-1?60:100)+'%"></div>'; return o; }
+      function page(inner,num,left){ return '<div style="flex:1;aspect-ratio:148/210;background:#fff;position:relative;padding:20px 12px 18px;color:#222;min-width:0"><div style="position:absolute;left:12px;right:12px;top:7px;font:700 6px var(--f-body);letter-spacing:.1em;color:'+col+';text-align:'+(left?'left':'right')+'">ГОРОДСКОЙ МУЗЕЙ</div><div style="position:absolute;left:12px;right:12px;top:15px;height:1px;background:'+col+'"></div>'+inner+'<div style="position:absolute;bottom:6px;'+(left?'left':'right')+':12px;font:800 8px var(--f-mono)">'+num+'</div></div>'; }
+      $('a13-sty-pg').innerHTML=page(H('Исторический зал',0)+L(5)+'<div style="background:'+tc+';border-radius:2px;padding:6px;margin:6px 0"><div style="font:700 7px var(--f-body);color:'+col+'">ЗНАЕТЕ ЛИ ВЫ?</div>'+L(2)+'</div>'+L(3),4,true)+page(H('Hunarmandlar',1)+'<div style="height:44px;background:linear-gradient(135deg,#F6C27A,#C8642C);border-radius:2px;margin:4px 0"></div>'+L(3)+H('Kolleksiya',2)+L(3),5,false);
+      $('a13-sty-panel').innerHTML='<div style="padding:6px 10px;background:var(--surface-2);font-weight:700">Paragraph Styles</div>'+['[Basic Paragraph]','Заголовок'+(st.ov?' <b style="color:var(--warn)">+</b>':''),'Подзаголовок','Основной текст','Izoh','Roʻyxat'].map(function(x,i){return '<div style="padding:5px 10px;border-top:1px solid var(--line);'+(i===1?'background:rgba(var(--accent-rgb),.12)':'')+'">'+x+'</div>';}).join('')+'<div style="padding:6px 10px;border-top:1px solid var(--line);color:var(--muted)">Swatch: <b style="color:var(--text)">'+C[st.c].n+'</b> · '+C[st.c].cmyk+' · Tint '+st.t+'%</div>';
+      $('a13-sty-so').textContent=st.s; $('a13-sty-to').textContent=st.t+'%';
+    }
+    var cc=$('a13-sty-c'); C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.title=c.n+' · '+c.cmyk; b.style.cssText='width:34px;height:34px;border-radius:9px;border:2px solid '+(i===0?'var(--text)':'transparent')+';background:'+c.h+';cursor:pointer'; b.onclick=function(){ st.c=i; [].forEach.call(cc.children,function(x,j){x.style.borderColor=j===i?'var(--text)':'transparent';}); render(); }; cc.appendChild(b); });
+    [].forEach.call(document.querySelectorAll('#a13-sty-f button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('#a13-sty-f button'),function(x){x.classList.remove('on');}); b.classList.add('on'); st.f=b.getAttribute('data-f'); render(); }; });
+    $('a13-sty-s').oninput=function(){st.s=+this.value;render();};
+    $('a13-sty-t').oninput=function(){st.t=+this.value;render();};
+    $('a13-sty-ov').onclick=function(){st.ov=true;render();};
+    $('a13-sty-cl').onclick=function(){st.ov=false;render();};
+    render();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Быстрая проверка"><script type="application/json">
+  [{"s":"В сшитой брошюре на 8 страниц страница 1 выглядит как одиночная правая страница.","a":true,"e":"2–3, 4–5, 6–7 — развороты, 8 — задняя обложка."},
+   {"s":"К обложке рекомендуется применить A-Parent, потому что в нём есть номер страницы.","a":false,"e":"У обложки нет номера: применяется B-Parent или [None]."},
+   {"s":"Стили из другого документа можно импортировать через Load All Text Styles.","a":true,"e":"Это экономит время в серии изданий в одном фирменном стиле."},
+   {"s":"Tint — процент светлоты цвета; он даёт дополнительный оттенок без создания нового Swatch.","a":true,"e":"Например, тон 25 % от цвета бренда — для фона цветного информационного блока."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="13.3-mavzu">
+  <h2>Образец задания: информационная брошюра на 8 страниц</h2>
+  <p class="lead-p"><b>Тема:</b> информационная брошюра о факультете университета, местном музее или туристическом маршруте. <b>Формат:</b> A5 (148×210 мм).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 295" role="img" aria-label="Схема параметров документа брошюры A5">
+      <g font-size="14">
+        <g transform="translate(150,30)">
+          <rect x="-9" y="-9" width="314" height="228" fill="none" stroke="#3DA9FC" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <rect width="148" height="210" fill="#fff"/><rect x="148" width="148" height="210" fill="#fff"/>
+          <line x1="148" y1="0" x2="148" y2="210" stroke="#9AA1B5"/>
+          <rect x="12" y="15" width="121" height="177" fill="none" stroke="#FF3D7F" stroke-width="1.2"/>
+          <rect x="163" y="15" width="121" height="177" fill="none" stroke="#FF3D7F" stroke-width="1.2"/>
+          <g fill="#B566FF" opacity=".16"><rect x="12" y="15" width="58.5" height="177"/><rect x="74.5" y="15" width="58.5" height="177"/><rect x="163" y="15" width="58.5" height="177"/><rect x="225.5" y="15" width="58.5" height="177"/></g>
+          <g fill="#5E6478" font-size="9" font-family="Segoe UI,sans-serif"><text x="18" y="11">Top 15</text><text x="18" y="205">Bottom 18</text><text x="1" y="110" transform="rotate(-90 8 110)">Outside 12</text><text x="136" y="110" transform="rotate(-90 140 110)">Inside 15</text></g>
+          <text x="72" y="104" text-anchor="middle" font-size="9" fill="#7B2BFF">желоб 4</text>
+        </g>
+        <g>
+          <path d="M470 40h50" style="stroke:#3DA9FC" stroke-width="1.5"/><text x="528" y="45" class="svg-text">Bleed: 3 мм</text>
+          <path d="M470 90h50" style="stroke:#FF3D7F" stroke-width="1.5"/><text x="528" y="95" class="svg-text">Margins 15 / 18 / 15 / 12 мм</text>
+          <path d="M470 140h50" style="stroke:#B566FF" stroke-width="1.5"/><text x="528" y="145" class="svg-text">Columns: 2 · Gutter: 4 мм</text>
+          <text x="528" y="195" class="svg-text" font-weight="700">A5 · 148 × 210 мм</text>
+          <text x="528" y="217" class="svg-muted" font-size="13">Pages: 8 · Facing Pages ☑</text>
+          
+          <text x="298" y="275" text-anchor="middle" class="svg-muted" font-size="14">ширина колонки = (148 − 15 − 12 − 4) / 2 = 58,5 мм</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительная схема.</b> Параметры документа брошюры (вид разворота)</figcaption>
+  </figure>
+
+  <div class="timer" data-min="45" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Создайте документ</div>
+      <p><span class="menu">File → New → Document</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>), Intent: Print. <b>Width 148 мм, Height 210 мм, Pages: 8</b>, ☑ <b>Facing Pages</b>, <b>Columns: 2, Gutter: 4 мм</b>. Margins (отключив цепочку): <b>Top 15, Bottom 18, Inside 15, Outside 12 мм</b>. Bleed and Slug → <b>Bleed: 3 мм</b> (со всех четырёх сторон). Create.</p>
+      <p><i>Результат:</i> на панели Pages видны 1 (одиночная), развороты 2–3, 4–5, 6–7 и 8 (одиночная). 8 = 4 × 2 — сшитая брошюра из двух листов.</p></div></li>
+    <li><div class="st-card"><div class="st-title">A-Parent и B-Parent</div>
+      <p>На панели Pages (<kbd>F12</kbd>) дважды щёлкните <b>A-Parent</b>. Вверху обеих страниц добавьте текст колонтитула (название брошюры, 7–8 pt), под ним — тонкую линию (Line Tool <kbd>\</kbd>, 0,5 pt). В нижнем внешнем углу добавьте небольшой текстовый фрейм и <span class="menu">Type → Insert Special Character → Markers → Current Page Number</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>) — появится буква «A».</p>
+      <p>Меню панели (≡) → <b>New Parent</b>: Prefix B, Name «Обложка», Based on Parent: [None]. На B-Parent нарисуйте <b>прямоугольник фона до линии bleed</b> (красная линия, на 3 мм за пределами страницы). Затем меню панели → <b>Apply Parent to Pages</b>: B-Parent → To Pages: <b>1, 8</b>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Paragraph и Object Styles</div>
+      <p><span class="menu">Window → Styles → Paragraph Styles</span> (<kbd>F11</kbd>) → новые стили: <b>«Заголовок»</b>, <b>«Подзаголовок»</b>, <b>«Основной текст»</b> (с Align to Baseline Grid), <b>«Подпись»</b>, <b>«Список»</b> (в разделе Bullets and Numbering, List Type: Bullets).</p>
+      <p><span class="menu">Window → Styles → Object Styles</span> (<kbd>Ctrl</kbd>+<kbd>F7</kbd>) → <b>«Изображение»</b> (Text Wrap: Bounding Box 4 мм, Frame Fitting: Fill Frame Proportionally, тонкая обводка) и <b>«Цветной блок»</b> (Fill: цвет бренда Tint 20–30 %, Inset Spacing 4 мм). В Swatches сохраните цвета бренда с названиями как CMYK.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Оглавление и вступление (страница 2)</div>
+      <p>Поместите на страницу 2 оглавление и вступление. Создайте оглавление автоматически на основе стиля <b>«Заголовок»</b> командой <span class="menu">Layout → Table of Contents</span>: добавьте «Заголовок» в список Include Paragraph Styles, Entry Style — «Основной текст», Page Number: <b>After Entry</b>. OK → курсор «загружен» — щёлкните на странице 2, чтобы разместить оглавление.</p>
+      <p><i>Важно:</i> оглавление видит только абзацы со стилем «Заголовок» — если форматировать заголовки «вручную», они в оглавление не попадут.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Текст и изображения (страницы 4–7)</div>
+      <p>Разлейте текст по страницам 4–7 командой <b>Place</b> (<kbd>Ctrl</kbd>+<kbd>D</kbd>) (если при размещении удерживать <kbd>Shift</kbd> — Autoflow: текст сам перетекает на нужные страницы). Размещайте изображения в <b>Rectangle Frame</b> (<kbd>F</kbd>) и одним щелчком применяйте <b>Object Style «Изображение»</b>.</p>
+      <p>На каждом развороте должно быть не менее <b>одного крупного изображения</b> и <b>одного цветного информационного блока</b> (стиль «Цветной блок»).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Инфографика</div>
+      <p>Размещайте через Place диаграммы или иконки, подготовленные в Illustrator (<b>AI/SVG</b>), — они сохраняются как <b>векторные</b>: печатаются чётко в любом размере, проблемы с Effective PPI нет.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Обложка и задняя обложка</div>
+      <p>На обложку (1) поместите заголовок, логотип и главное изображение (изображение должно доходить до bleed). На заднюю обложку (8) поместите контактные данные и QR-код: <span class="menu">Object → Generate QR Code</span> → Type: Web Hyperlink или Plain Text, введите URL, Color — цвет бренда (достаточно тёмный!). Сделайте код не меньше 2×2 см.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Обновите оглавление</div>
+      <p>Когда все заголовки размещены, выделите фрейм оглавления и выполните <span class="menu">Layout → Update Table of Contents</span> — номера страниц обновятся автоматически. Повторяйте это каждый раз, когда страницы сдвигаются.</p></div></li>
+  </ol>
+
+  <div class="callout tip"><span class="ct">Практический совет</span><p>В InDesign QR-код создаётся напрямую: <span class="menu">Object → Generate QR Code</span>. Поскольку он <b>векторный</b>, он печатается чётко в любом размере. Обязательно проверьте его <b>камерой телефона</b>.</p></div>
+
+  <div class="w-kbd" data-title="Горячие клавиши для брошюры"><script type="application/json">
+  [{"k":"Ctrl+N","d":"Новый документ"},
+   {"k":"F12","d":"Панель Pages"},
+   {"k":"Alt+Shift+Ctrl+N","d":"Маркер Current Page Number"},
+   {"k":"F11","d":"Панель Paragraph Styles"},
+   {"k":"Shift+F11","d":"Панель Character Styles"},
+   {"k":"Ctrl+F7","d":"Панель Object Styles"},
+   {"k":"Ctrl+D","d":"Place — разместить текст/изображение"},
+   {"k":"F","d":"Rectangle Frame Tool"},
+   {"k":"F5","d":"Панель Swatches"},
+   {"k":"Ctrl+Shift+Click","d":"Переопределить (override) элемент Parent"}]
+  </script></div>
+
+  <div class="widget" id="a13-qr">
+    <div class="w-head"><span class="w-badge">Интерактив</span><span class="w-title">QR-код: векторный и растровый</span></div>
+    <p class="w-desc">Слева — векторный QR (квадраты SVG), как в InDesign, справа — растровая копия со скриншота 96 ppi. Увеличивайте: вектор всегда чёткий, растр размывается. Уменьшите ползунок контраста и посмотрите, когда камера уже не сможет считать код.</p>
+    <div class="demo">
+      <div class="stage" style="padding:14px;gap:14px;grid-auto-flow:column"><div style="text-align:center"><div id="a13-qr-v" style="overflow:hidden;width:140px;height:140px;border-radius:8px;background:#fff"></div><small style="color:var(--text-2)">Вектор (Generate QR Code)</small></div><div style="text-align:center"><div style="overflow:hidden;width:140px;height:140px;border-radius:8px;background:#fff"><canvas id="a13-qr-r" width="140" height="140" style="width:140px;height:140px;display:block"></canvas></div><small style="color:var(--text-2)">Растр 96 ppi</small></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Масштаб <output id="a13-qr-zo">100%</output></label><input id="a13-qr-z" type="range" min="100" max="600" step="25" value="100"></div>
+        <div class="ctrl"><label>Тёмность цвета кода (контраст) <output id="a13-qr-ko">100%</output></label><input id="a13-qr-k" type="range" min="10" max="100" step="5" value="100"></div>
+        <p id="a13-qr-msg" style="margin:0;font-size:.88rem;color:var(--text-2)"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var N=25, M=[], seed=7; function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+    for(var y=0;y<N;y++){M[y]=[];for(var x=0;x<N;x++)M[y][x]=rnd()<.5?1:0;}
+    function finder(ox,oy){for(var y=0;y<7;y++)for(var x=0;x<7;x++){var b=(x===0||y===0||x===6||y===6||(x>=2&&x<=4&&y>=2&&y<=4));M[oy+y][ox+x]=b?1:0;} for(var i=-1;i<8;i++){[[ox+i,oy-1],[ox+i,oy+7],[ox-1,oy+i],[ox+7,oy+i]].forEach(function(p){if(p[0]>=0&&p[1]>=0&&p[0]<N&&p[1]<N)M[p[1]][p[0]]=0;});}}
+    finder(0,0);finder(N-7,0);finder(0,N-7);
+    var low=document.createElement('canvas'); low.width=29; low.height=29; var lc=low.getContext('2d');
+    function draw(){
+      var z=+$('a13-qr-z').value/100, k=+$('a13-qr-k').value; $('a13-qr-zo').textContent=Math.round(z*100)+'%'; $('a13-qr-ko').textContent=k+'%';
+      var g=Math.round(255-255*k/100), col='rgb('+g+','+g+','+g+')', s=140/(N+4), d='';
+      for(var y=0;y<N;y++)for(var x=0;x<N;x++) if(M[y][x]) d+='M'+(x+2)+' '+(y+2)+'h1v1h-1z';
+      $('a13-qr-v').innerHTML='<svg viewBox="0 0 '+(N+4)+' '+(N+4)+'" width="140" height="140" style="display:block;transform:scale('+z+');transform-origin:50% 50%" shape-rendering="crispEdges"><rect width="'+(N+4)+'" height="'+(N+4)+'" fill="#fff"/><path d="'+d+'" fill="'+col+'"/></svg>';
+      lc.fillStyle='#fff'; lc.fillRect(0,0,29,29); lc.fillStyle=col; for(y=0;y<N;y++)for(x=0;x<N;x++) if(M[y][x]) lc.fillRect(x+2,y+2,1,1);
+      var c=$('a13-qr-r').getContext('2d'); c.imageSmoothingEnabled=true; c.fillStyle='#fff'; c.fillRect(0,0,140,140);
+      var w=140*z; c.drawImage(low,0,0,29,29,(140-w)/2,(140-w)/2,w,w);
+      $('a13-qr-msg').innerHTML=(k<40?'<b style="color:var(--bad)">Контраст слишком низкий</b> — камера телефона может не считать код. Для QR выбирайте тёмный цвет + белый фон.':'<b style="color:var(--ok)">Контраста достаточно.</b>')+(z>1.5?' Растровая копия при увеличении размылась, а вектор остался чётким — поэтому Generate QR Code лучше.':'');
+    }
+    $('a13-qr-z').oninput=draw; $('a13-qr-k').oninput=draw; draw();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-tocuz="Bosmaga tayyorlash" data-sub="13.4-mavzu">
+  <h2>Подготовка брошюры к печати</h2>
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Preflight</div><p>На панели <span class="menu">Window → Output → Preflight</span> убедитесь, что ошибок нет — <b style="color:var(--ok)">зелёный кружок</b> в левом нижнем углу. Если он красный, щёлкайте по каждой ошибке в списке, переходите на нужную страницу и исправляйте.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Links</div><p>На панели <span class="menu">Window → Links</span> проверьте, что у всех изображений статус <b>OK</b> (нет Missing «?» или Modified «!») и что <b>Effective PPI около 300</b>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Экспорт в PDF/X-4</div><p><span class="menu">File → Export → Adobe PDF (Print)</span>: Adobe PDF Preset — <b>PDF/X-4</b>; в разделе <b>Marks and Bleeds</b> отметьте ☑ <b>Crop Marks</b> и ☑ <b>Use Document Bleed Settings</b>. Pages: All, <b>не Spreads</b> — типография сама сделает спуск полос.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Print Booklet — пробный экземпляр</div><p>Для пробы на офисном принтере напечатайте через <span class="menu">File → Print Booklet</span> → <b>Booklet Type: 2-up Saddle Stitch</b> (двусторонняя печать, по две страницы A5 на листе A4). Вложите листы друг в друга, сложите и проверьте <b>порядок страниц</b>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Package</div><p><span class="menu">File → Package</span> собирает все файлы (INDD, шрифты, Links, IDML, PDF) в одну папку.</p></div></li>
+  </ol>
+
+  <div class="widget" id="a13-pb">
+    <div class="w-head"><span class="w-badge">Симулятор</span><span class="w-title">Print Booklet: 2-up Saddle Stitch</span></div>
+    <p class="w-desc">Посмотрите, как InDesign раскладывает страницы в порядке чтения (вверху) на <b>печатные пары</b> (внизу). Нажмите «▶ Спуск» — страницы улетают на листы. Затем «📖 Сборка» — листы вкладываются друг в друга, складываются, и страницы читаются в порядке 1→8. Поменяйте Booklet Type на «2-up Perfect Bound», чтобы увидеть разницу.</p>
+    <div class="row" style="margin-bottom:12px">
+      <div class="seg" id="a13-pb-n"><button class="on" data-n="8">8 страниц</button><button data-n="12">12</button><button data-n="16">16</button></div>
+      <div class="seg" id="a13-pb-t"><button class="on" data-t="ss">2-up Saddle Stitch</button><button data-t="pb">2-up Perfect Bound</button></div>
+    </div>
+    <div id="a13-pb-stage" style="position:relative;border-radius:16px;border:1px solid var(--line);background:var(--bg-2);padding:14px;overflow:hidden">
+      <div style="font:600 .78rem var(--f-body);color:var(--muted);margin-bottom:6px">Документ (порядок чтения — reader spreads)</div>
+      <div id="a13-pb-doc" style="display:flex;flex-wrap:wrap;gap:4px;min-height:52px"></div>
+      <div style="font:600 .78rem var(--f-body);color:var(--muted);margin:16px 0 6px">Печатные листы (printer spreads) — лицо / оборот</div>
+      <div id="a13-pb-sh" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div>
+      <div id="a13-pb-fly" style="position:absolute;inset:0;pointer-events:none"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn primary sm" type="button" id="a13-pb-go">▶ Спуск</button><button class="btn sm" type="button" id="a13-pb-fold">📖 Сборка и чтение</button><span id="a13-pb-msg" style="font-size:.88rem;color:var(--text-2)"></span></div>
+    <div id="a13-pb-book" style="margin-top:12px"></div>
+  </div>
+  <style>
+    #a13-pb .p{width:30px;height:42px;background:#fff;color:#222;border-radius:2px;display:grid;place-items:center;font:800 .78rem var(--f-mono);flex:none}
+    #a13-pb .p.cv{background:linear-gradient(160deg,#FF3D7F,#7B2BFF);color:#fff}
+    #a13-pb .sh{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface)}
+    #a13-pb .sh h6{margin:0 0 6px;font:700 .74rem var(--f-display);color:var(--text-2)}
+    #a13-pb .sl{display:flex;align-items:center;gap:6px;margin:4px 0}
+    #a13-pb .sl i{font:normal .68rem var(--f-body);color:var(--muted);width:30px}
+    #a13-pb .slot{display:flex;gap:1px;padding:2px;border-radius:4px;background:rgba(var(--accent-rgb),.08);border:1px dashed rgba(var(--accent-rgb),.4)}
+    #a13-pb .slot .ph{width:30px;height:42px;border-radius:2px;display:grid;place-items:center;font:700 .7rem var(--f-mono);color:var(--muted)}
+    #a13-pb .fl{position:absolute;transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1)}
+    #a13-pb .bk{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    #a13-pb .bk .sp{display:flex;gap:1px;padding:3px;border-radius:4px;background:var(--surface-2)}
+  </style>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var N=8, T='ss', busy=false;
+    function pairs(){ var r=[]; if(T==='ss'){ for(var k=0;k<N/4;k++) r.push({f:[N-2*k,2*k+1],b:[2*k+2,N-2*k-1]}); }
+      else { // perfect bound: har bir 4 sahifalik varaq alohida signatura
+        for(var s=0;s<N;s+=4) r.push({f:[s+4,s+1],b:[s+2,s+3]}); }
+      return r; }
+    function pc(n){ return '<div class="p'+((n===1||n===N)?' cv':'')+'" data-n="'+n+'">'+n+'</div>'; }
+    function build(filled){
+      var d=''; for(var i=1;i<=N;i++) d+=pc(i); $('a13-pb-doc').innerHTML=d;
+      var h=''; pairs().forEach(function(p,k){ function slot(a){ return '<div class="slot">'+a.map(function(n){return filled?pc(n):'<div class="ph" data-s="'+n+'">'+n+'</div>';}).join('')+'</div>'; }
+        h+='<div class="sh"><h6>'+'Лист '+(k+1)+(T==='ss'?(k===0?' · внешняя':k===N/4-1?' · внутренняя':''):' · тетрадь (signature) '+(k+1))+'</h6><div class="sl"><i>лицо</i>'+slot(p.f)+'</div><div class="sl"><i>оборот</i>'+slot(p.b)+'</div></div>'; });
+      $('a13-pb-sh').innerHTML=h; $('a13-pb-fly').innerHTML=''; $('a13-pb-book').innerHTML='';
+    }
+    function go(){
+      if(busy) return; busy=true; build(false);
+      var st=$('a13-pb-stage').getBoundingClientRect(), fly=$('a13-pb-fly'), i=0;
+      var nodes=[].slice.call(document.querySelectorAll('#a13-pb-doc .p'));
+      nodes.forEach(function(n,idx){
+        var num=+n.getAttribute('data-n'), r=n.getBoundingClientRect(), tg=document.querySelector('#a13-pb-sh .ph[data-s="'+num+'"]'), tr=tg.getBoundingClientRect();
+        var c=n.cloneNode(true); c.classList.add('fl'); c.style.left=(r.left-st.left)+'px'; c.style.top=(r.top-st.top)+'px'; fly.appendChild(c); n.style.opacity='.25';
+        setTimeout(function(){ c.style.left=(tr.left-st.left)+'px'; c.style.top=(tr.top-st.top)+'px'; }, 120+idx*140);
+      });
+      setTimeout(function(){ build(true); [].forEach.call(document.querySelectorAll('#a13-pb-doc .p'),function(x){x.style.opacity='.25';}); busy=false;
+        $('a13-pb-msg').innerHTML=T==='ss'?'Сумма номеров на лицевой стороне каждого листа = <b>'+(N+1)+'</b>. Лист 1 — самый внешний, последний — самый внутренний.':'Perfect Bound: каждый лист — отдельная «тетрадь» (signature); их кладут друг на друга и склеивают по корешку.'; }, 120+N*140+800);
+    }
+    function fold(){
+      if(busy) return; build(true);
+      var b='<div style="font:600 .82rem var(--f-body);color:var(--text-2);margin-bottom:6px">Когда сложенную брошюру листают:</div><div class="bk">';
+      b+='<div class="sp">'+pc(1)+'</div>'; for(var i=2;i<N;i+=2) b+='<div class="sp">'+pc(i)+pc(i+1)+'</div>'; b+='<div class="sp">'+pc(N)+'</div></div>';
+      $('a13-pb-book').innerHTML=b;
+      var spans=[].slice.call(document.querySelectorAll('#a13-pb-book .sp')); spans.forEach(function(s,k){ s.style.opacity='0'; s.style.transform='translateY(10px) rotateY(60deg)'; s.style.transition='.45s'; setTimeout(function(){s.style.opacity='1';s.style.transform='none';},150+k*220); });
+      $('a13-pb-msg').innerHTML='✓ Страницы идут в правильном порядке: 1 → '+N+'. Haqiqiy sinov nusxasini ham shunday buklab tekshiring!';
+    }
+    function seg(id,cb){ [].forEach.call(document.querySelectorAll('#'+id+' button'),function(b){ b.onclick=function(){ if(busy)return; [].forEach.call(document.querySelectorAll('#'+id+' button'),function(x){x.classList.remove('on');}); b.classList.add('on'); cb(b); build(false); $('a13-pb-msg').textContent=''; }; }); }
+    seg('a13-pb-n',function(b){N=+b.getAttribute('data-n');}); seg('a13-pb-t',function(b){T=b.getAttribute('data-t');});
+    $('a13-pb-go').onclick=go; $('a13-pb-fold').onclick=fold; build(false);
+  })();
+  </script>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Схема сшивки скрепкой (Saddle Stitch)">
+      <g font-size="14">
+        <g transform="translate(60,40)">
+          <path d="M0 160 L130 120 L260 160" fill="none" stroke="#FF3D7F" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M14 168 L130 132 L246 168" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M28 176 L130 144 L232 176" fill="none" stroke="#E3E6EE" stroke-width="7" stroke-linejoin="round"/>
+          <g style="stroke:var(--accent)" stroke-width="3"><path d="M120 108 v44 M140 108 v44"/></g>
+          <text x="130" y="96" text-anchor="middle" class="svg-text" font-weight="700">скрепка</text>
+          <text x="130" y="220" text-anchor="middle" class="svg-muted">листы вложены друг в друга</text>
+        </g>
+        <g transform="translate(430,30)">
+          <rect width="300" height="200" rx="10" class="svg-surface"/>
+          <text x="20" y="34" class="svg-text" font-weight="700">2-up Saddle Stitch</text>
+          <text x="20" y="60" class="svg-muted" font-size="13">• 2 страницы A5 на листе A4</text>
+          <text x="20" y="82" class="svg-muted" font-size="13">• листы вложены друг в друга, сшиваются по центру</text>
+          <text x="20" y="104" class="svg-muted" font-size="13">• брошюры, журналы на 8–64 страницы</text>
+          <text x="20" y="138" class="svg-text" font-weight="700">2-up Perfect Bound</text>
+          <text x="20" y="162" class="svg-muted" font-size="13">• тетради друг на друге, корешок склеивается</text>
+          <text x="20" y="184" class="svg-muted" font-size="13">• толстые каталоги, книги</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Дополнительная схема.</b> Разница между Saddle Stitch (сшивка скрепкой) и Perfect Bound (склейка)</figcaption>
+  </figure>
+
+  <h3>Частые ошибки</h3>
+  <div class="dodont">
+    <div class="do"><h4>Правильно</h4><ul>
+      <li>Число страниц кратно 4: 8, 12, 16.</li>
+      <li>Фон обложки доходит до линии bleed (на 3 мм за пределы).</li>
+      <li>Заголовки — только со стилем «Заголовок», тогда оглавление получается полным.</li>
+      <li>Цвета сохранены с названиями как CMYK Swatch.</li>
+      <li>QR-код проверен на телефоне.</li>
+    </ul></div>
+    <div class="dont"><h4>Неправильно</h4><ul>
+      <li>Вписать номер страницы «4» вручную — если страница сдвинется, номер будет неверным.</li>
+      <li>Оставить A-Parent на обложке — на обложке видны колонтитул и номер.</li>
+      <li>Ставить текст или логотип близко к линии обреза (за пределами margin).</li>
+      <li>RGB-изображения и низкий Effective PPI (≤ 150).</li>
+      <li>Сдать только PDF и не сохранить папку Package.</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Распространённая ошибка</span><p><b>Ошибка:</b> номера страниц в оглавлении остались старыми. <b>Причина:</b> страницы добавили или сдвинули, а оглавление не обновили. <b>Исправление:</b> выделите фрейм оглавления и выполните <span class="menu">Layout → Update Table of Contents</span>.</p></div>
+  <div class="callout bad"><span class="ct">Распространённая ошибка</span><p><b>Ошибка:</b> в пробном экземпляре, напечатанном через Print Booklet, страницы перевёрнуты или перепутаны. <b>Причина:</b> принтер при двусторонней печати перевернул лист по длинному краю (или неверно выбран Booklet Type). <b>Исправление:</b> Booklet Type: <b>2-up Saddle Stitch</b>, в настройках принтера выберите <i>Flip on short edge</i>.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab ko'ring va izohlang">
+  <h2>Опыты</h2>
+  <p class="lead-p">В каждом опыте меняйте в InDesign один параметр или проверяйте одну команду. Сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b> в программе и прочитайте пояснение «Почему так?», чтобы понять механизм. Работайте с копией учебного документа — после опытов с «намеренной ошибкой» вернитесь через <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+  <div class="w-trials" data-title="10 опытов с брошюрой (InDesign)"><script type="application/json">
+[
+ {
+  "t": "Выключите и включите флажок Facing Pages",
+  "time": "3 мин",
+  "task": "Откройте окно <ol><li><span class=\"menu\">File → New → Document</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>): A5, Pages: 8.</li><li>Сначала снимите флажок ☐ <b>Facing Pages</b> и посмотрите на названия полей в разделе Margins; нажмите Create и посмотрите на панель Pages (<kbd>F12</kbd>).</li><li>Закройте документ и повторите то же самое с ☑ <b>Facing Pages</b>.</li></ol>",
+  "observe": "Названия полей Margins и расположение страниц на панели Pages.",
+  "predict": {
+   "q": "Как выглядят страницы на панели Pages, когда Facing Pages выключен?",
+   "o": [
+    "Все — парами разворотов",
+    "Каждая отдельно, одиночные страницы друг над другом",
+    "Видны только страницы 1 и 8"
+   ],
+   "a": 1
+  },
+  "result": "Facing Pages выключен: в Margins <b>Left / Right</b>, на панели 8 одиночных страниц друг над другом. Включён: <b>Inside / Outside</b>, на панели 1 — одиночная, 2–3, 4–5, 6–7 — развороты, 8 — одиночная.",
+  "why": "Facing Pages — «режим книги»: InDesign считает страницы парами левая-правая, поэтому поля называются не «левое/правое», а «внутреннее (у корешка)/внешнее». У левой страницы внутреннее поле справа, у правой — слева: это нужно, чтобы текст не «уходил» в корешок сшитой брошюры. Документ без Facing Pages подходит для листовки или флаера, но не для брошюры.",
+  "more": "Попробуйте переключить Facing Pages и в готовом документе через <span class=\"menu\">File → Document Setup</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>)."
+ },
+ {
+  "t": "Проверьте маркер Current Page Number",
+  "time": "4 мин",
+  "task": "<ol><li>На панели Pages дважды щёлкните <b>A-Parent</b>.</li><li>Нарисуйте небольшой текстовый фрейм в нижнем внешнем углу правой страницы и выполните <span class=\"menu\">Type → Insert Special Character → Markers → Current Page Number</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>).</li><li>Затем дважды щёлкните страницу 5 и посмотрите на угол. На панели Pages перетащите значок страницы 5 перед страницей 3.</li></ol>",
+  "observe": "Как выглядит маркер на Parent и на обычной странице; номер после перемещения страницы.",
+  "predict": {
+   "q": "Что видно на самой странице A-Parent на месте маркера?",
+   "o": [
+    "Цифра «1»",
+    "Пустое место — номер появляется только при экспорте",
+    "Буква «A» — префикс родительской страницы"
+   ],
+   "a": 2
+  },
+  "result": "На Parent виден <b>«A»</b>, а на странице 5 — <b>5</b>. После перемещения страницы все номера сами обновляются по новому порядку.",
+  "why": "Маркер — это не текст, а «переменная»: он показывает номер той страницы, на которой стоит. У родительской страницы нет своего номера, поэтому она показывает свой префикс (A). Если вписать номер «5» вручную, он станет неверным при сдвиге страницы — маркер никогда не ошибается.",
+  "more": "Поставьте маркер и на левую страницу и проверьте, что на левой и правой страницах номер стоит у внешнего края."
+ },
+ {
+  "t": "Намеренная ошибка: примените A-Parent к обложке",
+  "time": "3 мин",
+  "task": "<ol><li>На панели Pages перетащите значок A-Parent на страницу 1 (обложку).</li><li>Посмотрите на обложку. Затем таким же способом перетащите на обложку B-Parent (или <b>[None]</b>) и сравните.</li></ol>",
+  "observe": "Появляются ли на обложке колонтитул, линия и номер страницы?",
+  "predict": {
+   "q": "Что видно на обложке с применённым A-Parent?",
+   "o": [
+    "Колонтитул, линия и цифра «1»",
+    "Ничего — обложка не принимает родительские страницы",
+    "Только фон B-Parent"
+   ],
+   "a": 0
+  },
+  "result": "На обложке появляются название брошюры, тонкая линия и цифра «1» — в профессиональном издании это ошибка. При применении B-Parent они исчезают, остаётся только полный фон.",
+  "why": "Родительская страница — это «шаблонная плёнка»: каждый элемент на ней повторяется на всех страницах, к которым она применена. Поскольку дизайн обложки и задней обложки совсем не такой, как у внутренних страниц, им назначают отдельный B-Parent (без номера) или [None]. Буква на значке страницы на панели Pages всегда показывает, какая родительская страница применена."
+ },
+ {
+  "t": "Переопределите (override) элемент Parent",
+  "time": "4 мин",
+  "task": "<ol><li>На странице 4 попробуйте выделить линию под колонтитулом обычным щелчком.</li><li>Теперь выделите её щелчком с <kbd>Ctrl</kbd>+<kbd>Shift</kbd> и сдвиньте линию на 3 мм вниз.</li><li>Перейдите на A-Parent и измените цвет Stroke этой линии на другой Swatch; посмотрите на страницы 4 и 6.</li></ol>",
+  "observe": "Выделяется ли она обычным щелчком? Доходит ли смена цвета на Parent до переопределённой линии?",
+  "predict": {
+   "q": "Что произойдёт со (сдвинутой) линией на странице 4, если на Parent изменить цвет линии?",
+   "o": [
+    "Ничего — переопределённый элемент полностью отрывается от Parent",
+    "Цвет изменится, но линия останется там, куда её сдвинули",
+    "Линия вернётся на своё место на Parent"
+   ],
+   "a": 1
+  },
+  "result": "Обычным щелчком элемент Parent не выделяется. После переопределения через Ctrl+Shift линия сдвигается. Когда на Parent меняется цвет, линия на странице 4 тоже меняет цвет, но остаётся на новом месте.",
+  "why": "Переопределение не отрывает элемент от Parent полностью — локальным становится только то <b>свойство</b>, которое вы изменили (здесь — положение). Неизменённые свойства (цвет, толщина) остаются связанными с Parent. Чтобы оторвать полностью, используйте <b>Detach Selection from Parent</b> в меню панели; чтобы отменить локальное изменение — <b>Remove Selected Local Overrides</b>.",
+  "more": "Выполните Remove Selected Local Overrides и посмотрите, как линия вернётся на своё место на Parent."
+ },
+ {
+  "t": "Numbering & Section Options: исключите обложку из нумерации",
+  "time": "4 мин",
+  "task": "<ol><li>На панели Pages выделите страницу 2 → <span class=\"menu\">Layout → Numbering &amp; Section Options</span>.</li><li>☑ <b>Start Section</b>, ◉ <b>Start Page Numbering at: 1</b>, Style: <b>1, 2, 3, 4…</b> → OK.</li><li>Выделите страницу 1 и в том же окне задайте Style: <b>i, ii, iii, iv…</b>. Посмотрите на панель Pages и номера на страницах 2–7.</li></ol>",
+  "observe": "Маленький треугольник над значком страницы 2 и номера на страницах.",
+  "predict": {
+   "q": "Какой номер появится на 2-й странице документа после этой настройки?",
+   "o": [
+    "2",
+    "1",
+    "ii"
+   ],
+   "a": 1
+  },
+  "result": "На странице 2 появится <b>1</b>, на странице 3 — 2 … на странице 8 — 7; обложка считается как «i». На панели Pages над страницей 2 появляется знак ▼, показывающий начало секции.",
+  "why": "Секция (Section) — часть документа с отдельным правилом нумерации. У каждой секции свой начальный номер и стиль, а маркер Current Page Number показывает номер в секции. Так обложку исключают из нумерации или нумеруют вступление книги римскими цифрами. Чтобы в разных секциях не повторялся одинаковый номер («1» и «1»), задавайте разные стили.",
+  "more": "Обновите оглавление (Update Table of Contents) и проверьте, что в нём появились новые номера."
+ },
+ {
+  "t": "Отредактируйте Paragraph Style и найдите знак override «+»",
+  "time": "4 мин",
+  "task": "<ol><li>На панели Paragraph Styles (<kbd>F11</kbd>) дважды щёлкните стиль «Заголовок» → Basic Character Formats → Size: <b>24 pt</b> → OK.</li><li>Выделите один заголовок инструментом Type Tool и сделайте его <b>Italic</b> на панели Control.</li><li>Посмотрите на название «Заголовок» на панели, затем нажмите кнопку <b>Clear Overrides</b> (¶+) внизу панели.</li></ol>",
+  "observe": "Размер всех заголовков и знак рядом с названием стиля.",
+  "predict": {
+   "q": "Что показывает панель, когда один заголовок вручную сделан курсивом?",
+   "o": [
+    "«Заголовок+» — знак отклонения от стиля",
+    "Автоматически создаётся новый стиль «Заголовок 2»",
+    "Ничего не меняется"
+   ],
+   "a": 0
+  },
+  "result": "При редактировании стиля все заголовки сразу становятся 24 pt. Когда выбран заголовок с Italic, на панели видно <b>«Заголовок+»</b>; Clear Overrides возвращает его к стилю.",
+  "why": "Paragraph Style — «единый источник» форматирования: измените стиль один раз — и обновятся все абзацы, к которым он применён. Форматирование, заданное вручную (override), приоритетнее стиля и отмечается знаком «+» — такие абзацы остаются «непослушными» при последующих изменениях стиля. Поэтому в системном издании ручного форматирования должно быть минимум.",
+  "more": "Проверьте тот же принцип на Object Styles: в стиле «Изображение» измените отступ Text Wrap с 4 на 8 мм — вы увидите, как текст вокруг всех фреймов с изображениями сразу сдвинется."
+ },
+ {
+  "t": "Намеренная ошибка: отформатируйте заголовок «вручную» и обновите оглавление",
+  "time": "4 мин",
+  "task": "<ol><li>На странице 6 напишите новый заголовок, но стиль не применяйте: в состоянии [Basic Paragraph] вручную задайте 18 pt, Bold и цвет бренда — чтобы внешне он не отличался от «Заголовка».</li><li>Выделите фрейм оглавления и выполните <span class=\"menu\">Layout → Update Table of Contents</span>.</li><li>Затем примените к этому абзацу стиль «Заголовок» и снова обновите оглавление.</li></ol>",
+  "observe": "Появится ли новый заголовок в оглавлении?",
+  "predict": {
+   "q": "Попадёт ли в оглавление заголовок, отформатированный вручную (без стиля)?",
+   "o": [
+    "Да, потому что внешне он точно такой же, как другие заголовки",
+    "Да, но без номера страницы",
+    "Нет, в оглавлении его вообще не будет"
+   ],
+   "a": 2
+  },
+  "result": "После первого обновления нового заголовка в оглавлении <b>нет</b>. После применения стиля «Заголовок» он появляется с нужным номером страницы.",
+  "why": "Table of Contents собирает абзацы не по внешнему виду, а по <b>названию стиля</b>: в списке Include Paragraph Styles есть только «Заголовок». Для InDesign текст 18 pt Bold — это обычный [Basic Paragraph]. Это показывает практическую пользу системы стилей: стиль — не просто украшение, а ещё и «метка структуры» текста (для оглавления, закладок PDF, экспорта)."
+ },
+ {
+  "t": "Проверьте связь Swatch и Tint",
+  "time": "3 мин",
+  "task": "<ol><li>На панели Swatches (<kbd>F5</kbd>) создайте из цвета бренда Swatch <b>Tint 25 %</b> и примените его к цветному информационному блоку.</li><li>Дважды щёлкните основной Swatch бренда и измените значения CMYK (например, C90 M60 Y0 K0 → C0 M85 Y20 K0) → OK.</li></ol>",
+  "observe": "Заголовки, линии и фон блока 25 %.",
+  "predict": {
+   "q": "Что произойдёт с блоком Tint 25 %, если изменить цвет основного Swatch?",
+   "o": [
+    "Останется в старом цвете — tint это самостоятельный цвет",
+    "Тоже перейдёт на 25 %-й тон нового цвета",
+    "Блок станет белым"
+   ],
+   "a": 1
+  },
+  "result": "Все объекты с цветом бренда, включая <b>блок 25 %</b>, мгновенно перейдут на новый цвет.",
+  "why": "Tint Swatch — не самостоятельный цвет, а процентная «тень» основного Swatch: он хранится как ссылка на родительский цвет. Поэтому цвет бренда меняется в одном месте, а всё издание — заголовки, линии, тона фона — обновляется автоматически. Если задать цвет «вручную» на панели Color без Swatch, такой связи не будет.",
+  "more": "Задайте и QR-код (Object → Generate QR Code) через Swatch бренда, сделайте Swatch очень светлым (Tint 20 %) и проверьте, что камера телефона уже не может его считать."
+ },
+ {
+  "t": "Effective PPI: увеличьте изображение и понаблюдайте за Links",
+  "time": "4 мин",
+  "task": "<ol><li>Возьмите изображение шириной <b>1200 px</b> при 300 ppi и <b>поместите</b> его командой Place (<kbd>Ctrl</kbd>+<kbd>D</kbd>) в Rectangle Frame (<kbd>F</kbd>), затем задайте ширину фрейма <b>101,6 мм</b> (4 дюйма) и впишите изображение во фрейм.</li><li><span class=\"menu\">Window → Links</span> → выделите изображение и запишите <b>Actual PPI</b> и <b>Effective PPI</b> в Link Info.</li><li>Пропорционально увеличьте изображение (вместе с фреймом) до <b>200 %</b> и посмотрите на значения ещё раз.</li></ol>",
+  "observe": "Значение Effective PPI и состояние на панели Preflight.",
+  "predict": {
+   "q": "Чему будет равен Effective PPI после увеличения до 200 %?",
+   "o": [
+    "300 — не изменится",
+    "600",
+    "150"
+   ],
+   "a": 2
+  },
+  "result": "Сначала Effective PPI ≈ <b>300</b> (1200 px / 4″). При 200 % — <b>150</b>: для печати недостаточно, изображение будет размытым.",
+  "why": "Actual PPI — разрешение в файле, а Effective PPI — реальное разрешение на странице: <b>Effective = Actual ÷ масштаб</b>. Число пикселей (1200) не меняется, они просто «растягиваются» на большую площадь. Для печати Effective PPI должен быть ≈ 300, не менее 250; если ниже — нужно найти изображение побольше или разместить его меньше. У векторных объектов (AI/SVG) такой проблемы нет вообще.",
+  "more": "Уменьшите изображение до 50 % — Effective PPI станет 600 (для печати с запасом, но не вредно)."
+ },
+ {
+  "t": "Намеренная ошибка: добавьте девятую страницу и откройте Print Booklet",
+  "time": "5 мин",
+  "task": "<ol><li>На панели Pages добавьте одну новую страницу после страницы 7 (всего <b>9</b> страниц).</li><li><span class=\"menu\">File → Print Booklet</span> → Booklet Type: <b>2-up Saddle Stitch</b> → откройте слева разделы <b>Preview</b> и <b>Summary</b>.</li><li>Прочитайте предупреждение, затем удалите лишнюю страницу (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) и снова посмотрите Summary.</li></ol>",
+  "observe": "Текст предупреждения в Summary и число печатных листов.",
+  "predict": {
+   "q": "Что произойдёт при печати документа из 9 страниц через 2-up Saddle Stitch?",
+   "o": [
+    "В конец добавятся пустые страницы, и получится 12",
+    "Страница 9 будет пропущена",
+    "Печать невозможна — команда блокируется"
+   ],
+   "a": 0
+  },
+  "result": "Summary сообщает, что InDesign добавит <b>3 пустые страницы</b>, чтобы дополнить брошюру (всего 12 = 3 листа). При 8 страницах предупреждения нет, хватает 2 листов.",
+  "why": "В Saddle Stitch каждый лист складывается посередине и с двух сторон даёт всего <b>4 страницы</b>, поэтому число страниц всегда должно быть кратно 4. Если не кратно, программа добавляет недостающие страницы пустыми — в конце брошюры появляются ненужные белые страницы. Поэтому на этапе флэтплана планируют 8, 12, 16… страниц.",
+  "more": "Переключите Booklet Type на 2-up Perfect Bound и сравните в Preview, как меняется порядок раскладки листов; а на панели Preflight уменьшите текстовый фрейм и посмотрите, как ошибка <b>Overset text</b> появится с красным кружком."
+ }
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>Варианты индивидуального задания</h2>
+  <p>Студент самостоятельно выполняет образец задания с занятия по теме варианта, соответствующего его порядковому номеру в журнале (начиная с 11-го варианта список повторяется заново). Требования к формату (A5, 8 страниц), родительским страницам, стилям и подготовке к печати не меняются.</p>
+  <div class="w-variant" data-title="Таблица 13.1. Варианты индивидуального задания"><script type="application/json">
+  ["О факультете","Городской музей","Туристический маршрут","Услуги библиотеки","Спортивный комплекс","Sanatoriy","IT park","Ботанический сад","Театральный сезон","Молодёжный центр"]
+  </script></div>
+
+  <h3>Критерии оценки</h3>
+  <p>Проверьте свою работу по этому списку (всего 10 баллов):</p>
+  <ul class="checklist">
+    <li data-pts="1">Составлен флэтплан: показаны обложки, развороты, родительские страницы и распределение содержания</li>
+    <li data-pts="1">Документ: A5, 8 страниц, Facing Pages, 2 колонки / 4 мм, поля 15/18/15/12, Bleed 3 мм</li>
+    <li data-pts="2">Созданы A-Parent (колонтитул + Current Page Number + линия) и B-Parent (фон до bleed), B применён к страницам 1 и 8</li>
+    <li data-pts="2">Применены 5 Paragraph Style и 2 Object Style («Изображение», «Цветной блок»); Swatches — CMYK</li>
+    <li data-pts="1">Автоматическое оглавление создано на основе стиля «Заголовок» и обновлено</li>
+    <li data-pts="1">На каждом развороте крупное изображение и цветной блок; инфографика векторная (AI/SVG)</li>
+    <li data-pts="1">Обложка (заголовок, логотип, изображение) и задняя обложка (контакты + работающий QR-код)</li>
+    <li data-pts="1">Preflight зелёный, Links OK, PDF/X-4 (Crop Marks + Bleed), проверка Print Booklet и Package</li>
+  </ul>
+
+  <h3>Сохранение и сдача файла</h3>
+  <div class="table-wrap"><div class="cap">Сдаваемые файлы</div>
+    <table><thead><tr><th>Файл</th><th>Как получить</th><th>Пример названия</th></tr></thead>
+    <tbody>
+      <tr><td>Папка Package</td><td><span class="menu">File → Package</span> (INDD, Links, Document fonts, IDML, PDF)</td><td><code>A13_Surname_CityMuseum</code></td></tr>
+      <tr><td>PDF для печати</td><td><span class="menu">File → Export → Adobe PDF (Print)</span>, PDF/X-4, Crop Marks, Bleed</td><td><code>A13_Surname_print.pdf</code></td></tr>
+      <tr><td>Пробный экземпляр</td><td><span class="menu">File → Print Booklet</span>, 2-up Saddle Stitch — сложенный бумажный экземпляр</td><td>сдаётся лично</td></tr>
+      <tr><td>Флэтплан</td><td>На бумаге или изображением (PNG/PDF)</td><td><code>A13_Surname_flatplan.png</code></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Что такое флэтплан и какую роль он играет при проектировании брошюры?</summary><p>Флэтплан — схема-план издания, на которой показаны все страницы и их содержание. Он составляется до начала работы и точно показывает, какие страницы будут разворотами (в 8-страничной брошюре 2–3, 4–5, 6–7; 1 и 8 — одиночные обложки), какая родительская страница используется на какой странице (внутренние — A, обложка — B или [None]), а также как распределяются текст, изображения и цветные блоки. В результате макет получается сбалансированным, а число страниц (кратное 4) контролируется заранее.</p></details>
+    <details class="qa"><summary>Почему для обложки и внутренних страниц используют разные родительские страницы?</summary><p>Внутренним страницам нужны колонтитул, номер страницы и нижняя линия (A-Parent), а на обложке их быть не должно: у обложки полный фон и нет номера (B-Parent или [None]). Если использовать одну родительскую страницу, на обложке появятся ненужные номер и колонтитул, либо на каждой странице придётся исправлять вручную (override). Разные родительские страницы позволяют один раз спроектировать каждый тип страницы и затем применять его одним щелчком.</p></details>
+    <details class="qa"><summary>Как в InDesign автоматически создаётся и обновляется оглавление?</summary><p>Сначала ко всем заголовкам применяется один и тот же Paragraph Style («Заголовок»). Затем в окне <span class="menu">Layout → Table of Contents</span> «Заголовок» добавляется в список Include Paragraph Styles, выбираются Entry Style и положение номера страницы; после OK оглавление размещается как фрейм (например, на странице 2). Если страницы или заголовки изменились, выделите фрейм оглавления и выполните <span class="menu">Layout → Update Table of Contents</span>.</p></details>
+    <details class="qa"><summary>Какие преимущества дают Object Styles?</summary><p>Object Style — сохранённый набор форматирования для фреймов и фигур: заливка, обводка, углы, Text Wrap, Frame Fitting, Inset Spacing и т. д. С его помощью все изображения или цветные блоки форматируются одним щелчком одинаково, и издание получает единый стиль; если изменить стиль, все связанные с ним объекты обновятся автоматически. В задании используются стили «Изображение» и «Цветной блок».</p></details>
+    <details class="qa"><summary>Для чего нужна команда Print Booklet и что означает 2-up Saddle Stitch?</summary><p><span class="menu">File → Print Booklet</span> печатает страницы документа, идущие в порядке чтения, в правильных парах для сшивания (печатные пары) — спуск полос вручную не нужен. <b>2-up</b> — 2 страницы на листе, <b>Saddle Stitch</b> — листы вкладываются друг в друга и сшиваются скобой по линии сгиба. В 8-страничной брошюре на лицевой стороне листа 1 стоят 8|1, на обороте 2|7; на лицевой стороне листа 2 — 6|3, на обороте — 4|5. Команда служит для печати пробного экземпляра на офисном принтере, который складывают и проверяют порядок страниц.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Самопроверка</h2>
+  <div class="w-quiz" data-title="Самопроверка (8 вопросов)"><script type="application/json">
+  [{"q":"Какие страницы образуют развороты в сшитой брошюре на 8 страниц?","o":["2–3, 4–5, 6–7","1–2, 3–4, 5–6, 7–8","1–8, 2–7, 3–6","Только 4–5"],"a":0,"e":"1 — одиночная правая обложка, 8 — задняя обложка, остальные — развороты."},
+   {"q":"Какая родительская страница применяется к обложке?","o":["B-Parent или [None]","A-Parent","Только A-Parent с override","Родительская страница не нужна, только Section"],"a":0,"e":"B-Parent — с полным фоном, без номера."},
+   {"q":"Где настраивается начало нумерации со 2-й страницы?","o":["Layout → Numbering & Section Options","Layout → Margins and Columns","Type → Text Variables","File → Document Setup"],"a":0,"e":"Параметры секции находятся в этом окне."},
+   {"q":"Какая команда импортирует текстовые стили из другого документа?","o":["Load All Text Styles","Place","Import XML","Load Swatches"],"a":0,"e":"Load All Text Styles в меню панели Paragraph Styles."},
+   {"q":"Какой командой создаётся автоматическое оглавление?","o":["Layout → Table of Contents","Type → Insert Special Character","Object → Generate QR Code","Window → Pages"],"a":0,"e":"Оглавление строится на основе Paragraph Style."},
+   {"q":"В каком меню находится команда создания QR-кода в InDesign?","o":["Object → Generate QR Code","Type → Create Outlines","Window → Utilities","File → Place"],"a":0,"e":"QR создаётся в векторной форме."},
+   {"q":"Что отмечается в разделе Marks and Bleeds при экспорте PDF для печати?","o":["Crop Marks и Use Document Bleed Settings","Hyperlinks и Bookmarks","Spreads и Interactive Elements","Compression и Security"],"a":0,"e":"В PDF добавляются метки обреза и 3 мм bleed документа."},
+   {"q":"С какой настройкой печатается сшиваемый пробный экземпляр на офисном принтере?","o":["Print Booklet → 2-up Saddle Stitch","File → Package","Print → Spreads","Export → JPEG"],"a":0,"e":"Страницы автоматически раскладываются в печатные пары."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваш результат на занятии</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы и выполните упражнения.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои личные заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Печать / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Очистить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="12_Adobe_InDesignda_grid_tizimi_va_sahifa_maketi.html"><small>← Предыдущее занятие</small><b>Практическое 12. Модульная сетка и макет страницы в Adobe InDesign</b></a><a class="next" href="14_Adobe_Photoshopda_poster_va_vizual_kompozitsiya_yaratish.html"><small>Следующее занятие →</small><b>Практическое 14. Создание плаката и визуальной композиции в Adobe Photoshop</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. По учебнику «Компьютерная графика» · Андижанский государственный университет · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' раздел'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо усвоили тему.':p>=71?'Хороший результат. Ещё раз посмотрите вопросы, в которых вы ошиблись.':p>=56?'Удовлетворительно. Перечитайте тему ещё раз.':'Перечитайте тему и пройдите тест снова.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов (из '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти снова</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Заново'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Соответствие','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите элемент в левом столбце, затем соответствующий ему элемент в правом столбце.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите из левого столбца'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Молодец!</b> Всё сопоставлено. Число ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Соответствие'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Расставьте элементы в правильном порядке, перетаскивая их или кнопками ↑ ↓, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> элементов на своих местах. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Открыть все'), b=el('button','btn sm','Закрыть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Список всех горячих клавиш</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиши</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какие клавиши?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Изучайте, нажимая на точки');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на изображении — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш порядковый номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш вариант — номер '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' по повторению списка соответствует варианту '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('вариант',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('вариант',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' баллов'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Начать</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Начать';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Начать'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитано разделов</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполнено упражнений</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат в упражнениях</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполнено практических шагов</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки этого занятия?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполняйте каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Открыть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верные прогнозы: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Прогнозы по опытам'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Закрыть все':'Открыть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Наблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробовать ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Если сначала сделать прогноз, обучение эффективнее. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

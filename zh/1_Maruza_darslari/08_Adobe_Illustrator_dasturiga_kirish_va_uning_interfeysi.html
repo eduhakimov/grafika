@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8讲：Adobe Illustrator入门及其界面——计算机图形学</title>
+<meta name="description" content="迈入矢量图形世界的第一步：为什么标志放大到5米或缩小到2厘米依然清晰，贝塞尔曲线是如何“工作”的，以及Illustrator 2026窗口里各部分在哪里——这一切你都将亲手试一试。">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ai">
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "ai", "title": "Adobe Illustrator入门及其界面", "lead": "迈入矢量图形世界的第一步：为什么标志放大到5米或缩小到2厘米依然清晰，贝塞尔曲线是如何“工作”的，以及Illustrator 2026窗口里各部分在哪里——这一切你都将亲手试一试。", "duration": "2学时（80分钟）", "goals": ["你能说明矢量图形相对于位图的优势，以及可以在Illustrator中创作哪些作品", "你能区分路径、锚点、线段、方向手柄、Fill和Stroke等概念", "你能说出Illustrator 2026工作窗口的8个主要部分以及Properties面板的作用", "你知道可以用画板、图层和主要面板做哪些操作", "你能为印刷和屏幕正确设置新文档的参数", "你能使用最常用的快捷键"], "plan": ["Adobe Illustrator处理矢量图形的功能", "矢量图形的基本概念：路径、锚点、填充和描边", "程序界面与工作区", "画板、图层和主要控制面板的作用", "创建和设置矢量文档的原则"], "file": "08_Adobe_Illustrator_dasturiga_kirish_va_uning_interfeysi.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ai</span><span>计算机图形学</span></a>
+  <span class="crumb">/ 讲座 / 第8讲</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题颜色" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">掌握度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">讲座 · Adobe Illustrator</span>
+  <h1>Adobe Illustrator入门及其界面</h1>
+  <p class="lead">迈入矢量图形世界的第一步：为什么标志放大到5米或缩小到2厘米依然清晰，贝塞尔曲线是如何“工作”的，以及Illustrator 2026窗口里各部分在哪里——这一切你都将亲手试一试。</p>
+  <div class="meta">
+    <span class="chip">📘 <b>第8讲</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">🛠 <b>Adobe Illustrator</b></span>
+    <span class="chip">🎓 60610100 – Axborot tizimlari va texnologiyalari</span>
+  </div>
+  <div class="num">08</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将……</h4><ul class="clean"><li>你能说明矢量图形相对于位图的优势，以及可以在Illustrator中创作哪些作品</li><li>你能区分路径、锚点、线段、方向手柄、Fill和Stroke等概念</li><li>你能说出Illustrator 2026工作窗口的8个主要部分以及Properties面板的作用</li><li>你知道可以用画板、图层和主要面板做哪些操作</li><li>你能为印刷和屏幕正确设置新文档的参数</li><li>你能使用最常用的快捷键</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>Adobe Illustrator处理矢量图形的功能</li><li>矢量图形的基本概念：路径、锚点、填充和描边</li><li>程序界面与工作区</li><li>画板、图层和主要控制面板的作用</li><li>创建和设置矢量文档的原则</li></ol></div></div></section>
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>关键术语</h2>
+  <p class="lead-p">先来认识本主题的“字母表”。点击卡片，背面就是定义。前六个是教材中的术语，其余是帮助你理解本主题的补充术语。</p>
+  <div class="w-flip" data-title="10个关键术语"><script type="application/json">
+  [
+   {"t":"矢量图形","d":"用数学公式定义的点、线和曲线来表示图像的方法。缩放时质量不会下降。"},
+   {"t":"路径（path）","d":"由锚点和连接锚点的线段构成的矢量线。可以是开放的，也可以是闭合的。"},
+   {"t":"锚点（anchor point）","d":"路径方向或形状发生变化的点。分为角点（corner）和平滑点（smooth）。"},
+   {"t":"贝塞尔曲线","d":"由两个锚点和方向手柄确定的平滑曲线（Bézier curve）。"},
+   {"t":"Artboard","d":"Illustrator文档中用于打印或导出的工作区域。一个文件中最多可有1000个。"},
+   {"t":"Fill和Stroke","d":"Fill是对象的内部填充；Stroke是沿路径的描边线（粗细以pt为单位）。"},
+   {"t":"Segment","d":"两个相邻锚点之间的直线或曲线段。路径就是由线段连成的链。"},
+   {"t":"方向手柄（direction handle）","d":"从锚点伸出的“触须”。它的长度和角度决定曲线弯曲的程度和方向。"},
+   {"t":"出血（bleed）","d":"超出裁切线的预留区域。印刷中通常每边3毫米。"},
+   {"t":"工作区（Workspace）","d":"已保存的面板布局：Essentials、Essentials Classic、Typography等。通过Window → Workspace选择。"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Illustrator imkoniyatlari" data-sub="8.1-mavzu">
+  <h2>Adobe Illustrator的功能</h2>
+  <p><strong>Adobe Illustrator</strong>是专为处理矢量图形而设计的专业软件。它的第一个版本于<strong>1987年为Apple Macintosh电脑</strong>推出，基于Adobe的<strong>PostScript</strong>页面描述语言。从那时起，Illustrator一直是标志、企业形象、图标、插画、信息图、包装和字体设计领域的<strong>标准</strong>。本教材以<strong>Illustrator 2026（30.x）</strong>版本为基础讲解。</p>
+
+  <div class="timeline">
+    <div class="tl"><span class="yr">1987</span><h4>Illustrator 1.0——面向Apple Macintosh</h4><p>基于PostScript语言的第一个版本。PostScript不是用像素，而是用命令（“从这个点画一条曲线”）来描述页面——这正是矢量图形的本质。</p></div>
+    <div class="tl"><span class="yr">1990至2000年代</span><h4>成为行业标准</h4><p>它成为专业设计师制作标志、企业形象、包装和字体设计的主要工具。</p></div>
+    <div class="tl"><span class="yr">2013</span><h4>Creative Cloud时代</h4><p>软件改为订阅制并定期更新：版本以年份命名。</p></div>
+    <div class="tl"><span class="yr">2026</span><h4>Illustrator 2026（30.x）</h4><p>教材中的所有课程都基于该版本。新增了生成式（Firefly）工具以及加快工作流程的新功能。</p></div>
+  </div>
+
+  <h3>主要优势——可缩放性</h3>
+  <p>无论要把标志放在<strong>2厘米</strong>的名片上，还是放在<strong>5米</strong>高的建筑外墙上，矢量文件都不会损失质量，因为程序每次都会<strong>根据公式重新绘制图像</strong>。而位图（像素）图像由固定数量的“小方格”组成：放大时方格也跟着变大，图像就变成“台阶”状。此外，矢量文件通常<strong>体积小</strong>，每个对象都可以<strong>单独编辑</strong>，颜色还能<strong>瞬间更换</strong>。</p>
+
+  <div class="grid c4">
+    <div class="feature"><div class="ic">⤢</div><h4>可缩放性</h4><p>从2厘米到5米——同样清晰。公式每次都会重新计算。</p></div>
+    <div class="feature"><div class="ic">KB</div><h4>体积小</h4><p>文件保存的是几十个坐标和命令，而不是数百万个像素。</p></div>
+    <div class="feature"><div class="ic">◇</div><h4>单独编辑</h4><p>每个形状都是独立对象：很容易移动、旋转和改变形状。</p></div>
+    <div class="feature"><div class="ic">●</div><h4>更换颜色</h4><p>整个标志的颜色可以一键更新（全局色、Recolor）。</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">补充表格：矢量图形与位图的比较</div>
+  <table><thead><tr><th>比较项</th><th>矢量（Illustrator）</th><th>位图（Photoshop）</th></tr></thead><tbody>
+    <tr><td>图像由什么组成</td><td>路径、锚点、公式</td><td>像素网格（每个像素一种颜色）</td></tr>
+    <tr><td>放大</td><td>质量不会下降</td><td>像素变得可见，图像变模糊</td></tr>
+    <tr><td>文件大小</td><td>通常较小</td><td>取决于尺寸和分辨率，通常较大</td></tr>
+    <tr><td>最适合</td><td>标志、图标、字体、信息图、包装</td><td>照片、修图、复杂纹理、拼贴</td></tr>
+    <tr><td>典型格式</td><td>AI、SVG、EPS、PDF</td><td>PSD、JPEG、PNG、TIFF</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m08-zoom">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">矢量与位图：用放大镜对比</span></div>
+    <p class="w-desc">同一个标志，左边是<b>位图</b>（像素），右边是<b>矢量</b>（公式）。提高缩放倍数，看看差别。点击图像，放大镜会移到该点。改变位图尺寸，测试分辨率的“耐受力”。</p>
+    <div class="demo">
+      <div class="stage" style="padding:14px">
+        <div id="m08-zoom-views" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%">
+          <div><div class="m08-vt">位图 · <span id="m08-zoom-rl">256×256 px</span></div><canvas id="m08-zoom-cv" width="512" height="512" style="width:100%;aspect-ratio:1;border-radius:10px;display:block;cursor:crosshair;image-rendering:pixelated"></canvas></div>
+          <div><div class="m08-vt">矢量 · 公式</div>
+            <svg id="m08-zoom-svg" viewBox="0 0 256 256" style="width:100%;aspect-ratio:1;border-radius:10px;display:block;cursor:crosshair;background:#FFF7EC" preserveAspectRatio="xMidYMid slice">
+              <rect x="-2000" y="-2000" width="4256" height="4256" fill="#FFF7EC"/>
+              <circle cx="128" cy="128" r="116" fill="none" stroke="#2B2B2B" stroke-width="6"/>
+              <path id="m08-zoom-p" fill="#FF9A00" fill-rule="evenodd"/>
+              <circle id="m08-zoom-f" r="3" fill="none" stroke="#31A8FF" stroke-width="1"/>
+            </svg></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label>缩放（Zoom） <output id="m08-zoom-zo">1×</output></label><input id="m08-zoom-z" type="range" min="0" max="5" step="0.01" value="0"></div>
+        <div class="ctrl"><label>位图尺寸</label><div class="seg" id="m08-zoom-res"><button type="button" data-r="64">64 px</button><button type="button" data-r="128">128 px</button><button type="button" class="on" data-r="256">256 px</button></div></div>
+        <div class="ctrl"><label>位图放大方式</label><div class="seg" id="m08-zoom-sm"><button type="button" class="on" data-s="0">像素（锐利）</button><button type="button" data-s="1">平滑（模糊）</button></div></div>
+        <div class="card" style="padding:14px;font-size:.9rem" id="m08-zoom-info"></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #m08-zoom .m08-vt{font:600 .8rem var(--f-display);color:var(--text-2);margin-bottom:6px;letter-spacing:.04em}
+  </style>
+  <script>
+  (function(){
+    var D='M128 30 L224 222 H182 L164 182 H92 L74 222 H32 Z M104 150 H152 L128 98 Z';
+    var cv=document.getElementById('m08-zoom-cv'), ctx=cv.getContext('2d'), svg=document.getElementById('m08-zoom-svg');
+    var zr=document.getElementById('m08-zoom-z'), zo=document.getElementById('m08-zoom-zo'), info=document.getElementById('m08-zoom-info');
+    var fmark=document.getElementById('m08-zoom-f'), rl=document.getElementById('m08-zoom-rl');
+    document.getElementById('m08-zoom-p').setAttribute('d',D);
+    var res=256, smooth=false, fx=80, fy=126, off=document.createElement('canvas');
+    function build(){ off.width=off.height=res; var o=off.getContext('2d'), k=res/256; o.setTransform(k,0,0,k,0,0);
+      o.fillStyle='#FFF7EC'; o.fillRect(0,0,256,256);
+      o.strokeStyle='#2B2B2B'; o.lineWidth=6; o.beginPath(); o.arc(128,128,116,0,Math.PI*2); o.stroke();
+      o.fillStyle='#FF9A00'; o.fill(new Path2D(D),'evenodd'); rl.textContent=res+'×'+res+' px'; }
+    function z(){ return Math.pow(2,+zr.value); }
+    function draw(){ var zz=z(), w=256/zz, sx=fx-w/2, sy=fy-w/2;
+      if(zz<1.01){sx=0;sy=0;w=256;}
+      sx=Math.max(0,Math.min(256-w,sx)); sy=Math.max(0,Math.min(256-w,sy));
+      ctx.imageSmoothingEnabled=smooth; ctx.fillStyle='#FFF7EC'; ctx.fillRect(0,0,512,512);
+      var k=res/256; ctx.drawImage(off,sx*k,sy*k,w*k,w*k,0,0,512,512);
+      svg.setAttribute('viewBox',sx+' '+sy+' '+w+' '+w);
+      fmark.setAttribute('cx',fx); fmark.setAttribute('cy',fy); fmark.setAttribute('r',Math.max(.4,6/zz)); fmark.setAttribute('stroke-width',Math.max(.1,1.2/zz)); fmark.style.display=zz<1.01?'':'none';
+      zo.textContent=(zz<10?zz.toFixed(1):Math.round(zz))+'×';
+      var px=res*zz, raw=Math.round(res*res*3/1024);
+      var pxPer=(512/(res/zz)/ (512/256)).toFixed(1);
+      info.innerHTML='<b>位图：</b> '+res+'×'+res+' = '+(res*res).toLocaleString('ru-RU')+' 个像素，未压缩时约 <b>'+raw+' KB</b>。现在屏幕上一个像素被拉伸到约 <b>'+(zz*256/res).toFixed(1)+'</b> 个点。<br><b>矢量：</b>描述轮廓的公式只有约 <b>'+(D.length+60)+' 字节</b>。无论缩放到多大都会重新计算，所以边缘始终清晰。';
+      if(zz*256/res>3) info.innerHTML+='<br><span style="color:var(--bad)">⚠ 位图中“台阶”效应（像素化）清晰可见。</span>';
+    }
+    function pick(e,el){ var r=el.getBoundingClientRect(); var vb=svg.viewBox.baseVal; fx=vb.x+(e.clientX-r.left)/r.width*vb.width; fy=vb.y+(e.clientY-r.top)/r.height*vb.height; draw(); }
+    cv.addEventListener('click',function(e){pick(e,cv);}); svg.addEventListener('click',function(e){pick(e,svg);});
+    zr.addEventListener('input',draw);
+    document.querySelectorAll('#m08-zoom-res button').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('#m08-zoom-res button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); res=+b.dataset.r; build(); draw(); }); });
+    document.querySelectorAll('#m08-zoom-sm button').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('#m08-zoom-sm button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); smooth=b.dataset.s==='1'; draw(); }); });
+    build(); draw();
+  })();
+  </script>
+
+  <h3>用Illustrator可以创作什么</h3>
+  <div class="table-wrap"><div class="cap">表8.1 用Adobe Illustrator创作的作品</div>
+  <table><thead><tr><th>领域</th><th>作品</th><th>实际例子</th></tr></thead><tbody>
+    <tr><td>品牌设计</td><td>标志、品牌标识、品牌手册、名片、信笺</td><td>为安集延一家新咖啡馆设计的标志和名片</td></tr>
+    <tr><td>插画</td><td>书籍和杂志插画、角色、贴纸、图案</td><td>儿童童话书的角色、艾德莱斯绸图案</td></tr>
+    <tr><td>图标设计</td><td>应用和网站图标、象形图、导航标志</td><td>大学网站的“图书馆”和“课程表”图标</td></tr>
+    <tr><td>信息图</td><td>图表、示意图、地图</td><td>地区棉花收成图表、校园地图</td></tr>
+    <tr><td>包装与印刷</td><td>盒子和标签的展开图、标签、传单</td><td>茶叶包装展开图、果汁标签</td></tr>
+    <tr><td>字体排印</td><td>手绘字体、字体草图、字体排印海报</td><td>为纳吾鲁孜节手绘的字样</td></tr>
+    <tr><td>数字产品</td><td>网页和移动界面元素、SVG图形、动画用对象</td><td>移动应用按钮、用于After Effects的角色部件</td></tr>
+  </tbody></table></div>
+
+  <h3>Illustrator 2026新功能</h3>
+  <p>Illustrator 2026新增了多项加快工作流程的功能。这些工具将在后续主题中详细介绍。</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">Aa</div><h4>更新的字体浏览器</h4><p>便于预览、比较和选择字体的窗口。</p></div>
+    <div class="feature"><div class="ic">▤</div><h4>Gradient dithering（渐变抖动）</h4><p>防止渐变出现“色阶断层”（banding）——颜色过渡更平滑。</p></div>
+    <div class="feature"><div class="ic">🔒</div><h4>锁定画板并用颜色标记</h4><p>画板不会被意外移动，在包含多个画板的文件中可以按颜色快速找到需要的那个。</p></div>
+    <div class="feature"><div class="ic">⟲</div><h4>Turntable</h4><p>可从不同角度展示矢量对象（例如角色）的工具。</p></div>
+    <div class="feature"><div class="ic">✦</div><h4>Text to Vector Graphic</h4><p>根据文字提示生成<b>可编辑的</b>矢量图形（基于Firefly Vector模型）。</p></div>
+    <div class="feature"><div class="ic">30</div><h4>30.x版本</h4><p>教材中的所有菜单路径和按钮都与该版本对应。</p></div>
+  </div>
+
+  <div class="callout info"><span class="ct">你知道吗？</span><p>矢量图形中的平滑曲线以法国工程师<strong>皮埃尔·贝塞尔（Pierre Bézier）</strong>的名字命名。20世纪60年代，他在<strong>雷诺</strong>汽车工厂用这些曲线在计算机上设计车身外形。如今，贝塞尔曲线是Illustrator、CorelDRAW、Figma、字体，甚至Photoshop中Pen工具的基础。</p></div>
+
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"Illustrator的第一个版本于1987年为Windows电脑发布。","a":false,"e":"第一个版本于1987年为<b>Apple Macintosh</b>发布，基于PostScript语言。"},
+   {"s":"矢量标志即使放大到5米的横幅也不会损失质量。","a":true,"e":"程序每次都会根据公式重新绘制图像。"},
+   {"s":"Illustrator是修饰照片的最佳程序。","a":false,"e":"照片是位图图像；修图在Photoshop中进行。Illustrator用于标志、图标和插画。"},
+   {"s":"Text to Vector Graphic的结果是可编辑的矢量对象。","a":true,"e":"它基于Firefly Vector模型生成可编辑的矢量图形。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Vektor tushunchalari" data-sub="8.2-mavzu">
+  <h2>矢量图形的基本概念</h2>
+  <p>Illustrator中的任何形状——矩形、字母或复杂的插画——都由<strong>路径（path）</strong>构成。路径由<strong>锚点（anchor points）</strong>和连接锚点的<strong>线段</strong>组成（图8.1）。起点和终点没有连在一起的路径称为<strong>开放路径</strong>，连在一起的称为<strong>闭合路径</strong>。</p>
+  <p>简单的类比：把路径想象成<em>细绳和钉子</em>。钉子是锚点，钉子之间拉紧的绳子是线段。手柄就像磁铁，指示绳子该朝哪个方向、弯多少。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 420" role="img" aria-label="矢量路径的结构：锚点、线段、手柄、开放路径与闭合路径">
+      <defs>
+        <linearGradient id="m08-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC766"/><stop offset="1" stop-color="#FF9A00"/></linearGradient>
+      </defs>
+      <rect x="20" y="20" width="510" height="380" rx="18" class="svg-surface svg-stroke" stroke-width="1"/>
+      <path d="M90 330 L90 190 C90 110 210 80 270 140 C330 200 430 110 480 180 L480 330 Z" fill="url(#m08-g1)" opacity=".85"/>
+      <path d="M90 330 L90 190 C90 110 210 80 270 140 C330 200 430 110 480 180 L480 330 Z" fill="none" stroke="#31A8FF" stroke-width="2.5"/>
+      <g stroke="#31A8FF" stroke-width="1.5"><line x1="90" y1="190" x2="90" y2="110"/><line x1="210" y1="80" x2="330" y2="200"/><line x1="480" y1="180" x2="430" y2="110"/></g>
+      <g fill="#31A8FF"><circle cx="90" cy="110" r="6"/><circle cx="210" cy="80" r="6"/><circle cx="330" cy="200" r="6"/><circle cx="430" cy="110" r="6"/></g>
+      <g fill="#fff" stroke="#31A8FF" stroke-width="2.5"><rect x="83" y="323" width="14" height="14"/><rect x="83" y="183" width="14" height="14"/><rect x="473" y="173" width="14" height="14"/><rect x="473" y="323" width="14" height="14"/></g>
+      <rect x="263" y="133" width="14" height="14" fill="#31A8FF"/>
+      <g font-size="15">
+        <path d="M277 147 L330 270" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <rect x="270" y="268" width="200" height="50" rx="10" style="fill:var(--bg-2);stroke:var(--line-2)"/>
+        <text x="282" y="290" class="svg-text" font-weight="700">平滑点</text><text x="282" y="309" class="svg-muted" font-size="13">手柄在同一直线上</text>
+        <text x="48" y="60" class="svg-text" font-weight="700">角点</text>
+        <path d="M100 66 L92 180" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <text x="186" y="66" class="svg-text" font-weight="700">方向手柄</text>
+        <path d="M230 72 L212 82" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <text x="372" y="72" class="svg-muted" font-size="13">手柄端点</text>
+        <path d="M400 78 L428 104" class="svg-stroke" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <text x="200" y="360" class="svg-text" font-weight="700">线段</text><text x="200" y="380" class="svg-muted" font-size="13">（直线）</text>
+        <path d="M230 345 L230 333" class="svg-stroke" stroke-width="1.2" fill="none"/>
+        <text x="380" y="248" fill="#1E1E1E" font-weight="700">Fill</text>
+        <text x="492" y="262" class="svg-text" font-weight="700" font-size="14">Stroke</text>
+      </g>
+      <g transform="translate(560,20)">
+        <rect width="220" height="180" rx="18" class="svg-surface svg-stroke" stroke-width="1"/>
+        <text x="20" y="34" class="svg-text" font-weight="700" font-size="16">开放路径</text>
+        <path d="M30 130 C70 60 110 60 130 110 S180 150 195 80" fill="none" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#31A8FF" stroke-width="2"><rect x="24" y="124" width="12" height="12"/><rect x="124" y="104" width="12" height="12"/><rect x="189" y="74" width="12" height="12"/></g>
+        <text x="20" y="166" class="svg-muted" font-size="13">起点和终点未连接</text>
+      </g>
+      <g transform="translate(560,220)">
+        <rect width="220" height="180" rx="18" class="svg-surface svg-stroke" stroke-width="1"/>
+        <text x="20" y="34" class="svg-text" font-weight="700" font-size="16">闭合路径</text>
+        <path d="M110 52 C160 52 185 85 175 118 C165 150 125 152 105 140 C80 155 45 140 45 108 C45 75 70 52 110 52 Z" style="fill:var(--accent);stroke:var(--accent)" fill-opacity=".35" stroke-width="4"/>
+        <g fill="#fff" stroke="#31A8FF" stroke-width="2"><rect x="104" y="46" width="12" height="12"/><rect x="169" y="112" width="12" height="12"/><rect x="99" y="134" width="12" height="12"/><rect x="39" y="102" width="12" height="12"/></g>
+        <text x="20" y="170" class="svg-muted" font-size="13">终点与起点相连</text>
+      </g>
+    </svg>
+    <figcaption><b>图8.1</b> 矢量路径的结构</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">◣</div><h4>角点（corner point）</h4><p>线段方向<b>急剧</b>改变的点。它没有手柄，或两个手柄互不关联。例如：正方形的角、星形的尖。</p></div>
+    <div class="feature"><div class="ic">◠</div><h4>平滑点（smooth point）</h4><p>曲线在此<b>连续</b>延伸的点。它的两个方向手柄（direction handles）<b>位于同一条直线上</b>；手柄的长度和角度决定曲率。例如：圆、字母“S”。</p></div>
+    <div class="feature"><div class="ic">■</div><h4>Fill（填充）</h4><p>为闭合或开放路径的内部上色：<b>单一颜色、渐变或图案</b>。对于开放路径，填充时会假想把起点和终点连起来再上色。</p></div>
+    <div class="feature"><div class="ic">□</div><h4>Stroke（描边）</h4><p>沿路径绘制的线：可设置其<b>粗细（pt）、颜色、端点、拐角类型和虚线</b>样式。</p></div>
+  </div>
+
+  <div class="widget" id="m08-bez">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">贝塞尔曲线编辑器</span></div>
+    <p class="w-desc">用鼠标（或手指）拖动方形锚点和圆形手柄端点。点击某个点将其选中，并用<b>角点 ↔ 平滑点</b>按钮改变其类型。拖动平滑点的一个手柄时，另一个手柄会保持在同一直线上；按住<kbd>Alt</kbd>拖动时，手柄会“断开”，该点变为角点。</p>
+    <div class="demo">
+      <div class="stage" style="background:repeating-conic-gradient(rgba(127,127,127,.07) 0 25%,transparent 0 50%) 0 0/24px 24px,var(--bg-2)">
+        <svg id="m08-bez-svg" viewBox="0 0 600 380" style="width:100%;height:auto;touch-action:none;display:block;user-select:none"></svg>
+      </div>
+      <div class="controls">
+        <div class="row"><button class="btn sm primary" type="button" id="m08-bez-conv">角点 ↔ 平滑点</button><button class="btn sm" type="button" id="m08-bez-close">闭合路径</button></div>
+        <div class="row"><button class="btn sm" type="button" id="m08-bez-out">Outline (Ctrl+Y)</button><button class="btn sm" type="button" id="m08-bez-fill">Fill：开</button><button class="btn sm" type="button" id="m08-bez-reset">↻ 还原</button></div>
+        <div class="card" style="padding:14px;font-size:.9rem" id="m08-bez-info"></div>
+        <p style="font-size:.86rem;color:var(--text-2);margin:0">请注意：手柄越<b>长</b>，曲线朝该方向“被拉”得越多。如果手柄长度为零，线段就是直线。</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var NS='http://www.w3.org/2000/svg', svg=document.getElementById('m08-bez-svg'), info=document.getElementById('m08-bez-info');
+    var P0=[{x:70,y:300,s:false,hi:[70,300],ho:[70,300]},{x:190,y:120,s:true,hi:[120,190],ho:[260,50]},{x:380,y:240,s:true,hi:[310,170],ho:[450,310]},{x:530,y:90,s:false,hi:[470,90],ho:[530,90]}];
+    var pts, closed=false, outline=false, fill=true, sel=1, drag=null;
+    function clone(){ pts=P0.map(function(p){return {x:p.x,y:p.y,s:p.s,hi:p.hi.slice(),ho:p.ho.slice()};}); }
+    function pathD(){ var d='M'+pts[0].x+' '+pts[0].y; for(var i=1;i<pts.length;i++){ var a=pts[i-1],b=pts[i]; d+=' C'+a.ho[0]+' '+a.ho[1]+' '+b.hi[0]+' '+b.hi[1]+' '+b.x+' '+b.y; }
+      if(closed){ var a=pts[pts.length-1], b=pts[0]; d+=' C'+a.ho[0]+' '+a.ho[1]+' '+b.hi[0]+' '+b.hi[1]+' '+b.x+' '+b.y+' Z'; } return d; }
+    function mk(t,at){ var e=document.createElementNS(NS,t); for(var k in at) e.setAttribute(k,at[k]); svg.appendChild(e); return e; }
+    function hasH(p,h){ return Math.abs(p[h][0]-p.x)>0.5||Math.abs(p[h][1]-p.y)>0.5; }
+    function render(){ svg.innerHTML='';
+      var acc=getComputedStyle(svg).getPropertyValue('--accent').trim()||'#FF9A00';
+      mk('path',{d:pathD(),fill:(closed&&fill&&!outline)?acc:(fill&&!outline?acc:'none'),'fill-opacity':outline?0:.28,stroke:outline?'#888':acc,'stroke-width':outline?1.2:5,'stroke-linejoin':'round','stroke-linecap':'round'});
+      pts.forEach(function(p,i){ ['hi','ho'].forEach(function(h){ if(!hasH(p,h)) return; mk('line',{x1:p.x,y1:p.y,x2:p[h][0],y2:p[h][1],stroke:'#31A8FF','stroke-width':1.5});
+          var c=mk('circle',{cx:p[h][0],cy:p[h][1],r:8,fill:'#31A8FF',stroke:'#fff','stroke-width':2,style:'cursor:grab'}); c.dataset.i=i; c.dataset.h=h; }); });
+      pts.forEach(function(p,i){ var r=mk('rect',{x:p.x-8,y:p.y-8,width:16,height:16,fill:i===sel?'#31A8FF':'#fff',stroke:'#31A8FF','stroke-width':2.5,style:'cursor:move'}); r.dataset.i=i; r.dataset.h='a'; });
+      var t=mk('text',{x:14,y:28,fill:'#888','font-size':15}); t.textContent=(outline?'Outline视图':'Preview视图')+' · '+(closed?'yopiq kontur':'ochiq kontur');
+      var p=pts[sel];
+      info.innerHTML='锚点：<b>'+pts.length+'</b> · 线段：<b>'+(closed?pts.length:pts.length-1)+'</b><br>已选择：第<b>'+(sel+1)+'个点</b> — '+(p.s?'<span style="color:var(--ok)">平滑（smooth）</span>：手柄在同一直线上':'<span style="color:var(--warn)">角点（corner）</span>：'+(hasH(p,'hi')||hasH(p,'ho')?'手柄相互独立':'dastaklarsiz'));
+      document.getElementById('m08-bez-close').textContent=closed?'开放路径':'闭合路径';
+      document.getElementById('m08-bez-out').classList.toggle('primary',outline);
+      document.getElementById('m08-bez-fill').textContent='Fill: '+(fill?'yoq':'None');
+    }
+    function loc(e){ var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var m=svg.getScreenCTM(); if(!m) return {x:0,y:0}; var r=pt.matrixTransform(m.inverse()); return {x:Math.max(5,Math.min(595,r.x)),y:Math.max(5,Math.min(375,r.y))}; }
+    svg.addEventListener('pointerdown',function(e){ var t=e.target; if(!t.dataset||t.dataset.i==null) return; e.preventDefault(); var i=+t.dataset.i; sel=i; drag={i:i,h:t.dataset.h}; try{svg.setPointerCapture(e.pointerId);}catch(_){} render(); });
+    svg.addEventListener('pointermove',function(e){ if(!drag) return; var q=loc(e), p=pts[drag.i];
+      if(drag.h==='a'){ var dx=q.x-p.x, dy=q.y-p.y; p.x=q.x; p.y=q.y; p.hi[0]+=dx; p.hi[1]+=dy; p.ho[0]+=dx; p.ho[1]+=dy; }
+      else { var h=drag.h, o=h==='hi'?'ho':'hi'; p[h]=[q.x,q.y]; if(e.altKey) p.s=false;
+        if(p.s){ var L=Math.hypot(p[o][0]-p.x,p[o][1]-p.y), vx=p.x-q.x, vy=p.y-q.y, n=Math.hypot(vx,vy)||1; p[o]=[p.x+vx/n*L,p.y+vy/n*L]; } }
+      render(); });
+    function up(){ drag=null; } svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
+    document.getElementById('m08-bez-conv').onclick=function(){ var p=pts[sel], n=pts.length;
+      if(p.s){ p.s=false; p.hi=[p.x,p.y]; p.ho=[p.x,p.y]; }
+      else { var a=pts[(sel-1+n)%n], b=pts[(sel+1)%n]; if(!closed&&sel===0) a={x:2*p.x-b.x,y:2*p.y-b.y}; if(!closed&&sel===n-1) b={x:2*p.x-a.x,y:2*p.y-a.y};
+        var vx=b.x-a.x, vy=b.y-a.y, L=Math.hypot(vx,vy)||1, k=Math.min(Math.hypot(b.x-p.x,b.y-p.y),Math.hypot(a.x-p.x,a.y-p.y))/3;
+        p.s=true; p.hi=[p.x-vx/L*k,p.y-vy/L*k]; p.ho=[p.x+vx/L*k,p.y+vy/L*k]; }
+      render(); };
+    document.getElementById('m08-bez-close').onclick=function(){ closed=!closed; render(); };
+    document.getElementById('m08-bez-out').onclick=function(){ outline=!outline; render(); };
+    document.getElementById('m08-bez-fill').onclick=function(){ fill=!fill; render(); };
+    document.getElementById('m08-bez-reset').onclick=function(){ clone(); closed=false; outline=false; fill=true; sel=1; render(); };
+    clone(); render();
+  })();
+  </script>
+
+  <h3>Fill和Stroke指示器</h3>
+  <p>工具栏底部的<strong>两个方块</strong>是Fill和Stroke指示器。选择颜色时，<strong>位于前面的那个</strong>会应用该颜色。实心方块是Fill，空心“边框”方块是Stroke。</p>
+  <div class="table-wrap"><div class="cap">补充表格：Fill和Stroke控制键</div>
+  <table><thead><tr><th>按键</th><th>作用</th></tr></thead><tbody>
+    <tr><td><kbd>X</kbd></td><td>切换当前活动的指示器（Fill ↔ Stroke 移到前面）</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>X</kbd></td><td>互换Fill和Stroke的<b>颜色</b></td></tr>
+    <tr><td><kbd>D</kbd></td><td>默认状态：白色填充，黑色1 pt描边</td></tr>
+    <tr><td><kbd>/</kbd></td><td>将所选（活动）指示器设为“无颜色”（None）</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m08-fs">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">Fill和Stroke控制</span></div>
+    <p class="w-desc">左边的两个方块是Illustrator中的Fill/Stroke指示器。先选择哪个处于活动状态，再点击色板中的颜色。试试这些按钮，或者点击该控件后在键盘上按<kbd>X</kbd>、<kbd>Shift</kbd>+<kbd>X</kbd>、<kbd>D</kbd>、<kbd>/</kbd>。</p>
+    <div class="demo" tabindex="0" id="m08-fs-focus" style="outline:none">
+      <div class="stage" style="min-height:300px;background:#F4F4F4">
+        <svg viewBox="0 0 420 300" style="width:100%;height:auto;display:block">
+          <path id="m08-fs-star" d="M150 40 L178 112 L254 116 L195 164 L215 238 L150 196 L85 238 L105 164 L46 116 L122 112 Z"/>
+          <path id="m08-fs-line" d="M290 70 L380 70 M290 150 L380 150" fill="none"/>
+          <polyline id="m08-fs-join" points="290 260 335 205 380 260" fill="none"/>
+          <text x="335" y="110" text-anchor="middle" font-size="13" fill="#888">端点（Cap）</text>
+          <text x="335" y="290" text-anchor="middle" font-size="13" fill="#888">拐角（Join）</text>
+        </svg>
+      </div>
+      <div class="controls">
+        <div style="display:flex;gap:18px;align-items:center">
+          <div id="m08-fs-icon" style="position:relative;width:86px;height:86px;flex:none">
+            <button type="button" id="m08-fs-sq-s" aria-label="Stroke指示器" style="position:absolute;right:0;bottom:0;width:54px;height:54px;border-radius:4px;cursor:pointer;padding:0;background:transparent"></button>
+            <button type="button" id="m08-fs-sq-f" aria-label="Fill指示器" style="position:absolute;left:0;top:0;width:54px;height:54px;border-radius:4px;cursor:pointer;padding:0;border:2px solid #888"></button>
+          </div>
+          <div style="font-size:.9rem;color:var(--text-2)">活动：<b id="m08-fs-act" style="color:var(--accent)">Fill</b><br><span id="m08-fs-vals"></span></div>
+        </div>
+        <div id="m08-fs-sw" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        <div class="row"><button class="btn sm" type="button" data-k="x">X</button><button class="btn sm" type="button" data-k="X">Shift+X</button><button class="btn sm" type="button" data-k="d">D</button><button class="btn sm" type="button" data-k="/">/ (None)</button></div>
+        <div class="ctrl"><label>Stroke粗细（Weight） <output id="m08-fs-wo">4 pt</output></label><input id="m08-fs-w" type="range" min="0.1" max="16" step="0.1" value="4"></div>
+        <div class="ctrl"><label>端点（Cap）</label><div class="seg" id="m08-fs-cap"><button type="button" class="on" data-v="butt">Butt</button><button type="button" data-v="round">Round</button><button type="button" data-v="square">Projecting</button></div></div>
+        <div class="ctrl"><label>拐角（Join）</label><div class="seg" id="m08-fs-joinb"><button type="button" class="on" data-v="miter">Miter</button><button type="button" data-v="round">Round</button><button type="button" data-v="bevel">Bevel</button></div></div>
+        <label style="font-size:.88rem;display:flex;gap:8px;align-items:center"><input type="checkbox" id="m08-fs-dash"> Dashed Line（虚线）</label>
+        <div id="m08-fs-warn" style="font-size:.86rem"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var S={f:'#FF9A00',s:'#1E1E1E',a:'f',w:4,cap:'butt',join:'miter',dash:false};
+    var cols=['#FF9A00','#FFC145','#FF3D7F','#31A8FF','#3DDC97','#7B5CFF','#1E1E1E','#FFFFFF','none'];
+    var star=document.getElementById('m08-fs-star'), line=document.getElementById('m08-fs-line'), jn=document.getElementById('m08-fs-join');
+    var sf=document.getElementById('m08-fs-sq-f'), ss=document.getElementById('m08-fs-sq-s'), sw=document.getElementById('m08-fs-sw');
+    var noneBg='linear-gradient(to top left,transparent calc(50% - 2px),#E5484D calc(50% - 1px),#E5484D calc(50% + 1px),transparent calc(50% + 2px)),#fff';
+    cols.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.title=c==='none'?'None（无颜色）':c; b.style.cssText='width:30px;height:30px;border-radius:7px;border:1px solid var(--line-2);cursor:pointer;padding:0;background:'+(c==='none'?noneBg:c); b.onclick=function(){ S[S.a]=c; r(); }; sw.appendChild(b); });
+    function act(k){ if(k==='x') S.a=S.a==='f'?'s':'f'; else if(k==='X'){ var t=S.f; S.f=S.s; S.s=t; } else if(k==='d'){ S.f='#FFFFFF'; S.s='#000000'; S.w=1; } else if(k==='/'){ S[S.a]='none'; } r(); }
+    function r(){
+      var sc=S.s==='none'?'none':S.s, k=1.6, dash=S.dash?(S.w*k*2.2)+' '+(S.w*k*1.6):'none';
+      star.setAttribute('fill',S.f==='none'?'none':S.f); star.setAttribute('stroke',sc); star.setAttribute('stroke-width',S.w*k); star.setAttribute('stroke-linejoin',S.join); star.setAttribute('stroke-dasharray',dash);
+      [line,jn].forEach(function(e){ e.setAttribute('stroke',sc==='none'?'#888':sc); e.setAttribute('stroke-width',Math.max(S.w*k,1)); e.setAttribute('stroke-linecap',S.cap); e.setAttribute('stroke-linejoin',S.join); e.setAttribute('stroke-dasharray',dash); e.setAttribute('stroke-opacity',sc==='none'?.25:1); });
+      sf.style.background=S.f==='none'?noneBg:S.f; ss.style.background='transparent';
+      ss.style.border=S.s==='none'?'10px solid #fff':'10px solid '+S.s; ss.style.boxShadow='inset 0 0 0 1px #888,0 0 0 1px #888';
+      if(S.s==='none') ss.style.borderImage='';
+      sf.style.zIndex=S.a==='f'?2:1; ss.style.zIndex=S.a==='s'?2:1;
+      sf.style.outline=S.a==='f'?'2px solid var(--accent)':'none'; ss.style.outline=S.a==='s'?'2px solid var(--accent)':'none'; sf.style.outlineOffset=ss.style.outlineOffset='2px';
+      document.getElementById('m08-fs-act').textContent=S.a==='f'?'Fill':'Stroke';
+      document.getElementById('m08-fs-vals').innerHTML='Fill：<b>'+(S.f==='none'?'None':S.f)+'</b><br>Stroke：<b>'+(S.s==='none'?'None':S.s)+'</b>, '+S.w+' pt';
+      var mm=(S.w*25.4/72).toFixed(3).replace('.',',');
+      document.getElementById('m08-fs-w').value=S.w; document.getElementById('m08-fs-wo').textContent=S.w+' pt ≈ '+mm+' mm';
+      document.getElementById('m08-fs-warn').innerHTML=S.w<0.3?'<span style="color:var(--bad)">⚠ '+S.w+' pt——这么细的线在印刷中可能看不清。至少设为0.3–0.5 pt。</span>':'<span style="color:var(--text-2)">1 pt = 1/72英寸 ≈ 0.353毫米</span>';
+      seg('m08-fs-cap',S.cap); seg('m08-fs-joinb',S.join);
+    }
+    function seg(id,v){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); }); }
+    sf.onclick=function(){S.a='f';r();}; ss.onclick=function(){S.a='s';r();};
+    document.querySelectorAll('#m08-fs [data-k]').forEach(function(b){ b.onclick=function(){ act(b.dataset.k); }; });
+    document.getElementById('m08-fs-w').oninput=function(){ S.w=+this.value; r(); };
+    document.querySelectorAll('#m08-fs-cap button').forEach(function(b){ b.onclick=function(){S.cap=b.dataset.v;r();}; });
+    document.querySelectorAll('#m08-fs-joinb button').forEach(function(b){ b.onclick=function(){S.join=b.dataset.v;r();}; });
+    document.getElementById('m08-fs-dash').onchange=function(){ S.dash=this.checked; r(); };
+    document.getElementById('m08-fs').addEventListener('keydown',function(e){ var t=e.target.tagName; if(t==='INPUT'||t==='SELECT') return; var k=e.key;
+      if(k==='x'||k==='X'||k==='ч'||k==='Ч'){ act(e.shiftKey?'X':'x'); e.preventDefault(); } else if(k==='d'||k==='D'){ act('d'); e.preventDefault(); } else if(k==='/'){ act('/'); e.preventDefault(); } });
+    r();
+  })();
+  </script>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 250" role="img" aria-label="Stroke参数：端点、拐角、虚线">
+      <g font-size="15">
+        <text x="30" y="34" class="svg-text" font-weight="700">端点（Cap）</text>
+        <g transform="translate(30,60)"><line x1="10" y1="10" x2="150" y2="10" style="stroke:var(--accent)" stroke-width="22" stroke-linecap="butt"/><line x1="10" y1="10" x2="150" y2="10" stroke="#31A8FF" stroke-width="1.5"/><text x="170" y="15" class="svg-muted">Butt</text></g>
+        <g transform="translate(30,115)"><line x1="10" y1="10" x2="150" y2="10" style="stroke:var(--accent)" stroke-width="22" stroke-linecap="round"/><line x1="10" y1="10" x2="150" y2="10" stroke="#31A8FF" stroke-width="1.5"/><text x="170" y="15" class="svg-muted">Round</text></g>
+        <g transform="translate(30,170)"><line x1="10" y1="10" x2="150" y2="10" style="stroke:var(--accent)" stroke-width="22" stroke-linecap="square"/><line x1="10" y1="10" x2="150" y2="10" stroke="#31A8FF" stroke-width="1.5"/><text x="170" y="15" class="svg-muted">Projecting</text></g>
+        <text x="300" y="34" class="svg-text" font-weight="700">拐角（Join）</text>
+        <g transform="translate(300,70)" fill="none" style="stroke:var(--accent)" stroke-width="20">
+          <polyline points="0 130 40 30 80 130" stroke-linejoin="miter"/><polyline points="110 130 150 30 190 130" stroke-linejoin="round"/><polyline points="220 130 260 30 300 130" stroke-linejoin="bevel"/>
+        </g>
+        <g class="svg-muted" font-size="14"><text x="318" y="230">Miter</text><text x="425" y="230">Round</text><text x="535" y="230">Bevel</text></g>
+        <text x="640" y="34" class="svg-text" font-weight="700">虚线</text>
+        <line x1="645" y1="80" x2="770" y2="80" style="stroke:var(--accent)" stroke-width="8" stroke-dasharray="16 10"/>
+        <line x1="645" y1="125" x2="770" y2="125" style="stroke:var(--accent)" stroke-width="8" stroke-dasharray="1 14" stroke-linecap="round"/>
+        <line x1="645" y1="170" x2="770" y2="170" style="stroke:var(--accent)" stroke-width="8"/>
+        <g class="svg-muted" font-size="13"><text x="645" y="104">虚线 16 / 间隔 10</text><text x="645" y="149">点线（Round cap）</text><text x="645" y="194">实线</text></g>
+      </g>
+    </svg>
+    <figcaption><b>补充示意图。</b> Stroke面板中的主要参数：端点、拐角类型和虚线（蓝线是路径本身）</figcaption>
+  </figure>
+
+  <div class="callout note"><span class="ct">注意</span><p>在Illustrator中，线条粗细以<strong>点（pt）</strong>为单位：<strong>1 pt = 1/72英寸 ≈ 0.353毫米</strong>。在印刷中，比<strong>0.25 pt</strong>更细的线可能看不见，所以印刷品中最细的线不要小于<strong>0.3–0.5 pt</strong>。</p></div>
+
+  <div class="w-quiz" data-title="本节检测"><script type="application/json">
+  [{"q":"平滑点（smooth）的主要特征是什么？","o":["它的两个手柄位于同一条直线上","它根本没有手柄","只存在于闭合路径上","它总是位于路径的起点"],"a":0,"e":"在平滑点处曲线连续延伸，因为手柄在同一直线上。"},
+   {"q":"<kbd>Shift</kbd>+<kbd>X</kbd>有什么作用？","o":["互换Fill和Stroke的颜色","切换活动指示器","恢复默认颜色","将颜色设为None"],"a":0,"e":"X切换活动指示器；Shift+X互换颜色本身。"},
+   {"q":"1 pt大约等于多少毫米？","o":["0.353毫米","1 mm","0.1毫米","2.54毫米"],"a":0,"e":"1 pt = 1/72英寸；25.4 / 72 ≈ 0.353毫米。"}]
+  </script></div>
+</section>
+<section class="sec" data-tocuz="Interfeys va ishchi maydon" data-sub="8.3-mavzu">
+  <h2>程序界面与工作区</h2>
+  <p>Illustrator的界面与Adobe的其他程序结构相似，所以<strong>了解Photoshop的学生很快就能上手</strong>：顶部是菜单，左侧是工具，右侧是面板，中间是文档。工作窗口的主要部分见图8.2——点击带编号的圆点，了解每个部分的作用。</p>
+
+  <div class="w-hotspot" data-title="图8.2 Adobe Illustrator 2026工作窗口">
+    <svg viewBox="0 0 1000 620" role="img" aria-label="Adobe Illustrator 2026工作窗口示意图" font-family="Segoe UI, sans-serif">
+      <defs>
+        <pattern id="m08-ui-chk" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#535353"/></pattern>
+        <linearGradient id="m08-ui-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3B8"/><stop offset="1" stop-color="#FFB45C"/></linearGradient>
+      </defs>
+      <rect width="1000" height="620" fill="#1E1E1E"/>
+      <!-- menu bar -->
+      <rect width="1000" height="30" fill="#2B2B2B"/>
+      <rect x="8" y="5" width="22" height="20" rx="4" fill="#FF9A00"/><text x="12" y="20" font-size="12" font-weight="800" fill="#330000">Ai</text>
+      <g font-size="12.5" fill="#D6D6D6"><text x="44" y="20">File</text><text x="80" y="20">Edit</text><text x="116" y="20">Object</text><text x="166" y="20">Type</text><text x="206" y="20">Select</text><text x="254" y="20">Effect</text><text x="302" y="20">View</text><text x="344" y="20">Window</text><text x="402" y="20">Help</text></g>
+      <rect x="760" y="6" width="96" height="18" rx="9" fill="#3A3A3A"/><text x="772" y="19" font-size="11" fill="#BDBDBD">Essentials ▾</text>
+      <rect x="866" y="6" width="56" height="18" rx="9" fill="#1473E6"/><text x="878" y="19" font-size="11" fill="#fff">Share</text>
+      <!-- control bar -->
+      <rect y="30" width="1000" height="30" fill="#323232"/>
+      <g font-size="11.5" fill="#C8C8C8">
+        <text x="10" y="50">Path</text>
+        <rect x="46" y="38" width="16" height="14" fill="#FF9A00" stroke="#888"/><text x="66" y="50">▾</text>
+        <rect x="82" y="38" width="16" height="14" fill="none" stroke="#1E1E1E" stroke-width="4"/><rect x="82" y="38" width="16" height="14" fill="none" stroke="#888"/><text x="102" y="50">▾</text>
+        <text x="122" y="50">Stroke:</text><rect x="164" y="38" width="44" height="16" rx="2" fill="#1E1E1E"/><text x="170" y="50">1 pt ▾</text>
+        <text x="222" y="50">— Uniform ▾</text><text x="300" y="50">● 5 pt Round ▾</text>
+        <text x="400" y="50">Opacity:</text><rect x="448" y="38" width="44" height="16" rx="2" fill="#1E1E1E"/><text x="454" y="50">100%</text>
+        <text x="510" y="50">Style: ▢ ▾</text><text x="590" y="50">X: 120 mm   Y: 85 mm   W: 60 mm   H: 40 mm</text>
+      </g>
+      <!-- tabs -->
+      <rect x="44" y="60" width="716" height="26" fill="#262626"/>
+      <rect x="44" y="60" width="230" height="26" fill="#323232"/><text x="56" y="77" font-size="11.5" fill="#E6E6E6">Festival_logo.ai @ 100% (CMYK/Preview)  ✕</text>
+      <!-- tools -->
+      <rect x="0" y="60" width="44" height="530" fill="#2B2B2B"/>
+      <g fill="none" stroke="#CFCFCF" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M16 74 L16 92 L21 87 L25 95 L28 94 L24 86 L30 86 Z" fill="#CFCFCF"/>
+        <path d="M16 106 L16 124 L21 119 L25 127 L28 126 L24 118 L30 118 Z" fill="#2B2B2B"/>
+        <path d="M14 152 L22 140 L30 152 L22 160 Z M22 160 L22 166"/>
+        <path d="M14 196 C18 180 28 180 30 192"/><path d="M12 198 L16 196"/>
+        <text x="16" y="236" font-size="16" fill="#CFCFCF" stroke="none" font-family="Georgia,serif">T</text>
+        <line x1="14" y1="262" x2="30" y2="250"/>
+        <rect x="14" y="276" width="16" height="13"/>
+        <path d="M14 316 L28 302 M28 302 l-2 6 M28 302 l-6 2"/>
+        <circle cx="22" cy="340" r="7"/><path d="M22 333 L22 347"/>
+        <path d="M14 372 L18 362 L26 362 L30 372 Z"/>
+        <path d="M16 398 l12 0 M22 392 l0 12"/>
+        <path d="M15 424 L29 424 M22 418 L22 432 M17 419 L27 429"/>
+        <path d="M17 450 l5 -6 l5 6 l-5 6 z"/>
+      </g>
+      <rect x="6" y="64" width="32" height="32" rx="5" fill="#FF9A00" fill-opacity=".22"/>
+      <g transform="translate(9,478)"><rect x="0" y="0" width="18" height="18" fill="#FF9A00" stroke="#999"/><rect x="9" y="9" width="18" height="18" fill="#2B2B2B" stroke="#1E1E1E" stroke-width="5"/><rect x="9" y="9" width="18" height="18" fill="none" stroke="#999"/></g>
+      <g font-size="10" fill="#9A9A9A"><text x="9" y="525">⇄ ⬓</text><text x="11" y="548">● □ ⊘</text><text x="13" y="572">···</text></g>
+      <!-- canvas -->
+      <rect x="44" y="86" width="716" height="504" fill="#535353"/>
+      <g opacity=".9"><rect x="94" y="112" width="380" height="270" fill="#fff"/><rect x="88" y="106" width="392" height="282" fill="none" stroke="#E5484D" stroke-width="1"/>
+        <text x="94" y="104" font-size="10.5" fill="#E6E6E6">01 - 标志</text>
+        <rect x="94" y="112" width="380" height="270" fill="url(#m08-ui-sky)"/>
+        <circle cx="284" cy="230" r="70" fill="#FF9A00"/>
+        <path d="M200 300 C240 240 330 240 370 300 Z" fill="#1E3A5F"/>
+        <text x="284" y="350" font-size="22" font-weight="800" text-anchor="middle" fill="#1E3A5F" letter-spacing="3">大学生之春</text>
+        <rect x="214" y="160" width="140" height="140" fill="none" stroke="#31A8FF" stroke-width="1"/>
+        <g fill="#fff" stroke="#31A8FF"><rect x="210" y="156" width="8" height="8"/><rect x="350" y="156" width="8" height="8"/><rect x="210" y="296" width="8" height="8"/><rect x="350" y="296" width="8" height="8"/><rect x="280" y="156" width="8" height="8"/><rect x="280" y="296" width="8" height="8"/></g>
+      </g>
+      <g><rect x="508" y="112" width="210" height="120" fill="#fff"/><text x="508" y="104" font-size="10.5" fill="#E6E6E6">02 - 名片</text>
+        <circle cx="548" cy="160" r="22" fill="#FF9A00"/><rect x="584" y="148" width="110" height="9" rx="2" fill="#1E3A5F"/><rect x="584" y="164" width="80" height="6" rx="2" fill="#9AA6B8"/><rect x="530" y="200" width="160" height="5" rx="2" fill="#C9CED8"/><rect x="530" y="212" width="120" height="5" rx="2" fill="#C9CED8"/></g>
+      <g><rect x="508" y="262" width="120" height="120" fill="#fff"/><text x="508" y="254" font-size="10.5" fill="#E6E6E6">03 - 帖子</text><circle cx="568" cy="322" r="34" fill="#FF9A00"/><path d="M540 352 C556 330 580 330 596 352 Z" fill="#1E3A5F"/></g>
+      <rect x="610" y="420" width="70" height="44" rx="4" fill="#7EC8FF" opacity=".75"/><text x="610" y="480" font-size="10" fill="#cfcfcf">画板之外</text>
+      <!-- contextual task bar -->
+      <g transform="translate(200,404)"><rect width="250" height="34" rx="17" fill="#2F2F2F" stroke="#4A4A4A"/><text x="16" y="22" font-size="12" fill="#E6E6E6">⟲ Recolor   ⧉ Duplicate   ▢ Mockup   ···</text></g>
+      <!-- right panels -->
+      <rect x="760" y="60" width="240" height="530" fill="#262626"/>
+      <rect x="760" y="60" width="240" height="26" fill="#2B2B2B"/>
+      <g font-size="11.5"><text x="772" y="77" fill="#fff" font-weight="700">Properties</text><text x="852" y="77" fill="#8F8F8F">Layers</text><text x="906" y="77" fill="#8F8F8F">Libraries</text></g>
+      <rect x="772" y="84" width="66" height="2" fill="#FF9A00"/>
+      <g font-size="11" fill="#BDBDBD">
+        <text x="772" y="106" fill="#8F8F8F">Path</text>
+        <text x="772" y="128" fill="#E6E6E6" font-weight="700">Transform</text>
+        <text x="772" y="148">X: 120 mm</text><text x="870" y="148">Y: 85 mm</text>
+        <text x="772" y="166">W: 60 mm</text><text x="870" y="166">H: 40 mm</text>
+        <text x="772" y="192" fill="#E6E6E6" font-weight="700">Appearance</text>
+        <rect x="772" y="202" width="14" height="14" fill="#FF9A00"/><text x="794" y="213">Fill</text>
+        <rect x="772" y="222" width="14" height="14" fill="none" stroke="#ddd" stroke-width="3"/><text x="794" y="233">Stroke   1 pt</text>
+        <text x="772" y="256">Opacity   100%</text>
+        <text x="772" y="282" fill="#E6E6E6" font-weight="700">Quick Actions</text>
+        <rect x="772" y="290" width="104" height="22" rx="4" fill="#3A3A3A"/><text x="782" y="305">Offset Path</text>
+        <rect x="882" y="290" width="104" height="22" rx="4" fill="#3A3A3A"/><text x="892" y="305">Recolor</text>
+      </g>
+      <rect x="760" y="326" width="240" height="1" fill="#3A3A3A"/>
+      <rect x="760" y="327" width="240" height="26" fill="#2B2B2B"/>
+      <g font-size="11.5"><text x="772" y="344" fill="#fff" font-weight="700">Layers</text><text x="830" y="344" fill="#8F8F8F">Artboards</text></g>
+      <g font-size="11" fill="#D0D0D0">
+        <rect x="760" y="356" width="240" height="26" fill="#2F3B4C"/><text x="770" y="373">👁</text><text x="792" y="373">🔓</text><text x="812" y="373">▾ 文字</text><rect x="986" y="364" width="8" height="8" fill="#31A8FF"/>
+        <rect x="760" y="384" width="240" height="26" fill="#2B2B2B"/><text x="770" y="401">👁</text><text x="792" y="401">🔓</text><text x="812" y="401">▸ 标志</text><rect x="986" y="392" width="8" height="8" fill="#E5484D"/>
+        <rect x="760" y="412" width="240" height="26" fill="#2B2B2B"/><text x="770" y="429">👁</text><text x="792" y="429">🔒</text><text x="812" y="429">▸ 背景</text><rect x="986" y="420" width="8" height="8" fill="#3DDC97"/>
+        <rect x="760" y="440" width="240" height="26" fill="#262626"/><text x="770" y="457" fill="#777">▫</text><text x="792" y="457">🔒</text><text x="812" y="457" fill="#9A9A9A" font-style="italic">草图（Template）</text>
+        <text x="772" y="492" fill="#8F8F8F">4 Layers</text><text x="880" y="492" fill="#8F8F8F">⊕  ▣  ＋  🗑</text>
+      </g>
+      <g font-size="11" fill="#8F8F8F"><rect x="760" y="506" width="240" height="84" fill="#232323"/><text x="772" y="528">Color · Swatches · Stroke</text><text x="772" y="548">Gradient · Align · Pathfinder</text><text x="772" y="568">Character · Paragraph</text></g>
+      <!-- status bar -->
+      <rect y="590" width="1000" height="30" fill="#2B2B2B"/>
+      <g font-size="11.5" fill="#BDBDBD"><text x="12" y="609">100% ▾</text><text x="70" y="609">0°  ▾</text><text x="120" y="609">◂  1  ▸  ▾</text><text x="210" y="609">Selection</text><text x="760" y="609">CMYK · Preview</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":22,"y":3.4,"t":"菜单栏","d":"<b>File、Edit、Object、Type、Select、Effect、View、Window、Help</b>菜单。几乎每个命令都在这里；其他面板从<span class=\"menu\">Window</span>菜单中打开。右侧是工作区（Workspace）选择器。"},
+     {"x":32,"y":8.1,"t":"Control面板","d":"所选对象的<b>填充、描边、不透明度和样式</b>设置，以及X、Y、W、H坐标。如果看不到，可通过<span class=\"menu\">Window → Control</span>打开（在Essentials Classic工作区中始终可见）。"},
+     {"x":2.2,"y":40,"t":"Toolbar（工具栏）","d":"选择（V、A）、绘制（P——Pen、Pencil）、形状（M、L）、文字（T）和变换（R、S）工具。如果点击并按住角落带小三角的工具，会显示同组的其他工具。"},
+     {"x":2.2,"y":80,"t":"Fill和Stroke指示器","d":"底部的两个方块：位于前面的是活动的。<kbd>X</kbd>——切换活动项，<kbd>Shift</kbd>+<kbd>X</kbd>——互换颜色，<kbd>D</kbd>——恢复默认（白色填充，黑色1 pt描边），<kbd>/</kbd>——None。"},
+     {"x":30,"y":38,"t":"画布与画板","d":"放置画板的<b>无限大</b>工作区域（灰色背景）。白色矩形是画板。红色边框是出血（bleed）边界。<b>画板之外的对象不会被导出</b>（见下方的蓝色矩形）。"},
+     {"x":88,"y":13,"t":"Properties面板","d":"最有用的面板。未选择任何对象时，显示文档设置（度量单位、画板、辅助线）；选择对象时，显示其<b>大小、位置、外观以及相应的快速操作（Quick Actions）</b>。"},
+     {"x":88,"y":66,"t":"Layers / Artboards面板","d":"图层和画板的列表、顺序、锁定（🔒）和可见性（👁）。彩色小方块是图层颜色：选中该图层上的对象时，其边框会以该颜色显示。最下面的图层是Template（变暗，自动锁定）。"},
+     {"x":12,"y":97.5,"t":"状态栏","d":"<b>缩放比例</b>（100%）、旋转角度、<b>当前画板编号</b>（用◂ 1 ▸在画板之间切换）和<b>当前工具名称</b>（Selection）。"},
+     {"x":32.5,"y":67.8,"t":"Contextual Task Bar","d":"出现在所选对象旁的浮动面板：建议下一步合理的操作（例如<b>Recolor</b>、Duplicate、Mockup）。如果不需要，可以通过“···”隐藏或固定它。"},
+     {"x":40,"y":12.5,"t":"文档标签","d":"文件名、缩放比例、颜色模式和视图类型：<b>(CMYK/Preview)</b>。按<kbd>Ctrl</kbd>+<kbd>Y</kbd>会切换到<b>Outline</b>模式——只显示路径。"}]
+    </script>
+  </div>
+
+  <div class="table-wrap"><div class="cap">表8.2 Illustrator工作窗口的组成部分</div>
+  <table><thead><tr><th>№</th><th>部分</th><th>作用</th></tr></thead><tbody>
+    <tr><td>1</td><td>菜单栏</td><td>File、Edit、Object、Type、Select、Effect、View、Window、Help菜单</td></tr>
+    <tr><td>2</td><td>Control面板</td><td>所选对象的填充、描边、不透明度和样式设置（通过<span class="menu">Window → Control</span>打开）</td></tr>
+    <tr><td>3</td><td>Toolbar（工具栏）</td><td>选择、绘制、形状、文字和变换工具；Fill和Stroke指示器</td></tr>
+    <tr><td>4</td><td>画布与画板</td><td>放置画板的无限大工作区域；画板之外的对象不会被导出</td></tr>
+    <tr><td>5</td><td>Properties面板</td><td>与所选对象或文档对应的设置和快速操作（Quick Actions）</td></tr>
+    <tr><td>6</td><td>Layers / Artboards面板</td><td>图层和画板的列表、顺序、锁定与可见性</td></tr>
+    <tr><td>7</td><td>状态栏</td><td>缩放比例、当前画板编号、当前工具名称</td></tr>
+    <tr><td>8</td><td>Contextual Task Bar</td><td>为所选对象建议下一步操作的浮动面板（例如Recolor）</td></tr>
+  </tbody></table></div>
+
+  <h3>Properties——最有用的面板</h3>
+  <p>Illustrator中最有用的面板是<strong>Properties</strong>。它很“聪明”：内容会随所选对象而变化。其他面板（<strong>Color、Swatches、Stroke、Gradient、Pathfinder、Align、Character、Paragraph</strong>等）从<span class="menu">Window</span>菜单中打开。</p>
+  <div class="tabs">
+    <div class="tab" data-label="Hech narsa tanlanmagan">
+      <p>未选择任何对象时，Properties显示<strong>文档设置</strong>：</p>
+      <ul class="clean"><li>度量单位（Units：mm、px、pt……）；</li><li>画板（尺寸、方向、“Edit Artboards”按钮）；</li><li>辅助线：标尺、网格、参考线（guides）、Snap设置；</li><li>快速操作：Document Setup、Preferences。</li></ul>
+    </div>
+    <div class="tab" data-label="Obyekt tanlangan">
+      <p>对于所选对象，Properties显示：</p>
+      <ul class="clean"><li><strong>大小和位置</strong>（Transform：X、Y、W、H、角度）；</li><li><strong>外观</strong>（Appearance：Fill、Stroke、Opacity、效果）；</li><li><strong>相应的快速操作</strong>（Quick Actions）：例如，矩形有Offset Path、Recolor；文字有Create Outlines。</li></ul>
+    </div>
+    <div class="tab" data-label="Matn tanlangan">
+      <p>选中文字对象时，Properties中会出现<strong>Character</strong>（字体、字号、行距、字距）和<strong>Paragraph</strong>（对齐）设置，快速操作中则会出现<b>Create Outlines</b>。</p>
+    </div>
+  </div>
+
+  <h3>工作区（Workspace）</h3>
+  <p>面板的预设布局称为<strong>工作区</strong>，通过<span class="menu">Window → Workspace</span>选择。对初学者来说，<strong>Essentials Classic</strong>工作区很方便，因为Control面板和主要面板始终可见。</p>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">E</div><h4>Essentials</h4><p>标准、精简：Properties、Layers、Libraries。</p></div>
+    <div class="feature"><div class="ic">EC</div><h4>Essentials Classic</h4><p>Control面板和主要面板始终可见——推荐给新手。</p></div>
+    <div class="feature"><div class="ic">L</div><h4>Layout</h4><p>排版布局：Align、Transform、Artboards面板。</p></div>
+    <div class="feature"><div class="ic">P</div><h4>Painting</h4><p>处理颜色：Color、Swatches、Brushes、Color Guide。</p></div>
+    <div class="feature"><div class="ic">PP</div><h4>Printing and Proofing</h4><p>印前准备：Separations Preview、Attributes。</p></div>
+    <div class="feature"><div class="ic">Tr</div><h4>Tracing</h4><p>将位图转换为矢量：Image Trace面板。</p></div>
+    <div class="feature"><div class="ic">Ty</div><h4>Typography</h4><p>文字：Character、Paragraph、Glyphs、OpenType。</p></div>
+    <div class="feature"><div class="ic">W</div><h4>Web</h4><p>屏幕图形：Asset Export、CSS Properties、SVG Interactivity。</p></div>
+  </div>
+
+  <div class="callout tip"><span class="ct">实用提示</span><p>Illustrator中最常用的按键：<kbd>V</kbd> – Selection，<kbd>A</kbd> – Direct Selection，<kbd>P</kbd> – Pen，<kbd>M</kbd> – Rectangle，<kbd>L</kbd> – Ellipse，<kbd>T</kbd> – Type，<kbd>Shift</kbd>+<kbd>O</kbd> – Artboard，<kbd>Ctrl</kbd>+<kbd>Y</kbd> – Outline（轮廓）视图，<kbd>Ctrl</kbd>+<kbd>0</kbd> – 使画板适合屏幕，<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> – 显示所有画板，<kbd>Space</kbd> – 临时切换为Hand工具。</p></div>
+
+  <div class="w-kbd" data-title="Illustrator快捷键训练器"><script type="application/json">
+  [{"k":"V","d":"Selection——选择整个对象"},
+   {"k":"A","d":"Direct Selection——选择单个锚点或线段"},
+   {"k":"P","d":"Pen——绘制路径"},
+   {"k":"M","d":"Rectangle——矩形"},
+   {"k":"L","d":"Ellipse——椭圆、圆"},
+   {"k":"T","d":"Type——文字"},
+   {"k":"Shift+O","d":"Artboard工具"},
+   {"k":"Ctrl+Y","d":"Outline（轮廓）视图"},
+   {"k":"Ctrl+0","d":"使画板适合屏幕"},
+   {"k":"Ctrl+Alt+0","d":"显示所有画板"},
+   {"k":"Space","d":"临时Hand工具"},
+   {"k":"F7","d":"打开Layers面板"},
+   {"k":"Shift+X","d":"互换Fill和Stroke的颜色"},
+   {"k":"D","d":"默认颜色：白色填充，黑色1 pt描边"},
+   {"k":"Ctrl+N","d":"新建文档"},
+   {"k":"Alt+Ctrl+P","d":"Document Setup对话框"}]
+  </script></div>
+
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"留在画板之外的对象不会被导出。","a":true,"e":"画布是无限的，但导出和打印只会取画板边界内的部分。"},
+   {"s":"如果看不到Control面板，通过Window → Control打开它。","a":true,"e":"在Essentials Classic工作区中它始终可见。"},
+   {"s":"Ctrl+Y使画板适合屏幕。","a":false,"e":"Ctrl+Y是Outline视图。使画板适合屏幕是Ctrl+0。"},
+   {"s":"未选择任何对象时，Properties面板是空的。","a":false,"e":"这时它会显示文档设置（度量单位、画板、辅助线）。"}]
+  </script></div>
+</section>
+<section class="sec" data-tocuz="Artboard, qatlam, panellar" data-sub="8.4-mavzu">
+  <h2>画板、图层和主要控制面板</h2>
+  <div class="callout def"><span class="ct">定义</span><p><strong>画板（Artboard）</strong>是文档中用于打印或导出的区域。一个Illustrator文档中最多可有<strong>1000个</strong>画板，每个画板都有<strong>自己的尺寸和名称</strong>。</p></div>
+  <p>例如，在一个文件中，<strong>标志、名片正反面、信笺和社交媒体头像</strong>分别放在不同的画板上。这比Photoshop中“每个版面一个文件”的做法方便得多：修改了标志，所有材料都能在同一处看到。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 330" role="img" aria-label="一个文档中的多个画板">
+      <rect x="10" y="10" width="780" height="310" rx="16" fill="#535353"/>
+      <g font-size="13" fill="#EDEDED">
+        <text x="40" y="44">01 标志</text><rect x="40" y="52" width="160" height="160" fill="#fff"/>
+        <circle cx="120" cy="120" r="44" fill="#FF9A00"/><path d="M84 160 C100 136 140 136 156 160 Z" fill="#1E3A5F"/><text x="120" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A5F">春天</text>
+        <text x="230" y="44">02 名片——正面</text><rect x="230" y="52" width="180" height="100" fill="#fff"/>
+        <circle cx="262" cy="86" r="18" fill="#FF9A00"/><rect x="290" y="76" width="100" height="8" rx="2" fill="#1E3A5F"/><rect x="290" y="90" width="70" height="5" rx="2" fill="#9AA6B8"/><rect x="250" y="122" width="140" height="4" rx="2" fill="#C9CED8"/><rect x="250" y="132" width="100" height="4" rx="2" fill="#C9CED8"/>
+        <text x="230" y="182">03 名片——背面</text><rect x="230" y="190" width="180" height="100" fill="#1E3A5F"/><circle cx="320" cy="240" r="26" fill="#FF9A00"/>
+        <text x="440" y="44">04 信笺（A4）</text><rect x="440" y="52" width="150" height="212" fill="#fff"/>
+        <circle cx="462" cy="74" r="10" fill="#FF9A00"/><rect x="478" y="68" width="70" height="6" rx="2" fill="#1E3A5F"/><g fill="#DDE1E8"><rect x="458" y="104" width="114" height="4"/><rect x="458" y="114" width="114" height="4"/><rect x="458" y="124" width="90" height="4"/><rect x="458" y="140" width="114" height="4"/><rect x="458" y="150" width="70" height="4"/></g><rect x="440" y="250" width="150" height="14" fill="#FF9A00"/>
+        <text x="620" y="44">05 头像</text><rect x="620" y="52" width="140" height="140" fill="#FFE3B8"/><circle cx="690" cy="122" r="50" fill="#FF9A00"/><path d="M652 160 C668 136 712 136 728 160 Z" fill="#1E3A5F"/>
+        <rect x="620" y="220" width="140" height="70" rx="8" fill="#3A3A3A"/><text x="632" y="244" font-size="12">画板：5个</text><text x="632" y="264" font-size="12" fill="#BDBDBD">一个.ai文件</text><text x="632" y="282" font-size="12" fill="#BDBDBD">最多可有1000个</text>
+      </g>
+    </svg>
+    <figcaption><b>补充示意图。</b> 企业形象材料分别放在一个Illustrator文档的不同画板上</figcaption>
+  </figure>
+
+  <h3>画板操作</h3>
+  <ol class="num-list">
+    <li>用<strong>Artboard工具（<kbd>Shift</kbd>+<kbd>O</kbd>）</strong>可以绘制新画板，也可以改变现有画板的大小和位置；按住<kbd>Alt</kbd>拖动时，画板会<b>连同内容一起</b>被复制。</li>
+    <li>在<strong>Artboards面板</strong>（<span class="menu">Window → Artboards</span>）中可以为画板命名、排序和删除。<b>顺序决定导出和PDF页面的先后次序。</b></li>
+    <li><span class="menu" style="white-space:normal">Object → Artboards → Fit to Artwork Bounds</span>会使画板贴合其上对象的大小——导出图标和标志时非常方便。</li>
+    <li><strong>Rearrange All Artboards</strong>命令会把所有画板按列和行整齐排列。</li>
+    <li>在Illustrator 2026中，可以<b>锁定</b>画板（防止被意外移动），也可以<b>用颜色标记</b>画板。</li>
+  </ol>
+
+  <div class="widget" id="m08-ab">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">画板实验室</span></div>
+    <p class="w-desc">在画布上操作画板：添加预设尺寸的画板，在列表中调整其顺序（这就是PDF页面的顺序！），用<b>Rearrange All</b>把它们排成列，用<b>Fit to Artwork Bounds</b>使画板贴合标志。点击画板即可选中它。</p>
+    <div class="demo">
+      <div class="stage" style="background:#535353;min-height:320px;padding:10px">
+        <svg id="m08-ab-svg" viewBox="0 0 600 400" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label>添加新画板</label>
+          <div class="row"><select id="m08-ab-pre"><option value="Vizitka|90|50|mm">名片 90×50 mm</option><option value="A5|148|210|mm">A5 148×210 mm</option><option value="A4|210|297|mm">A4 210×297 mm</option><option value="Post|1080|1080|px">帖子 1080×1080 px</option><option value="Story|1080|1920|px">快拍 1080×1920 px</option><option value="Ikona|512|512|px">图标 512×512 px</option></select><button class="btn sm primary" type="button" id="m08-ab-add">＋ 添加</button></div></div>
+        <div class="ctrl"><label>Rearrange All：列数 <output id="m08-ab-co">2</output></label><input type="range" id="m08-ab-cols" min="1" max="5" value="2"></div>
+        <div class="ctrl"><label>间距（Spacing） <output id="m08-ab-so">20 mm</output></label><input type="range" id="m08-ab-sp" min="5" max="60" value="20"></div>
+        <div class="row"><button class="btn sm" type="button" id="m08-ab-re">⊞ Rearrange All</button><button class="btn sm" type="button" id="m08-ab-fit">⤡ Fit to Artwork</button><button class="btn sm" type="button" id="m08-ab-lock">🔒 锁定</button><button class="btn sm" type="button" id="m08-ab-del">🗑</button></div>
+        <div id="m08-ab-list" style="display:grid;gap:5px"></div>
+        <div style="font-size:.84rem;color:var(--text-2)" id="m08-ab-pdf"></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #m08-ab-list .r{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;cursor:pointer}
+    #m08-ab-list .r.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+    #m08-ab-list .r .n{flex:1}
+    #m08-ab-list .r button{border:0;background:var(--surface-2);color:var(--text);border-radius:6px;width:26px;height:24px;cursor:pointer;padding:0}
+    #m08-ab-list .r i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  </style>
+  <script>
+  (function(){
+    var NS='http://www.w3.org/2000/svg', svg=document.getElementById('m08-ab-svg');
+    var COLS=['#FF9A00','#31A8FF','#3DDC97','#FF3D7F','#7B5CFF','#FFC145'];
+    var ab=[{n:'标志',w:200,h:200,u:'mm',art:true},{n:'Vizitka',w:90,h:50,u:'mm'},{n:'Flayer A5',w:148,h:210,u:'mm'}];
+    var cols=2, sp=20, sel=0, nid=0;
+    ab.forEach(function(a,i){ a.c=COLS[i%COLS.length]; a.lock=false; a.x=0; a.y=0; });
+    function mmW(a){ return a.u==='px'?a.w*25.4/72:a.w; } function mmH(a){ return a.u==='px'?a.h*25.4/72:a.h; }
+    function rearr(){ var colW=[], rowH=[]; ab.forEach(function(a,i){ var c=i%cols, r=Math.floor(i/cols); colW[c]=Math.max(colW[c]||0,mmW(a)); rowH[r]=Math.max(rowH[r]||0,mmH(a)); });
+      ab.forEach(function(a,i){ var c=i%cols, r=Math.floor(i/cols), x=0, y=0; for(var k=0;k<c;k++) x+=colW[k]+sp; for(k=0;k<r;k++) y+=rowH[k]+sp; a.x=x; a.y=y; }); }
+    function mk(t,at,p){ var e=document.createElementNS(NS,t); for(var k in at) e.setAttribute(k,at[k]); (p||svg).appendChild(e); return e; }
+    function render(){ svg.innerHTML=''; var maxX=1,maxY=1; ab.forEach(function(a){ maxX=Math.max(maxX,a.x+mmW(a)); maxY=Math.max(maxY,a.y+mmH(a)); });
+      var pad=24, k=Math.min((600-2*pad)/maxX,(400-2*pad-14)/maxY), ox=(600-maxX*k)/2, oy=pad+14;
+      ab.forEach(function(a,i){ var x=ox+a.x*k, y=oy+a.y*k, w=mmW(a)*k, h=mmH(a)*k, g=mk('g',{style:'cursor:pointer'});
+        mk('rect',{x:x,y:y,width:w,height:h,fill:'#fff'},g);
+        if(a.art){ var s=Math.min(w,h); if(!a.fit){ mk('circle',{cx:x+w/2,cy:y+h/2-s*.05,r:s*.22,fill:'#FF9A00'},g); mk('path',{d:'M'+(x+w/2-s*.28)+' '+(y+h/2+s*.22)+' Q'+(x+w/2)+' '+(y+h/2-s*.05)+' '+(x+w/2+s*.28)+' '+(y+h/2+s*.22)+' Z',fill:'#1E3A5F'},g); }
+          else { mk('circle',{cx:x+w/2,cy:y+h*.42,r:Math.min(w,h)*.42,fill:'#FF9A00'},g); mk('path',{d:'M'+x+' '+(y+h)+' Q'+(x+w/2)+' '+(y+h*.3)+' '+(x+w)+' '+(y+h)+' Z',fill:'#1E3A5F'},g); } }
+        else { mk('rect',{x:x+w*.1,y:y+h*.12,width:w*.5,height:Math.max(2,h*.07),rx:1,fill:a.c},g); mk('rect',{x:x+w*.1,y:y+h*.28,width:w*.75,height:Math.max(1,h*.04),fill:'#DDE1E8'},g); mk('rect',{x:x+w*.1,y:y+h*.36,width:w*.6,height:Math.max(1,h*.04),fill:'#DDE1E8'},g); }
+        mk('rect',{x:x,y:y,width:w,height:h,fill:'none',stroke:i===sel?'#31A8FF':'#2a2a2a','stroke-width':i===sel?2.5:1},g);
+        var t=mk('text',{x:x,y:y-5,fill:'#EDEDED','font-size':11,'font-family':'Segoe UI,sans-serif'},g); t.textContent=(i+1<10?'0':'')+(i+1)+' - '+a.n+(a.lock?' 🔒':'');
+        mk('rect',{x:x+w-9,y:y-13,width:8,height:8,rx:2,fill:a.c},g);
+        g.addEventListener('click',function(){ sel=i; render(); }); });
+      var L=document.getElementById('m08-ab-list'); L.innerHTML='';
+      ab.forEach(function(a,i){ var r=document.createElement('div'); r.className='r'+(i===sel?' sel':''); r.innerHTML='<i style="background:'+a.c+'"></i><span class="n">'+(i+1)+'. '+a.n+' <span style="color:var(--muted)">'+a.w+'×'+a.h+' '+a.u+'</span>'+(a.lock?' 🔒':'')+'</span><button type="button" title="Yuqoriga">↑</button><button type="button" title="Pastga">↓</button>';
+        var b=r.querySelectorAll('button'); r.onclick=function(){sel=i;render();};
+        b[0].onclick=function(e){e.stopPropagation(); if(i>0){ ab.splice(i-1,0,ab.splice(i,1)[0]); sel=i-1; rearr(); render(); }};
+        b[1].onclick=function(e){e.stopPropagation(); if(i<ab.length-1){ ab.splice(i+1,0,ab.splice(i,1)[0]); sel=i+1; rearr(); render(); }};
+        L.appendChild(r); });
+      document.getElementById('m08-ab-pdf').innerHTML='📄 PDF页面顺序：'+ab.map(function(a,i){return '<b>'+(i+1)+'</b> '+a.n;}).join(' → ');
+      document.getElementById('m08-ab-lock').textContent=ab[sel]&&ab[sel].lock?'🔓 解锁':'🔒 锁定';
+    }
+    document.getElementById('m08-ab-add').onclick=function(){ if(ab.length>=12){ if(window.KG) KG.toast('演示中12个就够了——而Illustrator中最多可有1000个！'); return; }
+      var v=document.getElementById('m08-ab-pre').value.split('|'); nid++; ab.push({n:v[0]+(nid>1?' '+nid:''),w:+v[1],h:+v[2],u:v[3],c:COLS[ab.length%COLS.length],lock:false,x:0,y:0}); sel=ab.length-1; rearr(); render(); };
+    document.getElementById('m08-ab-re').onclick=function(){ rearr(); render(); };
+    document.getElementById('m08-ab-cols').oninput=function(){ cols=+this.value; document.getElementById('m08-ab-co').textContent=cols; rearr(); render(); };
+    document.getElementById('m08-ab-sp').oninput=function(){ sp=+this.value; document.getElementById('m08-ab-so').textContent=sp+' mm'; rearr(); render(); };
+    document.getElementById('m08-ab-fit').onclick=function(){ var a=ab[sel]; if(!a) return; if(a.lock){ if(window.KG) KG.toast('画板已锁定——请先解锁'); return; }
+      if(!a.art){ if(window.KG) KG.toast('此画板上没有标志——请选择“标志”画板'); return; }
+      if(!a.fit){ a.w=110; a.h=96; a.fit=true; } rearr(); render(); if(window.KG) KG.toast('画板已贴合对象边界：110×96 mm'); };
+    document.getElementById('m08-ab-lock').onclick=function(){ var a=ab[sel]; if(a){ a.lock=!a.lock; render(); } };
+    document.getElementById('m08-ab-del').onclick=function(){ if(ab.length<2) return; if(ab[sel].lock){ if(window.KG) KG.toast('已锁定的画板无法删除'); return; } ab.splice(sel,1); sel=Math.max(0,sel-1); rearr(); render(); };
+    rearr(); render();
+  })();
+  </script>
+
+  <h3>图层（Layers面板，<kbd>F7</kbd>）</h3>
+  <p>图层用于<strong>整理</strong>复杂的插画。与Photoshop不同，在Illustrator中每个图层内部都会显示<strong>子图层（sublayers）</strong>和<strong>单个对象</strong>——也就是说，图层是一个“文件夹”，其中每个形状各占一行。</p>
+  <div class="grid c2">
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Illustrator的Layers面板：图层、子图层、对象、模板" font-family="Segoe UI, sans-serif">
+        <rect width="400" height="300" rx="10" fill="#262626"/>
+        <rect width="400" height="30" rx="10" fill="#323232"/><rect y="20" width="400" height="10" fill="#323232"/><text x="14" y="20" font-size="13" fill="#eee" font-weight="700">Layers</text>
+        <g font-size="13" fill="#D6D6D6">
+          <rect y="34" width="400" height="30" fill="#2F3B4C"/><text x="12" y="54">👁</text><text x="38" y="54">🔓</text><rect x="62" y="40" width="3" height="18" fill="#31A8FF"/><text x="74" y="54">▾ 角色</text><circle cx="378" cy="49" r="6" fill="none" stroke="#31A8FF" stroke-width="2"/>
+          <rect y="66" width="400" height="28" fill="#2B2B2B"/><text x="12" y="85">👁</text><text x="38" y="85">🔓</text><text x="96" y="85">▾ 头部（sublayer）</text>
+          <rect y="96" width="400" height="26" fill="#282828"/><text x="12" y="114">👁</text><text x="124" y="114" fill="#BDBDBD">&lt;Ellipse&gt;</text>
+          <rect y="124" width="400" height="26" fill="#282828"/><text x="12" y="142">👁</text><text x="124" y="142" fill="#BDBDBD">&lt;Path&gt; 眼睛</text>
+          <rect y="152" width="400" height="28" fill="#2B2B2B"/><text x="12" y="171">👁</text><text x="38" y="171">🔓</text><text x="96" y="171">▸ 身体（sublayer）</text>
+          <rect y="184" width="400" height="30" fill="#2B2B2B"/><text x="12" y="204">👁</text><text x="38" y="204">🔒</text><rect x="62" y="190" width="3" height="18" fill="#E5484D"/><text x="74" y="204">▸ 背景</text>
+          <rect y="216" width="400" height="30" fill="#262626"/><text x="12" y="236" fill="#888">▫</text><text x="38" y="236">🔒</text><rect x="62" y="222" width="3" height="18" fill="#3DDC97"/><text x="74" y="236" fill="#9A9A9A" font-style="italic">草图（Template）</text>
+        </g>
+        <rect y="262" width="400" height="38" fill="#323232"/><text x="14" y="286" font-size="12" fill="#999">3 Layers</text><text x="250" y="286" font-size="14" fill="#BDBDBD">⊕  ▣  ＋  🗑</text>
+      </svg>
+      <figcaption><b>补充示意图。</b> Layers面板中“图层 → 子图层 → 对象”的层级结构</figcaption>
+    </figure>
+    <div>
+      <ul class="clean">
+        <li><b>👁 眼睛图标</b>——隐藏图层（并不会删除它！）。</li>
+        <li><b>🔒 锁定图标</b>——防止被误选。例如，锁定背景后，你就可以随意选择其上的细节。</li>
+        <li><b>彩色条</b>——图层颜色：选中该图层上的对象时，其边框会以该颜色显示。</li>
+        <li><b>○ 目标圆圈</b>——点击它会选中该图层上的所有对象。</li>
+        <li><b>Template（模板）</b>——在草图或照片上描摹时，把最下面的图层设为Template很方便：它会<b>变暗并自动锁定</b>。（在图层选项中——双击图层名称——勾选<i>Template</i>。）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>主要控制面板</h3>
+  <div class="table-wrap"><div class="cap">表8.3 Illustrator的主要控制面板</div>
+  <table><thead><tr><th>面板</th><th>作用</th><th>何时需要（示例）</th></tr></thead><tbody>
+    <tr><td>Color, Swatches</td><td>选择颜色、色板和全局色库</td><td>把品牌颜色保存到Swatches并在整个版面中使用</td></tr>
+    <tr><td>Stroke</td><td>线条粗细、端点、拐角、虚线和箭头</td><td>地图上的虚线道路、带箭头的示意图</td></tr>
+    <tr><td>Gradient</td><td>线性、径向和自由形式渐变</td><td>日落背景、立体按钮</td></tr>
+    <tr><td>Align</td><td>对齐并均匀分布对象</td><td>把菜单图标排成一行并保持间距相等</td></tr>
+    <tr><td>Pathfinder</td><td>合并、减去、相交和分割形状</td><td>用圆形做出云朵、在字母上剪出孔洞</td></tr>
+    <tr><td>Transform</td><td>输入精确的尺寸、坐标和角度</td><td>让名片恰好为90×50 mm</td></tr>
+    <tr><td>Appearance</td><td>给对象逐层添加多个填充、描边和效果</td><td>双层轮廓的文字（贴纸效果）</td></tr>
+    <tr><td>Character, Paragraph</td><td>字体和段落设置</td><td>海报标题的字体、字号和行距</td></tr>
+    <tr><td>Libraries (CC Libraries)</td><td>在不同程序和团队成员之间共享颜色、标志和样式</td><td>在Photoshop和InDesign中也使用该标志</td></tr>
+  </tbody></table></div>
+
+  <div class="w-quiz" data-title="本节检测"><script type="application/json">
+  [{"q":"Artboards面板中画板的顺序决定什么？","o":["导出和PDF页面的次序","画板的颜色","图层的顺序","文档的颜色模式"],"a":0,"e":"Artboards面板中的顺序就是PDF页面顺序和导出次序。"},
+   {"q":"哪个命令能使画板贴合其上对象的大小？","o":["Object → Artboards → Fit to Artwork Bounds","Rearrange All Artboards","File → Document Setup","View → Fit Artboard in Window"],"a":0,"e":"Fit to Artwork Bounds在导出图标和标志时非常方便。"},
+   {"q":"被设为Template的图层会怎样？","o":["变暗并自动锁定","消失","导出时排在第一位","转换为位图"],"a":0,"e":"Template图层用于在草图上描摹：变暗并锁定。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Hujjat yaratish va sozlash" data-sub="8.5-mavzu">
+  <h2>创建和设置矢量文档的原则</h2>
+  <p>新文档在<span class="menu">File → New</span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>）对话框中创建。对话框顶部按用途对模板分组：<strong>Mobile、Web、Print、Film &amp; Video、Art &amp; Illustration</strong>。选择模板时，<strong>度量单位、颜色模式和栅格效果分辨率会自动设置</strong>。在右侧（Preset Details）可以手动调整参数。</p>
+
+  <div class="table-wrap"><div class="cap">表8.4 新文档参数</div>
+  <table><thead><tr><th>参数</th><th>含义</th><th>建议</th></tr></thead><tbody>
+    <tr><td>Width, Height</td><td>画板尺寸</td><td>印刷用mm，屏幕用px</td></tr>
+    <tr><td>Orientation</td><td>纵向或横向</td><td>取决于作品的形状</td></tr>
+    <tr><td>Artboards</td><td>画板数量</td><td>之后也可以继续添加</td></tr>
+    <tr><td>Bleed</td><td>裁切线之外的区域</td><td>印刷时每边3 mm</td></tr>
+    <tr><td>Color Mode</td><td>RGB或CMYK</td><td>屏幕用RGB，印刷用CMYK</td></tr>
+    <tr><td>Raster Effects</td><td>阴影、模糊等效果的分辨率</td><td>屏幕72 ppi，印刷300 ppi</td></tr>
+    <tr><td>Preview Mode</td><td>Default, Pixel, Overprint</td><td>对于屏幕图标，请检查Pixel视图</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m08-nd">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">New Document模拟器</span></div>
+    <p class="w-desc">选择目标分组和模板——参数会像在Illustrator中一样自动设置。然后改变出血（bleed）、方向和颜色模式，看看右侧的检查器怎么说。红线是出血，蓝色虚线是安全区域。</p>
+    <div class="seg" id="m08-nd-cat" style="margin-bottom:12px"><button type="button" class="on" data-c="Print">Print</button><button type="button" data-c="Web">Web</button><button type="button" data-c="Mobile">Mobile</button><button type="button" data-c="Film">Film &amp; Video</button><button type="button" data-c="Art">Art &amp; Illustration</button></div>
+    <div id="m08-nd-pre" class="row" style="margin-bottom:14px"></div>
+    <div class="demo">
+      <div class="stage" style="min-height:320px;background:#535353;padding:16px"><svg id="m08-nd-svg" viewBox="0 0 400 320" style="width:100%;height:auto;display:block"></svg></div>
+      <div class="controls" style="font-size:.9rem">
+        <div class="card" style="padding:14px" id="m08-nd-det"></div>
+        <div class="ctrl"><label>Bleed（出血） <output id="m08-nd-bo">3 mm</output></label><input type="range" id="m08-nd-b" min="0" max="10" step="1" value="3"></div>
+        <div class="row"><div class="seg" id="m08-nd-or"><button type="button" class="on" data-v="p">▯ 纵向</button><button type="button" data-v="l">▭ 横向</button></div><div class="seg" id="m08-nd-cm"><button type="button" data-v="RGB">RGB</button><button type="button" data-v="CMYK">CMYK</button></div></div>
+        <div id="m08-nd-chk" style="display:grid;gap:6px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var P={Print:[['A4',210,297,'mm'],['A5',148,210,'mm'],['A3',297,420,'mm'],['Vizitka',90,50,'mm'],['Letter',215.9,279.4,'mm']],
+      Web:[['Web（大）',1920,1080,'px'],['Web（标准）',1366,768,'px'],['Post',1080,1080,'px'],['Ikona',512,512,'px']],
+      Mobile:[['iPhone',393,852,'px'],['Android',360,800,'px'],['Story',1080,1920,'px']],
+      Film:[['HDV/HDTV 1080',1920,1080,'px'],['4K UHD',3840,2160,'px'],['720p',1280,720,'px']],
+      Art:[['Art 1000×1000',1000,1000,'px'],['Poster 18×24 in',457.2,609.6,'mm']]};
+    var st={cat:'Print',i:0,bleed:3,or:'p',cm:'CMYK'};
+    function pre(){ return P[st.cat][st.i]||P[st.cat][0]; }
+    function apply(){ var p=pre(); var print=p[3]==='mm'; st.cm=print?'CMYK':'RGB'; st.bleed=print?3:0; st.or=p[2]>=p[1]?'p':'l'; sync(); }
+    function sync(){ document.getElementById('m08-nd-b').value=st.bleed; seg('m08-nd-or',st.or); seg('m08-nd-cm',st.cm); draw(); }
+    function seg(id,v){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); }); }
+    function draw(){ var p=pre(), print=p[3]==='mm', W=p[1], H=p[2]; if((st.or==='l')!==(W>H)){ var t=W; W=H; H=t; }
+      var bu=print?st.bleed:st.bleed*72/25.4, safe=print?5:W*0.04;
+      var k=Math.min(330/(W+2*bu),250/(H+2*bu)), w=W*k, h=H*k, x=(400-w)/2, y=(300-h)/2+6, b=bu*k, s=safe*k;
+      var svg=document.getElementById('m08-nd-svg');
+      svg.innerHTML=(b>0?'<rect x="'+(x-b)+'" y="'+(y-b)+'" width="'+(w+2*b)+'" height="'+(h+2*b)+'" fill="#fff" opacity=".5"/>':'')+
+        '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff"/>'+
+        
+        '<rect x="'+(x-b)+'" y="'+(y-b)+'" width="'+(w+2*b)+'" height="'+(h*.38+b)+'" fill="#FF9A00"/>'+
+        '<circle cx="'+(x+w*.5)+'" cy="'+(y+h*.38)+'" r="'+Math.min(w,h)*.16+'" fill="#1E3A5F"/>'+
+        '<rect x="'+(x+s)+'" y="'+(y+h*.6)+'" width="'+(w*.6)+'" height="'+Math.max(3,h*.05)+'" rx="2" fill="#1E3A5F"/>'+
+        '<rect x="'+(x+s)+'" y="'+(y+h*.7)+'" width="'+(w*.45)+'" height="'+Math.max(2,h*.03)+'" rx="2" fill="#9AA6B8"/>'+
+        (b>0?'<rect x="'+(x-b)+'" y="'+(y-b)+'" width="'+(w+2*b)+'" height="'+(h+2*b)+'" fill="none" stroke="#E5484D" stroke-width="1.2"/>':'')+
+        '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none" stroke="#222" stroke-width="1"/>'+
+        '<rect x="'+(x+s)+'" y="'+(y+s)+'" width="'+(w-2*s)+'" height="'+(h-2*s)+'" fill="none" stroke="#31A8FF" stroke-dasharray="4 3" stroke-width="1"/>'+
+        '<text x="200" y="16" text-anchor="middle" fill="#EDEDED" font-size="12" font-family="Segoe UI,sans-serif">'+p[0]+' · '+(+W.toFixed(1))+'×'+(+H.toFixed(1))+' '+p[3]+'</text>';
+      var re=print?'High (300 ppi)':'Screen (72 ppi)', pm=print?'Default':'Pixel';
+      document.getElementById('m08-nd-det').innerHTML='<b>Preset Details</b><br>Units：<b>'+(print?'Millimeters':'Pixels')+'</b><br>Width × Height：<b>'+(+W.toFixed(1))+' × '+(+H.toFixed(1))+' '+p[3]+'</b><br>Orientation：<b>'+(st.or==='p'?'Portrait':'Landscape')+'</b> · Artboards：<b>1</b><br>Bleed：<b>'+st.bleed+' '+(print?'mm':'(mm)')+'</b> · Color Mode：<b>'+st.cm+'</b><br>Raster Effects：<b>'+re+'</b> · Preview Mode：<b>'+pm+'</b>';
+      document.getElementById('m08-nd-bo').textContent=st.bleed+' mm';
+      var ch=[];
+      if(print){ ch.push(st.cm==='CMYK'?['ok','印刷用CMYK——正确']:['no','印刷品使用了RGB！印刷出来的颜色会不同——请选择CMYK']);
+        ch.push(st.bleed>=3?['ok','Bleed '+st.bleed+' mm——裁切时不会留下白边']:['no','Bleed '+st.bleed+' mm——太少了！建议每边3 mm']); }
+      else { ch.push(st.cm==='RGB'?['ok','屏幕用RGB——正确']:['no','屏幕图形使用CMYK——颜色会发暗，请选择RGB']);
+        ch.push(st.bleed===0?['ok','屏幕不需要出血（0）']:['warn','屏幕版面不必设置出血']); }
+      ch.push(['ok','Raster Effects：'+re+' — '+(print?'印刷质量':'足够用于屏幕')]);
+      document.getElementById('m08-nd-chk').innerHTML=ch.map(function(c){ var col=c[0]==='ok'?'var(--ok)':c[0]==='no'?'var(--bad)':'var(--warn)'; return '<div style="padding:7px 10px;border-radius:9px;border:1px solid var(--line);border-left:3px solid '+col+';background:var(--surface)">'+(c[0]==='ok'?'✓ ':c[0]==='no'?'✕ ':'! ')+c[1]+'</div>'; }).join('');
+    }
+    function presets(){ var box=document.getElementById('m08-nd-pre'); box.innerHTML=''; P[st.cat].forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(i===st.i?' primary':''); b.textContent=p[0]; b.onclick=function(){ st.i=i; presets(); apply(); }; box.appendChild(b); }); }
+    document.querySelectorAll('#m08-nd-cat button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m08-nd-cat button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); st.cat=b.dataset.c; st.i=0; presets(); apply(); }; });
+    document.getElementById('m08-nd-b').oninput=function(){ st.bleed=+this.value; draw(); };
+    document.querySelectorAll('#m08-nd-or button').forEach(function(b){ b.onclick=function(){ st.or=b.dataset.v; sync(); }; });
+    document.querySelectorAll('#m08-nd-cm button').forEach(function(b){ b.onclick=function(){ st.cm=b.dataset.v; sync(); }; });
+    presets(); apply();
+  })();
+  </script>
+
+  <h3>修改现有文档的设置</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">⚙</div><h4>Document Setup</h4><p><span class="menu">File → Document Setup</span>（<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>）——在文档创建后修改其设置（出血、度量单位等）。</p></div>
+    <div class="feature"><div class="ic">◐</div><h4>Document Color Mode</h4><p><span class="menu">File → Document Color Mode</span>——在RGB ↔ CMYK之间切换颜色模式。</p></div>
+    <div class="feature"><div class="ic">📏</div><h4>度量单位</h4><p>要快速切换，请在标尺（<kbd>Ctrl</kbd>+<kbd>R</kbd>）上<b>右键点击</b>并选择mm / px / pt。</p></div>
+    <div class="feature"><div class="ic">▦</div><h4>像素网格</h4><p>对于屏幕图形，<span class="menu">View → Snap to Pixel</span>和Properties中的<b>Align to Pixel Grid</b>可防止图标边缘变模糊。</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 260" role="img" aria-label="对齐与未对齐像素网格的图标边缘">
+      <g transform="translate(40,30)">
+        <text x="0" y="0" class="svg-text" font-weight="700" font-size="16">Align to Pixel Grid：关</text>
+        <g transform="translate(0,16)">
+          <rect width="300" height="180" class="svg-surface svg-stroke"/>
+          <g>
+            <rect x="0" y="0" width="30" height="180" fill="#fff" opacity="0"/>
+          </g>
+          <g id="m08-px1"></g>
+        </g>
+      </g>
+      <g transform="translate(440,30)">
+        <text x="0" y="0" class="svg-text" font-weight="700" font-size="16">Align to Pixel Grid：开</text>
+        <g transform="translate(0,16)"><rect width="300" height="180" class="svg-surface svg-stroke"/><g id="m08-px2"></g></g>
+      </g>
+      <text x="40" y="250" class="svg-muted" font-size="14">左：边缘落在像素中间——出现半透明的“模糊”像素。右：边缘对齐网格——锐利。</text>
+    </svg>
+    <figcaption><b>补充示意图。</b> 为什么屏幕图标需要对齐像素网格（每个格子是1个像素，放大10倍）</figcaption>
+  </figure>
+  <script>
+  (function(){
+    var NS='http://www.w3.org/2000/svg';
+    function fill(id,off){ var g=document.getElementById(id); if(!g) return;
+      for(var r=0;r<6;r++) for(var c=0;c<10;c++){ var x0=c, x1=c+1, y0=r, y1=r+1, L=2+off, T=1+off, R=8+off, B=5+off;
+        var cov=Math.max(0,Math.min(x1,R)-Math.max(x0,L))*Math.max(0,Math.min(y1,B)-Math.max(y0,T));
+        var e=document.createElementNS(NS,'rect'); e.setAttribute('x',c*30); e.setAttribute('y',r*30); e.setAttribute('width',30); e.setAttribute('height',30);
+        e.setAttribute('fill',cov>0?'#FF9A00':'none'); e.setAttribute('fill-opacity',cov); e.setAttribute('stroke','rgba(127,127,127,.35)'); g.appendChild(e); } }
+    fill('m08-px1',0.5); fill('m08-px2',0);
+  })();
+  </script>
+
+  <h3>保存与交付</h3>
+  <p>Illustrator工作文件以<strong>AI</strong>格式保存（<span class="menu">File → Save</span>，<kbd>Ctrl</kbd>+<kbd>S</kbd>）。保存对话框中的<strong>Create PDF Compatible File</strong>选项可使文件在其他程序（例如InDesign）中查看。团队协作时，可以将文档保存为<strong>Creative Cloud云文档</strong>：它会<strong>自动记录版本历史</strong>。</p>
+
+  <div class="callout warn"><span class="ct">重要</span><p>在把Illustrator文件发给客户或印刷厂之前，请准备一份文字已转为轮廓的副本（<span class="menu">Type → Create Outlines</span>），或者把字体和文件一起发送（<span class="menu">File → Package</span>）。否则在另一台电脑上字体会被替换，版面就会错乱。而文字可编辑的原始文件<strong>一定要保留</strong>。</p></div>
+
+  <div class="dodont">
+    <div class="do"><h4>正确</h4><ul><li><code>Logo_asl.ai</code>——文字可编辑（留在你手里）</li><li><code>Logo_outlines.ai</code>或PDF——文字已转为轮廓（给印刷厂）</li><li>或者File → Package：AI + 字体 + 链接图像放在同一个文件夹里</li></ul></div>
+    <div class="dont"><h4>错误</h4><ul><li>只在唯一的文件里执行Create Outlines而不保留原件——之后就无法再修改文字了</li><li>发送不带字体的AI文件——在另一台电脑上字体会被替换</li><li>发送RGB模式且没有出血的印刷版面</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>巩固</h2>
+  <div class="w-match" data-title="面板与任务"><script type="application/json">
+  [["Properties","与所选对象对应的设置和Quick Actions"],["Pathfinder","合并、减去、相交和分割形状"],["Align","对齐并均匀分布对象"],["Appearance","逐层添加多个填充、描边和效果"],["Transform","输入精确的尺寸、坐标和角度"],["CC Libraries","在程序和团队之间共享颜色和标志"],["Swatches","色板和全局色"]]
+  </script></div>
+  <div class="w-match" data-title="矢量概念"><script type="application/json">
+  [["路径（path）","由锚点和线段构成的线"],["角点","方向急剧改变，手柄互不关联"],["平滑点","手柄位于同一条直线上"],["Fill","用颜色、渐变或图案填充路径内部"],["Stroke","沿路径绘制的线"],["闭合路径","起点和终点相连"]]
+  </script></div>
+  <div class="w-order" data-title="准备印刷文档的步骤"><script type="application/json">
+  ["打开File → New（Ctrl+N）对话框","在Print分组中选择模板（例如A4）","设置Bleed 3 mm、Color Mode CMYK、Raster Effects 300 ppi","在画板上制作版面","以AI格式保存原始文件（Ctrl+S）","准备Type → Create Outlines副本或File → Package","发送给印刷厂"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+  <h2>期末测试</h2>
+  <div class="w-quiz" data-title="期末测试——12道题"><script type="application/json">
+  [{"q":"Adobe Illustrator的第一个版本是什么时候、为哪种电脑发布的？","o":["1987年，Apple Macintosh","1990年，Windows","1987年，IBM PC","2003年，Creative Suite"],"a":0,"e":"第一个版本于1987年为Apple Macintosh发布，基于PostScript语言。"},
+   {"q":"矢量图形的主要优势是什么？","o":["可缩放性——放大时质量不会下降","能精确呈现照片","文件总是很大","只用于印刷"],"a":0,"e":"程序每次都会根据公式重新绘制图像。"},
+   {"q":"贝塞尔曲线以谁的名字命名？他曾在哪里工作？","o":["皮埃尔·贝塞尔，雷诺工厂","约翰·沃诺克，Adobe","伊万·萨瑟兰，MIT","皮埃尔·贝塞尔，标致工厂"],"a":0,"e":"皮埃尔·贝塞尔在20世纪60年代于雷诺用它们设计车身外形。"},
+   {"q":"路径由什么组成？","o":["锚点和连接锚点的线段","像素网格","只有手柄","图层和画板"],"a":0,"e":"路径（path）= 锚点 + 线段。"},
+   {"q":"<kbd>D</kbd>键会恢复什么默认状态？","o":["白色填充，黑色1 pt描边","黑色填充，白色描边","Fill和Stroke均为None","白色填充，无描边"],"a":0,"e":"D——Default：白色填充，黑色1 pt描边。"},
+   {"q":"印刷品中建议最细的线不要小于多少？","o":["0.3–0.5 pt","0.05 pt","0.1 pt","5 pt"],"a":0,"e":"比0.25 pt更细的线在印刷中可能看不见。"},
+   {"q":"Illustrator中哪个最有用的面板会随所选内容改变其内容？","o":["Properties","Control","Swatches","Libraries"],"a":0,"e":"Properties显示文档或所选对象的设置以及Quick Actions。"},
+   {"q":"推荐初学者使用哪个工作区？","o":["Essentials Classic","Tracing","Printing and Proofing","Web"],"a":0,"e":"在Essentials Classic中，Control面板和主要面板始终可见。"},
+   {"q":"一个Illustrator文档中最多可以有多少个画板？","o":["1000","100","10","Cheksiz"],"a":0,"e":"一个文档中最多可有1000个画板。"},
+   {"q":"要用Artboard工具把画板连同内容一起复制，该怎么做？","o":["按住Alt拖动","按住Shift拖动","按Ctrl+D","双击"],"a":0,"e":"用Artboard工具（Shift+O）按住Alt拖动，会复制画板及其内容。"},
+   {"q":"用于屏幕的文档中，Raster Effects的值应是多少？","o":["72 ppi（Screen）","300 ppi（High）","150 ppi（Medium）","600 ppi"],"a":0,"e":"屏幕72 ppi，印刷300 ppi。"},
+   {"q":"之后要修改文档设置，应使用哪个对话框和哪个快捷键？","o":["File → Document Setup, Alt+Ctrl+P","File → New, Ctrl+N","Edit → Preferences, Ctrl+K","View → Outline, Ctrl+Y"],"a":0,"e":"Document Setup——Alt+Ctrl+P；颜色模式通过File → Document Color Mode修改。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>复习思考题</h2>
+  <p>先自己尝试回答，再点击问题，与参考答案对照。</p>
+  <div class="qa-list">
+    <details class="qa"><summary>矢量图形相对于位图有哪些优势？用Illustrator可以创作哪些作品？</summary><p>矢量图形的主要优势是<b>可缩放性</b>：因为图像由数学公式而不是像素定义，程序每次都会重新绘制，所以标志在2厘米或5米时都不会损失质量。此外，矢量文件通常体积小，每个对象都可单独编辑，颜色能瞬间更换。在Illustrator中可以创作：<b>品牌设计</b>（标志、品牌标识、品牌手册、名片、信笺）、<b>插画</b>（书籍和杂志插画、角色、贴纸、图案）、<b>图标设计</b>（应用和网站图标、象形图、导航标志）、<b>信息图</b>（图表、示意图、地图）、<b>包装与印刷</b>（盒子和标签的展开图、标签、传单）、<b>字体排印</b>（手绘字体、字体草图、字体排印海报）以及<b>数字产品</b>（网页和移动界面元素、SVG图形、动画用对象）。</p></details>
+    <details class="qa"><summary>解释路径、锚点、线段和方向手柄这几个概念。</summary><p><b>路径（path）</b>是由锚点和连接锚点的线段构成的矢量线；起点和终点没有连在一起的是开放路径，连在一起的是闭合路径。<b>锚点（anchor point）</b>是路径方向或形状发生变化的点；它分为角点（方向急剧改变，没有手柄或手柄互不关联）和平滑点（曲线连续延伸）。<b>线段</b>是两个相邻锚点之间的直线或曲线段。<b>方向手柄（direction handle）</b>是从锚点伸出的线；在平滑点处，两个手柄位于同一条直线上，它们的长度和角度决定曲率。</p></details>
+    <details class="qa"><summary>说明Illustrator工作窗口的主要部分以及Properties面板的作用。</summary><p>工作窗口：1）<b>菜单栏</b>（File、Edit、Object、Type、Select、Effect、View、Window、Help）；2）<b>Control面板</b>——所选对象的填充、描边、不透明度和样式设置（Window → Control）；3）<b>Toolbar（工具栏）</b>——选择、绘制、形状、文字和变换工具，Fill/Stroke指示器；4）<b>画布和画板</b>——无限大的工作区域，画板之外的对象不会被导出；5）<b>Properties面板</b>；6）<b>Layers/Artboards面板</b>；7）<b>状态栏</b>——缩放比例、当前画板编号、活动工具；8）<b>Contextual Task Bar</b>——建议下一步操作的浮动面板。<b>Properties</b>是最有用的面板：未选择任何对象时，它显示文档设置（度量单位、画板、辅助线）；选择对象时，则显示其大小、位置、外观以及相应的快速操作（Quick Actions）。</p></details>
+    <details class="qa"><summary>什么是画板？可以对画板进行哪些操作？</summary><p><b>画板（Artboard）</b>是文档中用于打印或导出的区域；一个文档中最多可有1000个，每个都有自己的尺寸和名称。操作包括：用Artboard工具（<kbd>Shift</kbd>+<kbd>O</kbd>）绘制新画板并改变其大小和位置，按住<kbd>Alt</kbd>拖动可连同内容一起复制；在Artboards面板（Window → Artboards）中命名、排序（顺序决定PDF页面和导出的次序）和删除；用Object → Artboards → <b>Fit to Artwork Bounds</b>使画板贴合对象；用<b>Rearrange All Artboards</b>把画板按列和行整齐排列。在Illustrator 2026中，还可以锁定画板并用颜色标记。</p></details>
+    <details class="qa"><summary>为印刷和屏幕创建新文档时，应如何设置哪些参数？</summary><p>在File → New（<kbd>Ctrl</kbd>+<kbd>N</kbd>）对话框中，<b>印刷用</b>时从Print分组选择模板：度量单位——mm，Bleed——每边3 mm，Color Mode——CMYK，Raster Effects——300 ppi，Preview Mode——Default。<b>屏幕用</b>时使用Web或Mobile分组：度量单位——px，Bleed——0，Color Mode——RGB，Raster Effects——72 ppi，对图标要检查Pixel Preview视图，并开启View → Snap to Pixel和Align to Pixel Grid。Orientation取决于作品的形状，Artboards的数量以后还可以增加。之后可以通过File → Document Setup（<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>）和File → Document Color Mode修改设置。</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>小结</h2>
+  <div class="takeaways">
+    <div><b>矢量 = 公式</b>自1987年以来，Illustrator一直基于PostScript和贝塞尔曲线工作：图像在任何尺寸下都清晰，文件也很轻。</div>
+    <div><b>一切都是路径</b>路径 = 锚点 + 线段；角点和平滑点，手柄控制曲率。</div>
+    <div><b>Fill和Stroke</b>位于前面的指示器是活动的：X、Shift+X、D、/。Stroke以pt为单位：1 pt ≈ 0.353毫米，印刷中 ≥ 0.3 pt。</div>
+    <div><b>Properties——主要助手</b>根据所选内容显示文档或对象的设置以及Quick Actions。其他面板在Window菜单中。</div>
+    <div><b>画板</b>一个文件中最多1000个；顺序 = PDF页面顺序；Fit to Artwork Bounds、Rearrange All。</div>
+    <div><b>正确开始</b>印刷：mm、CMYK、出血3 mm、300 ppi。屏幕：px、RGB、72 ppi、Pixel Preview。</div>
+    <div><b>安全交付</b>使用Create Outlines副本或File → Package；保留原始可编辑文件。</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>你在本课中的成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在此浏览器中。请读完所有章节并完成练习。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的个人笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="07_Adobe_Photoshop_dasturida_banner_dizayni.html"><small>← 上一课</small><b>第7讲：在Adobe Photoshop中设计横幅</b></a><a class="next" href="09_Adobe_Illustrator_dasturida_qurilmalar_qatori_hamda_ular_bil.html"><small>下一课 →</small><b>第9讲：Adobe Illustrator的工具栏及其使用</b></a></nav>
+<footer class="foot">依据Djuraboyev M.K.、Hakimov B.M.编写的教材《计算机图形学》· 安集延国立大学 · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'节'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 节'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'测验','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>错误。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一题'); var nextBtn=el('button','btn sm primary','下一题 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'下一题 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'测验'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'太棒了！你已经很好地掌握了本主题。':p>=71?'成绩不错。请重新看看做错的题。':p>=56?'成绩一般。请再读一遍本主题。':'请重新阅读本主题，再做一次测验。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 题正确（共'+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩：'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'对 / 错','这个说法正确吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">正确</button><button class="btn sm" type="button" data-v="0">错误</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'正确':'错误')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'对/错'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 重来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'配对','找出配对');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','点击左列中的一项，再点击右列中与之对应的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列中选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','按正确顺序排列');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项，或用↑ ↓按钮把它们排成正确的顺序，然后点击“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太好了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新调整标红的项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>所有快捷键列表</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">是哪个按键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确：<b>'+right+'</b> / '+total+'</span><span>连续答对：<b>'+streak+'</b></span><span>纪录：<b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面图','点击圆点来学习');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图片上带编号的圆点——这里会显示每个元素的作用。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','找到你的版本');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在点名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如：7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的版本——序号'+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'（列表循环重复计算）对应版本'+(k+1)+'。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('版本',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('版本',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存……'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读章节</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">实验任务</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每项实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在此浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确：<b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'实验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>实验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手做</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解释</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习效果会更好。仍然要打开解释吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

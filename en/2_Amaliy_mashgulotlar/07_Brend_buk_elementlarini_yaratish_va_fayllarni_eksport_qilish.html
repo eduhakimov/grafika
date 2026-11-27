@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical class 7. Creating brand book elements and exporting files — Computer Graphics</title>
+<meta name="description" content="You already have a logo — now you will turn it into a “law”: build an 8-page mini brand book, set the clear space and the minimum size, work with Global colors, and hand the client a tidy brand package in AI, EPS, SVG, PDF and PNG formats.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ai">
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "practical", "num": 7, "prog": "ai", "title": "Creating brand book elements and exporting files", "lead": "You already have a logo — now you will turn it into a “law”: build an 8-page mini brand book, set the clear space and the minimum size, work with Global colors, and hand the client a tidy brand package in AI, EPS, SVG, PDF and PNG formats.", "duration": "2 academic hours (80 minutes)", "goals": ["you can build the 8 pages of a mini brand book and plan the content of each", "you can set the clear space with the “X” unit and the minimum size in mm and px", "you can create horizontal, vertical, symbol-only, monochrome and reversed versions of a logo", "you can work with Global colors and Color Group in the Swatches panel and document CMYK/RGB/HEX/Pantone values", "you can correctly export a brand package in AI, EPS, SVG, PDF and PNG and name the files in an orderly way"], "plan": ["Brand book structure and main sections", "Logo versions and usage rules", "Sample task: creating an 8-page mini brand book", "Exporting brand files as AI, EPS, SVG and PDF"], "equipment": "A personal computer (Windows 10/11 or macOS), Adobe Creative Cloud apps (Photoshop, Illustrator, InDesign) or CorelDRAW Graphics Suite, a mouse or graphics tablet, and the image and font files provided for the lesson.", "file": "07_Brend_buk_elementlarini_yaratish_va_fayllarni_eksport_qilish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ai</span><span>Computer Graphics</span></a>
+  <span class="crumb">/ Practical class / Practical class 7</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Change theme color" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Mastery: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Practical class · Adobe Illustrator</span>
+  <h1>Creating brand book elements and exporting files</h1>
+  <p class="lead">You already have a logo — now you will turn it into a “law”: build an 8-page mini brand book, set the clear space and the minimum size, work with Global colors, and hand the client a tidy brand package in AI, EPS, SVG, PDF and PNG formats.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Practical class 7</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">🛠 <b>Adobe Illustrator</b></span>
+    <span class="chip">🎓 60610100 – Information Systems and Technologies</span>
+  </div>
+  <div class="num">07</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Lesson goal and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can build the 8 pages of a mini brand book and plan the content of each</li><li>you can set the clear space with the “X” unit and the minimum size in mm and px</li><li>you can create horizontal, vertical, symbol-only, monochrome and reversed versions of a logo</li><li>you can work with Global colors and Color Group in the Swatches panel and document CMYK/RGB/HEX/Pantone values</li><li>you can correctly export a brand package in AI, EPS, SVG, PDF and PNG and name the files in an orderly way</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>Brand book structure and main sections</li><li>Logo versions and usage rules</li><li>Sample task: creating an 8-page mini brand book</li><li>Exporting brand files as AI, EPS, SVG and PDF</li></ol></div></div><div class="callout note"><span class="ct">Required equipment and software</span><p>A personal computer (Windows 10/11 or macOS), Adobe Creative Cloud apps (Photoshop, Illustrator, InDesign) or CorelDRAW Graphics Suite, a mouse or graphics tablet, and the image and font files provided for the lesson.</p></div></section>
+<style>
+  [id^="a07-"] .controls,[id^="a07-"] .stage{min-width:0}
+  [id^="a07-"] select{max-width:100%;width:100%;min-width:0}
+  [id^="a07-"] .ctrl{min-width:0}
+  .a07-fmt label span{min-width:0;overflow-wrap:anywhere}
+  #a07-exp-out{min-width:0;overflow-wrap:anywhere}
+  .sec code{overflow-wrap:anywhere;word-break:break-word}
+  .a07-svg{width:100%;height:auto;display:block}
+  .a07-status{font:500 .8rem var(--f-mono);color:var(--text-2);padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);line-height:1.55}
+  .a07-chk{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--text-2);cursor:pointer}
+  .a07-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .a07-sw .s{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+  .a07-sw .s i{display:block;height:64px}
+  .a07-sw .s div{padding:8px 10px;font:500 .74rem/1.55 var(--f-mono);color:var(--text-2)}
+  .a07-sw .s b{display:block;font:700 .86rem var(--f-body);color:var(--text);margin-bottom:2px}
+  .a07-tree{font:500 .82rem/1.75 var(--f-mono);background:#1E1E1E;color:#D8D8D8;border-radius:12px;padding:12px 14px;overflow-x:auto;white-space:pre}
+  .a07-tree b{color:#FF9A00}
+  .a07-fmt{display:grid;gap:8px}
+  .a07-fmt label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.9rem}
+  .a07-fmt label.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+  .a07-fmt small{display:block;color:var(--muted);font-size:.8rem}
+  .a07-badge{display:inline-block;padding:2px 8px;border-radius:7px;font:700 .72rem var(--f-mono);margin:2px 4px 2px 0}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Key terms</h2>
+  <p class="lead-p">4 terms from the textbook and 5 more concepts you will meet in work all the time. Click a card — the definition is on the back.</p>
+  <div class="w-flip" data-title="9 terms"><script type="application/json">
+  [
+   {"t":"Brend-buk","d":"A guide that gathers the elements of a brand's visual identity and the rules for using them."},
+   {"t":"Clear space","d":"The empty area around a logo that other elements must not enter. Usually measured in “X” units."},
+   {"t":"Brand color","d":"A color tied to the brand, with exact <b>CMYK, RGB, HEX and Pantone</b> values."},
+   {"t":"Brand package","d":"A set of ready-made files of the logo and other elements in various formats."},
+   {"t":"“X” unit","d":"An element of the logo (for example, the height of the initial letter) — the clear space and proportions are given in this unit, so the ratio is preserved at any scale."},
+   {"t":"Minimal oʻlcham","d":"The smallest size at which the logo stays legible: in print usually <b>15–20 mm</b>, on screen <b>24–32 px</b>."},
+   {"t":"Global color","d":"A color marked “Global” in Illustrator's Swatches panel: if you change it, every object in the document updates instantly."},
+   {"t":"Color Group","d":"A folder of colors in the Swatches panel — it gathers the brand colors into one group."},
+   {"t":"Asset Export","d":"<span class='menu'>Window → Asset Export</span> — a panel that exports logo versions in several formats and sizes at once."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Brend-buk tuzilmasi" data-sub="7.1-mavzu">
+  <h2>Brand book structure and main sections</h2>
+  <p>Lecture 10 covered the purpose and contents of a brand book. A quick reminder: a brand book is the brand's “constitution”. Any designer, print shop or social media specialist who opens it knows how to place the logo and which colors and fonts to use without asking you. The brand books of big companies run to 100+ pages, but <b>for a study project the shortened 8-page structure below is enough</b>:</p>
+
+  <div class="table-wrap"><div class="cap">Table 7.1. Mini brand book structure</div>
+  <table><thead><tr><th>Page</th><th>Content</th></tr></thead><tbody>
+    <tr><td><b>1. Cover</b></td><td>Brand name, logo, brand book version and year</td></tr>
+    <tr><td><b>2. About the brand</b></td><td>Mission, values, audience, brand character (3–5 words)</td></tr>
+    <tr><td><b>3. Logo</b></td><td>Main version, construction and clear space</td></tr>
+    <tr><td><b>4. Logo versions</b></td><td>Horizontal, vertical, symbol, monochrome, reversed; minimum size</td></tr>
+    <tr><td><b>5. Incorrect use</b></td><td>Stretching, changing colors, adding a shadow and other prohibitions</td></tr>
+    <tr><td><b>6. Brand colors</b></td><td>Primary and secondary colors: CMYK, RGB, HEX, Pantone</td></tr>
+    <tr><td><b>7. Typography</b></td><td>Heading and text fonts, hierarchy of sizes</td></tr>
+    <tr><td><b>8. Application examples</b></td><td>Business card, letterhead, social media post, clothing or packaging</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 490" role="img" aria-label="Sample pages from a brand book">
+      <defs>
+        <linearGradient id="a07-cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F4C5C"/><stop offset="1" stop-color="#062C35"/></linearGradient>
+        <symbol id="a07-mark" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#E36414"/><path d="M8 38 Q30 14 52 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 46 Q30 28 46 46" fill="none" stroke="#FFD27A" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="20" r="4" fill="#fff"/></symbol>
+      </defs>
+      <g font-family="Segoe UI, sans-serif">
+        <!-- page 1 cover -->
+        <g transform="translate(16,14)"><rect width="184" height="130" rx="6" fill="url(#a07-cov)"/><use href="#a07-mark" x="70" y="22" width="44" height="44"/>
+          <text x="92" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" letter-spacing="1">IPAK YOʻLI</text><text x="92" y="104" text-anchor="middle" font-size="8.5" fill="#9FD3DE" letter-spacing="1.5">BRAND BOOK · v1.0 · 2026</text>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">1 · Cover</text></g>
+        <!-- page 2 about -->
+        <g transform="translate(212,14)"><rect width="184" height="130" rx="6" fill="#FFFBF5" stroke="#E9DFD0"/>
+          <text x="12" y="22" font-size="11" font-weight="800" fill="#0F4C5C">About the brand</text>
+          <rect x="12" y="32" width="72" height="4" rx="2" fill="#0F4C5C" opacity=".6"/><rect x="12" y="40" width="96" height="4" rx="2" fill="#0F4C5C" opacity=".3"/><rect x="12" y="48" width="84" height="4" rx="2" fill="#0F4C5C" opacity=".3"/>
+          <g font-size="8.5" font-weight="700"><rect x="12" y="66" width="52" height="18" rx="9" fill="#E36414"/><text x="38" y="78" text-anchor="middle" fill="#fff">reliable</text><rect x="68" y="66" width="52" height="18" rx="9" fill="#0F4C5C"/><text x="94" y="78" text-anchor="middle" fill="#fff">adventurous</text><rect x="124" y="66" width="48" height="18" rx="9" fill="#FFD27A"/><text x="148" y="78" text-anchor="middle" fill="#3A2A10">warm</text></g>
+          <circle cx="150" cy="108" r="12" fill="#0F4C5C" opacity=".15"/><circle cx="130" cy="108" r="12" fill="#E36414" opacity=".2"/><rect x="12" y="100" width="90" height="4" rx="2" fill="#0F4C5C" opacity=".3"/><rect x="12" y="108" width="70" height="4" rx="2" fill="#0F4C5C" opacity=".3"/>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">2 · About the brand</text></g>
+        <!-- page 3 logo construction -->
+        <g transform="translate(408,14)"><rect width="184" height="130" rx="6" fill="#fff" stroke="#E2E2E2"/>
+          <g stroke="#E8EEF2"><path d="M0 26 H184 M0 52 H184 M0 78 H184 M0 104 H184 M30 0 V130 M61 0 V130 M92 0 V130 M123 0 V130 M154 0 V130"/></g>
+          <rect x="44" y="30" width="96" height="66" fill="none" stroke="#E36414" stroke-dasharray="3 3"/>
+          <use href="#a07-mark" x="70" y="40" width="44" height="44"/>
+          <g font-size="9" fill="#E36414" font-weight="700"><text x="50" y="27">X</text><text x="134" y="105">X</text></g>
+          <path d="M44 100 h26 M44 97 v6 M70 97 v6" stroke="#E36414"/>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">3 · Logo</text></g>
+        <!-- page 4 versions -->
+        <g transform="translate(604,14)"><rect width="184" height="130" rx="6" fill="#fff" stroke="#E2E2E2"/>
+          <use href="#a07-mark" x="12" y="14" width="26" height="26"/><text x="44" y="32" font-size="11" font-weight="800" fill="#0F4C5C">IPAK YOʻLI</text>
+          <use href="#a07-mark" x="134" y="10" width="26" height="26"/><text x="147" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0F4C5C">IPAK YOʻLI</text>
+          <use href="#a07-mark" x="16" y="62" width="30" height="30"/>
+          <g transform="translate(70,62)"><circle cx="15" cy="15" r="14" fill="#1B1B1B"/><path d="M4 19 Q15 7 26 19" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+          <rect x="118" y="58" width="56" height="40" rx="4" fill="#0F4C5C"/><g transform="translate(131,63)"><circle cx="15" cy="15" r="14" fill="#fff"/><path d="M4 19 Q15 7 26 19" fill="none" stroke="#0F4C5C" stroke-width="2.5"/></g>
+          <text x="92" y="118" text-anchor="middle" font-size="8" fill="#888">min: 15 mm · 24 px</text>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">4 · Versions</text></g>
+        <!-- page 5 misuse -->
+        <g transform="translate(16,190)"><rect width="184" height="130" rx="6" fill="#fff" stroke="#E2E2E2"/>
+          <g transform="translate(14,16)"><use href="#a07-mark" x="0" y="0" width="44" height="26" preserveAspectRatio="none"/><path d="M0 0 L44 26 M44 0 L0 26" stroke="#E03131" stroke-width="2"/></g>
+          <g transform="translate(70,10)"><use href="#a07-mark" x="0" y="0" width="34" height="34" transform="rotate(25 17 17)"/><path d="M0 0 L34 34 M34 0 L0 34" stroke="#E03131" stroke-width="2"/></g>
+          <g transform="translate(124,10)"><circle cx="17" cy="17" r="16" fill="#7B2CBF"/><path d="M0 0 L34 34 M34 0 L0 34" stroke="#E03131" stroke-width="2"/></g>
+          <g transform="translate(14,66)"><use href="#a07-mark" x="4" y="4" width="34" height="34" opacity=".3"/><use href="#a07-mark" x="0" y="0" width="34" height="34"/><path d="M0 0 L38 38 M38 0 L0 38" stroke="#E03131" stroke-width="2"/></g>
+          <g transform="translate(70,66)"><rect width="40" height="40" fill="#F06595"/><rect x="20" width="20" height="20" fill="#74C0FC"/><rect y="20" width="20" height="20" fill="#FFD43B"/><use href="#a07-mark" x="5" y="5" width="30" height="30"/><path d="M0 0 L40 40 M40 0 L0 40" stroke="#E03131" stroke-width="2"/></g>
+          <g transform="translate(130,66)"><circle cx="17" cy="20" r="16" fill="none" stroke="#E36414" stroke-width="3"/><path d="M0 2 L34 38 M34 2 L0 38" stroke="#E03131" stroke-width="2"/></g>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">5 · Incorrect use</text></g>
+        <!-- page 6 colors -->
+        <g transform="translate(212,190)"><rect width="184" height="130" rx="6" fill="#fff" stroke="#E2E2E2"/>
+          <rect x="10" y="10" width="78" height="72" rx="4" fill="#0F4C5C"/><rect x="96" y="10" width="78" height="72" rx="4" fill="#E36414"/>
+          <rect x="10" y="88" width="50" height="26" rx="4" fill="#FFD27A"/><rect x="66" y="88" width="50" height="26" rx="4" fill="#FFFBF5" stroke="#E9DFD0"/><rect x="122" y="88" width="52" height="26" rx="4" fill="#2B2B2B"/>
+          <g font-size="6.8" fill="#fff" font-family="Consolas, monospace"><text x="15" y="58">C100 M50 Y40 K40</text><text x="15" y="68">#0F4C5C</text><text x="15" y="77">PMS 3165 C</text><text x="101" y="58">C0 M70 Y95 K5</text><text x="101" y="68">#E36414</text><text x="101" y="77">PMS 1595 C</text></g>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">6 · Brand colors</text></g>
+        <!-- page 7 typography -->
+        <g transform="translate(408,190)"><rect width="184" height="130" rx="6" fill="#fff" stroke="#E2E2E2"/>
+          <text x="12" y="44" font-size="34" font-weight="800" fill="#0F4C5C" font-family="Georgia, serif">Aa</text><text x="70" y="26" font-size="9" fill="#555">Heading font</text><text x="70" y="40" font-size="12" font-weight="700" fill="#0F4C5C" font-family="Georgia, serif">Playfair Display</text>
+          <text x="12" y="70" font-size="20" fill="#E36414">Aa</text><text x="48" y="64" font-size="9" fill="#555">Text font</text><text x="48" y="76" font-size="11" fill="#333">Inter / Montserrat</text>
+          <g fill="#0F4C5C"><rect x="12" y="88" width="64" height="7" rx="2"/><rect x="12" y="99" width="46" height="6" rx="2" opacity=".8"/><rect x="12" y="109" width="34" height="5" rx="2" opacity=".6"/><rect x="12" y="118" width="24" height="4" rx="2" opacity=".45"/></g>
+          <g font-size="7.5" fill="#888" font-family="Consolas, monospace"><text x="84" y="95">48 pt</text><text x="64" y="105">32 / 24 pt</text><text x="52" y="114">16 pt</text><text x="42" y="122">12 pt</text></g>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">7 · Typography</text></g>
+        <!-- page 8 mockups -->
+        <g transform="translate(604,190)"><rect width="184" height="130" rx="6" fill="#F1F3F5" stroke="#E2E2E2"/>
+          <g transform="translate(10,16) rotate(-6)"><rect width="72" height="40" rx="3" fill="#0F4C5C"/><use href="#a07-mark" x="6" y="8" width="22" height="22"/><text x="32" y="22" font-size="7" font-weight="800" fill="#fff">IPAK YOʻLI</text></g>
+          <rect x="96" y="8" width="58" height="80" rx="2" fill="#fff" stroke="#DDD"/><use href="#a07-mark" x="101" y="13" width="14" height="14"/><g fill="#CCC"><rect x="101" y="34" width="44" height="3"/><rect x="101" y="40" width="40" height="3"/><rect x="101" y="46" width="44" height="3"/><rect x="101" y="52" width="30" height="3"/></g><rect x="96" y="82" width="58" height="6" fill="#E36414"/>
+          <rect x="18" y="66" width="56" height="56" rx="6" fill="#E36414"/><use href="#a07-mark" x="34" y="72" width="24" height="24"/><text x="46" y="110" text-anchor="middle" font-size="6" font-weight="700" fill="#fff">Samarqand</text>
+          <path d="M120 96 l12 -6 h20 l12 6 -6 10 -4 -2 v22 h-24 v-22 l-4 2z" fill="#0F4C5C"/><use href="#a07-mark" x="134" y="100" width="12" height="12"/>
+          <text x="92" y="150" text-anchor="middle" font-size="13" class="svg-muted">8 · Application examples</text></g>
+      </g>
+      <text x="400" y="378" text-anchor="middle" font-size="14" class="svg-muted">Format: 297 × 210 mm (A4 landscape), 8 artboards, 12-column grid, a single running footer</text>
+      <g transform="translate(150,394)">
+        <rect width="500" height="86" rx="12" class="svg-surface svg-stroke"/>
+        <text x="20" y="28" font-size="14" font-weight="700" class="svg-text">Repeated on every page:</text>
+        <rect x="20" y="42" width="460" height="28" rx="6" fill="none" class="svg-stroke" stroke-dasharray="5 4"/>
+        <text x="32" y="61" font-size="13" class="svg-muted">IPAK YOʻLI · Brand book v1.0</text><text x="468" y="61" text-anchor="end" font-size="13" class="svg-muted">3 / 8</text>
+        <text x="250" y="61" text-anchor="middle" font-size="13" style="fill:var(--accent)">← running footer →</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 7.1.</b> Sample brand book pages (using the “Ipak Yoʻli” travel agency as an example)</figcaption>
+  </figure>
+
+  <div class="callout info"><span class="ct">Why this particular order?</span><p>The pages go “from general to specific”: first who the brand is (1–2), then its face — the logo (3–5), then the “building materials” — color and type (6–7), and finally how it all works together (8). A person who reads in this order can create the business card on page 8 on their own.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Logotip versiyalari va qoidalar" data-sub="7.2-mavzu">
+  <h2>Logo versions and usage rules</h2>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">X</div><h4>Clear space</h4><p>It is usually measured by an element of the logo (for example, the height of the initial letter <b>“X”</b>) – whatever scale the logo is at, this <b>keeps the proportion</b>. If you write “10 mm”, it ends up too small on a banner and too big on a business card; “1X” is always right.</p></div>
+    <div class="feature"><div class="ic">↘</div><h4>Minimum size</h4><p>The smallest size at which the logo stays legible: <b>in print usually 15–20 mm</b>, <b>on screen 24–32 px</b>. Below that, thin lines and letters “stick together”.</p></div>
+    <div class="feature"><div class="ic">◐</div><h4>Monochrome and reversed</h4><p>Monochrome — for <b>printing in a single color</b> (stamp, engraving, fax, newspaper). Reversed — for use <b>on a dark background</b> (a white logo).</p></div>
+    <div class="feature"><div class="ic">⊘</div><h4>Prohibitions</h4><p>It is not permitted to <b>stretch or rotate the logo, change its colors, add an outline or shadow, or place it on a busy background</b>, and the brand book shows this <b>with pictures</b>.</p></div>
+  </div>
+
+  <div class="widget" id="a07-logo">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Brand book element builder: logo</span></div>
+    <p class="w-desc">Choose a version and a background, turn on the clear space (“X” unit), and shrink the size to find the minimum limit. The “Don't” buttons show the mistakes from page 5 of the brand book — read why each one is not allowed.</p>
+    <div class="demo">
+      <div class="stage" id="a07-logo-stage" style="min-height:300px;transition:background .3s"><svg id="a07-logo-svg" class="a07-svg" viewBox="0 0 400 300" role="img" aria-label="Logo builder"></svg></div>
+      <div class="controls">
+        <div class="seg" id="a07-lv"><button class="on" data-v="h">Horizontal</button><button data-v="v">Vertical</button><button data-v="m">Symbol</button><button data-v="mono">Monochrome</button><button data-v="inv">Reversed</button></div>
+        <div class="seg" id="a07-lbg"><button class="on" data-b="#FFFFFF">White background</button><button data-b="#F4EDE1">Cream</button><button data-b="#0F4C5C">Dark brand color</button><button data-b="photo">Busy</button></div>
+        <label class="a07-chk"><input type="checkbox" id="a07-lx" checked> Clear space (1X) and measurement lines</label>
+        <div class="ctrl"><label>Logo width <output id="a07-ls-o"></output></label><input id="a07-ls" type="range" min="8" max="90" value="60"></div>
+        <div class="row" id="a07-lmis" style="gap:6px"><button class="btn sm" type="button" data-m="stretch">Stretch</button><button class="btn sm" type="button" data-m="rot">Rotate</button><button class="btn sm" type="button" data-m="color">Color</button><button class="btn sm" type="button" data-m="shadow">Shadow</button><button class="btn sm" type="button" data-m="stroke">Outline</button></div>
+        <div class="a07-status" id="a07-lst"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('a07-logo-svg'),stage=document.getElementById('a07-logo-stage'),st=document.getElementById('a07-lst'),lx=document.getElementById('a07-lx'),ls=document.getElementById('a07-ls'),lso=document.getElementById('a07-ls-o');
+    var S={v:'h',bg:'#FFFFFF',mis:null};
+    var BR={teal:'#0F4C5C',or:'#E36414',sand:'#FFD27A'};
+    var MIS={stretch:'<b>Stretching is prohibited:</b> if the proportions are broken, the symbol and letters turn into a different shape — the brand is no longer recognizable. Scale proportionally only, holding <kbd>Shift</kbd>.',
+      rot:'<b>Rotating is prohibited:</b> the logo always sits on the horizontal axis. A tilted logo looks “accidental” and lowers trust.',
+      color:'<b>Changing the color is prohibited:</b> only the brand colors from page 6 or the monochrome/reversed versions are used.',
+      shadow:'<b>Adding a shadow is prohibited:</b> effects make the logo look “cheap” and print dirty.',
+      stroke:'<b>Adding an outline is prohibited:</b> an extra outline thickens the shape and makes letters stick together at small sizes.'};
+    function mark(c1,c2,c3){ return '<circle cx="30" cy="30" r="28" fill="'+c1+'"/><path d="M8 38 Q30 14 52 38" fill="none" stroke="'+c2+'" stroke-width="5" stroke-linecap="round"/><path d="M14 46 Q30 28 46 46" fill="none" stroke="'+c3+'" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="20" r="4" fill="'+c2+'"/>'; }
+    function draw(){
+      var photo=S.bg==='photo'; stage.style.background=photo?'conic-gradient(from 30deg,#F06595,#74C0FC,#FFD43B,#63E6BE,#B197FC,#F06595)':S.bg;
+      var dark=S.bg==='#0F4C5C'||S.v==='inv';
+      if(S.v==='inv'&&S.bg!=='#0F4C5C'&&!photo){ stage.style.background='#0F4C5C'; dark=true; }
+      var c1=BR.or,c2='#fff',c3=BR.sand,tc=dark?'#FFFFFF':BR.teal;
+      if(S.v==='mono'){ c1=dark?'#fff':'#1B1B1B'; c2=dark?'#1B1B1B':'#fff'; c3=c2; tc=dark?'#fff':'#1B1B1B'; }
+      if(S.v==='inv'){ c1='#fff'; c2=BR.teal; c3=BR.teal; tc='#fff'; }
+      if(S.mis==='color'){ c1='#7B2CBF'; tc='#2B8A3E'; }
+      var w=+ls.value; if(S.mis&&w<50) w=60; // taqiq namoyishi uchun koʻrinadigan oʻlcham
+      var g='', W, H, X=20; // X unit in local units
+      if(S.v==='h'||S.v==='mono'||S.v==='inv'){ g='<g>'+mark(c1,c2,c3)+'</g><text x="72" y="30" font-size="25" font-weight="800" fill="'+tc+'" font-family="Segoe UI, Arial, sans-serif" letter-spacing="1">IPAK YOʻLI</text><text x="73" y="49" font-size="9.5" fill="'+tc+'" opacity=".8" font-family="Segoe UI, Arial, sans-serif" letter-spacing="3.2">TRAVEL AGENCY</text>'; W=232; H=60; }
+      if(S.v==='v'){ g='<g transform="translate(56,0)">'+mark(c1,c2,c3)+'</g><text x="86" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="'+tc+'" font-family="Segoe UI, Arial, sans-serif">IPAK YOʻLI</text><text x="86" y="104" text-anchor="middle" font-size="8.5" fill="'+tc+'" opacity=".8" font-family="Segoe UI, Arial, sans-serif" letter-spacing="2.4">TRAVEL AGENCY</text>'; W=172; H=106; }
+      if(S.v==='m'){ g=mark(c1,c2,c3); W=60; H=60; X=12; }
+      var maxW=S.v==='m'?150:300, k=(w/90)*maxW/W; var gw=W*k, gh=H*k, ox=200-gw/2, oy=150-gh/2;
+      var tr='translate('+ox+' '+oy+') scale('+k+')';
+      if(S.mis==='stretch') tr='translate('+(200-gw*0.7)+' '+(150-gh*0.35)+') scale('+(k*1.4)+' '+(k*0.7)+')';
+      if(S.mis==='rot') tr='rotate(-14 200 150) '+tr;
+      var s='<defs><filter id="a07-lsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="4" dy="5" stdDeviation="3" flood-opacity=".55"/></filter></defs>';
+      if(lx.checked&&!S.mis){ var p=X*k; s+='<rect x="'+(ox-p)+'" y="'+(oy-p)+'" width="'+(gw+2*p)+'" height="'+(gh+2*p)+'" fill="none" stroke="#E03131" stroke-width="1.2" stroke-dasharray="5 4"/>'+
+        '<rect x="'+(ox-p)+'" y="'+(oy-p)+'" width="'+p+'" height="'+p+'" fill="#E03131" fill-opacity=".14"/><text x="'+(ox-p/2)+'" y="'+(oy-p/2+4)+'" text-anchor="middle" font-size="'+Math.max(9,Math.min(14,p*.6))+'" fill="#E03131" font-weight="700" font-family="Segoe UI,sans-serif">X</text>'+
+        '<rect x="'+(ox+gw)+'" y="'+(oy+gh)+'" width="'+p+'" height="'+p+'" fill="#E03131" fill-opacity=".14"/><text x="'+(ox+gw+p/2)+'" y="'+(oy+gh+p/2+4)+'" text-anchor="middle" font-size="'+Math.max(9,Math.min(14,p*.6))+'" fill="#E03131" font-weight="700" font-family="Segoe UI,sans-serif">X</text>'+
+        '<path d="M'+ox+' '+(oy+gh+p+10)+' H'+(ox+gw)+' M'+ox+' '+(oy+gh+p+5)+' v10 M'+(ox+gw)+' '+(oy+gh+p+5)+' v10" stroke="'+(dark?'#fff':'#495057')+'" stroke-width="1"/><text x="'+(ox+gw/2)+'" y="'+(oy+gh+p+24)+'" text-anchor="middle" font-size="11" fill="'+(dark?'#fff':'#495057')+'" font-family="Segoe UI,sans-serif">'+w+' mm</text>'; }
+      s+='<g transform="'+tr+'"'+(S.mis==='shadow'?' filter="url(#a07-lsh)"':'')+(S.mis==='stroke'?' stroke="#E03131" stroke-width="'+(2.5/k)+'" paint-order="stroke"':'')+'>'+g+'</g>';
+      if(S.mis) s+='<g><circle cx="368" cy="32" r="20" fill="#E03131"/><path d="M358 22 l20 20 M378 22 l-20 20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>';
+      svg.innerHTML=s;
+      var px=Math.round(w/25.4*96); lso.textContent=w+' mm ≈ '+px+' px';
+      var minMM=S.v==='m'?10:15;
+      var msg='';
+      if(S.mis) msg=MIS[S.mis];
+      else { msg='<b>'+({h:'Horizontal (main)',v:'Vertical',m:'Symbol only',mono:'Monoxrom',inv:'Inversiya'})[S.v]+'</b> version. ';
+        msg+=({h:'Used most often: letterhead, website header, business card.',v:'Near-square spaces: poster center, clothing, packaging.',m:'Small spaces: app icon, favicon, social media avatar.',mono:'Single-color printing: stamp, engraving, newspaper.',inv:'Dark background: a brand-colored background, a night banner.'})[S.v];
+        if(w<minMM) msg+=' <br><span style="color:var(--bad)"><b>⚠ Below the minimum size!</b> In print, do not make it smaller than '+minMM+' mm — the text becomes unreadable.</span>';
+        else if(w<=20) msg+=' <br><span style="color:var(--warn)">At the minimum size limit (print: 15–20 mm, screen: 24–32 px).</span>';
+        if(S.bg==='photo') msg+=' <br><span style="color:var(--bad)"><b>⚠ A busy background is prohibited</b> — the logo blends into the background. Choose a plain or calm background.</span>';
+        if(S.bg==='#0F4C5C'&&S.v==='h') msg+=' <br><span style="color:var(--warn)">On a dark background, use <b>Reversed</b> instead of the main version.</span>'; }
+      st.innerHTML=msg;
+      [].forEach.call(document.querySelectorAll('#a07-lmis button'),function(b){b.classList.toggle('primary',b.dataset.m===S.mis);});
+    }
+    function seg(id,cb){ [].forEach.call(document.querySelectorAll('#'+id+' button'),function(b){ b.onclick=function(){ [].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);}); cb(b); S.mis=null; draw(); }; }); }
+    seg('a07-lv',function(b){S.v=b.dataset.v;}); seg('a07-lbg',function(b){S.bg=b.dataset.b;});
+    [].forEach.call(document.querySelectorAll('#a07-lmis button'),function(b){ b.onclick=function(){ S.mis=S.mis===b.dataset.m?null:b.dataset.m; draw(); }; });
+    lx.onchange=draw; ls.oninput=draw; draw();
+  })();
+  </script>
+
+  <div class="dodont">
+    <div class="do"><h4>Do</h4><ul><li>Use only the ready-made versions from the brand book</li><li>Scale proportionally (<kbd>Shift</kbd>)</li><li>Leave the clear space (1X) empty</li><li>On a dark background — reversed; in single-color printing — monochrome</li><li>Do not go below the minimum size</li></ul></div>
+    <div class="dont"><h4>Don't</h4><ul><li>Stretching or squashing</li><li>Rotating, skewing</li><li>Changing the colors</li><li>Adding an outline or shadow</li><li>Placing it on a busy photo</li></ul></div>
+  </div>
+
+  <div class="w-tf" data-title="Quick check"><script type="application/json">
+  [{"s":"Giving the clear space in millimeters (for example, 10 mm) is better than the “X” unit.","a":false,"e":"The “X” unit scales together with the logo, so the ratio is preserved at any size."},
+   {"s":"In print, the minimum size of a logo is usually 15–20 mm.","a":true,"e":"And on screen, 24–32 px."},
+   {"s":"The reversed version is intended for use on a dark background.","a":true,"e":"Monochrome is for single-color printing (stamp, engraving)."},
+   {"s":"If the logo looks good, you can add a soft shadow to it.","a":false,"e":"Adding a shadow or outline is prohibited in the brand book."}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="7.3-mavzu">
+  <h2>Sample task: creating an 8-page mini brand book</h2>
+  <p>The steps below explain the 8 points in the book in detail. After finishing each step, click “Done” — your progress is saved in the results panel.</p>
+  <div class="timer" data-min="50" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">1. Brand and brief</div>
+      <p>Choose a brand you created in earlier lessons or one your teacher gave you (for example, the <b>“Ipak Yoʻli”</b> travel agency). Write <b>the brief on one page</b>: <b>activity</b> (what it does), <b>audience</b> (who it is for: age, interests), <b>character</b> (3–5 words: for example, “reliable, adventurous, warm”). These words later become your “compass” when choosing colors and fonts.</p></div></li>
+    <li><div class="st-card"><div class="st-title">2. Document: 8 artboards, grid, running footer</div>
+      <p>In Illustrator, go to <span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>): Width <b>297 mm</b>, Height <b>210 mm</b> (A4 landscape), Artboards — <b>8</b>, Color Mode — <b>CMYK</b>, Raster Effects — 300 ppi.</p>
+      <p>Prepare a <b>12-column grid</b> for the brand book pages: on the first artboard, draw a rectangle inside the margins (for example, 15 mm) and get the columns with <span class="menu">Object → Path → Split Into Grid</span> (Columns: 12, Gutter: 5 mm), then <span class="menu">View → Guides → Make Guides</span> (<kbd>Ctrl</kbd>+<kbd>5</kbd>). Create a single <b>running footer</b> (brand name, “Brand book v1.0”, page number) and place it on all artboards with <span class="menu">Edit → Paste on All Artboards</span> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>V</kbd>).</p></div></li>
+    <li><div class="st-card"><div class="st-title">3. Logo construction and clear space</div>
+      <p>On artboard 3, build and show <b>the main version of the logo on the grid</b>: which circles and angles the symbol is made of (guide lines thin and gray). Mark <b>the clear space with the “X” unit</b> — for example, X = the height of the initial letter; draw a dashed frame 1X thick around the logo and add <b>measurement lines</b>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">4. Versions and minimum size</div>
+      <p>Create <b>horizontal, vertical, symbol-only, monochrome and reversed</b> versions of the logo. <b>Test the minimum size</b>: place the logo at widths of 30, 20, 15 and 10 mm and print it (or view it on screen at 100 % scale), find the size at which it stops being legible — and write that value on page 4.</p></div></li>
+    <li><div class="st-card"><div class="st-title">5. Brand colors — Global</div>
+      <p>In the <b>Swatches</b> panel, save the brand colors as <b>Global colors</b> (New Swatch → the <b>Global</b> checkbox) and combine them into a <b>Color Group</b> (select the colors, then the folder icon — New Color Group). Write the <b>CMYK, RGB, HEX</b> values for each color; find the <b>Pantone</b> equivalent through <span class="menu">Swatch Libraries → Color Books</span> (for example, PANTONE+ Solid Coated).</p></div></li>
+    <li><div class="st-card"><div class="st-title">6. Typography</div>
+      <p>On the typography page, place <b>two typefaces</b> (for headings and for text), <b>a scale of sizes</b> (for example, <b>48/32/24/16/12 pt</b>) and <b>a sample text</b>. Next to each level, write its role: H1, H2, H3, body text, caption.</p></div></li>
+    <li><div class="st-card"><div class="st-title">7. Application examples</div>
+      <p>On the application examples page, create layouts for a <b>business card (90×50 mm)</b>, a <b>letterhead</b> (A4) and an <b>Instagram post</b> (1080×1080 px). Use only the colors, fonts and logo versions from the brand book — this is the “test”: if you have to invent something extra, the brand book is not complete.</p></div></li>
+    <li><div class="st-card"><div class="st-title">8. Saving as PDF</div>
+      <p>Save the document as a PDF: <span class="menu">File → Save a Copy → Adobe PDF</span>, Preset: <b>[High Quality Print]</b>. If you turn off “Preserve Illustrator Editing Capabilities”, the file size gets smaller.</p></div></li>
+  </ol>
+
+  <div class="callout tip"><span class="ct">Practical tip</span><p><b>Use Global colors:</b> double-click a color in the Swatches panel and turn on the <b>Global</b> checkbox. If you later need to adjust the brand color slightly, it <b>updates instantly</b> on every object in the whole document. A Global color is marked in Swatches with a white triangle in the corner.</p></div>
+
+  <div class="widget" id="a07-glob">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Global color and brand color card</span></div>
+    <p class="w-desc">Change the main brand color. If <b>Global</b> is on, all layouts (business card, post, letterhead) update instantly; if it is off — only a newly drawn object does. Below, the CMYK, RGB, HEX and approximate Pantone values for each color are calculated automatically.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:250px;background:#E9ECEF"><svg id="a07-glob-svg" class="a07-svg" viewBox="0 0 400 250" role="img" aria-label="Global color sample"></svg></div>
+      <div class="controls">
+        <div class="row"><label class="a07-chk">Primary color <input type="color" id="a07-g1" value="#0f4c5c"></label><label class="a07-chk">Accent <input type="color" id="a07-g2" value="#e36414"></label></div>
+        <label class="a07-chk"><input type="checkbox" id="a07-gg" checked> Global swatch (Swatch Options → Global)</label>
+        <div class="row"><button class="btn sm" type="button" id="a07-gr">↺ Original colors</button></div>
+        <div class="a07-status" id="a07-gst"></div>
+      </div>
+    </div>
+    <div class="a07-sw" id="a07-gsw" style="margin-top:14px"></div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('a07-glob-svg'),g1=document.getElementById('a07-g1'),g2=document.getElementById('a07-g2'),gg=document.getElementById('a07-gg'),st=document.getElementById('a07-gst'),sw=document.getElementById('a07-gsw');
+    var PMS=[['PMS 3165 C','#00505C'],['PMS 1595 C','#D45D00'],['PMS 7406 C','#F1C400'],['PMS 286 C','#0033A0'],['PMS 485 C','#DA291C'],['PMS 355 C','#009639'],['PMS 2685 C','#330072'],['PMS 7462 C','#00558C'],['PMS 151 C','#FF8200'],['PMS 7527 C','#D6D2C4'],['PMS Black 6 C','#101820'],['PMS 3272 C','#00A499'],['PMS 213 C','#E31C79'],['PMS 7741 C','#44883E'],['PMS 1235 C','#FFB81C']];
+    var applied={p:g1.value,a:g2.value};
+    function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];}
+    function cmyk(r){ var R=r[0]/255,G=r[1]/255,B=r[2]/255,K=1-Math.max(R,G,B); if(K>=1) return [0,0,0,100]; return [(1-R-K)/(1-K),(1-G-K)/(1-K),(1-B-K)/(1-K),K].map(function(v){return Math.round(v*100);}); }
+    function pms(h){ var a=rgb(h),best=null,bd=1e9; PMS.forEach(function(p){ var b=rgb(p[1]),d=Math.pow(a[0]-b[0],2)*0.3+Math.pow(a[1]-b[1],2)*0.59+Math.pow(a[2]-b[2],2)*0.11; if(d<bd){bd=d;best=p;} }); return best[0]; }
+    function card(name,h){ var r=rgb(h),c=cmyk(r); return '<div class="s"><i style="background:'+h+'"></i><div><b>'+name+'</b>CMYK '+c.join(' / ')+'<br>RGB '+r.join(' / ')+'<br>HEX '+h.toUpperCase()+'<br>≈ '+pms(h)+'</div></div>'; }
+    function draw(){
+      var P=gg.checked?g1.value:applied.p, A=gg.checked?g2.value:applied.a, NP=g1.value;
+      var s='';
+      // business card
+      s+='<g transform="translate(16,20)"><rect width="180" height="100" rx="6" fill="'+P+'"/><circle cx="32" cy="34" r="16" fill="'+A+'"/><path d="M20 38 Q32 26 44 38" fill="none" stroke="#fff" stroke-width="3"/><text x="56" y="40" font-size="14" font-weight="800" fill="#fff" font-family="Segoe UI,sans-serif">IPAK YOʻLI</text><rect x="16" y="66" width="90" height="5" rx="2" fill="#fff" opacity=".7"/><rect x="16" y="76" width="70" height="5" rx="2" fill="#fff" opacity=".5"/><rect x="0" y="94" width="180" height="6" fill="'+A+'"/><text x="90" y="118" text-anchor="middle" font-size="11" fill="#495057" font-family="Segoe UI,sans-serif">Business card 90×50</text></g>';
+      // post
+      s+='<g transform="translate(214,12)"><rect width="170" height="170" rx="8" fill="'+A+'"/><rect x="14" y="14" width="142" height="100" rx="6" fill="'+P+'" opacity=".9"/><path d="M14 104 L60 60 L90 86 L120 56 L156 96 V114 H14Z" fill="#fff" opacity=".25"/><text x="85" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Segoe UI,sans-serif">Samarqand · 3 days</text><text x="85" y="158" text-anchor="middle" font-size="10" fill="#fff" font-family="Segoe UI,sans-serif">ipakyoli.uz</text><text x="85" y="186" text-anchor="middle" font-size="11" fill="#495057" font-family="Segoe UI,sans-serif">Instagram post</text></g>';
+      // letterhead
+      s+='<g transform="translate(30,146)"><rect width="140" height="90" rx="3" fill="#fff" stroke="#CED4DA"/><circle cx="18" cy="16" r="8" fill="'+A+'"/><text x="30" y="20" font-size="9" font-weight="800" fill="'+P+'" font-family="Segoe UI,sans-serif">IPAK YOʻLI</text><g fill="#DEE2E6"><rect x="10" y="34" width="110" height="4"/><rect x="10" y="42" width="120" height="4"/><rect x="10" y="50" width="100" height="4"/></g><rect x="0" y="82" width="140" height="8" fill="'+P+'"/></g>';
+      // new object always uses new color
+      s+='<g transform="translate(214,206)"><rect width="170" height="34" rx="17" fill="'+NP+'"/><text x="85" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Segoe UI,sans-serif">new object (button)</text></g>';
+      svg.innerHTML=s;
+      sw.innerHTML=card('Primary',g1.value)+card('Accent',g2.value)+card('Secondary · Sand','#FFD27A')+card('Neutral · Ink','#2B2B2B');
+      var changed=g1.value!==applied.p||g2.value!==applied.a;
+      st.innerHTML=gg.checked?'<b style="color:var(--ok)">Global on:</b> the color change updated instantly on every object in the document.':(changed?'<b style="color:var(--bad)">Global off:</b> the swatch changed, but the business card, post and letterhead painted earlier stayed in the old color — they have to be recolored one by one. Only the new object got the new color.':'Global is off. Now try changing the color.');
+      if(gg.checked) applied={p:g1.value,a:g2.value};
+    }
+    g1.oninput=g2.oninput=draw; gg.onchange=function(){ if(gg.checked) applied={p:g1.value,a:g2.value}; draw(); };
+    document.getElementById('a07-gr').onclick=function(){ g1.value='#0f4c5c'; g2.value='#e36414'; applied={p:g1.value,a:g2.value}; draw(); };
+    draw();
+  })();
+  </script>
+  <p style="font-size:.88rem;color:var(--muted)">Note: the Pantone value in the demo is the nearest color from a short list (approximate). In a real project, choose the Pantone equivalent from <span class="menu">Swatch Libraries → Color Books</span> in Illustrator or from the Pantone catalog (fan deck); remember that the color on screen and in print will differ.</p>
+
+  <div class="widget" id="a07-typo">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Typography page: two typefaces and a size scale</span></div>
+    <p class="w-desc">Choose a heading and text font pair and build the scale as 48/32/24/16/12 pt or with a mathematical ratio (a modular scale). A brand book should have exactly this kind of hierarchy table.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;background:#FFFBF5;place-items:stretch"><div id="a07-ty-out" style="padding:18px 20px;color:#0F4C5C;overflow:hidden"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Typeface pair</label><select id="a07-ty-p"><option value="0">Serif heading + Sans text</option><option value="1">Sans (bold) + Sans</option><option value="2">Slab + Sans</option><option value="3">One family (Sans) — with weights</option></select></div>
+        <div class="seg" id="a07-ty-s"><button class="on" data-s="book">48/32/24/16/12</button><button data-s="1.25">×1.25</button><button data-s="1.333">×1.333</button><button data-s="1.5">×1.5</button></div>
+        <div class="a07-status" id="a07-ty-st"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var out=document.getElementById('a07-ty-out'),sel=document.getElementById('a07-ty-p'),st=document.getElementById('a07-ty-st'),sc='book';
+    var PAIRS=[['Georgia, "Times New Roman", serif',700,'"Segoe UI", Arial, sans-serif','Serif heading (for example, Playfair Display) + Sans text (Inter, Montserrat)'],
+      ['"Segoe UI", Arial, sans-serif',900,'"Segoe UI", Arial, sans-serif','Bold geometric sans (for example, Montserrat ExtraBold) + regular sans'],
+      ['Rockwell, "Courier New", serif',700,'"Segoe UI", Arial, sans-serif','Slab serif heading (for example, Roboto Slab) + sans text'],
+      ['"Segoe UI", Arial, sans-serif',300,'"Segoe UI", Arial, sans-serif','One family: Light heading, Regular text — the safest solution']];
+    var ROLES=['H1 · Heading','H2 · Section','H3 · Subheading','Body text','Caption · date'];
+    var TXT=['Ipak yoʻli','Samarqand trip','3-day tour','A comfortable and safe trip around the ancient cities.','Price per person · 2026'];
+    function draw(){
+      var p=PAIRS[+sel.value], sizes;
+      if(sc==='book') sizes=[48,32,24,16,12]; else { var r=+sc; sizes=[12*Math.pow(r,4),12*Math.pow(r,3),12*Math.pow(r,2),12*r,12].map(function(v){return Math.round(v);}); sizes[3]=16; }
+      var k=0.62, h='';
+      sizes.forEach(function(sz,i){ var isHead=i<3; h+='<div style="display:flex;align-items:baseline;gap:10px;margin:0 0 6px;border-bottom:1px dashed #E9DFD0;padding-bottom:4px"><span style="font:600 10px Consolas,monospace;color:#E36414;min-width:66px">'+sz+' pt</span><span style="font-family:'+(isHead?p[0]:p[2])+';font-weight:'+(isHead?p[1]:(i===4?400:400))+';font-size:'+Math.max(9,sz*k)+'px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+TXT[i]+'</span></div>'; });
+      out.innerHTML=h;
+      st.innerHTML='<b>'+p[3]+'.</b><br>Shkala: '+sizes.join(' / ')+' pt. '+ROLES.map(function(r,i){return r+' — '+sizes[i];}).join('; ')+'.';
+    }
+    sel.onchange=draw;
+    [].forEach.call(document.querySelectorAll('#a07-ty-s button'),function(b){ b.onclick=function(){ [].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);}); sc=b.dataset.s; draw(); }; });
+    draw();
+  })();
+  </script>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 270" role="img" aria-label="Sizes of the application examples">
+      <g font-size="14">
+        <g transform="translate(30,40)"><rect width="180" height="100" rx="6" fill="#0F4C5C"/><circle cx="34" cy="36" r="16" fill="#E36414"/><path d="M22 40 Q34 28 46 40" fill="none" stroke="#fff" stroke-width="3"/><text x="58" y="42" font-size="15" font-weight="800" fill="#fff">IPAK YOʻLI</text><rect x="16" y="66" width="90" height="5" rx="2" fill="#fff" opacity=".7"/><rect x="16" y="76" width="70" height="5" rx="2" fill="#fff" opacity=".5"/>
+          <path d="M0 -14 H180 M0 -19 v10 M180 -19 v10" class="svg-stroke"/><text x="90" y="-22" text-anchor="middle" class="svg-muted" font-size="12">90 mm</text>
+          <path d="M194 0 V100 M189 0 h10 M189 100 h10" class="svg-stroke"/><text x="204" y="54" class="svg-muted" font-size="12">50 mm</text>
+          <text x="90" y="128" text-anchor="middle" class="svg-text" font-weight="700">Business card</text></g>
+        <g transform="translate(300,20)"><rect width="150" height="212" rx="3" fill="#fff" stroke="#CED4DA"/><circle cx="22" cy="22" r="10" fill="#E36414"/><text x="38" y="27" font-size="11" font-weight="800" fill="#0F4C5C">IPAK YOʻLI</text><g fill="#DEE2E6"><rect x="14" y="54" width="120" height="5"/><rect x="14" y="64" width="110" height="5"/><rect x="14" y="74" width="122" height="5"/><rect x="14" y="84" width="90" height="5"/><rect x="14" y="104" width="120" height="5"/><rect x="14" y="114" width="100" height="5"/></g><rect y="200" width="150" height="12" fill="#0F4C5C"/>
+          <text x="75" y="246" text-anchor="middle" class="svg-text" font-weight="700">Letterhead · A4</text></g>
+        <g transform="translate(540,30)"><rect width="200" height="200" rx="10" fill="#E36414"/><rect x="16" y="16" width="168" height="118" rx="8" fill="#0F4C5C"/><path d="M16 124 L70 70 L104 100 L140 64 L184 112 V134 H16Z" fill="#fff" opacity=".25"/><text x="100" y="164" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">Samarqand · 3 days</text><text x="100" y="184" text-anchor="middle" font-size="11" fill="#fff">ipakyoli.uz</text>
+          <text x="100" y="226" text-anchor="middle" class="svg-text" font-weight="700">Instagram post · 1080×1080 px</text></g>
+      </g>
+    </svg>
+    <figcaption>Layouts for the application examples page and their sizes</figcaption>
+  </figure>
+</section>
+
+<section class="sec" data-tocuz="Eksport va brend paketi" data-sub="7.4-mavzu">
+  <h2>Exporting brand files as AI, EPS, SVG and PDF</h2>
+  <p>Together with the brand book, the client receives a <b>brand package</b> – all versions of the logo in various formats. The files are stored and named in <b>an orderly folder structure</b>: for example, <b>“IpakYoli_logo_gorizontal_CMYK.eps”</b>. The name pattern is <code>Brand_element_version_colorModel.format</code> — so you can tell what a file is from its name without opening it.</p>
+
+  <div class="table-wrap"><div class="cap">Table 7.2. File formats in a brand package</div>
+  <table><thead><tr><th>Format</th><th>How it is created</th><th>Purpose</th></tr></thead><tbody>
+    <tr><td><b>AI</b></td><td><span class="menu">File → Save As → Adobe Illustrator</span></td><td>The original editable file, for designers</td></tr>
+    <tr><td><b>EPS</b></td><td><span class="menu">File → Save As → Illustrator EPS</span></td><td>Print shop, older software, large-format printing</td></tr>
+    <tr><td><b>SVG</b></td><td><span class="menu">File → Export → Export As → SVG</span></td><td>Websites and apps</td></tr>
+    <tr><td><b>PDF</b></td><td><span class="menu">File → Save a Copy → Adobe PDF</span></td><td>Universal viewing and printing, the brand book itself</td></tr>
+    <tr><td><b>PNG</b></td><td><span class="menu">File → Export → Export for Screens</span></td><td>Raster with a transparent background: office documents, presentations</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="a07-exp">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Export format picker</span></div>
+    <p class="w-desc">Who will use it, and where? Choose a situation — the recommended format(s), the menu path in Illustrator, the color model and a sample file name appear. First make your own guess, then click “Answer”.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:280px;place-items:stretch;padding:14px"><div id="a07-exp-out"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Situation (user)</label><select id="a07-exp-sel"></select></div>
+        <div class="a07-fmt" id="a07-exp-f"></div>
+        <div class="row"><button class="btn primary sm" type="button" id="a07-exp-chk">Check</button><button class="btn sm" type="button" id="a07-exp-ans">Answer</button></div>
+        <div class="a07-status" id="a07-exp-st"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var F={AI:['#FF9A00','The original editable file','File → Save As → Adobe Illustrator'],EPS:['#7048E8','Print shop, older software, large-format printing','File → Save As → Illustrator EPS'],SVG:['#12B886','Websites and apps','File → Export → Export As → SVG'],PDF:['#E03131','Universal viewing and printing','File → Save a Copy → Adobe PDF'],PNG:['#1C7ED6','Raster with a transparent background','File → Export → Export for Screens']};
+    var SC=[
+      {n:'Another designer needs to edit the logo',a:['AI'],cm:'CMYK + RGB',nm:'IpakYoli_logo_gorizontal_CMYK.ai',why:'AI — the original, editable file: layers, Global colors and artboards are preserved.'},
+      {n:'A print shop prints a banner (3×6 m)',a:['EPS'],opt:['PDF'],cm:'CMYK',nm:'IpakYoli_logo_gorizontal_CMYK.eps',why:'Vector — no loss of quality at any size. EPS is for older RIP software and large-format printing; modern print shops also accept PDF.'},
+      {n:'A developer places it in the website header',a:['SVG'],cm:'RGB (HEX)',nm:'IpakYoli_logo_gorizontal_RGB.svg',why:'SVG — vector for the web: sharp on any screen, small file size, and the color can be controlled with CSS.'},
+      {n:'An accountant puts it in a Word document and PowerPoint',a:['PNG'],cm:'RGB',nm:'IpakYoli_logo_gorizontal_RGB_1000px.png',why:'The most convenient for office programs — a raster with a transparent background. Provide it in several sizes (500, 1000, 2000 px).'},
+      {n:'Sending the client the brand book itself',a:['PDF'],cm:'CMYK (print) or RGB (screen)',nm:'IpakYoli_brendbuk_v1.0.pdf',why:'PDF — universal: opens on any computer and phone, and can be printed. Preset: [High Quality Print].'},
+      {n:'A stamp or laser engraving workshop',a:['EPS'],opt:['PDF'],cm:'Monochrome (1 color)',nm:'IpakYoli_logo_belgi_mono.eps',why:'A monochrome vector version: engraving and stamps work in one color, and the outline must be clear.'},
+      {n:'App icon and favicon',a:['SVG','PNG'],cm:'RGB',nm:'IpakYoli_belgi_RGB_512px.png',why:'Symbol-only version: SVG (modern browsers) and a set of PNGs (16, 32, 180, 512 px).'}
+    ];
+    var sel=document.getElementById('a07-exp-sel'),fb=document.getElementById('a07-exp-f'),out=document.getElementById('a07-exp-out'),st=document.getElementById('a07-exp-st');
+    SC.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.n;sel.appendChild(o);});
+    Object.keys(F).forEach(function(k){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" value="'+k+'"><span><span class="a07-badge" style="background:'+F[k][0]+';color:#fff">'+k+'</span>'+F[k][1]+'<small>'+F[k][2]+'</small></span>'; l.querySelector('input').onchange=function(){l.classList.toggle('on',this.checked);}; fb.appendChild(l); });
+    function file(k,big){ var c=F[k][0]; return '<svg viewBox="0 0 60 76" width="'+(big?64:44)+'" height="'+(big?80:56)+'" style="flex:none"><path d="M4 2 H40 L56 18 V72 H4Z" fill="#fff" stroke="'+c+'" stroke-width="2.5"/><path d="M40 2 V18 H56" fill="none" stroke="'+c+'" stroke-width="2.5"/><rect x="4" y="46" width="52" height="20" fill="'+c+'"/><text x="30" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Segoe UI,sans-serif">'+k+'</text><circle cx="22" cy="28" r="8" fill="#E36414"/><path d="M14 31 Q22 22 30 31" fill="none" stroke="#fff" stroke-width="2"/></svg>'; }
+    function show(full){ var s=SC[+sel.value], all=s.a.concat(s.opt||[]);
+      out.innerHTML='<div style="display:grid;gap:12px"><div style="font:700 1rem var(--f-display)">'+s.n+'</div>'+(full?'<div style="display:flex;gap:12px;flex-wrap:wrap">'+all.map(function(k){return file(k,true);}).join('')+'</div><div style="font-size:.9rem;color:var(--text-2)">'+s.why+'</div><div style="font:500 .8rem var(--f-mono);color:var(--text-2)">Color model: <b style="color:var(--text)">'+s.cm+'</b><br>Menu: '+all.map(function(k){return '<span class="menu">'+F[k][2]+'</span>';}).join(' / ')+'<br>Name: <b style="color:var(--accent)">'+s.nm+'</b></div>':'<div style="display:flex;gap:10px;flex-wrap:wrap;opacity:.35">'+Object.keys(F).map(function(k){return file(k);}).join('')+'</div><div style="color:var(--muted);font-size:.9rem">Which format(s)? Tick them on the right and click “Check”.</div>')+'</div>'; }
+    function reset(){ [].forEach.call(fb.querySelectorAll('input'),function(i){i.checked=false;i.parentNode.classList.remove('on');}); st.textContent='Tick the format(s).'; show(false); }
+    sel.onchange=reset;
+    document.getElementById('a07-exp-chk').onclick=function(){ var s=SC[+sel.value], ch=[].filter.call(fb.querySelectorAll('input'),function(i){return i.checked;}).map(function(i){return i.value;});
+      if(!ch.length){st.textContent='First tick at least one format.';return;}
+      var opt=s.opt||[], miss=s.a.filter(function(k){return ch.indexOf(k)<0;}), extra=ch.filter(function(k){return s.a.indexOf(k)<0&&opt.indexOf(k)<0;});
+      st.innerHTML=(!miss.length&&!extra.length)?'<b style="color:var(--ok)">✓ Correct!</b> '+(opt.length?'(Additionally, '+opt.join(', ')+' also fits.) ':'')+s.why:'<b style="color:var(--bad)">✕ Partly.</b> '+(miss.length?'Missing: <b>'+miss.join(', ')+'</b>. ':'')+(extra.length?'Extra: <b>'+extra.join(', ')+'</b> — '+extra.map(function(k){return k+' = '+F[k][1].toLowerCase();}).join('; ')+'.':'');
+      show(true); };
+    document.getElementById('a07-exp-ans').onclick=function(){ var s=SC[+sel.value]; [].forEach.call(fb.querySelectorAll('input'),function(i){i.checked=s.a.indexOf(i.value)>=0;i.parentNode.classList.toggle('on',i.checked);}); st.innerHTML='Answer: <b>'+s.a.join(' + ')+'</b>'+((s.opt&&s.opt.length)?' (muqobil: '+s.opt.join(', ')+')':'')+'.'; show(true); };
+    reset();
+  })();
+  </script>
+
+  <h3>Asset Export panel</h3>
+  <p>With the <b>Asset Export</b> panel (<span class="menu">Window → Asset Export</span>) you can export logo versions <b>in several formats and sizes at once</b>: just <b>drag</b> the objects you need onto the panel, tick the formats and click <b>Export</b>.</p>
+
+  <div class="w-hotspot" data-title="Asset Export panel">
+    <svg viewBox="0 0 900 460" role="img" aria-label="Mock-up of Illustrator's Asset Export panel" font-family="Segoe UI, sans-serif">
+      <rect width="900" height="460" rx="12" fill="#1E1E1E"/>
+      <!-- artboard area -->
+      <rect x="0" y="0" width="520" height="460" rx="12" fill="#3A3A3A"/><rect x="500" y="0" width="20" height="460" fill="#3A3A3A"/>
+      <rect x="40" y="40" width="440" height="300" fill="#fff"/>
+      <g transform="translate(70,80)"><circle cx="30" cy="30" r="28" fill="#E36414"/><path d="M8 38 Q30 14 52 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="20" r="4" fill="#fff"/><text x="72" y="32" font-size="24" font-weight="800" fill="#0F4C5C">IPAK YOʻLI</text><text x="73" y="50" font-size="9" fill="#0F4C5C" letter-spacing="3">TRAVEL AGENCY</text></g>
+      <rect x="64" y="74" width="248" height="72" fill="none" stroke="#31A8FF" stroke-width="1.5"/>
+      <g transform="translate(90,190)"><circle cx="30" cy="30" r="28" fill="#1B1B1B"/><path d="M8 38 Q30 14 52 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="translate(200,180)"><rect width="100" height="80" rx="6" fill="#0F4C5C"/><circle cx="50" cy="40" r="26" fill="#fff"/><path d="M30 47 Q50 25 70 47" fill="none" stroke="#0F4C5C" stroke-width="5" stroke-linecap="round"/></g>
+      <path d="M312 110 C400 110 430 90 548 96" stroke="#31A8FF" stroke-width="2" stroke-dasharray="6 5" fill="none"/><path d="M540 90 l10 6 -10 6" fill="#31A8FF"/>
+      <text x="260" y="380" text-anchor="middle" font-size="14" fill="#CFCFCF">Drag the object onto the panel →</text>
+      <!-- panel -->
+      <rect x="540" y="20" width="340" height="420" rx="6" fill="#2B2B2B" stroke="#444"/>
+      <rect x="540" y="20" width="340" height="30" rx="6" fill="#323232"/><text x="556" y="40" font-size="13" fill="#EDEDED" font-weight="600">Asset Export</text><text x="860" y="40" font-size="13" fill="#9A9A9A">≡</text>
+      <g font-size="11" fill="#CFCFCF">
+        <rect x="556" y="62" width="96" height="76" rx="4" fill="#3A3A3A" stroke="#31A8FF"/><circle cx="582" cy="92" r="12" fill="#E36414"/><rect x="598" y="86" width="44" height="8" rx="2" fill="#0F4C5C"/><text x="562" y="130">logo_gorizontal</text>
+        <rect x="662" y="62" width="96" height="76" rx="4" fill="#3A3A3A"/><circle cx="710" cy="94" r="16" fill="#1B1B1B"/><text x="668" y="130">belgi_mono</text>
+        <rect x="768" y="62" width="96" height="76" rx="4" fill="#3A3A3A"/><rect x="788" y="72" width="56" height="42" rx="4" fill="#0F4C5C"/><circle cx="816" cy="93" r="13" fill="#fff"/><text x="774" y="130">belgi_inversiya</text>
+      </g>
+      <text x="556" y="168" font-size="12" fill="#9A9A9A">Export Settings</text>
+      <g font-size="12" fill="#DADADA">
+        <text x="556" y="196">Scale</text><text x="660" y="196">Suffix</text><text x="770" y="196">Format</text>
+        <rect x="556" y="206" width="90" height="24" rx="3" fill="#1E1E1E"/><text x="564" y="223">1x</text><rect x="660" y="206" width="96" height="24" rx="3" fill="#1E1E1E"/><text x="668" y="223">—</text><rect x="770" y="206" width="94" height="24" rx="3" fill="#1E1E1E"/><text x="778" y="223">PNG ▾</text>
+        <rect x="556" y="238" width="90" height="24" rx="3" fill="#1E1E1E"/><text x="564" y="255">2x</text><rect x="660" y="238" width="96" height="24" rx="3" fill="#1E1E1E"/><text x="668" y="255">@2x</text><rect x="770" y="238" width="94" height="24" rx="3" fill="#1E1E1E"/><text x="778" y="255">PNG ▾</text>
+        <rect x="556" y="270" width="90" height="24" rx="3" fill="#1E1E1E"/><text x="564" y="287">1x</text><rect x="660" y="270" width="96" height="24" rx="3" fill="#1E1E1E"/><text x="668" y="287">—</text><rect x="770" y="270" width="94" height="24" rx="3" fill="#1E1E1E"/><text x="778" y="287">SVG ▾</text>
+        <rect x="556" y="302" width="90" height="24" rx="3" fill="#1E1E1E"/><text x="564" y="319">1x</text><rect x="660" y="302" width="96" height="24" rx="3" fill="#1E1E1E"/><text x="668" y="319">—</text><rect x="770" y="302" width="94" height="24" rx="3" fill="#1E1E1E"/><text x="778" y="319">PDF ▾</text>
+      </g>
+      <text x="556" y="350" font-size="13" fill="#31A8FF">+ Add Scale</text>
+      <rect x="556" y="370" width="22" height="22" rx="3" fill="#1E1E1E" stroke="#666"/><text x="586" y="386" font-size="12" fill="#BDBDBD">Launch the Export for Screens dialog</text>
+      <rect x="760" y="400" width="104" height="30" rx="15" fill="#31A8FF"/><text x="812" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Export</text>
+    </svg>
+    <script type="application/json">
+    [{"x":5.5,"y":24,"t":"Logo on the artboard","d":"The version to export. Make each version a separate group — when dragged onto the panel, it is added as a single asset."},
+     {"x":50,"y":21,"t":"Dragging onto the panel","d":"Drag the object onto the Asset Export panel (or select it and use Add Selection from the panel menu). If you select several objects, <b>Generate Multiple Assets</b> turns each of them into a separate asset."},
+     {"x":72.5,"y":11.5,"t":"List of assets","d":"Double-click each asset's name to change it — this name becomes the file name (for example, IpakYoli_logo_gorizontal)."},
+     {"x":67,"y":49,"t":"Scale","d":"1x, 2x, 3x or an exact width (for example, 1000w) — one asset gives you PNGs in several sizes."},
+     {"x":79,"y":52,"t":"Suffix","d":"An addition to the file name: like @2x or _1000px — sizes do not get mixed up."},
+     {"x":91,"y":63,"t":"Format","d":"The format for each row: PNG, PNG 8, JPG, SVG, PDF. Everything is exported with one click."},
+     {"x":75,"y":76,"t":"Add Scale","d":"Adds a row of new formats/sizes."},
+     {"x":81,"y":93,"t":"Export","d":"Choose a folder — all assets are saved in all the ticked formats at once."}]
+    </script>
+  </div>
+
+  <h3>Brand package folder structure</h3>
+  <p>So that the client and other designers can find a file easily, organize the package like this (a study sample):</p>
+  <div class="a07-tree"><b>IpakYoli_brend_paketi/</b>
+├── 01_Brendbuk/
+│   └── IpakYoli_brendbuk_v1.0.pdf
+├── 02_Logotip/
+│   ├── AI/    IpakYoli_logo_master.ai
+│   ├── EPS/   IpakYoli_logo_gorizontal_CMYK.eps · …_vertikal_CMYK.eps · …_belgi_mono.eps
+│   ├── SVG/   IpakYoli_logo_gorizontal_RGB.svg · IpakYoli_belgi_RGB.svg
+│   ├── PDF/   IpakYoli_logo_gorizontal_CMYK.pdf
+│   └── PNG/   IpakYoli_logo_gorizontal_RGB_1000px.png · …_inversiya_RGB_1000px.png
+├── 03_Ranglar/   IpakYoli_ranglar.ase (Swatches → Save Swatch Library as ASE)
+└── 04_Shriftlar/ list of fonts and license links</div>
+  <div class="callout warn"><span class="ct">Important</span><p>In EPS and PDF files, <b>convert the text to outlines</b> (<span class="menu">Type → Create Outlines</span>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>O</kbd>) — then the logo does not change even if the print shop computer lacks the font. In the AI master file, leave the text editable (on a separate layer).</p></div>
+
+  <div class="w-kbd" data-title="Illustrator shortcuts"><script type="application/json">
+  [{"k":"Ctrl+N","d":"New document"},{"k":"Shift+Ctrl+S","d":"Save As (AI, EPS)"},{"k":"Alt+Ctrl+S","d":"Save a Copy (PDF)"},{"k":"Alt+Ctrl+E","d":"Export for Screens"},{"k":"Shift+Ctrl+O","d":"Create Outlines (convert text to outlines)"},{"k":"Ctrl+5","d":"Make Guides (create guides)"},{"k":"Alt+Shift+Ctrl+V","d":"Paste on All Artboards"},{"k":"Shift+O","d":"Artboard Tool"},{"k":"Ctrl+G","d":"Group"},{"k":"Ctrl+R","d":"Rulers"}]
+  </script></div>
+
+  <div class="w-order" data-title="Order of preparing the brand package"><script type="application/json">
+  ["Brief: activity, audience, character","A4 landscape, 8 artboards, CMYK, 12-column grid and running footer","Logo construction and clear space (X)","Versions and minimum size","Global colors and Color Group, CMYK/RGB/HEX/Pantone","Typography and application examples","Saving the brand book as PDF [High Quality Print]","Exporting logos with Asset Export as AI/EPS/SVG/PDF/PNG"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>Trials</h2>
+  <p class="lead-p">Carry out the 10 trials below in Illustrator one after another. In each, first predict the result, then check it in the program and compare it with the explanation. The trials are meant to test the tools and settings of the sample task separately, in “laboratory” conditions.</p>
+  <div class="w-trials" data-title="10 trials on the brand book and export"><script type="application/json">
+[
+ {
+  "t": "Split Into Grid: calculate the width of a 12-column grid",
+  "time": "4 min",
+  "task": "<ol><li>On a 297×210 mm artboard, draw a rectangle inside 15 mm margins: W = <b>267 mm<\/b>, H = <b>180 mm<\/b>.<\/li><li><span class=\"menu\">Object → Path → Split Into Grid<\/span>: Rows — 1, Columns — <b>12<\/b>, Gutter — <b>5 mm<\/b>, turn on the <b>Add Guides<\/b> checkbox.<\/li><li>Select one column and read its W value in the Transform panel (<span class=\"menu\">Window → Transform<\/span>).<\/li><\/ol>",
+  "observe": "What is the column width in the Transform panel? Did guides appear?",
+  "predict": {
+   "q": "About how wide will one column be?",
+   "o": [
+    "22.25 mm",
+    "17.67 mm",
+    "20.00 mm"
+   ],
+   "a": 1
+  },
+  "result": "12 equal columns are created, each about 17.67 mm wide; because Add Guides is on, guides appear at the column edges.",
+  "why": "Split Into Grid first subtracts the gutters and divides the remaining width equally: between 12 columns there are <b>11<\/b> gutters. (267 − 11 × 5) / 12 = 212 / 12 ≈ 17.67 mm. 22.25 mm is the wrong answer that ignores the gutters (267 / 12). The grid is the “skeleton” that gives all the pages of a brand book the same rhythm.",
+  "more": "Repeat with the gutter set to 0 mm and check that the column width is 22.25 mm."
+ },
+ {
+  "t": "Paste on All Artboards: are the running footer copies linked?",
+  "time": "3 min",
+  "task": "<ol><li>On artboard 1, create a running footer: the brand name and the text “Brand book v1.0”.<\/li><li>Select it, press <kbd>Ctrl<\/kbd>+<kbd>X<\/kbd>, then <span class=\"menu\">Edit → Paste on All Artboards<\/span> (<kbd>Alt<\/kbd>+<kbd>Shift<\/kbd>+<kbd>Ctrl<\/kbd>+<kbd>V<\/kbd>).<\/li><li>Now <b>deliberately<\/b> change “v1.0” to “v1.1” only in the footer on artboard 3 and look at the other artboards.<\/li><\/ol>",
+  "observe": "Where did the running footer land on each artboard? Did the change on artboard 3 pass to the others?",
+  "predict": {
+   "q": "If you edit the text on artboard 3, what happens on the other 7 artboards?",
+   "o": [
+    "Everything automatically changes to “v1.1”",
+    "Only the neighboring artboards change",
+    "None of them change — each is an independent copy"
+   ],
+   "a": 2
+  },
+  "result": "The footer appears in exactly the same relative position on each of the 8 artboards, but the edit on artboard 3 does not pass to the others.",
+  "why": "Paste on All Artboards puts the object on every artboard as <b>a separate copy<\/b> at the same coordinates relative to the artboard corner. Illustrator has no “master page” like InDesign, so the copies are not linked. If you need to change the footer, it is faster to delete the old ones and Paste on All Artboards the correct version again. That is why it is best to place the footer after the last edit.",
+  "more": "Turn the footer into a Symbol (drag it onto the Symbols panel), put a symbol copy on each artboard and edit the symbol — this time everything updates."
+ },
+ {
+  "t": "Global and ordinary swatch: change the brand color",
+  "time": "5 min",
+  "task": "<ol><li>In the Swatches panel, create two swatches: <b>A<\/b> — New Swatch, with the <b>Global<\/b> checkbox <b>off<\/b>; <b>B<\/b> — the same color, <b>with Global on<\/b>.<\/li><li>Paint three rectangles with A and three with B.<\/li><li>Double-click swatch A and change its C value to 20 %; then do the same with B.<\/li><\/ol>",
+  "observe": "Which rectangles changed to the new color? How do the A and B marks differ in the Swatches panel?",
+  "predict": {
+   "q": "After an ordinary (non-Global) swatch A is edited, what happens to the objects painted with it?",
+   "o": [
+    "They stay in the old color; only the swatch changes",
+    "All of them change to the new color",
+    "The color disappears and the object becomes transparent"
+   ],
+   "a": 0
+  },
+  "result": "Objects painted with A stay in the old color; all those painted with B instantly change to the new color. Swatch B has a small white triangle in the corner.",
+  "why": "An ordinary swatch is just a color “recipe”: when you click it, the numbers are <b>copied<\/b> to the object and the link is cut. A Global swatch is attached to the object as a <b>reference<\/b> — if the swatch changes, all the objects that reference it are repainted. In a brand book the brand colors must always be Global; otherwise, when the color is corrected, several places stay in the old color (Common mistakes, mistake 1).",
+  "more": "Fix the mistake: select one object painted with A, use <span class=\"menu\">Select → Same → Fill Color<\/span> and click swatch B."
+ },
+ {
+  "t": "Are the tints of a Global color linked too?",
+  "time": "3 min",
+  "task": "<ol><li>Select an object painted with Global swatch B, and in the Color panel (<kbd>F6<\/kbd>) drag the <b>T<\/b> (Tint) slider to <b>40 %<\/b>.<\/li><li>Add the result to the Swatches panel as a new swatch (New Swatch).<\/li><li>Change the color of the main swatch B to another one (for example, from green to blue).<\/li><\/ol>",
+  "observe": "Did the 40 % tint object and the tint swatch change together with the main color?",
+  "predict": {
+   "q": "When the main Global color changes, what happens to the 40 % tint?",
+   "o": [
+    "It stays a 40 % tint of the old color",
+    "It becomes a 40 % tint of the new color",
+    "It goes back to 100 %"
+   ],
+   "a": 1
+  },
+  "result": "The tint object and the tint swatch become the 40 % lighter version of the new main color.",
+  "why": "The tint of a Global color is stored not as a separate color but as the formula “main swatch × 40 %”. So when the main color changes, all the tints are recalculated automatically. Build the 100/80/60/40/20 % tint scale on the brand book's colors page in exactly this way — it will be tied to a single color.",
+  "more": "Build the tint scale from 5 squares, change the main color several times and watch the scale stay whole."
+ },
+ {
+  "t": "Will a bright on-screen color come out in CMYK? (Out of gamut)",
+  "time": "4 min",
+  "task": "<ol><li>Check that the document is in CMYK mode (<span class=\"menu\">File → Document Color Mode → CMYK Color<\/span>).<\/li><li>From the Color panel menu choose <b>RGB<\/b> mode and enter R <b>0<\/b>, G <b>255<\/b>, B <b>0<\/b> (pure green).<\/li><li>Notice the warning icon in the panel (the yellow triangle — <b>Out of Gamut Warning<\/b>) and click it.<\/li><\/ol>",
+  "observe": "After clicking the triangle, how did the color change: brighter or duller?",
+  "predict": {
+   "q": "What happens if you click the warning triangle?",
+   "o": [
+    "The color does not change; only the warning disappears",
+    "The color becomes brighter",
+    "The color is replaced by the nearest printable, slightly duller CMYK color"
+   ],
+   "a": 2
+  },
+  "result": "Pure green is replaced by the nearest CMYK color and noticeably dulls.",
+  "why": "A monitor emits light (RGB), while print absorbs light through ink (CMYK). The CMYK gamut is narrower than RGB: extremely bright greens, blues and oranges cannot be made with four inks. That is why it is more reliable to choose the brand color <b>in CMYK first<\/b> and then get the RGB/HEX value — otherwise the color on screen and on the business card will differ.",
+  "more": "Write down this color's HEX value from the # field of the Color panel and place it next to the CMYK on the brand book's colors page."
+ },
+ {
+  "t": "Pantone: is a spot color a separate “plate”?",
+  "time": "5 min",
+  "task": "<ol><li><span class=\"menu\">Open Window → Swatch Libraries → Color Books → PANTONE+ Solid Coated<\/span>; type a number in the Find field and choose a Pantone close to the brand color.<\/li><li>Apply it to one object and leave another object in an ordinary CMYK color.<\/li><li><span class=\"menu\">Open Window → Separations Preview<\/span>, turn on <b>Overprint Preview<\/b> and look at the list of plates; toggle the Pantone eye icon on and off.<\/li><\/ol>",
+  "observe": "How many rows are in the plates list? What does the Pantone mark look like in the Swatches panel?",
+  "predict": {
+   "q": "How is a Pantone color prepared for print?",
+   "o": [
+    "As a separate 5th plate besides C, M, Y, K",
+    "It is automatically split into C, M, Y, K",
+    "It goes only onto the K (black) plate"
+   ],
+   "a": 0
+  },
+  "result": "The list shows CMYK, Cyan, Magenta, Yellow, Black and a separate PANTONE … row; the Pantone swatch has a dot in a white triangle (the spot mark) in the corner.",
+  "why": "Pantone is a <b>spot<\/b> (ready-mixed) ink: at the print shop it is printed with a separate plate and gives exactly the same color every time. CMYK, on the other hand, “builds” the color from dots of four inks, so it can differ slightly between print shops. A brand book records both: CMYK for ordinary offset printing, Pantone for products where color accuracy matters (packaging, flags, clothing).",
+  "more": "Double-click the Pantone swatch, change Color Type to Process Color — and watch the separate plate disappear in Separations Preview."
+ },
+ {
+  "t": "Scale Strokes & Effects: what happens to the stroke when the logo gets smaller?",
+  "time": "4 min",
+  "task": "<ol><li>Give a copy of the logo a stroke <b>1 pt<\/b> thick (or use a logo with a stroke).<\/li><li><b>Deliberate mistake:<\/b> <span class=\"menu\">In Edit → Preferences → General<\/span> <b>turn off<\/b> the &amp;Scale Strokes <\/b> Effects<b> checkbox, and shrink the logo to 20 % holding <kbd>Shift<\/kbd>.<\/li><li>Undo, <b>turn the checkbox on<\/b>, shrink to 20 % again and compare the two results side by side.<\/li><\/ol>",
+  "observe": "How do the stroke weight (in the Stroke panel) and the logo's appearance differ in the two cases?",
+  "predict": {
+   "q": "When the checkbox is off, what is the stroke of a logo reduced to 20 %?",
+   "o": [
+    "0.2 pt, and the proportion is kept",
+    "It stays 1 pt — the logo gets “fat” and details close up",
+    "The stroke disappears completely"
+   ],
+   "a": 1
+  },
+  "result": "With the checkbox off, the stroke stays 1 pt and looks far too thick on a small logo; with it on, it drops to 0.2 pt and the proportion is kept.",
+  "why": "In Illustrator, by default the stroke weight is a parameter independent of the object's size. If Scale Strokes &amp; Effects is not on, scaling changes only the path geometry. For the logo versions and minimum size page, the most reliable way is to convert strokes into filled shapes with <span class=\"menu\">Object → Path → Outline Stroke<\/span> — then the logo keeps the same proportion at any scale. Remember: in print, lines thinner than 0.25 pt may disappear.",
+  "more": "Place the logo at widths of 30, 20, 15 and 10 mm, view it at 100 % scale and find the size at which the details merge — that is the minimum size."
+ },
+ {
+  "t": "Create Outlines: can the text be edited after it is converted to outlines?",
+  "time": "3 min",
+  "task": "<ol><li>Take a <b>copy<\/b> of the logo's lettering (keep the original text on a hidden layer).<\/li><li>Select the copy and run <span class=\"menu\">Type → Create Outlines<\/span> (<kbd>Shift<\/kbd>+<kbd>Ctrl<\/kbd>+<kbd>O<\/kbd>).<\/li><li>With the object selected, try changing the font in the Character panel (<kbd>Ctrl<\/kbd>+<kbd>T<\/kbd>); then move one letter's anchor point with Direct Selection (<kbd>A<\/kbd>).<\/li><\/ol>",
+  "observe": "How did the object's name in the Layers panel change? Can the font be switched?",
+  "predict": {
+   "q": "If you change the font in the Character panel after Create Outlines, what happens?",
+   "o": [
+    "The lettering switches to the new font",
+    "Only the letter size changes",
+    "Nothing changes — the object is no longer text, just an ordinary shape"
+   ],
+   "a": 2
+  },
+  "result": "The lettering turns into letter shapes (a compound path) inside a &lt;Group&gt;; the font does not switch, but with Direct Selection (<kbd>A<\/kbd>) you can freely edit the letters' anchor points — handy for lettering.",
+  "why": "Create Outlines turns each letter into an ordinary vector shape based on the outline in the font file — the program no longer needs the font. That is why the font does not get swapped in EPS/PDF files given to the print shop (mistake 2). But this is an irreversible action: a copy with the original editable text must always be kept.",
+  "more": "In <span class=\"menu\">Window → Document Info<\/span> → Fonts, compare the list of fonts in the document before and after outlining."
+ },
+ {
+  "t": "PDF: the effect of “Preserve Illustrator Editing Capabilities” on file size",
+  "time": "4 min",
+  "task": "<ol><li><span class=\"menu\">File → Save a Copy → Adobe PDF<\/span>, Preset <b>[High Quality Print]<\/b>, <b>Preserve Illustrator Editing Capabilities<\/b> — <b>on<\/b>: <code>Brendbuk_A.pdf<\/code>.<\/li><li>The same, but with the checkbox <b>off<\/b>: <code>Brendbuk_B.pdf<\/code>.<\/li><li>Compare the sizes of the two files in Explorer/Finder and reopen both in Illustrator.<\/li><\/ol>",
+  "observe": "The difference between the file sizes; the state of artboards and layers when file B is opened in Illustrator.",
+  "predict": {
+   "q": "Which file will be smaller?",
+   "o": [
+    "Both the same",
+    "B — the file with the editing data removed",
+    "A — the file with the editing data kept"
+   ],
+   "a": 1
+  },
+  "result": "File B is noticeably smaller (often 2–3 times). A opens in Illustrator like the original document; B opens as a single page, with its layers and artboard structure lost.",
+  "why": "When the checkbox is on, a full copy of the AI document is also embedded in the PDF — one block of data for display, a second for Illustrator. For the brand book PDF sent to the client for viewing this is excess; the original editable file is delivered separately in AI format.",
+  "more": "Change the Preset to [Smallest File Size], save a third PDF and compare the image quality."
+ },
+ {
+  "t": "SVG and PNG: which one blurs when enlarged?",
+  "time": "5 min",
+  "task": "<ol><li><span class=\"menu\">Open the Window → Asset Export<\/span> panel and drag the main logo onto it.<\/li><li>In Export Settings add two rows: <b>PNG 1x<\/b> and <b>SVG<\/b>, then click <b>Export<\/b>.<\/li><li>Open both files in a browser and zoom to 400 % with <kbd>Ctrl<\/kbd>+<kbd>+<\/kbd>.<\/li><\/ol>",
+  "observe": "How do the logo's edges and thin details look in the two files? How big are the files?",
+  "predict": {
+   "q": "What happens at 400 % zoom?",
+   "o": [
+    "Both are equally sharp",
+    "PNG breaks into pixels and blurs, SVG stays sharp",
+    "SVG blurs, PNG stays sharp"
+   ],
+   "a": 1
+  },
+  "result": "The PNG edges become stair-stepped and blurry; the SVG stays sharp at any scale, and its size is usually smaller.",
+  "why": "PNG is a raster: on export the logo is fixed onto a rigid pixel grid, and when you enlarge it the browser “stretches” the pixels. SVG is a vector: it stores mathematical paths, and the browser redraws them at every scale. That is why SVG is given for websites and a transparent PNG (at the required size, with 2x) for office documents (mistake 3).",
+  "more": "In Asset Export, add 2x and 3x for PNG — watch the @2x and @3x suffixes get added to the file names automatically."
+ }
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Koʻp uchraydigan xatolar" data-sub="Xatolar">
+  <h2>Common mistakes</h2>
+  <div class="callout bad"><span class="ct">Mistake 1 — The color changed, but not everywhere</span><p><b>Cause:</b> the swatch was not made Global. <b>Fix:</b> turn on Global in Swatch Options and repaint the objects with this swatch (<span class="menu">Select → Same → Fill Color</span> helps).</p></div>
+  <div class="callout bad"><span class="ct">Mistake 2 — The logo font came out different at the print shop</span><p><b>Cause:</b> the text was not converted to outlines in EPS/PDF. <b>Fix:</b> <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>O</kbd> (Create Outlines), then export again.</p></div>
+  <div class="callout bad"><span class="ct">Mistake 3 — The logo on the website is blurry</span><p><b>Cause:</b> a small PNG or JPG was given for the website. <b>Fix:</b> export <b>SVG</b> for the web.</p></div>
+  <div class="callout bad"><span class="ct">Mistake 4 — The clear space is written as “10 mm”</span><p><b>Cause:</b> an absolute unit. <b>Fix:</b> define it in the “X” unit (for example, 1X = the height of the initial letter).</p></div>
+  <div class="callout bad"><span class="ct">Mistake 5 — Files named “logo1.png, final_final2.eps”</span><p><b>Cause:</b> no naming system. <b>Fix:</b> <code>Brand_element_version_colorModel.format</code> pattern and a folder structure.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>Individual task variants</h2>
+  <p>The student does the sample task of the lesson independently, on the variant topic that matches their number in the class register (from variant 11 on, the list repeats from the start). Result: an 8-page PDF brand book and an orderly brand package.</p>
+  <div class="w-variant" data-title="Table 7.3. Individual task variants"><script type="application/json">
+  ["“Ipak Yoʻli” travel agency","“Non uyi” bakery","“Bilim” training center","“Yashil vodiy” eco-products","“Tez-Taksi” service","“Kitobxon” library","“Sogʻlom hayot” clinic","“Andijon FC” football club","“Atlas” textile factory","“Navroʻz” teahouse (“Choyxona Navroʻz”)"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻzini baholash">
+  <h2>Assessment criteria</h2>
+  <p>Check each criterion before submitting (10 points in total).</p>
+  <ul class="checklist">
+    <li data-pts="1">One-page brief: activity, audience, character (3–5 words)</li>
+    <li data-pts="1">A4 landscape, 8 artboards, CMYK, 12-column grid and a single running footer</li>
+    <li data-pts="1">Logo construction on the grid, clear space in the “X” unit and with measurement lines</li>
+    <li data-pts="2">Five versions: horizontal, vertical, symbol, monochrome, reversed; minimum size shown</li>
+    <li data-pts="1">An incorrect-use page with pictures (at least 4 prohibitions)</li>
+    <li data-pts="1">Global colors in a Color Group; CMYK, RGB, HEX, Pantone for each</li>
+    <li data-pts="1">Typography: two typefaces, a size scale, a sample text</li>
+    <li data-pts="1">Application examples: business card 90×50 mm, letterhead, Instagram post</li>
+    <li data-pts="1">PDF [High Quality Print] and a correctly named brand package (AI, EPS, SVG, PDF, PNG)</li>
+  </ul>
+</section>
+
+<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Topshirish">
+  <h2>Saving and submitting the file</h2>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">PDF</div><h4>Brand book</h4><p><span class="menu">File → Save a Copy → Adobe PDF</span>, [High Quality Print]. Name: <b>A07_Surname_brendbuk.pdf</b>.</p></div>
+    <div class="feature"><div class="ic">AI</div><h4>Master file</h4><p><span class="menu">File → Save As</span> — with all the artboards and Global colors. Name: <b>A07_Surname_brendbuk.ai</b>.</p></div>
+    <div class="feature"><div class="ic">ZIP</div><h4>Brand package</h4><p>The folder structure above, as a ZIP archive: <b>A07_Surname_brend_paketi.zip</b>.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Review questions</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1. What sections does a mini brand book consist of?</summary><p>8 pages: <b>1) Cover</b> — brand name, logo, version and year; <b>2) About the brand</b> — mission, values, audience, brand character (3–5 words); <b>3) Logo</b> — main version, construction and clear space; <b>4) Logo versions</b> — horizontal, vertical, symbol, monochrome, reversed, minimum size; <b>5) Incorrect use</b> — stretching, changing colors, shadow and other prohibitions; <b>6) Brand colors</b> — CMYK, RGB, HEX, Pantone; <b>7) Typography</b> — heading and text fonts, hierarchy of sizes; <b>8) Application examples</b> — business card, letterhead, social media post, clothing or packaging.</p></details>
+    <details class="qa"><summary>2. How are a logo's clear space and minimum size defined?</summary><p>The clear space is measured by an element of the logo, for example the height of the initial letter, “X” — whatever scale the logo is at, the ratio is preserved. In the brand book it is shown around the logo with a frame 1X thick (or another needed multiple) and measurement lines. The minimum size is the smallest size at which the logo stays legible: in print usually 15–20 mm, on screen 24–32 px; it is found by testing at different sizes.</p></details>
+    <details class="qa"><summary>3. What versions of a logo are prepared, and where are they used?</summary><p><b>Horizontal</b> (main) — letterhead, website header, business card; <b>vertical</b> — near-square places (poster, clothing, packaging); <b>symbol only</b> — small places (icon, favicon, avatar); <b>monochrome</b> — printing in a single color (stamp, engraving); <b>reversed</b> — for use on a dark background.</p></details>
+    <details class="qa"><summary>4. What is a Global color, and how does it make working with a brand easier?</summary><p>A Global color is a color in Illustrator's Swatches panel with the “Global” option turned on (it is turned on in Swatch Options and marked with a white triangle in the swatch corner). If you change it, all the objects in the document that use this color update instantly. In brand work this is very convenient: if the color needs a slight correction, you do not have to repaint hundreds of objects by hand across 8 pages. Brand colors are gathered in a Color Group; the equivalent in CorelDRAW is Color Styles.</p></details>
+    <details class="qa"><summary>5. What formats does a brand package include? State the purpose of each.</summary><p><b>AI</b> (File → Save As → Adobe Illustrator) — the original editable file, for designers; <b>EPS</b> (Save As → Illustrator EPS) — print shop, older software, large-format printing; <b>SVG</b> (Export → Export As → SVG) — websites and apps; <b>PDF</b> (Save a Copy → Adobe PDF) — universal viewing and printing, the brand book itself; <b>PNG</b> (Export → Export for Screens) — a raster with a transparent background, for office documents and presentations. With the Asset Export panel you can export all versions in several formats at once; the files are placed in orderly folders and named like “IpakYoli_logo_gorizontal_CMYK.eps”.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Self-check</h2>
+  <div class="w-quiz" data-title="Self-check (8 questions)"><script type="application/json">
+  [{"q":"How many pages does a mini brand book for a study project have?","o":["8","4","12","20"],"a":0,"e":"Table 7.1: 8 pages, from the cover to the application examples."},
+   {"q":"What is the clear space measured by?","o":["An element of the logo — the “X” unit","Only in millimeters","Piksellarda","By the distance from the page edge"],"a":0,"e":"X (for example, the height of the initial letter) scales together with the logo."},
+   {"q":"The usual minimum size of a logo on screen?","o":["24–32 px","4–8 px","100–120 px","300 px"],"a":0,"e":"15–20 mm in print, 24–32 px on screen."},
+   {"q":"Which version is needed for a stamp and engraving?","o":["Monoxrom","Inversiya","Vertical","Full-color horizontal"],"a":0,"e":"Monochrome — for printing in a single color."},
+   {"q":"What size is a brand book document created at?","o":["297×210 mm (A4 landscape), 8 artboards","210×297 mm, 1 artboard","1080×1080 px, RGB","90×50 mm"],"a":0,"e":"A4 landscape, 8 artboards, CMYK."},
+   {"q":"Where is the Pantone equivalent found in Illustrator?","o":["Swatch Libraries → Color Books","Window → Asset Export","Effect → Stylize","File → Document Setup"],"a":0,"e":"Color Books are the Pantone libraries."},
+   {"q":"The most suitable logo format for a website?","o":["SVG","EPS","AI","TIFF"],"a":0,"e":"SVG — vector for the web, sharp on any screen."},
+   {"q":"How is it recommended to save the brand book itself?","o":["File → Save a Copy → Adobe PDF, [High Quality Print]","File → Export → PNG","File → Save As → EPS","Export for Screens → JPG"],"a":0,"e":"PDF — universal viewing and printing."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Your result in this lesson</h2>
+  <p style="color:var(--text-2);margin:0">Results are saved in this browser. Read all the sections and complete the exercises.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Print / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><a class="prev" href="06_Adobe_Illustratorda_vektorli_illyustratsiya_va_ikonalar_topl.html"><small>← Previous lesson</small><b>Practical 6. Vector illustration and an icon set in Adobe Illustrator</b></a><a class="next" href="08_CorelDRAW_dasturida_vektor_obyektlar_va_shakllar_bilan_ishla.html"><small>Next lesson →</small><b>Practical 8. Working with vector objects and shapes in CorelDRAW</b></a></nav>
+<footer class="foot">Based on the textbook “Computer Graphics” by Djuraboyev M.K., Hakimov B.M. · Andijan State University · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' section'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Test your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'A good result. Review the questions you got wrong.':p>=56?'Satisfactory. Read the topic through once more.':'Read the topic again and take the test once more.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' correct answers (out of '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Retake</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'False')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Again'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pair');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click an item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('First choose from the left column'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Sequence','Put them in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Drag the items, or use the ↑ ↓ buttons, to put them in the correct order, then click “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Great.':'<b>'+got+' / '+data.length+'</b> items are in place. Rearrange the ones marked in red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Sequence'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Open all'), b=el('button','btn sm','Close all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>List of all shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which key?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>Streak: <b>'+streak+'</b></span><span>Record: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Learn by clicking the dots');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Choose a dot</b><p>Click the numbered dots on the picture — the role of each element appears here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' explored'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual task','Find your variant');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the class register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g., 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your variant — number '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+', with the list repeating from the start, corresponds to variant '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' pts'):(n+' / '+items.length+' done'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' pts</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Resume';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time is up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall score in the exercises</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all results and marks in this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Trials</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Carry out each trial in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Open all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Completed: <b>'+d+' / '+data.length+'</b>'+(p?' · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Trial predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Close all':'Open all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Trial '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — do it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is it so? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('You will learn more effectively if you predict first. Open the explanation anyway?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

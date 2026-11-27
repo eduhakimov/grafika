@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第10讲：Adobe Illustrator 中的 Brand Book 与导出类型——计算机图形学</title>
+<meta name="description" content="品牌如何从商店柜台到手机应用图标都保持同样的辨识度？本讲通过互动演示，学习 Brand Book 的结构、标志保护区和色彩系统（Pantone、CMYK、RGB、HEX），并掌握从 Illustrator 正确导出 AI、EPS、PDF、SVG 和 PNG 格式的方法。">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="ai">
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ai", "title": "Adobe Illustrator 中的 Brand Book 与导出类型", "lead": "品牌如何从商店柜台到手机应用图标都保持同样的辨识度？本讲通过互动演示，学习 Brand Book 的结构、标志保护区和色彩系统（Pantone、CMYK、RGB、HEX），并掌握从 Illustrator 正确导出 AI、EPS、PDF、SVG 和 PNG 格式的方法。", "duration": "2个学时（80分钟）", "goals": ["区分品牌、视觉识别和 Brand Book 的概念", "列出 Brand Book 的主要章节及各章节的内容", "确定标志的保护区、最小尺寸和禁止的使用方式", "用 Pantone、CMYK、RGB、HEX 和 RAL 体系表示品牌色", "在 Illustrator 中使用全局色、Recolor Artwork、Symbols 和 CC Libraries", "选择合适的导出格式和设置（PDF 预设、SVG 选项、Export for Screens）"], "plan": ["品牌、企业形象与 Brand Book 的概念", "Brand Book 的组成部分：标志、色板、字体排印", "企业图形元素与视觉识别规则", "Illustrator 中制作 Brand Book 元素的工具", "将成品图形导出为 AI、EPS、SVG、PDF 等格式"], "file": "10_Adobe_Illustrator_dasturida_Brand_Book_hamda_eksport_turlari.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Ai</span><span>计算机图形学</span></a>
+  <span class="crumb">/ 讲座 / 第10讲</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题颜色" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">进度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">讲座 · Adobe Illustrator</span>
+  <h1>Adobe Illustrator 中的 Brand Book 与导出类型</h1>
+  <p class="lead">品牌如何从商店柜台到手机应用图标都保持同样的辨识度？本讲通过互动演示，学习 Brand Book 的结构、标志保护区和色彩系统（Pantone、CMYK、RGB、HEX），并掌握从 Illustrator 正确导出 AI、EPS、PDF、SVG 和 PNG 格式的方法。</p>
+  <div class="meta">
+    <span class="chip">📘 <b>第10讲</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">🛠 <b>Adobe Illustrator</b></span>
+    <span class="chip">🎓 60610100 – 信息系统与技术</span>
+  </div>
+  <div class="num">10</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课，你将能够……</h4><ul class="clean"><li>区分品牌、视觉识别和 Brand Book 的概念</li><li>列出 Brand Book 的主要章节及各章节的内容</li><li>确定标志的保护区、最小尺寸和禁止的使用方式</li><li>用 Pantone、CMYK、RGB、HEX 和 RAL 体系表示品牌色</li><li>在 Illustrator 中使用全局色、Recolor Artwork、Symbols 和 CC Libraries</li><li>选择合适的导出格式和设置（PDF 预设、SVG 选项、Export for Screens）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>品牌、企业形象与 Brand Book 的概念</li><li>Brand Book 的组成部分：标志、色板、字体排印</li><li>企业图形元素与视觉识别规则</li><li>Illustrator 中制作 Brand Book 元素的工具</li><li>将成品图形导出为 AI、EPS、SVG、PDF 等格式</li></ol></div></div></section>
+<style>
+  .m10-logo{font-family:var(--f-display)}
+  #m10-cs .cs-stage{width:100%;max-width:440px;aspect-ratio:11/8;position:relative;background:#fff;border-radius:12px;overflow:hidden}
+  #m10-cs svg{width:100%;height:100%;display:block}
+  #m10-pal .sw-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  #m10-pal .sw{border-radius:12px;aspect-ratio:1;cursor:pointer;border:2px solid transparent;position:relative}
+  #m10-pal .sw.on{border-color:var(--text)}
+  #m10-pal .codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #m10-pal .codes div{padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+  #m10-pal .codes b{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  #m10-pal .codes span{font:600 .95rem var(--f-mono);overflow-wrap:anywhere}
+  #m10-pal .media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  #m10-pal .media div{border-radius:12px;padding:10px;text-align:center;font-size:.78rem;color:#fff;min-height:90px;display:flex;flex-direction:column;justify-content:flex-end}
+  #m10-mis .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  #m10-mis .tile{border-radius:12px;border:2px solid var(--line);background:var(--surface-2);cursor:pointer;padding:8px;text-align:center;font-size:.78rem;color:var(--text-2);transition:.2s}
+  #m10-mis .tile svg{width:100%;height:auto;display:block;border-radius:8px}
+  #m10-mis .tile.ok{border-color:var(--ok)} #m10-mis .tile.bad{border-color:var(--bad)}
+  @media (max-width:640px){#m10-mis .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  #m10-exp .q{display:grid;gap:8px}
+  #m10-exp .fmt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  #m10-exp .fmt div{border-radius:10px;padding:8px 4px;text-align:center;font:700 .85rem var(--f-mono);border:1px solid var(--line);background:var(--surface-2);transition:.25s}
+  #m10-exp .fmt div.hit{background:var(--accent);color:#111;border-color:var(--accent);transform:translateY(-3px)}
+  #m10-exp .fmt div.dim{opacity:.35}
+  @media (max-width:640px){#m10-exp .fmt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  #m10-rc .sws{display:flex;gap:6px;flex-wrap:wrap}
+  #m10-rc .sws button{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);cursor:pointer;position:relative}
+  #m10-rc .sws button.g::after{content:"";position:absolute;right:0;bottom:0;border:6px solid transparent;border-right-color:#fff;border-bottom-color:#fff}
+  #m10-svgx pre{margin:0;font:500 .78rem/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-2);max-height:240px;overflow:auto;width:100%;padding:12px}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>关键术语</h2>
+  <p class="lead-p">点击卡片，背面是释义。最后四个是对教材术语的补充概念。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
+  [
+   {"t":"Brend","d":"消费者心中对公司、产品或个人形成的整体印象：名称、形象、价值观和情感。"},
+   {"t":"视觉识别","d":"让品牌在视觉上可被识别的元素体系：标志、色彩、字体、图形风格。又称企业形象规范。"},
+   {"t":"Brand Book（品牌手册）","d":"汇集品牌视觉与沟通规则的指南。只含视觉部分的简版称为 Guideline 或标志手册（logobook）。"},
+   {"t":"保护区（clear space）","d":"标志周围不允许其他元素进入的空白区域，通常以「X」为单位给出。"},
+   {"t":"全局色","d":"保存在 Swatches 面板中的颜色，修改后文档中所有使用它的对象都会同步更新。色板角上有一个白色三角形。"},
+   {"t":"SVG","d":"基于 XML 的开放矢量图形格式，用于网页。在浏览器中任何尺寸都清晰，可用 CSS 和 JS 控制。"},
+   {"t":"专色（Pantone）","d":"作为单独的现成油墨交给印刷厂的颜色（不是 CMYK 混合色），能保证颜色精确一致。"},
+   {"t":"Minimal oʻlcham","d":"标志仍能清晰辨认的最小尺寸：印刷用毫米，屏幕用像素。"},
+   {"t":"出血（bleed）","d":"超出裁切线的额外图像区域（通常 3 毫米），避免裁切后留下白边。"},
+   {"t":"品牌语气（tone of voice）","d":"品牌沟通的语气：正式或亲切，简短或详细。在 Brand Book 的引言部分确定。"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Brend va Brand Book" data-sub="10.1-mavzu">
+  <h2>品牌、企业形象与 Brand Book 的概念</h2>
+  <div class="callout def"><span class="ct">定义</span><p><strong>品牌</strong>是人们心中对公司、产品、组织或个人形成的<strong>整体印象</strong>。除了名称、标志和色彩，还包括产品质量、服务文化、公司价值观和客户的个人体验。</p></div>
+  <p>比如，说到「玛尔吉兰阿特拉斯绸」，你想到的不只是图案，还有工匠的手艺、传统和节日的氛围。这就是品牌。而设计师做的是品牌的<strong>可见部分</strong>——<strong>视觉识别（企业形象）</strong>。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="品牌与视觉识别的关系">
+      <defs><radialGradient id="m10-rg" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity=".05"/></radialGradient></defs>
+      <circle cx="260" cy="150" r="135" fill="url(#m10-rg)" style="stroke:var(--accent)" stroke-width="2"/>
+      <circle cx="260" cy="150" r="62" style="fill:var(--accent)"/>
+      <text x="260" y="146" text-anchor="middle" font-size="15" font-weight="800" fill="#111">视觉</text><text x="260" y="164" text-anchor="middle" font-size="15" font-weight="800" fill="#111">识别</text>
+      <g font-size="14" class="svg-text" text-anchor="middle">
+        <text x="260" y="45">价值观</text><text x="150" y="95">产品质量</text><text x="372" y="95">服务文化</text><text x="150" y="215">客户体验</text><text x="372" y="215">名称与形象</text><text x="260" y="265">情感</text>
+      </g>
+      <text x="260" y="296" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted">品牌——整个圆</text>
+      <g transform="translate(470,40)" font-size="14">
+        <text x="0" y="0" font-weight="700" class="svg-text" font-size="16">视觉识别的构成</text>
+        <g transform="translate(0,22)"><rect width="300" height="40" rx="10" class="svg-surface"/><circle cx="22" cy="20" r="10" style="fill:var(--accent)"/><text x="44" y="25" class="svg-text">标志</text></g>
+        <g transform="translate(0,70)"><rect width="300" height="40" rx="10" class="svg-surface"/><rect x="12" y="10" width="8" height="20" fill="#2E3A8C"/><rect x="20" y="10" width="8" height="20" fill="#FF9A00"/><rect x="28" y="10" width="8" height="20" fill="#3DDC97"/><text x="44" y="25" class="svg-text">色彩</text></g>
+        <g transform="translate(0,118)"><rect width="300" height="40" rx="10" class="svg-surface"/><text x="14" y="27" font-size="20" font-weight="800" class="svg-text">Aa</text><text x="44" y="25" class="svg-text">字体</text></g>
+        <g transform="translate(0,166)"><rect width="300" height="40" rx="10" class="svg-surface"/><path d="M12 30 l8-20 8 20 8-20" fill="none" style="stroke:var(--accent)" stroke-width="2.5"/><text x="44" y="25" class="svg-text">图形风格（图案、图标、照片）</text></g>
+      </g>
+    </svg>
+    <figcaption><b>示意图。</b>品牌是个宽泛的概念；设计师创建的是它的可见部分——视觉识别</figcaption>
+  </figure>
+
+  <p>视觉识别让品牌在<strong>每一个接触点</strong>都保持一致、易于辨认：从商店柜台到手机应用图标。为此，所有规则都汇集在一份文档里，这份文档叫<strong> Brand Book </strong>（品牌手册）。只包含视觉规则的简版有时称为<strong> Guideline </strong>或<strong>标志手册（logobook）</strong>。</p>
+
+  <h3>Brand Book 的作用</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>统一规则</h4><p>为所有与品牌合作的设计师、广告公司和印刷厂设定统一规则。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>避免错误</h4><p>防止标志、颜色和字体被错误使用。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>高效省钱</h4><p>让新材料（横幅、包装、名片）的制作更快更省钱——不用每次都「从零开始」思考。</p></div>
+    <div class="feature"><div class="ic">4</div><h4>持续一致的发展</h4><p>让品牌随着时间持续一致地发展，而不是「散掉」。</p></div>
+  </div>
+
+  <div class="callout info"><span class="ct">你知道吗？</span><p>世界上最著名的品牌指南之一，是<strong> Massimo Vignelli </strong>及其合作者<strong>于 1975 年</strong>为<strong> NASA </strong>制作的<strong>「Graphics Standards Manual」</strong>。其中列出了著名红色<strong>「worm」（蠕虫）</strong>标志的全部使用规则。<strong>2015 年</strong>，这本手册通过众筹重新出版，成为设计师的范本文件。</p></div>
+
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"品牌只由标志和色彩构成。","a":false,"e":"品牌是一个整体印象：产品质量、服务文化、价值观和客户体验也都包含在内。标志和色彩只是视觉识别。"},
+   {"s":"只包含视觉规则的简版品牌指南也称为 Guideline 或标志手册（logobook）。","a":true,"e":"完整的 Brand Book 还包含沟通规则（使命、tone of voice）。"},
+   {"s":"NASA 的「Graphics Standards Manual」由 Massimo Vignelli 及其合作者于 1975 年制作。","a":true,"e":"2015 年通过众筹重新出版。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Brand Book tarkibi" data-sub="10.2-mavzu">
+  <h2>Brand Book 的组成部分</h2>
+  <p class="lead-p">Brand Book 的篇幅取决于品牌的规模，<strong>从几页到几百页</strong>都有可能。对小型企业来说，<strong>15–30 页</strong>的手册通常就够了。其主要章节见图 10.1。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 430" role="img" aria-label="Brand Book 页面示例">
+      <g font-family="Segoe UI,sans-serif">
+        <g transform="translate(20,20)">
+          <rect width="240" height="180" rx="8" fill="#2E3A8C"/>
+          <g transform="translate(60,52)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>
+          <text x="120" y="128" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" letter-spacing="3">KAMALAK</text>
+          <text x="120" y="150" text-anchor="middle" fill="#C7CBF0" font-size="11">Brand Book · 2026</text>
+          <text x="10" y="172" fill="#C7CBF0" font-size="10">01 · 封面</text>
+        </g>
+        <g transform="translate(280,20)">
+          <rect width="240" height="180" rx="8" fill="#fff"/>
+          <text x="16" y="28" fill="#2E3A8C" font-size="13" font-weight="800">02 · 标志</text>
+          <g transform="translate(20,46)"><rect width="96" height="64" rx="6" fill="#F3F4F8"/><g transform="translate(28,14) scale(.5)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#2E3A8C" stroke-width="10" stroke-linecap="round"/></g><text x="48" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#2E3A8C">KAMALAK</text></g>
+          <g transform="translate(124,46)"><rect width="96" height="64" rx="6" fill="#2E3A8C"/><g transform="translate(28,14) scale(.5)" stroke="#fff"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke-width="10" stroke-linecap="round"/></g><text x="48" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">KAMALAK</text></g>
+          <g transform="translate(20,118)"><rect width="96" height="46" rx="6" fill="#F3F4F8"/><g transform="translate(10,12) scale(.32)" stroke="#111"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke-width="10"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke-width="10"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke-width="10"/></g><text x="42" y="28" font-size="9" font-weight="800" fill="#111">KAMALAK</text></g>
+          <g transform="translate(124,118)"><rect width="96" height="46" rx="6" fill="#F3F4F8"/><g transform="translate(34,8) scale(.35)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#2E3A8C" stroke-width="10" stroke-linecap="round"/></g><text x="48" y="40" text-anchor="middle" font-size="8" fill="#6B7280">标志符号</text></g>
+        </g>
+        <g transform="translate(540,20)">
+          <rect width="240" height="180" rx="8" fill="#fff"/>
+          <text x="16" y="28" fill="#2E3A8C" font-size="13" font-weight="800">03 · 色板</text>
+          <rect x="16" y="42" width="100" height="120" rx="6" fill="#2E3A8C"/><text x="24" y="132" fill="#fff" font-size="9">Pantone 2736 C</text><text x="24" y="146" fill="#fff" font-size="9">#2E3A8C</text>
+          <rect x="124" y="42" width="48" height="56" rx="6" fill="#FF9A00"/><rect x="178" y="42" width="48" height="56" rx="6" fill="#3DDC97"/>
+          <rect x="124" y="104" width="48" height="58" rx="6" fill="#F3F4F8" stroke="#E5E7EB"/><rect x="178" y="104" width="48" height="58" rx="6" fill="#1F2937"/>
+          <text x="128" y="174" fill="#6B7280" font-size="8">占比：60 / 20 / 10 / 10 %</text>
+        </g>
+        <g transform="translate(20,220)">
+          <rect width="240" height="180" rx="8" fill="#fff"/>
+          <text x="16" y="28" fill="#2E3A8C" font-size="13" font-weight="800">04 · 字体排印</text>
+          <text x="16" y="84" fill="#111" font-size="48" font-weight="800">Aa</text>
+          <text x="96" y="58" fill="#111" font-size="12" font-weight="800">标题 · Bold</text><text x="96" y="76" fill="#374151" font-size="10.5" font-weight="600">小标题 · Medium</text><text x="96" y="92" fill="#6B7280" font-size="10">正文 · Regular</text>
+          <text x="16" y="124" fill="#111" font-size="11">Aa Bb Dd Gʻgʻ Oʻoʻ Shsh Chch ʼ</text>
+          <text x="16" y="144" fill="#111" font-size="11">0 1 2 3 4 5 6 7 8 9 % № «»</text>
+          <text x="16" y="166" fill="#6B7280" font-size="9">备用字体：Arial / Segoe UI</text>
+        </g>
+        <g transform="translate(280,220)">
+          <rect width="240" height="180" rx="8" fill="#F3F4F8"/>
+          <text x="16" y="28" fill="#2E3A8C" font-size="13" font-weight="800">05 · 图形元素</text>
+          <g transform="translate(16,40)"><rect width="208" height="92" rx="6" fill="#2E3A8C"/>
+            <g fill="none" stroke="#3B49A8" stroke-width="5" stroke-linecap="round"><path d="M10 50 a18 18 0 0 1 36 0 M56 50 a18 18 0 0 1 36 0 M102 50 a18 18 0 0 1 36 0 M148 50 a18 18 0 0 1 36 0 M33 92 a18 18 0 0 1 36 0 M79 92 a18 18 0 0 1 36 0 M125 92 a18 18 0 0 1 36 0"/></g>
+            <path d="M168 0 h40 v40z" fill="#FF9A00"/></g>
+          <g fill="none" stroke="#2E3A8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(16,142)"><path d="M3 11l9-8 9 8M5 10v10h14V10"/><g transform="translate(36,0)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></g><g transform="translate(72,0)"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></g></g>
+        </g>
+        <g transform="translate(540,220)">
+          <rect width="240" height="180" rx="8" fill="#fff"/>
+          <text x="16" y="28" fill="#2E3A8C" font-size="13" font-weight="800">06 · 品牌应用载体</text>
+          <g transform="translate(16,44) rotate(-6)"><rect width="100" height="58" rx="3" fill="#2E3A8C"/><g transform="translate(10,12) scale(.3)" stroke="#fff"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke-width="10"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke-width="10"/></g><text x="10" y="46" fill="#fff" font-size="8">名片 90×50</text></g>
+          <g transform="translate(130,40)"><rect width="80" height="112" rx="2" fill="#fff" stroke="#E5E7EB"/><rect x="8" y="8" width="24" height="6" fill="#2E3A8C"/><g fill="#E5E7EB"><rect x="8" y="26" width="60" height="3"/><rect x="8" y="34" width="54" height="3"/><rect x="8" y="42" width="62" height="3"/><rect x="8" y="50" width="40" height="3"/></g><path d="M56 112 h24 v-24z" fill="#FF9A00"/><text x="8" y="104" fill="#6B7280" font-size="7">信纸 A4</text></g>
+          <g transform="translate(20,118)"><rect width="96" height="44" rx="2" fill="#F3F4F8" stroke="#E5E7EB"/><path d="M0 0 L48 24 L96 0" fill="none" stroke="#C7CBF0"/><text x="8" y="38" fill="#6B7280" font-size="7">信封 DL</text></g>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>图 10.1。</b>Brand Book 页面示例（以虚构品牌「Kamalak」为例）</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">表 10.1。Brand Book 的典型结构</div>
+  <table><thead><tr><th>章节</th><th>内容</th></tr></thead><tbody>
+   <tr><td><b>引言与品牌平台</b></td><td>使命、价值观、品牌性格、沟通语气（tone of voice）</td></tr>
+   <tr><td><b>标志</b></td><td>主版本和辅助版本（横版、竖版、单独图形符号）、单色版和反白版</td></tr>
+   <tr><td><b>标志使用规则</b></td><td>保护区、最小尺寸、在各种背景上的放置、禁止的使用方式</td></tr>
+   <tr><td><b>色板</b></td><td>主色和辅助色：Pantone、CMYK、RGB 和 HEX 数值，以及占比</td></tr>
+   <tr><td><b>字体排印</b></td><td>企业字体、字重样式、标题与正文的层级、备用字体</td></tr>
+   <tr><td><b>图形元素</b></td><td>图案（pattern）、图标风格、插画与摄影风格</td></tr>
+   <tr><td><b>品牌应用载体</b></td><td>名片、信纸、信封、文件夹、胸牌、演示文稿模板</td></tr>
+   <tr><td><b>数字应用</b></td><td>社交媒体头像和帖子、网站、电子邮件签名</td></tr>
+   <tr><td><b>广告与户外</b></td><td>横幅、海报、店招、车辆、服装、纪念品</td></tr>
+  </tbody></table></div>
+
+  <h3>标志章节——Brand Book 的核心</h3>
+  <p>这里列出标志的<strong>所有允许使用的版本</strong>：<strong>全彩版</strong>、<strong>单色版</strong>（一种颜色）、<strong>白色版（反白</strong>，用于深色背景）、<strong>横版和竖版</strong>排列，以及<strong>仅图形符号</strong>（用于头像和小尺寸）。标志的类型和设计原则将在第12讲详细讲解。</p>
+
+  <h3>色板</h3>
+  <p>色板通常由<strong>1–3 种主色</strong>和<strong>3–6 种辅助色</strong>组成。每种颜色都要给出<strong>不同媒介下的数值</strong>，因为同一种颜色在屏幕和纸上看起来不一样：屏幕发光（RGB——加色模型），纸张反射光并吸收油墨（CMYK——减色模型）。</p>
+
+  <div class="table-wrap"><div class="cap">表 10.2。为不同媒介标注品牌色</div>
+  <table><thead><tr><th>体系</th><th>用途</th><th>示例</th></tr></thead><tbody>
+   <tr><td><b>Pantone (PMS)</b></td><td>使用特殊油墨的胶印，颜色精确一致</td><td>Pantone 2736 C</td></tr>
+   <tr><td><b>CMYK</b></td><td>四色印刷</td><td>C100 M85 Y0 K10</td></tr>
+   <tr><td><b>RGB</b></td><td>屏幕、视频、演示文稿</td><td>R46 G58 B140</td></tr>
+   <tr><td><b>HEX</b></td><td>网站、应用、CSS</td><td><code>#2E3A8C</code> <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#2E3A8C;vertical-align:middle"></span></td></tr>
+   <tr><td><b>RAL</b></td><td>油漆、店招、室内装饰</td><td>RAL 5002</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m10-pal">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">品牌色板：HEX → RGB → CMYK → Pantone</span></div>
+    <p class="w-desc">从色板中选一种颜色或输入你自己的颜色——程序会计算出 HEX、RGB、CMYK 数值，并大致推荐最接近的 Pantone。下方可以看到这个颜色在屏幕上、纸上以及白色/黑色背景上的效果。「占比」滑块展示 60/30/10 规则。</p>
+    <div class="demo">
+      <div class="controls">
+        <div class="sw-row" id="m10-pal-row"></div>
+        <div class="ctrl"><label>你自己的颜色 <output id="m10-pal-ho">#2E3A8C</output></label><input type="color" id="m10-pal-c" value="#2E3A8C" style="width:100%;height:40px;border:0;background:none"></div>
+        <div class="codes" id="m10-pal-codes"></div>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)">CMYK 和 Pantone 是按公式得出的近似值。实际印刷时，颜色要根据色彩配置文件（ICC）和 Pantone Color Bridge 色卡来核对。</p>
+      </div>
+      <div class="stage" style="padding:14px;display:grid;gap:12px;place-items:stretch">
+        <div class="media" id="m10-pal-media"></div>
+        <div id="m10-pal-ratio" style="height:40px;border-radius:10px;overflow:hidden;display:flex"></div>
+        <div id="m10-pal-ct" style="font-size:.85rem;color:var(--text-2)"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i);};
+    var PAL=[['#2E3A8C','主色','Pantone 2736 C'],['#FF9A00','强调色','Pantone 144 C'],['#3DDC97','Qoʻshimcha','Pantone 7479 C'],['#F3F4F8','背景','Pantone Cool Gray 1 C'],['#1F2937','文字','Pantone Black 7 C']];
+    var PMS=[['Pantone 2736 C','#2E3A8C'],['Pantone 286 C','#0033A0'],['Pantone 300 C','#005EB8'],['Pantone 2925 C','#009CDE'],['Pantone 144 C','#ED8B00'],['Pantone 1505 C','#FF6900'],['Pantone 116 C','#FFCD00'],['Pantone 485 C','#DA291C'],['Pantone 186 C','#C8102E'],['Pantone 7479 C','#26D07C'],['Pantone 347 C','#009A44'],['Pantone 3285 C','#009681'],['Pantone 2685 C','#330072'],['Pantone 2592 C','#9B26B6'],['Pantone 219 C','#DA1884'],['Pantone Black 7 C','#3D3935'],['Pantone Cool Gray 1 C','#D9D9D6'],['Pantone 7527 C','#D6D2C4'],['Pantone 4625 C','#4F2C1D'],['Pantone 7546 C','#253746']];
+    var cur='#2E3A8C';
+    function rgb(h){ return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]; }
+    function cmyk(r,g,b){ var R=r/255,G=g/255,B=b/255,K=1-Math.max(R,G,B); if(K>=1) return [0,0,0,100]; return [(1-R-K)/(1-K),(1-G-K)/(1-K),(1-B-K)/(1-K),K].map(function(x){return Math.round(x*100);}); }
+    function lum(c){ c=c.map(function(v){v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}); return .2126*c[0]+.7152*c[1]+.0722*c[2]; }
+    function contrast(a,b){ var x=lum(a),y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+    function near(c){ var best=null,bd=1e9; PMS.forEach(function(p){ var q=rgb(p[1]); var d=Math.pow(c[0]-q[0],2)*.3+Math.pow(c[1]-q[1],2)*.59+Math.pow(c[2]-q[2],2)*.11; if(d<bd){bd=d;best=p;} }); return best; }
+    function paperSim(c){ var k=cmyk(c[0],c[1],c[2]); var r=255*(1-Math.min(100,k[0]*.92)/100)*(1-k[3]/100), g=255*(1-Math.min(100,k[1]*.88)/100)*(1-k[3]/100), b=255*(1-Math.min(100,k[2]*.9)/100)*(1-k[3]/100);
+      r=r*.93+8; g=g*.92+10; b=b*.9+12; var s=function(v){return Math.max(0,Math.min(255,Math.round(v)));}; return 'rgb('+s(r)+','+s(g)+','+s(b)+')'; }
+    function draw(){ var c=rgb(cur), k=cmyk(c[0],c[1],c[2]), fixed=PAL.filter(function(p){return p[0].toLowerCase()===cur.toLowerCase();})[0], pm=fixed?fixed[2]:near(c)[0]+' (taxminan)';
+      $('m10-pal-ho').textContent=cur.toUpperCase();
+      if(cur.toUpperCase()==='#2E3A8C') k=[100,85,0,10];
+      $('m10-pal-codes').innerHTML='<div><b>HEX · 网页</b><span>'+cur.toUpperCase()+'</span></div><div><b>RGB · 屏幕</b><span>R'+c[0]+' G'+c[1]+' B'+c[2]+'</span></div><div><b>CMYK · 印刷</b><span>C'+k[0]+' M'+k[1]+' Y'+k[2]+' K'+k[3]+'</span></div><div><b>Pantone · spot</b><span>'+pm+'</span></div>';
+      var cw=contrast(c,[255,255,255]), cb=contrast(c,[0,0,0]);
+      $('m10-pal-media').innerHTML='<div style="background:'+cur+';box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)"><b>屏幕</b>RGB · 光</div><div style="background:'+paperSim(c)+';background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1px);background-size:4px 4px"><b>纸张</b>CMYK · 模拟</div><div style="background:linear-gradient(90deg,#fff 50%,#111 50%);position:relative"><span style="position:absolute;left:12%;top:28%;width:26%;height:44%;border-radius:50%;background:'+cur+'"></span><span style="position:absolute;right:12%;top:28%;width:26%;height:44%;border-radius:50%;background:'+cur+'"></span><b style="color:#888">白色 / 黑色背景</b></div>';
+      $('m10-pal-ratio').innerHTML='<div style="flex:6;background:'+PAL[3][0]+'"></div><div style="flex:3;background:'+cur+'"></div><div style="flex:1;background:'+(cur===PAL[1][0]?PAL[0][0]:PAL[1][0])+'"></div>';
+      $('m10-pal-ct').innerHTML='对比度：白色文字 <b>'+cw.toFixed(1)+':1</b>，黑色文字 <b>'+cb.toFixed(1)+':1</b> → '+(cw>=4.5?'——可以在其上放置<b>白色</b>文字（反白标志）。':cb>=4.5?'——请在其上放<b>黑色/深色</b>文字，白色文字难以辨认。':'——对比度较低：不建议用作文字背景。')+'<br>上方色条：60 % 背景 · 30 % 主色 · 10 % 强调色。';
+      [].forEach.call($('m10-pal-row').children,function(x){x.classList.toggle('on',x.dataset.c.toLowerCase()===cur.toLowerCase());}); }
+    PAL.forEach(function(p){ var d=document.createElement('div'); d.className='sw'; d.style.background=p[0]; d.dataset.c=p[0]; d.title=p[1]+' '+p[0]; d.onclick=function(){cur=p[0]; $('m10-pal-c').value=p[0]; draw();}; $('m10-pal-row').appendChild(d); });
+    $('m10-pal-c').oninput=function(){ cur=this.value; draw(); }; draw();
+  })();
+  </script>
+
+  <h3>字体排印</h3>
+  <p>字体排印章节给出<strong>标题和正文字体</strong>、它们的字重样式（<strong>Regular、Medium、Bold</strong>）以及<strong>字号层级</strong>。<strong>检查字体授权</strong>很重要：Google Fonts 和 Adobe Fonts 库中的许多字体允许免费商用。请选择能正确显示乌兹别克拉丁字母中<strong>oʻ、gʻ</strong>及其他符号（ʻ、ʼ）的字体。</p>
+  <div class="callout warn"><span class="ct">重要</span><p>有些字体没有「ʻ」（U+02BB）这个字符——它会由其他字体「顶替」显示，或者变成一个小方块。把字体写进 Brand Book 之前，请用它的所有字重样式输入「Oʻzbekiston, gʻoya, ma’no」之类的词来检查。</p></div>
+
+  <div class="w-quiz" data-title="快速检查：Brand Book 的内容"><script type="application/json">
+  [{"q":"小型企业的 Brand Book 通常有多少页？","o":["15–30 页","2–3 页","100–200 页","500 页以上"],"a":0,"e":"教材指出，小型企业通常有 15–30 页的手册就够了。"},
+   {"q":"网站和 CSS 中，品牌色用哪种体系表示？","o":["HEX","CMYK","Pantone","RAL"],"a":0,"e":"HEX——网页、应用、CSS；RGB——屏幕、视频；CMYK——四色印刷；Pantone——特殊油墨；RAL——油漆和室内装饰。"},
+   {"q":"一个色板通常有几种主色？","o":["1–3 种主色和 3–6 种辅助色","10 种主色","只有 1 种","5–8 种主色和 1 种辅助色"],"a":0,"e":"1–3 种主色和 3–6 种辅助色。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Grafik elementlar va qoidalar" data-sub="10.3-mavzu">
+  <h2>企业图形元素与视觉识别规则</h2>
+  <p class="lead-p">为了让标志在不同材料上都呈现<strong>同样的品质</strong>，Brand Book 会规定严格的规则（图 10.2）。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 400" role="img" aria-label="标志使用规则">
+      <defs><g id="m10-lg"><g transform="translate(0,6)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#2E3A8C" stroke-width="10" stroke-linecap="round"/></g><text x="96" y="44" font-family="Segoe UI,sans-serif" font-size="30" font-weight="800" fill="#2E3A8C" letter-spacing="2" text-anchor="start">KAMALAK</text></g></defs>
+      <g transform="translate(20,20)">
+        <rect width="420" height="230" rx="14" fill="#fff"/>
+        <text x="16" y="28" font-size="14" font-weight="800" fill="#2E3A8C" font-family="Segoe UI,sans-serif">保护区（clear space）</text>
+        <rect x="58" y="62" width="306" height="128" fill="rgba(229,72,77,.08)" stroke="#E5484D" stroke-dasharray="6 4"/>
+        <rect x="92" y="96" width="238" height="60" fill="none" stroke="#9CA3AF" stroke-width="1"/>
+        <g transform="translate(92,96) scale(.92)"><use href="#m10-lg"/></g>
+        <g fill="#E5484D" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+          <path d="M66 126 h20" stroke="#E5484D" stroke-width="1.5"/><text x="75" y="120">X</text>
+          <path d="M336 126 h20" stroke="#E5484D" stroke-width="1.5"/><text x="346" y="120">X</text>
+          <path d="M210 68 v22" stroke="#E5484D" stroke-width="1.5"/><text x="222" y="84">X</text>
+          <path d="M210 162 v22" stroke="#E5484D" stroke-width="1.5"/><text x="222" y="178">X</text>
+        </g>
+        <text x="16" y="214" font-size="12" fill="#6B7280" font-family="Segoe UI,sans-serif">X = 图形符号内弧的高度（大写字母高度）</text>
+      </g>
+      <g transform="translate(460,20)">
+        <rect width="320" height="230" rx="14" fill="#fff"/>
+        <text x="16" y="28" font-size="14" font-weight="800" fill="#2E3A8C" font-family="Segoe UI,sans-serif">最小尺寸</text>
+        <g transform="translate(20,56) scale(.6)"><use href="#m10-lg"/></g><text x="20" y="108" font-size="12" fill="#374151" font-family="Segoe UI,sans-serif">印刷：宽度 ≥ 25 毫米</text>
+        <g transform="translate(20,130) scale(.36)"><use href="#m10-lg"/></g><text x="20" y="166" font-size="12" fill="#374151" font-family="Segoe UI,sans-serif">屏幕：宽度 ≥ 100 px</text>
+        <g transform="translate(220,140) scale(.42)"><g transform="translate(0,6)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#2E3A8C" stroke-width="10" stroke-linecap="round"/></g></g>
+        <text x="306" y="190" text-anchor="end" font-size="11" fill="#374151" font-family="Segoe UI,sans-serif">更小时——只用图形符号</text>
+        <text x="16" y="214" font-size="11" fill="#9CA3AF" font-family="Segoe UI,sans-serif">（数值仅为示例）</text>
+      </g>
+      <g transform="translate(20,268)" font-family="Segoe UI,sans-serif" font-size="12" text-anchor="middle">
+        <text x="0" y="0" text-anchor="start" font-size="14" font-weight="800" class="svg-text">禁止的使用方式</text>
+        <g transform="translate(0,12)"><rect width="180" height="96" rx="10" fill="#fff"/><g transform="translate(14,30) scale(.55,.75)"><use href="#m10-lg"/></g><text x="90" y="88" fill="#E5484D" font-weight="700">✕ 拉伸</text></g>
+        <g transform="translate(195,12)"><rect width="180" height="96" rx="10" fill="#fff"/><g transform="translate(36,24) rotate(-14) scale(.45)"><use href="#m10-lg"/></g><text x="90" y="88" fill="#E5484D" font-weight="700">✕ 旋转</text></g>
+        <g transform="translate(390,12)"><rect width="180" height="96" rx="10" fill="#fff"/><g transform="translate(26,26) scale(.45)" style="filter:drop-shadow(4px 4px 3px rgba(0,0,0,.5))"><use href="#m10-lg"/></g><text x="90" y="88" fill="#E5484D" font-weight="700">✕ 阴影、特效</text></g>
+        <g transform="translate(585,12)"><rect width="175" height="96" rx="10" fill="#3B49A8"/><g transform="translate(26,26) scale(.45)"><use href="#m10-lg"/></g><text x="88" y="88" fill="#FFB4B4" font-weight="700">✕ 低对比度</text></g>
+      </g>
+    </svg>
+    <figcaption><b>图 10.2。</b>标志使用规则：保护区、最小尺寸和禁止的使用方式</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="feature"><div class="ic">X</div><h4>保护区（clear space）</h4><p>标志周围不允许其他文字和图像进入的空白区域。它通常以标志的某个元素（例如<b>图形符号高度的一半</b>或<b>大写字母高度</b>）为基准，用<b>「X」为单位</b>给出——这样无论标志多大，保护区都会按比例变化。</p></div>
+    <div class="feature"><div class="ic">↘</div><h4>最小尺寸</h4><p>标志仍能清晰辨认的最小尺寸：印刷用<b>毫米</b>，屏幕用<b>像素</b>。空间比这更小时，只使用图形符号。</p></div>
+    <div class="feature"><div class="ic">▣</div><h4>在背景上的放置</h4><p>标志可以放在哪些颜色和照片上，以及何时使用<b>白色</b>或<b>单色</b>版本。</p></div>
+    <div class="feature"><div class="ic">✕</div><h4>禁止的使用方式</h4><p>禁止<b>拉伸、压缩、旋转</b>标志，禁止更改其颜色、添加<b>阴影和特效</b>、改变各元素的比例，也禁止将其放在<b>低对比度背景上</b>。</p></div>
+  </div>
+
+  <div class="widget" id="m10-cs">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">标志保护区与最小尺寸</span></div>
+    <p class="w-desc">调整标志大小和保护区系数。然后用鼠标把「外来文字」拖近标志——如果进入保护区，你会看到规则被破坏。如果标志太小，会自动只保留图形符号。</p>
+    <div class="demo">
+      <div class="stage" style="padding:12px"><div class="cs-stage"><svg id="m10-cs-svg" viewBox="0 0 440 320"></svg></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>标志宽度 <output id="m10-cs-wo">240 px</output></label><input id="m10-cs-w" type="range" min="60" max="320" value="240"></div>
+        <div class="ctrl"><label>保护区 <output id="m10-cs-xo">1 X</output></label><input id="m10-cs-x" type="range" min="0" max="2" step=".5" value="1"></div>
+        <div class="ctrl"><label>最小尺寸（屏幕） <output id="m10-cs-mo">100 px</output></label><input id="m10-cs-m" type="range" min="60" max="160" step="10" value="100"></div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="m10-cs-g" checked> 显示 X 标记</label>
+        <div class="card" style="margin:0;font-size:.9rem;color:var(--text-2)" id="m10-cs-res"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var svg=document.getElementById('m10-cs-svg'), $=function(i){return document.getElementById(i);}, T={x:300,y:60}, drag=null;
+    var MARK='<g transform="translate(0,6)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#2E3A8C" stroke-width="10" stroke-linecap="round"/></g>';
+    function draw(){ var w=+$('m10-cs-w').value, xk=+$('m10-cs-x').value, mn=+$('m10-cs-m').value; $('m10-cs-wo').textContent=w+' px'; $('m10-cs-xo').textContent=xk+' X'; $('m10-cs-mo').textContent=mn+' px';
+      var markOnly=w<mn, bw=markOnly?80:260, bh=56, sc=(markOnly?Math.max(w,30):w)/bw, lw=bw*sc, lh=bh*sc, lx=220-lw/2, ly=170-lh/2, X=26*sc, cs=X*xk;
+      var zone={x:lx-cs,y:ly-cs,w:lw+2*cs,h:lh+2*cs};
+      var tw=96, th=26, hit=!(T.x+tw<zone.x||T.x>zone.x+zone.w||T.y+th<zone.y||T.y>zone.y+zone.h);
+      var h='<rect width="440" height="320" fill="#fff"/>';
+      h+='<rect x="'+zone.x+'" y="'+zone.y+'" width="'+zone.w+'" height="'+zone.h+'" fill="'+(hit?'rgba(229,72,77,.14)':'rgba(46,58,140,.06)')+'" stroke="'+(hit?'#E5484D':'#2E3A8C')+'" stroke-dasharray="6 4"/>';
+      h+='<g transform="translate('+lx+','+ly+') scale('+sc+')">'+MARK+(markOnly?'':'<text x="96" y="44" font-family="Segoe UI,sans-serif" font-size="30" font-weight="800" fill="#2E3A8C" letter-spacing="2">KAMALAK</text>')+'</g>';
+      if($('m10-cs-g').checked && cs>0){ h+='<g fill="#E5484D" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700" text-anchor="middle"><text x="'+(lx-cs/2)+'" y="'+(170+4)+'">X</text><text x="'+(lx+lw+cs/2)+'" y="'+(170+4)+'">X</text><text x="220" y="'+(ly-cs/2+4)+'">X</text><text x="220" y="'+(ly+lh+cs/2+4)+'">X</text></g>'; }
+      h+='<g data-d="1" style="cursor:move"><rect data-d="1" x="'+T.x+'" y="'+T.y+'" width="'+tw+'" height="'+th+'" rx="6" fill="#1F2937"/><text data-d="1" x="'+(T.x+tw/2)+'" y="'+(T.y+17)+'" text-anchor="middle" fill="#fff" font-size="12" font-family="Segoe UI,sans-serif">外来文字 ✥</text></g>';
+      svg.innerHTML=h;
+      $('m10-cs-res').innerHTML=(markOnly?'<b style="color:var(--warn)">小于最小尺寸</b>（'+w+' &lt; '+mn+' px）：文字无法辨认——只使用<b>图形符号</b>。<br>':'完整标志，宽度'+w+' px.<br>')+(hit?'<b style="color:var(--bad)">规则被破坏：</b>外来元素进入了保护区。':'<b style="color:var(--ok)">正确：</b>保护区内没有其他元素。')+' X = '+X.toFixed(0)+' px——随标志一同缩放。'; }
+    function pt(e){ var r=svg.getBoundingClientRect(); return [(e.clientX-r.left)*440/r.width,(e.clientY-r.top)*320/r.height]; }
+    svg.addEventListener('pointerdown',function(e){ if(!e.target.getAttribute('data-d')) return; var p=pt(e); drag=[p[0]-T.x,p[1]-T.y]; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener('pointermove',function(e){ if(!drag) return; var p=pt(e); T.x=Math.max(0,Math.min(344,p[0]-drag[0])); T.y=Math.max(0,Math.min(294,p[1]-drag[1])); draw(); });
+    svg.addEventListener('pointerup',function(){drag=null;});
+    ['m10-cs-w','m10-cs-x','m10-cs-m'].forEach(function(i){$(i).oninput=draw;}); $('m10-cs-g').onchange=draw; draw();
+  })();
+  </script>
+
+  <div class="widget" id="m10-mis">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">品牌检查员：哪些是允许的？</span></div>
+    <p class="w-desc">你是品牌经理。印刷厂送来了 8 个版面。点击每个方块：<b>绿色</b>表示允许，<b>红色</b>表示违反规则。请阅读说明。</p>
+    <div class="tiles" id="m10-mis-t"></div>
+    <div class="card" style="margin:12px 0 0;font-size:.92rem;color:var(--text-2)" id="m10-mis-res">请选择一个方块。</div>
+  </div>
+  <script>
+  (function(){
+    var M='<g transform="translate(0,6)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#2E3A8C" stroke-width="10" stroke-linecap="round"/></g>';
+    var MW='<g transform="translate(0,6)" stroke="#fff"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke-width="10" stroke-linecap="round"/></g>';
+    function T(c){return '<text x="96" y="44" font-family="Segoe UI,sans-serif" font-size="30" font-weight="800" fill="'+c+'" letter-spacing="2">KAMALAK</text>';}
+    function box(bg,inner){return '<svg viewBox="0 0 200 110"><rect width="200" height="110" fill="'+bg+'"/>'+inner+'</svg>';}
+    var L=[
+      [true,'主版本',box('#fff','<g transform="translate(20,36) scale(.6)">'+M+T('#2E3A8C')+'</g>'),'白色背景上的全彩主标志——保护区得到遵守。'],
+      [false,'Choʻzilgan',box('#fff','<g transform="translate(14,28) scale(.68,.95)">'+M+T('#2E3A8C')+'</g>'),'比例被破坏（拉伸）。缩放时请按住 <kbd>Shift</kbd> 等比缩放。'],
+      [true,'Inversiya',box('#2E3A8C','<g transform="translate(20,36) scale(.6)">'+MW+T('#fff')+'</g>'),'用于深色背景的白色（反白）版——Brand Book 允许使用。'],
+      [false,'Rangi oʻzgargan',box('#fff','<g transform="translate(20,36) scale(.6)">'+M.replace(/#FF9A00/g,'#E5484D').replace(/#3DDC97/g,'#B57BFF')+T('#C026D3')+'</g>'),'品牌色被随意替换了。'],
+      [true,'Monoxrom',box('#F3F4F8','<g transform="translate(20,36) scale(.6)">'+M.replace(/#FF9A00|#3DDC97|#2E3A8C/g,'#111')+T('#111')+'</g>'),'单色版——允许用于传真、报纸和印章。'],
+      [false,'低对比度',box('#3B49A8','<g transform="translate(20,36) scale(.6)">'+M+T('#2E3A8C')+'</g>'),'彩色标志在深蓝背景上无法辨认——请使用反白版。'],
+      [false,'阴影与旋转',box('#fff','<g transform="translate(28,50) rotate(-10) scale(.55)" style="filter:drop-shadow(5px 5px 3px rgba(0,0,0,.45))">'+M+T('#2E3A8C')+'</g>'),'禁止旋转标志和添加阴影效果。'],
+      [true,'仅图形符号',box('#fff','<g transform="translate(60,25) scale(1)">'+M+'</g>'),'用于小尺寸（头像、favicon）时，仅使用图形符号是允许的版本。']
+    ];
+    var el=document.getElementById('m10-mis-t'), res=document.getElementById('m10-mis-res'), done={}, right=0;
+    L.forEach(function(x,i){ var d=document.createElement('div'); d.className='tile'; d.innerHTML=x[2]+'<div style="margin-top:6px">'+x[1]+'</div>';
+      d.onclick=function(){ d.classList.add(x[0]?'ok':'bad'); if(!done[i]){done[i]=1;} var n=Object.keys(done).length; res.innerHTML='<b style="color:'+(x[0]?'var(--ok)':'var(--bad)')+'">'+(x[0]?'✓ 允许':'✕ 不允许')+'</b> — '+x[3]+'<br><small>已查看：'+n+' / 8</small>'; };
+      el.appendChild(d); });
+  })();
+  </script>
+
+  <h3>企业图形元素</h3>
+  <p><strong>企业图形元素</strong>是标志之外、让品牌被识别的辅助视觉手段：</p>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">▦</div><h4>图案（pattern）</h4><p>取自标志形状的重复图案：用于包装、背景、礼品包装纸。</p></div>
+    <div class="feature"><div class="ic">◣</div><h4>品牌线条和形状</h4><p>例如角上的彩色三角形——在所有材料上重复出现。</p></div>
+    <div class="feature"><div class="ic">☆</div><h4>图标与插画风格</h4><p>统一的轮廓、色板和气质（见实践课 A06）。</p></div>
+    <div class="feature"><div class="ic">◩</div><h4>摄影风格</h4><p>处理风格：色彩滤镜、裁切形状、构图。</p></div>
+  </div>
+  <p>它们让人们<strong>即使看不到标志也能认出品牌</strong>：例如，只看到颜色和图案，顾客也能认出这个包装。</p>
+
+  <div class="callout tip"><span class="ct">实用建议</span><p>检验 Brand Book 的最佳办法，是把它交给<strong>不了解该品牌的另一位设计师</strong>，请他只凭手册制作<strong>横幅或名片</strong>。规则中的漏洞和含糊之处会立刻暴露出来。</p></div>
+
+  <div class="w-tf" data-title="快速检查：规则"><script type="application/json">
+  [{"s":"保护区通常以标志的某个元素为基准，用「X」为单位给出。","a":true,"e":"例如图形符号高度的一半或大写字母高度——它会随标志一起缩放。"},
+   {"s":"最小尺寸只用像素表示，印刷和屏幕都一样。","a":false,"e":"印刷用毫米，屏幕用像素。"},
+   {"s":"在深色背景上使用标志的白色（反白）版本。","a":true,"e":"这是允许的版本；而把彩色标志放在低对比度背景上则是禁止的。"},
+   {"s":"企业图形元素能帮助人们即使没有标志也能认出品牌。","a":true,"e":"图案、品牌形状、图标与摄影风格。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Illustrator vositalari" data-sub="10.4-mavzu">
+  <h2>Illustrator 中制作 Brand Book 元素的工具</h2>
+  <p class="lead-p">Illustrator 提供了处理品牌元素的<strong>专用工具</strong>。它们的共同思路是：<strong>设置一次，到处集中管理</strong>。</p>
+
+  <ol class="num-list">
+    <li><b>全局色。</b>在 <strong>Swatches</strong> 面板中新建色板时，开启 <strong>Global</strong>。这样编辑色板后，所有使用该颜色的对象都会<strong>自动更新</strong>。把品牌色集中到一个命名的<strong>色彩组（Color Group）</strong>里。</li>
+    <li><b>专色。</b>Pantone 颜色通过 Swatches 面板菜单添加：<span class="menu">Open Swatch Library → Color Books</span>。它们会作为<strong>单独的油墨</strong>交给印刷厂。</li>
+    <li><b>Recolor Artwork。</b><span class="menu">Edit → Edit Colors → Recolor Artwork</span> 对话框可以把插画或标志的<strong>所有颜色一次性</strong>换成另一套色板。<strong>Generative Recolor</strong> 则根据文字描述（例如「秋天的森林」）生成多种配色方案。</li>
+    <li><b>Symbols。</b>重复出现的元素（标志、图标）被添加到 <strong>Symbols</strong> 面板。编辑符号后，<strong>它的所有副本都会更新</strong>。</li>
+    <li><b>Pattern Options。</b>用 <span class="menu">Object → Pattern → Make</span> 命令创建企业图案，并保存到 Swatches。</li>
+    <li><b>Paragraph 和 Character Styles。</b>品牌字体排印保存为样式，并统一应用到所有文字。</li>
+    <li><b>Creative Cloud Libraries。</b>标志、颜色、字体和样式被添加到库中，并与 <strong>Photoshop、InDesign、Adobe Express</strong> 以及团队成员共享。</li>
+  </ol>
+
+  <div class="w-hotspot" data-title="Swatches 面板：品牌色">
+    <svg viewBox="0 0 600 380" role="img" aria-label="Swatches 面板示意">
+      <rect width="600" height="380" fill="#262626"/>
+      <rect width="600" height="34" fill="#323232"/>
+      <g font-family="Segoe UI,sans-serif" font-size="14"><text x="16" y="22" fill="#fff" font-weight="700">Swatches</text><text x="100" y="22" fill="#9A9A9A">Brushes</text><text x="170" y="22" fill="#9A9A9A">Symbols</text><text x="566" y="22" fill="#D0D0D0">☰</text></g>
+      <g transform="translate(16,50)">
+        <rect width="30" height="30" fill="#fff"/><path d="M0 30 L30 0" stroke="#E5484D" stroke-width="2"/>
+        <rect x="36" width="30" height="30" fill="#000"/><rect x="72" width="30" height="30" fill="#fff" stroke="#000" stroke-dasharray="3 2"/>
+        <rect x="108" width="30" height="30" fill="#E5484D"/><rect x="144" width="30" height="30" fill="#FFC145"/><rect x="180" width="30" height="30" fill="#3DDC97"/><rect x="216" width="30" height="30" fill="#31A8FF"/><rect x="252" width="30" height="30" fill="#8B5CF6"/>
+        <rect x="288" width="30" height="30" fill="url(#m10-hsg)"/>
+      </g>
+      <defs><linearGradient id="m10-hsg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><pattern id="m10-hsp" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#2E3A8C"/><circle cx="5" cy="5" r="2.5" fill="#FF9A00"/></pattern></defs>
+      <g transform="translate(16,100)" font-family="Segoe UI,sans-serif" font-size="13">
+        <path d="M0 8 h14 l4 4 h22 v14 h-40z" fill="#BDBDBD"/><text x="50" y="22" fill="#E6E6E6">Kamalak — 品牌色</text>
+        <g transform="translate(0,36)">
+          <rect width="44" height="44" fill="#2E3A8C"/><path d="M44 30 v14 h-14z" fill="#fff"/>
+          <rect x="52" width="44" height="44" fill="#FF9A00"/><path d="M96 30 v14 h-14z" fill="#fff"/>
+          <rect x="104" width="44" height="44" fill="#3DDC97"/><path d="M148 30 v14 h-14z" fill="#fff"/>
+          <rect x="156" width="44" height="44" fill="#F3F4F8"/><path d="M200 30 v14 h-14z" fill="#fff" stroke="#999" stroke-width=".5"/>
+          <rect x="208" width="44" height="44" fill="#1F2937"/><path d="M252 30 v14 h-14z" fill="#fff"/>
+          <rect x="260" width="44" height="44" fill="#2E3A8C"/><path d="M304 30 v14 h-14z" fill="#fff"/><circle cx="296" cy="36" r="2.5" fill="#2E3A8C"/>
+          <rect x="312" width="44" height="44" fill="url(#m10-hsp)"/>
+        </g>
+        <text x="0" y="104" fill="#9A9A9A">Pantone 2736 C · Spot · CMYK</text>
+      </g>
+      <rect x="16" y="230" width="568" height="80" rx="6" fill="#1E1E1E"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#BDBDBD"><text x="30" y="256">Swatch Name: Kamalak_asosiy</text><text x="30" y="280">Color Type: Process Color ▾</text><text x="300" y="280">☑ Global</text><text x="30" y="300">Color Mode: CMYK  ▾   C100 M85 Y0 K10</text></g>
+      <rect y="340" width="600" height="40" fill="#323232"/>
+      <g fill="#D0D0D0" font-size="15" font-family="Segoe UI,sans-serif"><text x="16" y="366">📚</text><text x="54" y="366">▤</text><text x="88" y="366">⦿</text><text x="420" y="366">▣</text><text x="456" y="366">📁</text><text x="492" y="366">＋</text><text x="528" y="366">🗑</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":28,"y":17,"t":"标准色板","d":"None、Registration、白色、黑色和印刷色。在品牌文档中，建议删除用不到的，只保留品牌色。"},
+     {"x":5,"y":30,"t":"Color Group（色彩组）","d":"文件夹图标表示命名的色彩组。把品牌色集中到类似「Kamalak — 品牌色」的组里；Recolor Artwork 也是按组工作的。"},
+     {"x":6,"y":38,"t":"全局色标记","d":"色板角上的白色三角形表示该颜色是<b>全局色（Global）</b>。编辑它后，所有使用该颜色的对象都会自动更新。"},
+     {"x":49,"y":38,"t":"专色（Pantone）","d":"三角形里的圆点表示<b>专色（spot）</b>。它通过 Color Books 添加，并作为单独的油墨交给印刷厂。"},
+     {"x":63,"y":38,"t":"图案色板","d":"用 Object → Pattern → Make 创建的企业图案会自动保存到 Swatches。"},
+     {"x":52,"y":73.5,"t":"Swatch Options: Global","d":"双击色板打开的对话框中，可以选择 <b>Global</b> 选项、颜色类型（Process/Spot）和模式（CMYK/RGB）。"},
+     {"x":4,"y":95,"t":"Swatch Libraries","d":"Open Swatch Library → Color Books → PANTONE+ Solid Coated 及其他库。"},
+     {"x":82,"y":95,"t":"New Color Group / New Swatch","d":"文件夹图标是新建色彩组，＋ 是新建色板。可以用所选对象的颜色创建色彩组。"}]
+    </script>
+  </div>
+
+  <div class="widget" id="m10-rc">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">全局色与 Recolor Artwork</span></div>
+    <p class="w-desc">左侧的品牌材料（名片、横幅、图标）使用相同的 Swatch 颜色。<b>Global</b> 开启时，修改色板颜色会更新所有对象；关闭时则不会。「季节配色」按钮会像 Recolor Artwork 一样一次性替换所有颜色。</p>
+    <div class="demo">
+      <div class="stage" style="padding:12px"><svg id="m10-rc-svg" viewBox="0 0 440 260" style="width:100%"></svg></div>
+      <div class="controls">
+        <div class="sws" id="m10-rc-sw"></div>
+        <div class="ctrl"><label>所选色板的颜色 <output id="m10-rc-o"></output></label><input type="color" id="m10-rc-c" style="width:100%;height:38px;border:0;background:none"></div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="m10-rc-g" checked> Global（色板角上的白色三角形）</label>
+        <div style="font-size:.82rem;color:var(--muted)">Recolor Artwork / Generative Recolor:</div>
+        <div class="seg" id="m10-rc-p"><button data-p="0" class="on">原始</button><button data-p="1">春</button><button data-p="2">夏</button><button data-p="3">秋</button><button data-p="4">冬</button></div>
+        <div id="m10-rc-res" style="font-size:.9rem;color:var(--text-2)"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i);};
+    var P=[['#2E3A8C','#FF9A00','#3DDC97'],['#2F855A','#F687B3','#FAF089'],['#0077B6','#FFB703','#FB8500'],['#7B2D26','#D97706','#A3A847'],['#1E3A5F','#9CC9E3','#E8F1F8']];
+    var sw=P[0].slice(), local=P[0].slice(), sel=0, pal=0;
+    function art(c){ return '<rect width="440" height="260" fill="#F3F4F8"/>'+
+      '<g transform="translate(20,20)"><rect width="190" height="110" rx="6" fill="'+c[0]+'"/><path d="M150 0 h40 v40z" fill="'+c[1]+'"/><g transform="translate(16,30) scale(.42)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="'+c[1]+'" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="'+c[2]+'" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g><text x="56" y="56" fill="#fff" font-size="14" font-weight="800" font-family="Segoe UI,sans-serif">KAMALAK</text><text x="16" y="94" fill="#fff" font-size="9" font-family="Segoe UI,sans-serif" opacity=".8">名片 · 90×50 毫米</text></g>'+
+      '<g transform="translate(230,20)"><rect width="190" height="220" rx="6" fill="#fff"/><rect width="190" height="120" rx="6" fill="'+c[2]+'"/><circle cx="140" cy="70" r="34" fill="'+c[1]+'"/><text x="14" y="150" fill="'+c[0]+'" font-size="18" font-weight="800" font-family="Segoe UI,sans-serif">新季节</text><rect x="14" y="170" width="90" height="30" rx="15" fill="'+c[0]+'"/><text x="59" y="190" text-anchor="middle" fill="#fff" font-size="11" font-family="Segoe UI,sans-serif">了解更多</text><text x="14" y="214" fill="#9CA3AF" font-size="8" font-family="Segoe UI,sans-serif">横幅</text></g>'+
+      '<g transform="translate(20,150)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect width="190" height="90" rx="6" fill="#fff" stroke="none"/><g transform="translate(20,22) scale(2)" stroke="'+c[0]+'"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></g><g transform="translate(76,22) scale(2)" stroke="'+c[1]+'"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></g><g transform="translate(132,22) scale(2)" stroke="'+c[2]+'"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></g></g>'; }
+    function draw(){ var g=$('m10-rc-g').checked, used=g?sw:local; $('m10-rc-svg').innerHTML=art(used);
+      var el=$('m10-rc-sw'); el.innerHTML=''; ['主色','强调色','Qoʻshimcha'].forEach(function(n,i){ var b=document.createElement('button'); b.type='button'; b.title=n; b.style.background=sw[i]; if(g) b.className='g'; if(i===sel) b.style.borderColor='var(--text)'; b.onclick=function(){sel=i; $('m10-rc-c').value=sw[i]; draw();}; el.appendChild(b); });
+      $('m10-rc-o').textContent=sw[sel].toUpperCase(); }
+    $('m10-rc-c').oninput=function(){ sw[sel]=this.value; var g=$('m10-rc-g').checked; if(g) local=sw.slice(); draw();
+      $('m10-rc-res').innerHTML=g?'<b style="color:var(--ok)">Global：</b>色板变了——名片、横幅和图标瞬间全部更新。':'<b style="color:var(--bad)">Global 关闭：</b>色板变了，但对象还是旧颜色——每个都得手动重新上色。'; };
+    $('m10-rc-g').onchange=function(){ if(this.checked) local=sw.slice(); draw(); };
+    document.querySelectorAll('#m10-rc-p button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m10-rc-p button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); pal=+b.dataset.p; sw=P[pal].slice(); local=sw.slice(); $('m10-rc-c').value=sw[sel]; draw(); $('m10-rc-res').innerHTML='<b>Recolor Artwork：</b>所有颜色已替换为「'+b.textContent+'」配色——标志的季节版本完成了。'; }; });
+    $('m10-rc-c').value=sw[0]; draw();
+  })();
+  </script>
+
+  <div class="callout note"><span class="ct">注意</span><p>Brand Book 本身通常在 <strong>InDesign</strong> 中排版（第14–15讲），而它的所有图形元素则在 <strong>Illustrator</strong> 中制作，并保存在<strong>同一文档的不同画板上</strong>：「Logo_main」、「Logo_mono」、「Logo_inverted」、「Symbol」、「Pattern」等。</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 220" role="img" aria-label="品牌元素画板">
+      <rect width="800" height="220" rx="12" fill="#535353"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#D0D0D0">
+        <g transform="translate(24,34)"><text y="-8">01 - Logo_main</text><rect width="140" height="100" fill="#fff"/><g transform="translate(14,32) scale(.42)"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke="#FF9A00" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke="#2E3A8C" stroke-width="10" stroke-linecap="round"/><text x="96" y="44" font-size="30" font-weight="800" fill="#2E3A8C">KAMALAK</text></g></g>
+        <g transform="translate(178,34)"><text y="-8">02 - Logo_mono</text><rect width="140" height="100" fill="#fff"/><g transform="translate(14,32) scale(.42)" stroke="#111"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke-width="10" stroke-linecap="round"/><text x="96" y="44" font-size="30" font-weight="800" fill="#111" stroke="none">KAMALAK</text></g></g>
+        <g transform="translate(332,34)"><text y="-8">03 - Logo_inverted</text><rect width="140" height="100" fill="#2E3A8C"/><g transform="translate(14,32) scale(.42)" stroke="#fff"><path d="M0 40 A40 40 0 0 1 80 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M14 40 A26 26 0 0 1 66 40" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M28 40 A12 12 0 0 1 52 40" fill="none" stroke-width="10" stroke-linecap="round"/><text x="96" y="44" font-size="30" font-weight="800" fill="#fff" stroke="none">KAMALAK</text></g></g>
+        <g transform="translate(486,34)"><text y="-8">04 - Symbol</text><rect width="140" height="100" fill="#fff"/><g transform="translate(40,26)"><path d="M0 40 A30 30 0 0 1 60 40" fill="none" stroke="#FF9A00" stroke-width="8" stroke-linecap="round"/><path d="M11 40 A19 19 0 0 1 49 40" fill="none" stroke="#3DDC97" stroke-width="8" stroke-linecap="round"/><path d="M21 40 A9 9 0 0 1 39 40" fill="none" stroke="#2E3A8C" stroke-width="8" stroke-linecap="round"/></g></g>
+        <g transform="translate(640,34)"><text y="-8">05 - Pattern</text><rect width="136" height="100" fill="#2E3A8C"/><g fill="none" stroke="#3B49A8" stroke-width="5" stroke-linecap="round"><path d="M8 40 a14 14 0 0 1 28 0 M44 40 a14 14 0 0 1 28 0 M80 40 a14 14 0 0 1 28 0 M116 40 a10 10 0 0 1 16 0 M26 74 a14 14 0 0 1 28 0 M62 74 a14 14 0 0 1 28 0 M98 74 a14 14 0 0 1 28 0"/></g></g>
+        <text x="24" y="170" fill="#fff" font-size="14" font-weight="700">kamalak_brand.ai</text><text x="24" y="192">5 个命名画板 · Export for Screens 会把这些名称变成文件名</text>
+      </g>
+    </svg>
+    <figcaption><b>示意图。</b>品牌元素位于同一个 Illustrator 文档的命名画板上</figcaption>
+  </figure>
+</section>
+
+<section class="sec" data-tocuz="Eksport formatlari" data-sub="10.5-mavzu">
+  <h2>导出成品材料</h2>
+  <p class="lead-p">成品品牌元素会按不同用途以不同格式交付。通常会给客户一个包含所有主要格式的文件夹：<strong>印刷用</strong>（AI、EPS、PDF – CMYK）、<strong>屏幕用</strong>（SVG、PNG – RGB）和<strong>办公用</strong>（PNG、JPEG）。</p>
+
+  <div class="table-wrap"><div class="cap">表 10.3。从 Illustrator 导出的主要格式</div>
+  <table><thead><tr><th>格式</th><th>类型</th><th>用途</th><th>如何保存</th></tr></thead><tbody>
+   <tr><td><b>AI</b></td><td>矢量，工作文件</td><td>在 Illustrator 中继续编辑</td><td><span class="menu">File → Save</span></td></tr>
+   <tr><td><b>EPS</b></td><td>矢量，旧标准</td><td>旧软件、部分印刷厂和图库网站</td><td><span class="menu">File → Save As → Illustrator EPS</span></td></tr>
+   <tr><td><b>PDF</b></td><td>矢量/混合</td><td>印刷厂、演示文稿、向客户展示</td><td><span class="menu">File → Save As → Adobe PDF</span></td></tr>
+   <tr><td><b>SVG</b></td><td>矢量，开放格式</td><td>网站、应用、动画</td><td><span class="menu">File → Export → Export As → SVG</span></td></tr>
+   <tr><td><b>PNG</b></td><td>位图，透明背景</td><td>办公文档、演示文稿、社交媒体</td><td>Export for Screens 或 Export As</td></tr>
+   <tr><td><b>JPEG</b></td><td>位图</td><td>含照片的作品、快速分享</td><td>Export for Screens 或 Export As</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m10-exp">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">导出格式选择器</span></div>
+    <p class="w-desc">选择文件给谁用、做什么用——选择器会显示合适的格式、色彩模式、菜单路径和关键设置。</p>
+    <div class="demo">
+      <div class="controls">
+        <div class="q"><div style="font-size:.82rem;color:var(--muted)">1. 文件用在哪里？</div>
+          <div class="seg" id="m10-ex-a"><button data-v="print" class="on">印刷厂</button><button data-v="web">网页 / 应用</button><button data-v="office">办公 / 社交媒体</button><button data-v="edit">继续编辑</button></div></div>
+        <div class="q" id="m10-ex-bq"><div style="font-size:.82rem;color:var(--muted)">2. 细节</div><div class="seg" id="m10-ex-b"></div></div>
+      </div>
+      <div class="stage" style="display:block;padding:14px">
+        <div class="fmt" id="m10-ex-f"></div>
+        <div id="m10-ex-o" style="margin-top:12px;font-size:.92rem;color:var(--text-2)"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i);}, A='print', B=0;
+    var FM=['AI','EPS','PDF','SVG','PNG','JPEG'];
+    var R={
+      print:[['胶印（印刷厂）',['PDF'],'CMYK','<span class="menu">File → Save As → Adobe PDF</span> → 预设 <b>PDF/X-1a</b> 或 <b>PDF/X-4</b>（或 Press Quality）。<b>Marks and Bleeds</b>：Trim Marks + Bleed 3 毫米。专色（Pantone）会被保留。'],['办公打印机',['PDF'],'CMYK','预设 <b>High Quality Print</b>。不需要裁切标记。'],['旧软件 / 图库网站',['EPS'],'CMYK','<span class="menu">File → Save As → Illustrator EPS</span>。先把文字转换为轮廓。']],
+      web:[['网站标志 / 图标',['SVG'],'RGB','<span class="menu">File → Export → Export As → SVG</span>：Styling 选 Presentation Attributes 或 Internal CSS；Font 选 <b>Convert to Outlines</b>；Decimal 设为 1–2；开启 <b>Minify</b> 和 <b>Responsive</b>。'],['面向 Retina 屏幕的应用',['PNG','SVG'],'RGB','<span class="menu">Export for Screens</span>（<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>）：PNG 1x、2x、3x + SVG。文件按画板名称命名。'],['网页动画',['SVG'],'RGB','SVG——元素通过 CSS/JS 做动画。请把图层和编组的名称保留为 id。']],
+      office:[['Word / PowerPoint',['PNG'],'RGB','Export for Screens → PNG，透明背景，1024 或 2048 px。'],['社交媒体帖子',['PNG','JPEG'],'RGB','Export for Screens → PNG 或 JPEG（含照片时），画板 1080×1080 px。'],['快速分享（即时通讯）',['JPEG'],'RGB','Export As → JPEG，Quality 8–10。含照片的作品文件体积较小。']],
+      edit:[['自己 / 团队用 Illustrator 继续编辑',['AI'],'—','<span class="menu">File → Save</span>（<kbd>Ctrl</kbd>+<kbd>S</kbd>）。保持开启「Create PDF Compatible File」——这样文件在其他软件中也能看到。'],['给客户看 + 之后再编辑',['PDF'],'RGB/CMYK','Save As → Adobe PDF，开启 <b>Preserve Illustrator Editing Capabilities</b>——可以在 Illustrator 中继续编辑，但文件会变大。'],['其他矢量软件（CorelDRAW 等）',['EPS','PDF','SVG'],'—','通用矢量格式；请把文字转换为轮廓。']]
+    };
+    function draw(){ var r=R[A][B]; $('m10-ex-f').innerHTML=FM.map(function(f){ return '<div class="'+(r[1].indexOf(f)>=0?'hit':'dim')+'">'+f+'</div>'; }).join('');
+      $('m10-ex-o').innerHTML='<b style="color:var(--text)">推荐：'+r[1].join(' + ')+'</b> · 色彩模式：<b>'+r[2]+'</b><br>'+r[3]; }
+    function sub(){ var el=$('m10-ex-b'); el.innerHTML=''; R[A].forEach(function(x,i){ var b=document.createElement('button'); b.textContent=x[0]; if(i===B) b.className='on'; b.onclick=function(){B=i;sub();draw();}; el.appendChild(b); }); }
+    document.querySelectorAll('#m10-ex-a button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#m10-ex-a button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); A=b.dataset.v; B=0; sub(); draw(); }; });
+    sub(); draw();
+  })();
+  </script>
+
+  <h3>PDF 保存设置</h3>
+  <p>保存 PDF 时选择<strong>现成的预设</strong>：</p>
+  <div class="grid c4">
+    <div class="feature"><div class="ic">🖨</div><h4>High Quality Print</h4><p>用于办公打印机。</p></div>
+    <div class="feature"><div class="ic">⚙</div><h4>Press Quality</h4><p>用于印刷厂的高质量。</p></div>
+    <div class="feature"><div class="ic">X1</div><h4>PDF/X-1a</h4><p>印刷国际标准（所有颜色为 CMYK/专色，透明度已拼合）。</p></div>
+    <div class="feature"><div class="ic">X4</div><h4>PDF/X-4</h4><p>现代印刷国际标准（保留透明度和色彩配置文件）。</p></div>
+  </div>
+  <p>在印刷文件中，<strong>Marks and Bleeds</strong> 部分会添加裁切标记（<strong>Trim Marks</strong>）和<strong>出血（bleed）</strong>。<strong>Preserve Illustrator Editing Capabilities</strong> 选项让文件日后仍可在 Illustrator 中编辑，但会增大文件体积。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 260" role="img" aria-label="出血与 Trim Marks">
+      <g transform="translate(40,20)">
+        <rect x="0" y="0" width="330" height="220" class="svg-surface"/>
+        <rect x="30" y="30" width="270" height="160" fill="#2E3A8C"/>
+        <rect x="18" y="18" width="294" height="184" fill="#2E3A8C"/>
+        <path d="M282 18 h30 v30z" fill="#FF9A00"/>
+        <rect x="30" y="30" width="270" height="160" fill="none" stroke="#fff" stroke-dasharray="5 4" stroke-width="1.5"/>
+        <rect x="18" y="18" width="294" height="184" fill="none" stroke="#E5484D" stroke-width="1.5"/>
+        <g class="svg-stroke" style="stroke:var(--text)" stroke-width="1.2"><path d="M30 0 v10 M300 0 v10 M30 210 v10 M300 210 v10 M0 30 h10 M0 190 h10 M320 30 h10 M320 190 h10"/></g>
+        <text x="60" y="110" fill="#fff" font-size="18" font-weight="800" font-family="Segoe UI,sans-serif">名片 90×50 毫米</text>
+      </g>
+      <g font-size="15" transform="translate(420,40)">
+        <rect width="18" height="18" fill="none" stroke="#E5484D" stroke-width="2"/><text x="30" y="14" class="svg-text">Bleed——3 毫米出血（背景延伸到边缘之外）</text>
+        <rect y="40" width="18" height="18" fill="#2E3A8C" stroke="#fff" stroke-dasharray="4 3"/><text x="30" y="54" class="svg-text">Trim——裁切线（成品尺寸）</text>
+        <path d="M0 90 h18 M9 80 v20" class="svg-stroke" style="stroke:var(--text)" stroke-width="2"/><text x="30" y="94" class="svg-text">Trim Marks——裁切标记</text>
+        <text x="0" y="140" class="svg-muted" font-size="14">在 Marks and Bleeds 部分开启。</text>
+        <text x="0" y="162" class="svg-muted" font-size="14">没有出血的话，裁切时的小误差</text>
+        <text x="0" y="182" class="svg-muted" font-size="14">会在边缘留下一道白线。</text>
+      </g>
+    </svg>
+    <figcaption><b>示意图。</b>印刷 PDF 中的出血、裁切线和裁切标记</figcaption>
+  </figure>
+
+  <h3>SVG 导出设置</h3>
+  <div class="table-wrap"><div class="cap">补充表格。SVG Options 对话框</div>
+  <table><thead><tr><th>设置项</th><th>选项</th><th>建议</th></tr></thead><tbody>
+   <tr><td><b>Styling</b></td><td>Presentation Attributes 或 Internal CSS</td><td>对标志/图标来说，Presentation Attributes 简单且处处可用</td></tr>
+   <tr><td><b>Font</b></td><td>SVG 或 Convert to Outlines</td><td><b>Convert to Outlines</b>——否则网站上字体可能被替换</td></tr>
+   <tr><td><b>Images</b></td><td>Embed（嵌入）或 Link（链接）</td><td>想要一个独立的单文件，选 Embed</td></tr>
+   <tr><td><b>Decimal</b></td><td>坐标精度</td><td>通常为 1–2</td></tr>
+   <tr><td><b>Minify</b></td><td>开/关</td><td>去掉多余空白——文件变小</td></tr>
+   <tr><td><b>Responsive</b></td><td>开/关</td><td>让尺寸适应容器</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m10-svgx">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">SVG Options：代码和体积如何变化</span></div>
+    <p class="w-desc">更改设置——Illustrator 生成的 SVG 代码示例及其大致体积会实时更新。</p>
+    <div class="demo">
+      <div class="controls">
+        <div class="ctrl"><label>Styling</label><select id="m10-sx-s"><option value="pa">Presentation Attributes</option><option value="css">Internal CSS</option></select></div>
+        <div class="ctrl"><label>Font</label><select id="m10-sx-f"><option value="o">Convert to Outlines</option><option value="s">SVG（保留为文字）</option></select></div>
+        <div class="ctrl"><label>Decimal <output id="m10-sx-do">1</output></label><input id="m10-sx-d" type="range" min="1" max="5" value="1"></div>
+        <div class="row" style="gap:14px;flex-wrap:wrap;font-size:.9rem"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="m10-sx-m" checked> Minify</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="m10-sx-r" checked> Responsive</label></div>
+        <div id="m10-sx-res" style="font-size:.9rem;color:var(--text-2)"></div>
+      </div>
+      <div class="stage" style="display:block;place-items:initial"><pre id="m10-sx-code"></pre></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i);};
+    var P=[[0,46.2384],[80.1172,46.2384],[14.0631,46.2384]], N=[40.1172,26.0583,12.2291];
+    function f(v,d){ return (+v.toFixed(d)).toString(); }
+    function draw(){ var css=$('m10-sx-s').value==='css', out=$('m10-sx-f').value==='o', d=+$('m10-sx-d').value, mn=$('m10-sx-m').checked, rs=$('m10-sx-r').checked; $('m10-sx-do').textContent=d;
+      var cols=['#FF9A00','#3DDC97','#2E3A8C'], L=[];
+      L.push('<svg xmlns="http://www.w3.org/2000/svg" '+(rs?'':'width="300" height="66" ')+'viewBox="0 0 300 66">');
+      if(css) L.push('  <defs><style>.cls-1{fill:none;stroke:#ff9a00;stroke-width:10px}.cls-2{fill:none;stroke:#3ddc97;stroke-width:10px}.cls-3{fill:none;stroke:#2e3a8c;stroke-width:10px}.cls-4{fill:#2e3a8c}</style></defs>');
+      [0,1,2].forEach(function(i){ var x=[0,14.0631,28.1263][i], r=N[i]; var dd='M'+f(x,d)+','+f(46.2384,d)+'a'+f(r,d)+','+f(r,d)+',0,0,1,'+f(r*2,d)+',0';
+        L.push('  <path '+(css?'class="cls-'+(i+1)+'"':'fill="none" stroke="'+cols[i]+'" stroke-width="10" stroke-linecap="round"')+' d="'+dd+'"/>'); });
+      if(out) L.push('  <path '+(css?'class="cls-4"':'fill="#2e3a8c"')+' d="M'+f(108.3417,d)+','+f(18.6201,d)+'h'+f(6.0912,d)+'v'+f(11.8823,d)+'l'+f(10.1104,d)+'-'+f(11.8823,d)+'h'+f(7.4417,d)+'l-'+f(10.8838,d)+','+f(12.4219,d)+' … (KAMALAK——7 个字母，约 40 段)"/>');
+      else L.push('  <text '+(css?'class="cls-4"':'fill="#2e3a8c"')+' x="96" y="50" font-family="Bahnschrift-Bold, Bahnschrift" font-size="30">KAMALAK</text>');
+      L.push('</svg>');
+      var code=mn?L.join('').replace(/\s{2,}/g,' ').replace(/> </g,'><'):L.join('\n'); $('m10-sx-code').textContent=code;
+      var kb=(out?4.2:1.1)+(css?.25:0)+(d-1)*.55*(out?1:.2)+(mn?0:.4);
+      $('m10-sx-res').innerHTML='大致体积：<b>~'+kb.toFixed(1)+' KB</b>.<br>'+(out?'文字已转换为轮廓——在任何电脑上看起来都一样。':'<b style="color:var(--bad)">注意：</b>文字仍保留为字体——如果用户没有 Bahnschrift，网站上会显示成别的字体。')+(d>2?' Decimal '+d+' ——精度过高没有必要，文件会变大。':'')+(rs?'':' Responsive 已关闭——width/height 是固定的，不会适应容器。'); }
+    ['m10-sx-s','m10-sx-f','m10-sx-m','m10-sx-r'].forEach(function(i){$(i).onchange=draw;}); $('m10-sx-d').oninput=draw; draw();
+  })();
+  </script>
+
+  <h3>Export for Screens</h3>
+  <p>导出多种尺寸的位图文件时，<span class="menu">File → Export → Export for Screens</span>（<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>）最方便。在其中选择要导出的<strong>画板</strong>或添加到 <strong>Asset Export</strong> 面板的单个对象，然后一次设定<strong>多种格式和缩放比例</strong>（1x、2x、3x——用于 Retina 屏幕）。文件会<strong>自动以画板名称命名</strong>。</p>
+
+  <div class="callout warn"><span class="ct">重要</span><p>请把交给客户的标志文件夹整理得井井有条：<strong>「Print」</strong>（CMYK：AI、EPS、PDF）、<strong>「Screen」</strong>（RGB：SVG、PNG 512、1024 和 2048 px）、<strong>「Brand Book」</strong>（PDF）。每个文件按<strong>品牌名、版本和色彩体系</strong>命名，例如：<code>kamalak_logo_horizontal_cmyk.eps</code>。</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="交给客户的标志文件夹">
+      <g font-family="Cascadia Code,Consolas,monospace" font-size="14">
+        <g transform="translate(30,30)"><path d="M0 8 h40 l8 8 h60 v40 h-108z" style="fill:var(--accent)"/><text x="122" y="40" class="svg-text" font-weight="700">Kamalak_logo/</text></g>
+        <path d="M54 92 V262 M54 120 H90 M54 190 H90 M54 262 H90" class="svg-stroke" stroke-width="2" fill="none"/>
+        <g transform="translate(96,104)"><path d="M0 4 h22 l4 4 h30 v22 h-56z" fill="#E5484D"/><text x="66" y="24" class="svg-text" font-weight="700">Print/</text><text x="140" y="24" class="svg-muted">CMYK</text>
+          <text x="66" y="48" class="svg-muted" font-size="12">kamalak_logo_horizontal_cmyk.ai · .eps · .pdf</text></g>
+        <g transform="translate(96,174)"><path d="M0 4 h22 l4 4 h30 v22 h-56z" fill="#31A8FF"/><text x="66" y="24" class="svg-text" font-weight="700">Screen/</text><text x="150" y="24" class="svg-muted">RGB</text>
+          <text x="66" y="48" class="svg-muted" font-size="12">kamalak_logo_horizontal_rgb.svg · _512.png · _1024.png · _2048.png</text></g>
+        <g transform="translate(96,246)"><path d="M0 4 h22 l4 4 h30 v22 h-56z" fill="#3DDC97"/><text x="66" y="24" class="svg-text" font-weight="700">Brand Book/</text><text x="190" y="24" class="svg-muted">kamalak_brandbook.pdf</text></g>
+      </g>
+      <g transform="translate(600,40)" font-size="13">
+        <rect width="180" height="150" rx="12" class="svg-surface"/>
+        <text x="14" y="26" class="svg-text" font-weight="700">命名公式</text>
+        <text x="14" y="52" style="fill:var(--accent)" font-weight="700">品牌</text><text x="14" y="72" class="svg-muted">_ logo _</text>
+        <text x="14" y="92" style="fill:var(--accent)" font-weight="700">版本</text><text x="14" y="112" class="svg-muted">_</text>
+        <text x="14" y="132" style="fill:var(--accent)" font-weight="700">色彩体系 . 格式</text>
+      </g>
+    </svg>
+    <figcaption><b>示意图。</b>交给客户的标志文件夹结构及文件命名规则</figcaption>
+  </figure>
+
+  <div class="w-kbd" data-title="快捷键训练"><script type="application/json">
+  [{"k":"Ctrl+S","d":"保存（AI 格式）"},
+   {"k":"Shift+Ctrl+S","d":"Save As——另存为 PDF 或 EPS"},
+   {"k":"Alt+Ctrl+S","d":"Save a Copy——保存副本"},
+   {"k":"Alt+Ctrl+E","d":"Export for Screens"},
+   {"k":"F8","d":"将所选内容转换为 Symbol"},
+   {"k":"Shift+Ctrl+F11","d":"Symbols 面板"},
+   {"k":"F6","d":"Color 面板"},
+   {"k":"Shift+Ctrl+O","d":"将文字转换为轮廓（Create Outlines）"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+  <h2>巩固</h2>
+  <div class="w-match" data-title="格式与用途"><script type="application/json">
+  [["AI","用于在 Illustrator 中继续编辑的工作文件"],["EPS","旧软件、部分印刷厂和图库网站"],["PDF/X-4","现代印刷国际标准"],["SVG","网站、应用、动画"],["PNG","带透明背景的位图：办公、演示文稿、社交媒体"],["JPEG","含照片的作品、快速分享"],["Pantone","使用特殊油墨的胶印"],["RAL","油漆、店招、室内装饰"]]
+  </script></div>
+  <div class="w-match" data-title="Illustrator 工具及其用途"><script type="application/json">
+  [["Global color（全局色）","编辑色板后，所有对象都会更新"],["Color Books","添加 Pantone 专色"],["Recolor Artwork","一次性把所有颜色换成另一套色板"],["Generative Recolor","根据文字描述生成配色方案"],["Object → Pattern → Make","创建企业图案"],["CC Libraries","与 Photoshop、InDesign 和团队共享品牌元素"]]
+  </script></div>
+  <div class="w-order" data-title="制作品牌资料包的顺序"><script type="application/json">
+  ["把品牌色作为全局色组保存在 Swatches 中","在命名画板上制作各个标志版本（主版、单色版、反白版、图形符号）","确定保护区和最小尺寸","将文字转换为轮廓","Print 文件夹：保存 AI、EPS、PDF（CMYK）","Screen 文件夹：用 Export for Screens 导出 SVG 和 PNG（RGB）","把 Brand Book 的 PDF 放进文件夹，并按规则给文件命名"]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+  <h2>结业测试</h2>
+  <div class="w-quiz" data-title="结业测试"><script type="application/json">
+  [{"q":"设计师负责品牌的哪一部分？","o":["视觉识别（企业形象）","产品质量","服务文化","定价策略"],"a":0,"e":"品牌是一个整体印象；设计师创建的是它的可见部分。"},
+   {"q":"1975 年，Massimo Vignelli 及其合作者为哪个机构制作了「Graphics Standards Manual」？","o":["NASA","IBM","Apple","奥林匹克委员会"],"a":0,"e":"著名的红色「worm」标志；2015 年通过众筹重新出版。"},
+   {"q":"Brand Book 的「引言与品牌平台」部分包含什么？","o":["使命、价值观、品牌性格、tone of voice","名片和信纸版式","Pantone 和 CMYK 数值","横幅和车辆设计"],"a":0,"e":"10.1-jadval."},
+   {"q":"深色背景上使用标志的哪个版本？","o":["白色（反白）","Choʻzilgan","Soyali","全彩，不作更改"],"a":0,"e":"反白版本是专为深色背景设计的。"},
+   {"q":"四色印刷中，品牌色的数值用哪种体系表示？","o":["CMYK","RGB","HEX","RAL"],"a":0,"e":"示例：C100 M85 Y0 K10。"},
+   {"q":"以下哪一项对标志来说是<b>允许的</b>？","o":["使用单色版本","拉伸并破坏比例","添加阴影和特效","放在低对比度背景上"],"a":0,"e":"单色版是 Brand Book 中的正式版本；其余的都是禁止的。"},
+   {"q":"Swatches 面板中的哪个标记能让你改色时更新所有对象？","o":["Global","Spot","Process","Registration"],"a":0,"e":"全局色——色板角上的白色三角形。"},
+   {"q":"如何把 Pantone 颜色添加到 Illustrator 中？","o":["Swatches 菜单 → Open Swatch Library → Color Books","Edit → Edit Colors → Recolor Artwork","Object → Pattern → Make","Window → Color Guide"],"a":0,"e":"它们会作为单独的（专色，spot）油墨交给印刷厂。"},
+   {"q":"哪个功能可以根据文字描述（例如「秋天的森林」）生成配色方案？","o":["Generative Recolor","Global Edit","Live Paint","Color Guide"],"a":0,"e":"Recolor Artwork 对话框中的 Generative Recolor。"},
+   {"q":"印刷用的国际 PDF 标准有哪些？","o":["PDF/X-1a 和 PDF/X-4","PDF/A 和 PDF/E","High Quality Print","Smallest File Size"],"a":0,"e":"High Quality Print 是办公打印机预设，Press Quality 是印刷厂预设。"},
+   {"q":"导出 SVG 时文字该怎么设置，才不会在网站上被换字体？","o":["Font: Convert to Outlines","Styling: Internal CSS","Images: Link","Decimal: 5"],"a":0,"e":"否则，如果用户的电脑上没有该字体，就会被替换成别的字体。"},
+   {"q":"Export for Screens 对话框的快捷键是什么？它的主要优势是什么？","o":["<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>——一次导出多种格式和 1x/2x/3x 缩放","<kbd>Ctrl</kbd>+<kbd>E</kbd>——仅限 SVG","<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>S</kbd>——PDF 预设","<kbd>Ctrl</kbd>+<kbd>P</kbd>——打印设置"],"a":0,"e":"文件会自动以画板名称命名。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>复习思考题</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1. 解释品牌和视觉识别的概念。Brand Book 有什么作用？</summary><p><b>品牌</b>是人们心中对公司、产品、组织或个人形成的整体印象：除了名称、标志和色彩，还包括产品质量、服务文化、价值观和客户体验。<b>视觉识别</b>（企业形象）是品牌的可见部分：标志、色彩、字体、图形风格；它让品牌在每一个接触点都保持一致、易于辨认。<b>Brand Book</b>把所有规则汇集在一份文档里，并且：为所有设计师、广告公司和印刷厂设定统一规则；防止标志、颜色和字体被错误使用；让新材料的制作更快更省钱；保证品牌持续一致地发展。</p></details>
+    <details class="qa"><summary>2. 列出 Brand Book 的主要章节，并说明每个章节展示什么内容。</summary><p>引言与品牌平台（使命、价值观、性格、tone of voice）；标志（主版本和辅助版本：横版、竖版、图形符号、单色版、反白版）；标志使用规则（保护区、最小尺寸、在背景上的放置、禁止的使用方式）；色板（1–3 种主色、3–6 种辅助色；Pantone、CMYK、RGB、HEX 数值和占比）；字体排印（企业字体、字重样式、层级、备用字体；检查授权和乌兹别克语字符）；图形元素（图案、图标、插画和摄影风格）；品牌应用载体（名片、信纸、信封、文件夹、胸牌、演示文稿）；数字应用（头像、帖子、网站、邮件签名）；广告与户外（横幅、海报、店招、车辆、服装、纪念品）。小型企业 15–30 页就够了。</p></details>
+    <details class="qa"><summary>3. 为什么要规定标志的保护区、最小尺寸和禁止的使用方式？</summary><p>为了让标志在不同材料上呈现同样的品质。<b>保护区</b>是标志周围不允许其他文字和图像进入的空白区域；它以标志的某个元素为基准、用「X」为单位给出，让标志「有呼吸感」，不与其他元素混在一起。<b>最小尺寸</b>（印刷用毫米，屏幕用像素）是标志仍能清晰辨认的底线。列出<b>禁止的使用方式</b>（拉伸、压缩、旋转、改色、阴影和特效、破坏比例、低对比度背景）是为了避免其他设计师出错，保护品牌形象。</p></details>
+    <details class="qa"><summary>4. Illustrator 中的全局色、Recolor Artwork、Symbols 和 CC Libraries 在处理品牌时有什么帮助？</summary><p><b>全局色</b>——在 Swatches 中以 Global 选项创建的色板一旦被编辑，所有使用它的对象都会自动更新；品牌色集中在一个命名的 Color Group 中。<b>Recolor Artwork</b>（Edit → Edit Colors）可把标志或插画的所有颜色一次性换成另一套色板；Generative Recolor 则根据文字描述生成方案。<b>Symbols</b>——标志、图标等重复出现的元素；编辑符号后，所有副本都会更新。<b>CC Libraries</b>——把标志、颜色、字体和样式与 Photoshop、InDesign、Adobe Express 及团队成员共享。此外还有：专色（Color Books）、Pattern Options、Paragraph/Character Styles。</p></details>
+    <details class="qa"><summary>5. 比较 AI、EPS、PDF、SVG 和 PNG 格式的用途。Export for Screens 有哪些功能？</summary><p><b>AI</b>——矢量，工作文件，在 Illustrator 中继续编辑（File → Save）。<b>EPS</b>——矢量，旧标准：旧软件、部分印刷厂和图库网站。<b>PDF</b>——矢量/混合：印刷厂（PDF/X-1a、PDF/X-4、Press Quality、Trim Marks 和出血）、演示文稿、向客户展示；Preserve Illustrator Editing Capabilities 保留可编辑性，但会增大体积。<b>SVG</b>——开放矢量格式：网页、应用、动画（Styling、Convert to Outlines、Embed/Link、Decimal 1–2、Minify、Responsive）。<b>PNG</b>——带透明背景的位图：办公、演示文稿、社交媒体。印刷用 CMYK（AI、EPS、PDF），屏幕用 RGB（SVG、PNG）。<b>Export for Screens</b>（Alt+Ctrl+E）可把画板或 Asset Export 面板中的对象一次导出为多种格式和 1x、2x、3x 缩放，并自动以画板名称命名文件。</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Mustaqil ish" data-sub="Topshiriqlar">
+  <h2>自主作业</h2>
+  <p>教材「自主完成作业」部分中与本主题相关的作业（课程大纲第 13–14 个主题）：</p>
+  <ol class="num-list">
+    <li><b>Brand Book 分析。</b>研究某个知名品牌（例如 NASA、Mozilla 或某家本国企业）公开的 Brand Book，将其结构与教材中的结构（表 10.1）对比，并写出差异。</li>
+    <li><b>含 6 个画板的品牌文档。</b>在 Illustrator 中为一个品牌创建含 6 个画板的文档（名片、A4 信纸、DL 信封、A5 传单、Instagram 帖子和快拍），为画板命名，设置出血和安全区，并把文件保存为 .ait 模板。</li>
+    <li><b>季节版标志。</b>把品牌色作为全局色组保存在 Swatches 面板中，并用 Recolor Artwork 和 Generative Recolor 制作标志的季节版本（春、夏、秋、冬）。</li>
+    <li><b>12 页的品牌手册。</b>为你选择的一家本地机构制作 12 页的品牌手册：包含标志版本、保护区、错误用法示例、色彩体系、字体排印和 5 个应用示例；并以 AI、EPS、SVG、PDF 和 PNG 格式准备品牌资料包。</li>
+  </ol>
+</section>
+
+<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+  <h2>小结</h2>
+  <div class="takeaways">
+    <div><b>品牌 ≠ 标志</b>品牌是人们心中的整体印象；设计师创建的是它的可见部分——视觉识别。</div>
+    <div><b>Brand Book——统一的「法则」</b>所有参与者共同遵守的规则：避免错误、加快工作、保持品牌一致。范例——NASA，1975 年。</div>
+    <div><b>标志——核心</b>全彩、单色、反白、横版/竖版、仅图形符号。保护区用「X」表示，最小尺寸用毫米/像素表示。</div>
+    <div><b>一种颜色——五种体系</b>Pantone（专色印刷）、CMYK（四色印刷）、RGB（屏幕）、HEX（网页）、RAL（油漆、室内装饰）。</div>
+    <div><b>集中管理</b>全局色、Color Group、Recolor Artwork、Symbols、Pattern、Styles 和 CC Libraries——设置一次，处处更新。</div>
+    <div><b>用途决定格式</b>印刷——AI、EPS、PDF（CMYK、PDF/X、出血）；屏幕——SVG、PNG（RGB）；办公——PNG、JPEG。</div>
+    <div><b>SVG 设置</b>Convert to Outlines、Decimal 1–2、Minify、Responsive——代码干净又轻量。</div>
+    <div><b>整洁的文件夹</b>Print / Screen / Brand Book；命名：品牌_logo_版本_色彩体系.格式。Export for Screens 会从画板获取名称。</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>你在本课的成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在此浏览器中。请读完所有章节并完成练习。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的个人笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="09_Adobe_Illustrator_dasturida_qurilmalar_qatori_hamda_ular_bil.html"><small>← 上一课</small><b>第9讲：Adobe Illustrator 中的设备行及其使用</b></a><a class="next" href="11_CorelDRAW_dasturida_vektor_grafikasi_va_shakllar.html"><small>下一课 →</small><b>第11讲：CorelDRAW 中的矢量图形与形状</b></a></nav>
+<footer class="foot">基于Djuraboyev M.K.、Hakimov B.M.编写的《计算机图形学》教材 · 安集延国立大学 · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="回到顶部">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'章节'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 个章节'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('标签页 '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'测验','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">问题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>不正确。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一题'); var nextBtn=el('button','btn sm primary','下一题 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'下一题 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'测验'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'太棒了！你已经很好地掌握了这个主题。':p>=71?'成绩不错。请再看看答错的题。':p>=56?'及格。请再把这个主题读一遍。':'请重新阅读这个主题，再做一次测验。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 个正确答案（共 '+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩： '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'对 / 错','这个说法对吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">对</button><button class="btn sm" type="button" data-v="0">错</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'对':'错')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'对/错'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 再来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'配对','找出配对');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点击左列的项目，再点击右列中与之匹配的项目。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数： '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','按正确顺序排列');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或用 ↑ ↓ 按钮把它们排成正确的顺序，然后点击“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击——定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>全部快捷键列表</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">哪个键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确： <b>'+right+'</b> / '+total+'</span><span>连续答对： <b>'+streak+'</b></span><span>纪录： <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面地图','点击圆点来学习');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图上带编号的圆点——每个元素的作用会显示在这里。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','找出你的方案');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在班级点名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的方案——序号 '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'，按名单循环重复计算，对应方案 '+(k+1)+'。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('方案',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('方案',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='保存中……'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读章节</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">试验</span><span class="w-title">'+esc(w.dataset.title||'动手试，并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在软件中完成每个试验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解析</b>，写下自己的结论。所有标记都保存在此浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成： <b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确： <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'试验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>试验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手做</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解析</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察和结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和解析</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先预测再学习，效果更好。还是要打开解析吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical Class 9. Working with Logos and Text in CorelDRAW — Computer Graphics</title>
+<meta name="description" content="Today you will create the combined “GULSHAN” logo for a flower shop, from a sketch to final files: choose a font, place the text along an arc, give the letters lettering touches and test the logo.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="cdr">
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "cdr", "title": "Working with Logos and Text in CorelDRAW", "lead": "Today you will create the combined “GULSHAN” logo for a flower shop, from a sketch to final files: choose a font, place the text along an arc, give the letters lettering touches and test the logo.", "duration": "2 academic hours (80 minutes)", "goals": ["create a combined logo from text and graphic elements in CorelDRAW", "choose a font that suits the brand character with Font Playground", "combine text with a shape using Fit Text to Path and Convert to Curves", "prepare horizontal, vertical, symbol-only and inverted versions of a logo", "test a logo in monochrome, at small size and on different backgrounds, and submit it as CDR/PDF/PNG"], "plan": ["The logo creation process and requirements", "Ways to work with text in CorelDRAW", "Sample task: a combined logo made of text and a symbol", "Checking and submitting the logo"], "equipment": "A personal computer (Windows 10/11 or macOS), Adobe Creative Cloud programs (Photoshop, Illustrator, InDesign) or CorelDRAW Graphics Suite, a mouse or graphics tablet, and the image and font files provided for the lesson.", "file": "09_CorelDRAW_dasturida_logotip_va_matn_bilan_ishlash.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Cd</span><span>Computer Graphics</span></a>
+  <span class="crumb">/ Practical class / Practical class 9</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Change theme color" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Progress: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Practical class · CorelDRAW</span>
+  <h1>Working with Logos and Text in CorelDRAW</h1>
+  <p class="lead">Today you will create the combined “GULSHAN” logo for a flower shop, from a sketch to final files: choose a font, place the text along an arc, give the letters lettering touches and test the logo.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Practical class 9</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">🛠 <b>CorelDRAW</b></span>
+    <span class="chip">🎓 60610100 – Information Systems and Technologies</span>
+  </div>
+  <div class="num">09</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>Lesson goal and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>create a combined logo from text and graphic elements in CorelDRAW</li><li>choose a font that suits the brand character with Font Playground</li><li>combine text with a shape using Fit Text to Path and Convert to Curves</li><li>prepare horizontal, vertical, symbol-only and inverted versions of a logo</li><li>test a logo in monochrome, at small size and on different backgrounds, and submit it as CDR/PDF/PNG</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>The logo creation process and requirements</li><li>Ways to work with text in CorelDRAW</li><li>Sample task: a combined logo made of text and a symbol</li><li>Checking and submitting the logo</li></ol></div></div><div class="callout note"><span class="ct">Equipment and software needed</span><p>A personal computer (Windows 10/11 or macOS), Adobe Creative Cloud programs (Photoshop, Illustrator, InDesign) or CorelDRAW Graphics Suite, a mouse or graphics tablet, and the image and font files provided for the lesson.</p></div></section>
+<style>
+.a09-note{font-size:.9rem;color:var(--text-2);padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.a09-note b{color:var(--text)}
+@media (max-width:640px){.sec .menu{white-space:normal}}
+.a09-ok{color:var(--ok)!important}.a09-bad{color:var(--bad)!important}.a09-warn{color:var(--warn)!important}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Key terms</h2>
+  <p class="lead-p">Review the main terms before the lesson — click a card.</p>
+  <div class="w-flip" data-title="Main terms"><script type="application/json">
+  [
+   {"t":"Combination logo","d":"A logo type made of a graphic symbol and lettering. The most versatile type for new brands."},
+   {"t":"Fit Text to Path","d":"A command that places text along any curve or shape outline (<span class=\"menu\">Text → Fit Text to Path</span>)."},
+   {"t":"Convert to Curves","d":"Turns text or a shape into editable curves (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)."},
+   {"t":"Lettering","d":"Drawing letters as a unique graphic shape rather than just typing them in a font."},
+   {"t":"Font Playground","d":"A CorelDRAW docker that lets you compare the same text in different fonts side by side."},
+   {"t":"Weld","d":"A Shaping operation: merges several objects into one solid outline (for joining the two halves of a symmetrical symbol)."},
+   {"t":"Inversiya","d":"The version of a logo used on a dark background: usually a white or light-colored symbol and text."},
+   {"t":"OFL litsenziyasi","d":"SIL Open Font License — most Google Fonts use it; such fonts can be used free of charge even in a commercial logo."}
+  ]
+  </script></div>
+</section>
+
+<!-- ====== Nazariya 9.1 ====== -->
+<section class="sec" data-tocuz="Logotip yaratish jarayoni" data-sub="9.1-mavzu">
+  <h2>The logo creation process and requirements</h2>
+  <p class="lead-p">Lecture 12 covered logo types and their requirements. In today’s practical work you will feel them by hand.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">◯</div><h4>Simplicity</h4><p>It is understood at a glance and can be drawn from memory.</p></div>
+    <div class="feature"><div class="ic">★</div><h4>Memorability</h4><p>Distinctive; not confused with competitors’ marks.</p></div>
+    <div class="feature"><div class="ic">⇲</div><h4>Versatility</h4><p>Works at any size and on any background: from 16 px to a billboard, on white and on dark.</p></div>
+    <div class="feature"><div class="ic">∞</div><h4>Timelessness</h4><p>Not tied to fashion trends; does not look dated for years.</p></div>
+    <div class="feature"><div class="ic">✓</div><h4>Fit to the content</h4><p>Suits the brand’s activity and audience: an elegant, natural look for a flower shop.</p></div>
+  </div>
+
+  <h3>Work stages</h3>
+  <p>Work on a logo usually consists of the following stages:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 170" role="img" aria-label="The logo workflow chain">
+      <defs><marker id="a09-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>
+      <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+        <g id="a09-chain">
+          <rect x="6" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="56" y="76" font-size="14" font-weight="700" class="svg-text">Brief and</text><text x="56" y="95" font-size="14" font-weight="700" class="svg-text">research</text>
+          <rect x="120" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="170" y="76" font-size="14" font-weight="700" class="svg-text">Keywords,</text><text x="170" y="95" font-size="13" class="svg-muted">associations</text>
+          <rect x="234" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="284" y="76" font-size="14" font-weight="700" class="svg-text">Hand sketches</text><text x="284" y="95" font-size="13" class="svg-muted">at least 20–30</text>
+          <rect x="348" y="40" width="100" height="80" rx="14" class="svg-surface" style="stroke:var(--accent)" stroke-width="2"/><text x="398" y="76" font-size="14" font-weight="700" class="svg-text">Vectorizing</text><text x="398" y="95" font-size="13" class="svg-muted">the best 3</text>
+          <rect x="462" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="512" y="76" font-size="14" font-weight="700" class="svg-text">Color and font</text><text x="512" y="95" font-size="13" class="svg-muted">options</text>
+          <rect x="576" y="40" width="100" height="80" rx="14" class="svg-surface svg-stroke"/><text x="626" y="76" font-size="14" font-weight="700" class="svg-text">Testing</text><text x="626" y="95" font-size="13" class="svg-muted">small, monochrome</text>
+          <rect x="690" y="40" width="104" height="80" rx="14" style="fill:var(--accent)"/><text x="742" y="86" font-size="15" font-weight="800" fill="#0B0D14">Presentation</text>
+        </g>
+        <g style="stroke:var(--accent)" stroke-width="2" marker-end="url(#a09-ar)"><path d="M106 80 h12"/><path d="M220 80 h12"/><path d="M334 80 h12"/><path d="M448 80 h12"/><path d="M562 80 h12"/><path d="M676 80 h12"/></g>
+        <text x="400" y="152" font-size="13" class="svg-muted">brief → keywords → sketches → vectorize 3 ideas → color and font → testing → presentation</text>
+      </g>
+    </svg>
+    <figcaption><b>Diagram.</b> The logo workflow chain (based on topic 9.1)</figcaption>
+  </figure>
+  <div class="callout tip"><span class="ct">Why 20–30 sketches?</span><p>The first 5–10 ideas are almost always the solutions “everyone thinks of” (for a flower shop — a plain rose). A truly original idea usually appears after the 15th–20th sketch. A sketch is a quick 1–2 minute drawing; it does not have to be pretty.</p></div>
+</section>
+
+<!-- ====== Nazariya 9.2 ====== -->
+<section class="sec" data-tocuz="Matn vositalari" data-sub="9.2-mavzu">
+  <h2>Ways to work with text in CorelDRAW</h2>
+  <div class="table-wrap"><div class="cap">Table 9.1. Text tools and commands for a logo</div><table>
+    <thead><tr><th>Tool / command</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Text Tool (<kbd>F8</kbd>)</td><td>Click – Artistic Text, drag – Paragraph Text</td></tr>
+      <tr><td><span class="menu">Text → Text Properties</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)</td><td>Font, size, letter spacing, line spacing</td></tr>
+      <tr><td>Shape Tool (<kbd>F10</kbd>) on text</td><td>Move and rotate each letter separately; change letter spacing with an arrow</td></tr>
+      <tr><td><span class="menu">Text → Fit Text to Path</span></td><td>Place text along a circle or curve</td></tr>
+      <tr><td><span class="menu">Object → Convert to Curves</span> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)</td><td>Turn letters into a shape editable through nodes</td></tr>
+      <tr><td>Envelope Tool</td><td>Bend text to fit an “envelope” shape</td></tr>
+      <tr><td>Font Playground / Font Manager</td><td>Compare and manage fonts</td></tr>
+    </tbody></table></div>
+
+  <div class="w-hotspot" data-title="Working on a logo: the CorelDRAW window">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="CorelDRAW window layout">
+      <rect width="1000" height="600" fill="#2B2B2B"/>
+      <rect width="1000" height="30" fill="#1E1E1E"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#D8D8D8"><text x="14" y="20">File</text><text x="54" y="20">Edit</text><text x="94" y="20">View</text><text x="140" y="20">Layout</text><text x="196" y="20" fill="#3DD68C" font-weight="700">Object</text><text x="254" y="20">Effects</text><text x="312" y="20">Bitmaps</text><text x="372" y="20" fill="#3DD68C" font-weight="700">Text</text><text x="414" y="20">Table</text><text x="460" y="20">Tools</text><text x="508" y="20">Window</text><text x="570" y="20">Help</text></g>
+      <rect y="30" width="1000" height="38" fill="#3A3A3A"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#E6E6E6">
+        <rect x="14" y="38" width="170" height="22" rx="3" fill="#232323"/><text x="22" y="54">Comfortaa Bold ▾</text>
+        <rect x="192" y="38" width="64" height="22" rx="3" fill="#232323"/><text x="200" y="54">48 pt ▾</text>
+        <g fill="#4A4A4A"><rect x="270" y="38" width="26" height="22" rx="3"/><rect x="300" y="38" width="26" height="22" rx="3"/><rect x="330" y="38" width="26" height="22" rx="3"/><rect x="360" y="38" width="26" height="22" rx="3"/></g>
+        <path d="M276 49 h14 M306 44 v10 h14 M336 54 l7-10 7 10z M366 44 h14 v10 h-14z" stroke="#ddd" fill="none" stroke-width="1.5"/>
+        <text x="400" y="54" fill="#aaa">Mirror · Weld · Trim · Intersect</text>
+      </g>
+      <rect y="68" width="46" height="506" fill="#262626"/>
+      <g stroke="#ccc" fill="none" stroke-width="1.6">
+        <path d="M17 84 l0 18 5 -4 4 8 3 -1 -4 -8 6 0z" fill="#ddd" stroke="none"/>
+        <path d="M14 128 l14 14 M14 142 l7 -7"/><circle cx="28" cy="128" r="3" fill="#ddd"/>
+        <path d="M12 180 C18 160 28 160 34 180"/><circle cx="12" cy="180" r="2.5" fill="#ccc"/><circle cx="34" cy="180" r="2.5" fill="#ccc"/>
+        <path d="M14 222 l10 -12 10 12 -10 6z"/>
+        <rect x="13" y="250" width="20" height="16" rx="2"/>
+        <circle cx="23" cy="296" r="9"/>
+        <rect x="9" y="320" width="28" height="28" rx="5" fill="#3DD68C" stroke="none"/>
+        <path d="M14 386 q9 -16 18 0 q-9 16 -18 0z"/>
+      </g>
+      <text x="16" y="341" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#0B0D14">A</text>
+      <rect x="46" y="68" width="680" height="506" fill="#4A4A4A"/>
+      <rect x="96" y="96" width="580" height="450" fill="#FFFFFF"/>
+      <!-- sketch layer -->
+      <g opacity=".35" stroke="#777" fill="none" stroke-width="1.4"><path d="M190 300 c-20 -60 30 -110 70 -100 c40 -10 90 40 70 100 c-10 40 -60 60 -70 60 c-10 0 -60 -20 -70 -60z"/><path d="M215 255 c10 -30 60 -30 60 20"/></g>
+      <!-- logo -->
+      <g transform="translate(260,300)">
+        <path d="M0 -70 C30 -70 50 -40 40 -10 C30 20 10 30 0 40 C-10 30 -30 20 -40 -10 C-50 -40 -30 -70 0 -70Z" fill="#E2394F"/>
+        <path d="M0 -70 C8 -40 8 -10 0 40 C-8 -10 -8 -40 0 -70Z" fill="#B0123A"/>
+        <path d="M0 40 C-6 70 -30 80 -50 76 C-40 60 -20 50 0 40Z M0 40 C6 70 30 80 50 76 C40 60 20 50 0 40Z" fill="#2E9E5B"/>
+        <g fill="#2D7DFF"><rect x="-4" y="-74" width="8" height="8"/><rect x="36" y="-14" width="8" height="8"/><rect x="-44" y="-14" width="8" height="8"/><rect x="-4" y="36" width="8" height="8"/></g>
+      </g>
+      <text x="340" y="320" font-family="Segoe UI,sans-serif" font-size="58" font-weight="700" fill="#1F4D3A" letter-spacing="3">GULSHAN</text>
+      <rect x="336" y="268" width="310" height="66" fill="none" stroke="#3DD68C" stroke-dasharray="4 3"/>
+      <!-- docker -->
+      <rect x="726" y="68" width="242" height="506" fill="#2F2F2F"/>
+      <rect x="726" y="68" width="242" height="30" fill="#3A3A3A"/><text x="738" y="88" font-family="Segoe UI,sans-serif" font-size="13" fill="#eee">Objects</text>
+      <g font-family="Segoe UI,sans-serif" font-size="12.5" fill="#cfcfcf">
+        <rect x="734" y="108" width="226" height="28" rx="3" fill="#3D5A80"/><text x="744" y="127" fill="#fff">▾ Layer 1</text>
+        <text x="760" y="156">◆ GULSHAN (Artistic Text)</text>
+        <text x="760" y="180">◆ Flower symbol (Curve)</text>
+        <rect x="734" y="194" width="226" height="28" rx="3" fill="#3A3A3A"/><text x="744" y="213">▾ Sketch</text><text x="934" y="213" fill="#FFC145">🔒</text>
+        <text x="760" y="242">▣ eskiz.jpg (Bitmap)</text>
+        <rect x="726" y="300" width="242" height="30" fill="#3A3A3A"/><text x="738" y="320" fill="#eee">Font Playground</text>
+        <text x="740" y="356" font-size="18" font-weight="700" fill="#fff">GULSHAN</text>
+        <text x="740" y="388" font-size="18" fill="#fff" font-family="Georgia,serif">GULSHAN</text>
+        <text x="740" y="420" font-size="18" fill="#fff" font-style="italic" font-family="Georgia,serif">Gulshan</text>
+        <text x="740" y="452" font-size="18" fill="#fff" font-family="Consolas,monospace">GULSHAN</text>
+      </g>
+      <rect x="968" y="68" width="32" height="506" fill="#262626"/>
+      <g><rect x="974" y="76" width="20" height="20" fill="#fff"/><rect x="974" y="100" width="20" height="20" fill="#000"/><rect x="974" y="124" width="20" height="20" fill="#E2394F"/><rect x="974" y="148" width="20" height="20" fill="#2E9E5B"/><rect x="974" y="172" width="20" height="20" fill="#1F4D3A"/><rect x="974" y="196" width="20" height="20" fill="#F6C1C9"/></g>
+      <rect y="574" width="1000" height="26" fill="#1E1E1E"/><text x="12" y="592" font-family="Segoe UI,sans-serif" font-size="12" fill="#aaa">Curve on Layer 1 · Nodes: 8 · Fill: C0 M85 Y60 K0</text>
+    </svg>
+    <script type="application/json">
+    [{"x":19.6,"y":3,"t":"Object menu","d":"<span class=\"menu\">Object → Convert to Curves</span> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>), Shaping (Weld, Trim), grouping."},
+     {"x":38.6,"y":3,"t":"Text menu","d":"<span class=\"menu\">Text → Fit Text to Path</span>, <span class=\"menu\">Text Properties</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)."},
+     {"x":9.8,"y":8.2,"t":"Font and size (Property Bar)","d":"When text is selected, you change the typeface and size here."},
+     {"x":32.6,"y":8.2,"t":"Mirror and Shaping buttons","d":"Symmetrical symbol: draw one half, mirror it with Mirror and join with Weld."},
+     {"x":2.3,"y":21.3,"t":"Shape Tool (F10)","d":"Smooth nodes, move letters individually."},
+     {"x":2.3,"y":29.3,"t":"Bezier (B) / Pen (P)","d":"Trace the sketch outline with curves."},
+     {"x":2.3,"y":55.6,"t":"Text Tool (F8)","d":"Type the name: click — Artistic Text."},
+     {"x":2.3,"y":64.3,"t":"Envelope Tool","d":"Bend text to fit an envelope shape."},
+     {"x":22,"y":40,"t":"Locked sketch layer","d":"The imported sketch looks faded, and because it is locked it cannot be moved by accident."},
+     {"x":26,"y":36,"t":"Vector symbol nodes","d":"Keep the number of nodes on a curve low — the shape will be smooth and light."},
+     {"x":49,"y":50,"t":"Logo lettering","d":"Artistic Text; typed in the chosen font, then turned into curves with Ctrl+Q."},
+     {"x":85,"y":35,"t":"Objects docker","d":"Layers: the “Sketch” layer is locked (🔒), and logo elements have their own names."},
+     {"x":85,"y":53,"t":"Font Playground","d":"Compare the same word in 5–6 fonts side by side."},
+     {"x":98.4,"y":24,"t":"Document palette","d":"Logo colors (CMYK and HEX) are saved here."}]
+    </script>
+  </div>
+
+  <div class="callout warn"><span class="ct">Important</span><p>Check that the <b>license of the font used in the logo allows commercial use</b>. <b>Google Fonts</b> (<b>OFL</b> license) is a free and safe source. The letters in the logo are eventually turned into curves, but this <b>does not cancel the license requirements</b>.</p></div>
+
+  <div class="widget" id="a09-fp">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Font Playground simulator: choose a font for GULSHAN</span></div>
+    <p class="w-desc">Compare one word in different typefaces, like Font Playground in CorelDRAW. A flower shop’s character is <b>soft, elegant, natural</b>. Click a font: a comment appears on its fit, legibility and the oʻ/gʻ characters. Try the size and tracking too.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:14px;place-items:stretch"><div id="a09-fp-list" style="display:grid;gap:8px;min-width:0"></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Text</label><input class="inp" id="a09-fp-t" value="GULSHAN" maxlength="20" style="width:100%"></div>
+        <div class="ctrl"><label>Size <output id="a09-fp-o1">34 px</output></label><input id="a09-fp-s" type="range" min="16" max="56" value="34"></div>
+        <div class="ctrl"><label>Tracking <output id="a09-fp-o2">60</output></label><input id="a09-fp-tr" type="range" min="-50" max="300" step="10" value="60"></div>
+        <label style="font-size:.88rem"><input type="checkbox" id="a09-fp-uz"> Test with “Gʻoʻza, Oʻzbekiston”</label>
+        <div class="a09-note" id="a09-fp-n">Choose a font.</div>
+      </div>
+    </div>
+  </div>
+  <style>#a09-fp-list .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;min-width:0;overflow:hidden}
+  #a09-fp-list .it.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+  #a09-fp-list .sm{font:600 .7rem var(--f-mono);color:var(--muted);flex:none}
+  #a09-fp-list .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);min-width:0}
+  @media (max-width:640px){#a09-fp-list .it{flex-direction:column;align-items:flex-start}#a09-fp-list .tx{max-width:100%}}</style>
+  <script>
+  (function(){
+    var F=[
+     {n:'Rounded sans-serif',f:"'Segoe UI Variable Display','Segoe UI',Verdana,sans-serif",w:600,sc:3,e:'Soft, friendly, modern. It matches the round flower symbol in shape. <b>Suitable</b> — stays legible even at small size.'},
+     {n:'Elegant serif',f:"Georgia,'Times New Roman',serif",w:400,sc:3,e:'Elegant, classic, “premium”. <b>Very suitable</b> for a flower shop; a thin serif may vanish at a very small size — test it at 16 mm.'},
+     {n:'Script (handwriting)',f:"'Segoe Script','Brush Script MT','Comic Sans MS',cursive",w:400,it:1,sc:2,e:'Emotional, handwritten. Fits the flower character, but <b>is unreadable when written in capitals</b> and blurs together at small size. Only for a short name in lowercase.'},
+     {n:'Strict geometric',f:"Bahnschrift,'Arial Narrow',Arial,sans-serif",w:700,sc:2,e:'Technical, strict, cold. Good for an IT company or a car dealership; next to a round flower symbol it has <b>weak shape harmony</b>.'},
+     {n:'Monospace',f:"Consolas,'Courier New',monospace",w:700,sc:1,e:'A “code” and technology association. <b>Not suitable</b> for a flower shop.'},
+     {n:'Decorative bold',f:"Impact,'Arial Black',sans-serif",w:900,sc:1,e:'Heavy, loud, with a sports/promo spirit. It <b>clashes</b> with the elegant flower image; next to a delicate symbol it breaks the visual weight balance.'}
+    ];
+    var list=document.getElementById('a09-fp-list'),t=document.getElementById('a09-fp-t'),s=document.getElementById('a09-fp-s'),tr=document.getElementById('a09-fp-tr'),uz=document.getElementById('a09-fp-uz'),n=document.getElementById('a09-fp-n'),sel=-1;
+    function stars(k){return '<span style="color:var(--warn)">'+'★★★'.slice(0,k)+'</span><span style="opacity:.35">'+'★★★'.slice(0,3-k)+'</span>';}
+    function esc(x){return x.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+    function render(){list.innerHTML='';var txt=uz.checked?'Gʻoʻza, Oʻzbekiston':(t.value||'GULSHAN');
+      F.forEach(function(f,i){var d=document.createElement('div');d.className='it'+(i===sel?' on':'');d.innerHTML='<span class="tx" style="font-family:'+f.f.replace(/"/g,"'")+';font-weight:'+f.w+';font-style:'+(f.it?'italic':'normal')+';font-size:'+s.value+'px;letter-spacing:'+(tr.value/1000)+'em">'+esc(txt)+'</span><span class="sm">'+f.n+'<br>'+stars(f.sc)+'</span>';d.addEventListener('click',function(){sel=i;render();});list.appendChild(d);});
+      document.getElementById('a09-fp-o1').textContent=s.value+' px';document.getElementById('a09-fp-o2').textContent=tr.value;
+      if(sel>-1){var f=F[sel];n.innerHTML='<b>'+f.n+'</b> — fit: <span class="'+(f.sc===3?'a09-ok':f.sc===2?'a09-warn':'a09-bad')+'">'+stars(f.sc)+'</span><br>'+f.e+(uz.checked?'<br><span class="a09-warn">Note:</span> the oʻ/gʻ sign (U+02BB) must display correctly — a “?” or a square must not appear in place of the okina.':'');}}
+    [t,s,tr,uz].forEach(function(x){x.addEventListener('input',render);x.addEventListener('change',render);});
+    render();
+  })();
+  </script>
+</section>
+
+<!-- ====== 9.3 Namunaviy topshiriq ====== -->
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="9.3-mavzu">
+  <h2>Sample task: the “GULSHAN” combined logo</h2>
+  <p class="lead-p">In this lesson you will create the combined <b>“GULSHAN”</b> logo for a flower shop. The work stages are shown in Figure 9.1. After finishing each step, press the “Done” button.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 440" role="img" aria-label="Steps for creating the GULSHAN logo">
+      <defs>
+        <linearGradient id="a09-pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0566B"/><stop offset="1" stop-color="#B0123A"/></linearGradient>
+        <path id="a09-f-arc" d="M600 360 A60 60 0 0 1 720 360"/>
+        <g id="a09-flower">
+          <path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z"/>
+          <path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z"/>
+        </g>
+      </defs>
+      <g font-family="Segoe UI,sans-serif">
+        <!-- row 1 -->
+        <g class="svg-surface svg-stroke"><rect x="8" y="8" width="190" height="200" rx="14"/><rect x="206" y="8" width="190" height="200" rx="14"/><rect x="404" y="8" width="190" height="200" rx="14"/><rect x="602" y="8" width="190" height="200" rx="14"/>
+        <rect x="8" y="224" width="190" height="200" rx="14"/><rect x="206" y="224" width="190" height="200" rx="14"/><rect x="404" y="224" width="388" height="200" rx="14"/></g>
+        <!-- 1 sketch -->
+        <g transform="translate(103,100)" fill="none" style="stroke:var(--muted)" stroke-width="1.6" stroke-linecap="round">
+          <path d="M-2 -40 c20 -2 30 18 22 36 c-6 14 -16 20 -20 26 c-6 -6 -16 -12 -22 -26 c-8 -18 2 -38 20 -36"/>
+          <path d="M0 -38 c-3 20 -1 40 0 58" stroke-dasharray="3 3"/>
+          <path d="M-60 -40 q8 -10 16 0 q-8 10 -16 0" /><path d="M48 -44 c8 4 10 14 4 22" /><path d="M44 30 q6 -12 14 -6"/>
+        </g>
+        <text x="103" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">1. Sketch</text>
+        <text x="103" y="195" text-anchor="middle" font-size="12" class="svg-muted">10–15, pick the best</text>
+        <!-- 2 vector -->
+        <g transform="translate(301,96)">
+          <use href="#a09-flower" fill="none" style="stroke:var(--text)" stroke-width="2"/>
+          <path d="M0 -34 V20" style="stroke:var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <g style="fill:var(--accent)"><rect x="-3.5" y="-37.5" width="7" height="7"/><rect x="16.5" y="-7.5" width="7" height="7"/><rect x="-23.5" y="-7.5" width="7" height="7"/><rect x="-3.5" y="16.5" width="7" height="7"/><rect x="-29.5" y="34.5" width="7" height="7"/><rect x="22.5" y="34.5" width="7" height="7"/></g>
+        </g>
+        <text x="301" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">2. Vector shape</text>
+        <text x="301" y="195" text-anchor="middle" font-size="12" class="svg-muted">Bezier + Mirror + Weld</text>
+        <!-- 3 font -->
+        <g text-anchor="middle"><text x="499" y="56" font-size="21" font-weight="700" class="svg-text" opacity=".45" font-family="Impact,sans-serif">GULSHAN</text>
+        <text x="499" y="88" font-size="21" class="svg-text" opacity=".45" font-family="Consolas,monospace">GULSHAN</text>
+        <rect x="420" y="98" width="158" height="34" rx="8" style="fill:var(--accent)" opacity=".18"/>
+        <text x="499" y="122" font-size="22" font-weight="600" class="svg-text" letter-spacing="2">GULSHAN</text>
+        <text x="499" y="150" font-size="21" class="svg-text" opacity=".45" font-family="Georgia,serif">GULSHAN</text></g>
+        <text x="499" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">3. Choose a font</text>
+        <text x="499" y="195" text-anchor="middle" font-size="12" class="svg-muted">Font Playground: 5–6</text>
+        <!-- 4 combine -->
+        <g transform="translate(650,86) scale(.8)"><use href="#a09-flower" fill="url(#a09-pt)"/></g>
+        <text x="672" y="94" font-size="18" font-weight="700" class="svg-text" letter-spacing="1">GULSHAN</text>
+        <path d="M624 52 v66" stroke="#FFC145" stroke-width="2"/><path d="M778 81 v14" stroke="#FFC145" stroke-width="2"/>
+        <text x="618" y="138" font-size="11.5" fill="#FFC145">symbol ≈ 1.5–2.5 × text</text>
+        <text x="697" y="176" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">4. Harmonize</text>
+        <text x="697" y="195" text-anchor="middle" font-size="12" class="svg-muted">proportion, along an arc</text>
+        <!-- 5 lettering -->
+        <g transform="translate(103,300)">
+          <path d="M14 -24 A26 26 0 1 0 22 10 V0 H4" fill="none" style="stroke:var(--text)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M8 -4 C14 -18 28 -22 38 -18 C34 -6 22 0 8 -4Z" fill="#2E9E5B"/>
+        </g>
+        <text x="103" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">5. Lettering</text>
+        <text x="103" y="411" text-anchor="middle" font-size="12" class="svg-muted">a leaf inside the “G”</text>
+        <!-- 6 colour -->
+        <g transform="translate(301,292)">
+          <g transform="translate(-44,0) scale(.7)"><use href="#a09-flower" style="fill:var(--text)"/></g>
+          <path d="M-14 -10 h28 M6 -16 l8 6 -8 6" fill="none" style="stroke:var(--accent)" stroke-width="2"/>
+          <g transform="translate(44,0) scale(.7)"><use href="#a09-flower" fill="url(#a09-pt)"/></g>
+          <g transform="translate(-60,42)"><rect width="34" height="18" rx="4" fill="#E2394F"/><rect x="40" width="34" height="18" rx="4" fill="#2E9E5B"/><rect x="80" width="34" height="18" rx="4" fill="#1F4D3A"/></g>
+        </g>
+        <text x="301" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">6. Color</text>
+        <text x="301" y="411" text-anchor="middle" font-size="12" class="svg-muted">black first → 2–3 colors</text>
+        <!-- 7 variants -->
+        <g transform="translate(436,236) scale(.85)">
+          <rect width="170" height="70" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(26,36) scale(.6)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <text x="50" y="44" font-size="20" font-weight="700" fill="#1F4D3A" letter-spacing="1">GULSHAN</text>
+          <rect x="180" y="0" width="80" height="110" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(220,40) scale(.7)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <text x="220" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#1F4D3A">GULSHAN</text>
+          <rect x="270" y="0" width="80" height="80" rx="8" fill="#FFFFFF"/>
+          <g transform="translate(310,40) scale(.8)"><use href="#a09-flower" fill="#E2394F"/></g>
+          <rect x="0" y="80" width="170" height="70" rx="8" fill="#1F4D3A"/>
+          <g transform="translate(26,116) scale(.6)"><use href="#a09-flower" fill="#FFFFFF"/></g>
+          <text x="50" y="124" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="1">GULSHAN</text>
+          <circle cx="310" cy="128" r="30" fill="#F6C1C9"/>
+          <g transform="translate(310,130) scale(.6)"><use href="#a09-flower" fill="#B0123A"/></g>
+        </g>
+        <text x="598" y="392" text-anchor="middle" font-size="14" font-weight="700" class="svg-text">7. Versions</text>
+        <text x="598" y="411" text-anchor="middle" font-size="12" class="svg-muted">horizontal · vertical · symbol · inverted · avatar</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 9.1.</b> Steps for creating a logo</figcaption>
+  </figure>
+
+  <div class="timer" data-min="50" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">Draw a sketch and place it in CorelDRAW</div>
+      <p>On paper, draw <b>10–15 sketches</b> based on associations with a <b>flower, a leaf and the letter “G”</b>: a “G” inside a flower, a leaf-shaped “G”, a flower calyx, a tulip, a rosebud, and so on. <b>Photograph</b> the best one with your phone (from above, without shadows).</p>
+      <p>In CorelDRAW, <span class="menu">File → New</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>): A4, <b>CMYK</b>, 300 dpi. Then place the sketch image with <span class="menu">File → Import</span> (<kbd>Ctrl</kbd>+<kbd>I</kbd>). In the <span class="menu">Window → Dockers → Objects</span> docker, create a separate <b>“Sketch”</b> layer for the sketch, move the image onto it and <b>lock</b> the layer (lock icon). If you lower the image opacity with <b>Transparency</b> (50–60 %), it is easier to draw over it.</p>
+      <p><b>Result:</b> a faded sketch on the page that cannot be moved by accident.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Draw the vector shape</div>
+      <p>On a new <b>“Logo”</b> layer, trace the sketch outline with the <b>Bezier</b> (<kbd>B</kbd>) or <b>Pen</b> (<kbd>P</kbd>) tool. Build each curve with few nodes: 3–4 nodes are enough for one side of a petal.</p>
+      <p>Smooth the nodes with the <b>Shape Tool</b> (<kbd>F10</kbd>): select a node and in the Property Bar set its type to <b>Smooth</b> or <b>Symmetrical</b>; reduce extra nodes with <b>Reduce nodes</b>. <b>Curves should have few nodes</b> — then the shape is smooth and the file is light.</p>
+      <p>For a <b>symmetrical shape</b> draw one half, copy it with <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>, flip it with the <b>Mirror horizontally</b> button in the Property Bar, bring the two halves together, select both and merge them into one object with <b>Weld</b> (Property Bar or <span class="menu">Object → Shaping → Weld</span>).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Choose a font</div>
+      <p>With the <b>Text Tool</b> (<kbd>F8</kbd>), click once on the page and type the name <b>GULSHAN</b> (Artistic Text). Open <span class="menu">Window → Dockers → Font Playground</span> and compare the same word in <b>5–6 fonts</b>.</p>
+      <p>Choose a typeface that matches the symbol’s character — <b>soft, elegant or modern</b>. Use the analysis you did in the “Font Playground simulator” above: next to a round flower symbol a rounder font looks good. Check the license (for example, Google Fonts, OFL).</p>
+      <p>For capital-letter text, slightly increase tracking in <b>Text Properties</b> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) (+50…+150), and adjust the kerning between pairs such as “UL” and “SH” by eye with the <b>Shape</b> tool (<kbd>F10</kbd>) or with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd>/<kbd>←</kbd>.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Harmonize the symbol and the text</div>
+      <p>Find the size proportion of symbol to text: <b>usually the symbol height is 1.5–2.5 times the text</b>. Place them horizontally and align them on the vertical center with <span class="menu">Object → Align and Distribute</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) (or the <kbd>C</kbd> key). Make the gap between the symbol and the text equal to the width of one letter.</p>
+      <p>If needed, place the text <b>along an arc</b> around the symbol: draw a circle with the Ellipse tool (<kbd>F7</kbd>), select the text, run <span class="menu">Text → Fit Text to Path</span> and click the circle. In the Property Bar adjust the text’s distance from the outline and its offset. Try the proportion and the arc in advance in the demo below.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Lettering: give the letters a distinct look</div>
+      <p>Save a copy of the text off the page or on a hidden layer. Then turn the original text into curves with <span class="menu">Object → Convert to Curves</span> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>).</p>
+      <p>Give a distinct look to <b>1–2 letters</b> — for example, <b>a leaf element inside the “G”</b>: shorten the tail of the “G” with the <b>Shape</b> tool (<kbd>F10</kbd>), draw a leaf shape, place it and merge it with Weld or Trim. Since there is no “A”, the “U” can also be made to look like a petal cup. Don’t overdo it: 1–2 accents are enough, otherwise the text becomes unreadable.</p></div></li>
+    <li><div class="st-card"><div class="st-title">Add color</div>
+      <p>First finish the logo <b>in black only</b> (C0 M0 Y0 K100). If the shape looks strong in black, continue.</p>
+      <p>Then choose a <b>2–3 color palette</b>, for example: flower — rose red (C0 M85 Y60 K0 / #E2394F), leaf — green (C75 M10 Y80 K0 / #2E9E5B), text — dark green (C80 M40 Y70 K40 / #1F4D3A). Save each color to the document palette with its <b>CMYK and HEX</b> values (<span class="menu">Window → Dockers → Color Styles</span> or drag the color into the Document Palette).</p></div></li>
+    <li><div class="st-card"><div class="st-title">Prepare the versions</div>
+      <p>Add pages to the document (<span class="menu">Layout → Insert Page</span>) and prepare these on separate pages: <b>horizontal</b> (symbol on the left), <b>vertical</b> (symbol on top), <b>symbol only</b> and <b>inverted</b> (white or light on a dark background). Name the pages: “Horizontal”, “Vertical”, “Symbol”, “Inverted”.</p></div></li>
+  </ol>
+
+  <div class="widget" id="a09-cmp">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">GULSHAN composer: proportion, arc and lettering</span></div>
+    <p class="w-desc">Try steps 4–5 in advance. Change the symbol/text proportion (recommended 1.5–2.5), choose the layout, place the text along an arc (Fit Text to Path) and add a leaf to the “G”. Also check the palette and the inversion.</p>
+    <div class="demo">
+      <div class="stage" id="a09-cmp-st" style="min-height:300px;background:#FFFFFF;transition:background .3s"><svg id="a09-cmp-svg" viewBox="0 0 420 300" style="width:100%;max-width:540px;height:auto" role="img" aria-label="GULSHAN logo composer"></svg></div>
+      <div class="controls">
+        <div class="seg" id="a09-cmp-l"><button class="on" type="button" data-l="h">Horizontal</button><button type="button" data-l="v">Vertical</button><button type="button" data-l="a">Along an arc</button><button type="button" data-l="m">Symbol only</button></div>
+        <div class="ctrl"><label>Symbol height / text height <output id="a09-cmp-o">2,0×</output></label><input id="a09-cmp-r" type="range" min="0.8" max="3.5" step="0.1" value="2"></div>
+        <div class="seg" id="a09-cmp-p"><button class="on" type="button" data-p="0">Rose</button><button type="button" data-p="1">Tulip</button><button type="button" data-p="2">Lavender</button><button type="button" data-p="3">Monochrome</button></div>
+        <div class="row"><label style="font-size:.88rem"><input type="checkbox" id="a09-cmp-g"> A leaf inside the “G” (lettering)</label><label style="font-size:.88rem"><input type="checkbox" id="a09-cmp-i"> Inversion (dark background)</label></div>
+        <div class="a09-note" id="a09-cmp-n"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var PAL=[{f:'#E2394F',d:'#B0123A',l:'#2E9E5B',t:'#1F4D3A',bg:'#1F4D3A',n:'Rose: C0 M85 Y60 K0 #E2394F · C75 M10 Y80 K0 #2E9E5B · C80 M40 Y70 K40 #1F4D3A'},{f:'#F28C28',d:'#C2410C',l:'#4D9A3A',t:'#3B2A1A',bg:'#3B2A1A',n:'Tulip: C0 M55 Y90 K0 #F28C28 · C70 M15 Y95 K0 #4D9A3A · C40 M60 Y80 K70 #3B2A1A'},{f:'#8E6BD8',d:'#5B3FA8',l:'#6FA36B',t:'#2E2550',bg:'#2E2550',n:'Lavender: C50 M60 Y0 K0 #8E6BD8 · C60 M15 Y70 K5 #6FA36B · C90 M90 Y20 K40 #2E2550'},{f:'#111111',d:'#111111',l:'#111111',t:'#111111',bg:'#111111',n:'Monochrome: K100 only — is the shape strong even without color?'}];
+    var svg=document.getElementById('a09-cmp-svg'),st=document.getElementById('a09-cmp-st'),r=document.getElementById('a09-cmp-r'),g=document.getElementById('a09-cmp-g'),inv=document.getElementById('a09-cmp-i'),n=document.getElementById('a09-cmp-n'),L='h',P=0;
+    function seg(id,cb){var bs=document.querySelectorAll('#'+id+' button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b);});cb(b);upd();});});}
+    seg('a09-cmp-l',function(b){L=b.dataset.l;});seg('a09-cmp-p',function(b){P=+b.dataset.p;});
+    [r,g,inv].forEach(function(x){x.addEventListener('input',upd);x.addEventListener('change',upd);});
+    function flower(x,y,h,c){var k=h/74;return '<g transform="translate('+x+','+y+') scale('+k.toFixed(3)+')"><path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z" fill="'+c.f+'"/><path d="M0 -34 C5 -18 5 0 0 20 C-5 0 -5 -18 0 -34Z" fill="'+c.d+'" opacity=".55"/><path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z" fill="'+c.l+'"/></g>';}
+    function word(x,y,size,anchor,c){var t='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="\'Segoe UI Variable Display\',\'Segoe UI\',sans-serif" font-weight="650" font-size="'+size+'" letter-spacing="'+(size*0.08).toFixed(1)+'" fill="'+c.t+'">GULSHAN</text>';
+      if(g.checked){var w=size*0.72;var gx=anchor==='start'?x:(anchor==='middle'?x-size*3.05:x);t+='<path d="M'+(gx+w*0.55)+' '+(y-size*0.38)+' C'+(gx+w*0.75)+' '+(y-size*0.78)+' '+(gx+w*1.15)+' '+(y-size*0.82)+' '+(gx+w*1.35)+' '+(y-size*0.7)+' C'+(gx+w*1.2)+' '+(y-size*0.45)+' '+(gx+w*0.9)+' '+(y-size*0.32)+' '+(gx+w*0.55)+' '+(y-size*0.38)+'Z" fill="'+c.l+'"/>';}
+      return t;}
+    function upd(){var c=Object.assign({},PAL[P]);if(inv.checked){c={f:P===3?'#fff':'#FFD3DA',d:P===3?'#fff':'#FFFFFF',l:P===3?'#fff':'#BFE8C9',t:'#FFFFFF'};st.style.background=PAL[P].bg;}else st.style.background='#FFFFFF';
+      var k=+r.value,cap=26,h=cap*k,out='';document.getElementById('a09-cmp-o').textContent=k.toFixed(1).replace('.',',')+'×';
+      if(L==='h'){var tw=cap*0.72/0.72*5.6+18,tot=h*0.8+16+tw,x0=Math.max(8,(420-tot)/2);out=flower(x0+h*0.4,150,h,c)+word(x0+h*0.8+16,150+cap/2,36,'start',c);}
+      else if(L==='v'){var top=(300-(h+18+cap))/2;out=flower(210,top+h/2+4,h,c)+word(210,top+h+18+cap,34,'middle',c);}
+      else if(L==='a'){out='<defs><path id="a09-cmp-arc" d="M90 170 A120 120 0 0 1 330 170"/></defs>'+flower(210,170,Math.min(h,120),c)+'<text font-family="\'Segoe UI\',sans-serif" font-weight="650" font-size="30" letter-spacing="6" fill="'+c.t+'"><textPath href="#a09-cmp-arc" startOffset="50%" text-anchor="middle">GULSHAN</textPath></text><text x="210" y="262" text-anchor="middle" font-family="\'Segoe UI\',sans-serif" font-size="13" letter-spacing="5" fill="'+c.t+'">FLOWER SHOP</text>';}
+      else out=flower(210,150,Math.min(h*1.4,170),c);
+      svg.innerHTML=out;
+      var m=[];
+      if(L==='h'||L==='v')m.push(k>=1.5&&k<=2.5?'<span class="a09-ok">✓ Proportion '+k.toFixed(1).replace('.',',')+'× — within the recommended range (1.5–2.5).</span>':(k<1.5?'<span class="a09-warn">! The symbol is too small — the text dominates.</span>':'<span class="a09-warn">! The symbol is too large — the text “sank”.</span>'));
+      if(L==='a')m.push('<span class="a09-ok">✓ Fit Text to Path: the text runs along an arc around the symbol — a composition close to an emblem.</span>');
+      if(L==='m')m.push('<span class="a09-ok">✓ The “symbol only” version — for app icons and avatars.</span>');
+      if(g.checked&&L!=='m'&&L!=='a')m.push('<span class="a09-ok">✓ Lettering: a leaf was added to the “G” — 1–2 letters are enough.</span>');
+      m.push('<span style="font:600 .78rem var(--f-mono)">'+PAL[P].n+'</span>');
+      if(inv.checked)m.push('<span class="a09-ok">✓ Inversion: a light symbol and white text on a dark background.</span>');
+      n.innerHTML=m.join('<br>');}
+    upd();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Practical tip</span><p>Check the logo <b>at small size right away</b>: shrink it to <b>16 mm</b> and <b>32 px</b> height. If the details merge together, the logo is too complex — simplify it.</p></div>
+
+  <div class="w-kbd" data-title="Lesson shortcut trainer"><script type="application/json">
+  [{"k":"F8","d":"Text Tool — type the name"},
+   {"k":"F10","d":"Shape Tool — smooth nodes, move letters"},
+   {"k":"B","d":"Bezier tool"},
+   {"k":"P","d":"Pen tool"},
+   {"k":"Ctrl+I","d":"Import the sketch image"},
+   {"k":"Ctrl+Q","d":"Convert to Curves — turn the text into curves"},
+   {"k":"Ctrl+T","d":"Text Properties — font, letter and line spacing"},
+   {"k":"F7","d":"Ellipse — draw a circle for the arc"},
+   {"k":"Ctrl+Shift+A","d":"Align and Distribute — alignment"}]
+  </script></div>
+
+  <h3>Common mistakes</h3>
+  <div class="dodont">
+    <div class="do"><h4>Correct</h4><ul>
+      <li>Lock the sketch layer and draw on a separate layer</li>
+      <li>Few, smooth nodes on curves</li>
+      <li>Mirror + Weld for symmetry</li>
+      <li>Save a copy of the text before Ctrl+Q</li>
+      <li>Finish in black first</li>
+      <li>Save colors to the palette with CMYK and HEX</li>
+    </ul></div>
+    <div class="dont"><h4>Incorrect</h4><ul>
+      <li>Not locking the sketch and moving it by accident</li>
+      <li>A node every 5 mm — a “jagged”, uneven outline</li>
+      <li>Drawing both halves “by eye” — symmetry breaks</li>
+      <li>Turning the text into curves without a copy — a mistake can’t be fixed</li>
+      <li>Decorating right away with gradients and shadows</li>
+      <li>Using a font with an unknown license</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>Mistake:</b> at 32 px the flower symbol turned into a red blob. <b>Cause:</b> thin lines and tiny dots inside the petals. <b>Fix:</b> remove or thicken the inner details so that the symbol’s silhouette is solid.</p></div>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>Mistake:</b> on another computer the logo text opened in a different font. <b>Cause:</b> the font is not installed and the text was not turned into curves. <b>Fix:</b> in the copy you submit, convert all text with <kbd>Ctrl</kbd>+<kbd>Q</kbd>; save the editable copy separately.</p></div>
+  <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>Mistake:</b> the text along the arc came out upside down (facing down). <b>Cause:</b> the text was placed on the lower part of the circle or in the reverse direction. <b>Fix:</b> use the <b>Mirror text</b> (horizontal/vertical) buttons in the Property Bar, or move the text to the top of the arc with Offset.</p></div>
+</section>
+
+<!-- ====== 9.4 ====== -->
+<section class="sec" data-tocuz="Tekshirish va topshirish" data-sub="9.4-mavzu">
+  <h2>Checking and submitting the logo</h2>
+  <p>The logo goes through these tests: <b>monochrome</b> (black only) look; <b>inversion</b>; <b>small size</b>; <b>different backgrounds</b> (white, dark, photo); <b>application examples</b> (business card, shop sign, social network avatar — inside a circle).</p>
+
+  <div class="widget" id="a09-mk">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Logo test stand (mockup)</span></div>
+    <p class="w-desc">Choose a test type — the logo is “dressed” for that situation. Mark each test it passes: a logo that passes all 7 tests is ready to submit.</p>
+    <div class="demo">
+      <div class="stage" style="min-height:300px;padding:14px"><svg id="a09-mk-svg" viewBox="0 0 400 260" style="width:100%;max-width:520px;height:auto" role="img" aria-label="Logo test mockups"></svg></div>
+      <div class="controls">
+        <div id="a09-mk-b" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px"></div>
+        <div class="a09-note" id="a09-mk-n"></div>
+      </div>
+    </div>
+  </div>
+  <style>#a09-mk-b button{padding:9px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .84rem var(--f-body);cursor:pointer;text-align:left}#a09-mk-b button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.15)}#a09-mk-b button.ok::after{content:" ✓";color:var(--ok)}</style>
+  <script>
+  (function(){
+    function fl(x,y,s,f,d,l){return '<g transform="translate('+x+','+y+') scale('+s+')"><path d="M0 -34 C16 -34 26 -18 20 -4 C14 10 6 14 0 20 C-6 14 -14 10 -20 -4 C-26 -18 -16 -34 0 -34Z" fill="'+f+'"/><path d="M0 -34 C5 -18 5 0 0 20 C-5 0 -5 -18 0 -34Z" fill="'+d+'" opacity=".55"/><path d="M0 20 C-4 36 -16 40 -26 38 C-20 30 -10 24 0 20Z M0 20 C4 36 16 40 26 38 C20 30 10 24 0 20Z" fill="'+l+'"/></g>';}
+    function logo(x,y,s,c1,c2,c3,tc){return fl(x,y,s,c1,c2,c3)+'<text x="'+(x+30*s)+'" y="'+(y+10*s)+'" font-family="\'Segoe UI\',sans-serif" font-weight="650" font-size="'+(34*s)+'" letter-spacing="'+(2.5*s)+'" fill="'+tc+'">GULSHAN</text>';}
+    var col=['#E2394F','#B0123A','#2E9E5B','#1F4D3A'];
+    var T=[
+     {n:'Monoxrom',s:function(){return '<rect width="400" height="260" fill="#fff"/>'+logo(70,130,1.4,'#111','#111','#111','#111');},e:'Black only (K100): is the shape recognizable even without color? For stamps, fax and newspapers.'},
+     {n:'Inversiya',s:function(){return '<rect width="400" height="260" fill="#1F4D3A"/>'+logo(70,130,1.4,'#fff','#fff','#fff','#fff');},e:'A white logo on a dark background. Thin elements must not “sink into the light” and vanish.'},
+     {n:'Kichik oʻlcham',s:function(){var o='<rect width="400" height="260" fill="#fff"/>';[[60,0.25],[130,0.4],[220,0.6],[320,0.9]].forEach(function(a){o+=fl(a[0],130,a[1],col[0],col[1],col[2])+'<text x="'+a[0]+'" y="200" text-anchor="middle" font-size="11" fill="#666" font-family="monospace">'+Math.round(a[1]*74)+' px</text>';});return o;},e:'Shrink to 16 mm and 32 px. If details merge — simplify.'},
+     {n:'Photo background',s:function(){return '<defs><linearGradient id="a09-ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C1C9"/><stop offset=".5" stop-color="#9BC59D"/><stop offset="1" stop-color="#3E6B48"/></linearGradient></defs><rect width="400" height="260" fill="url(#a09-ph)"/><circle cx="80" cy="60" r="40" fill="#fff" opacity=".35"/><circle cx="330" cy="200" r="60" fill="#1F4D3A" opacity=".3"/><rect x="40" y="90" width="320" height="80" rx="14" fill="#fff" opacity=".85"/>'+logo(70,130,1.2,col[0],col[1],col[2],col[3]);},e:'On a colorful photo, the logo may need a white plate or inversion.'},
+     {n:'Vizitka',s:function(){return '<rect width="400" height="260" fill="#E9E4DA"/><g transform="translate(70,40) rotate(-4)"><rect width="260" height="150" rx="6" fill="#fff" stroke="#ccc"/>'+logo(26,62,0.75,col[0],col[1],col[2],col[3])+'<text x="26" y="112" font-size="11" fill="#555" font-family="Segoe UI,sans-serif">Andijan, Bobur Shoh Street</text><text x="26" y="128" font-size="11" fill="#555" font-family="Segoe UI,sans-serif">+998 (74) 000-00-00</text></g>';},e:'On a 90×50 mm business card the logo is ≈ 15–20 mm — is it legible and does it have enough “breathing room”?'},
+     {n:'Peshtaxta',s:function(){return '<rect width="400" height="260" fill="#C9D3DC"/><rect x="0" y="40" width="400" height="90" fill="#1F4D3A"/><rect x="0" y="130" width="400" height="130" fill="#8A6D55"/><rect x="40" y="150" width="140" height="110" fill="#BFD7E6" stroke="#5c4636" stroke-width="5"/><rect x="220" y="150" width="140" height="110" fill="#BFD7E6" stroke="#5c4636" stroke-width="5"/>'+logo(80,88,1.2,'#FFB3BF','#fff','#BFE8C9','#fff');},e:'Shop sign (lightbox): legibility from a distance, inverted version.'},
+     {n:'Avatar (circle)',s:function(){return '<rect width="400" height="260" fill="#F2F2F2"/><circle cx="200" cy="120" r="80" fill="#F6C1C9"/>'+fl(200,124,1.5,col[0],col[1],col[2])+'<text x="200" y="232" text-anchor="middle" font-size="14" fill="#333" font-family="Segoe UI,sans-serif" font-weight="600">gulshan_andijon</text>';},e:'A social network avatar sits inside a circle. The horizontal logo does not fit, so the “symbol only” version is used.'}
+    ];
+    var svg=document.getElementById('a09-mk-svg'),bx=document.getElementById('a09-mk-b'),n=document.getElementById('a09-mk-n'),seen={};
+    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.n;b.addEventListener('click',function(){go(i);});bx.appendChild(b);});
+    function go(i){svg.innerHTML=T[i].s();seen[i]=1;Array.prototype.forEach.call(bx.children,function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('ok',!!seen[j]);});var c=Object.keys(seen).length;n.innerHTML='<b>'+T[i].n+':</b> '+T[i].e+'<br><span class="'+(c===T.length?'a09-ok':'a09-warn')+'">Tests done:'+c+' / '+T.length+(c===T.length?' — the logo is ready to submit!':'')+'</span>';}
+    go(0);
+  })();
+  </script>
+
+  <h3>Saving and submitting the file</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">CDR</div><h4>Working file</h4><p>With all pages (versions), layers and editable text. Name: <code>Familiya_A09_Gulshan.cdr</code></p></div>
+    <div class="feature"><div class="ic">PDF</div><h4>Display and print</h4><p><span class="menu">File → Publish to PDF</span>: all version pages in a single file. Name: <code>Familiya_A09_Gulshan.pdf</code></p></div>
+    <div class="feature"><div class="ic">PNG</div><h4>Raster with a transparent background</h4><p><span class="menu">File → Export</span> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) → PNG, <b>Transparent background</b>. Each version separately: <code>…_gorizontal.png</code>, <code>…_inversiya.png</code></p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Important</span><p>Before submitting, save a <b>copy with all text turned into curves</b> separately (for example, <code>Familiya_A09_Gulshan_curves.cdr</code>). Also keep the original editable file.</p></div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>Trial tasks</h2>
+  <p class="lead-p">Do the following 10 trials in CorelDRAW on a copy of the GULSHAN logo or on a separate page. In each one, first predict the result, then check it in the program and compare it with the explanation. In the “deliberate mistake” trials, see the mistake first, then compare it with the correct method.</p>
+  <div class="w-trials" data-title="10 trials with the logo and text"><script type="application/json">
+[
+ {
+  "t": "Artistic Text and Paragraph Text",
+  "time": "3 min",
+  "task": "With the <ol><li><b>Text Tool<\/b> (<kbd>F8<\/kbd>), <b>click once<\/b> on the page and type GULSHAN.<\/li><li>Then, with the Text Tool, <b>drag<\/b> a frame and type GULSHAN in it too.<\/li><li>With the Pick Tool, enlarge both objects by dragging a corner handle.<\/li><\/ol>",
+  "observe": "When enlarged, in which one did the letters themselves grow, and in which only the frame?",
+  "predict": {
+   "q": "What happens if you enlarge a Paragraph Text frame by dragging its corner?",
+   "o": [
+    "The letters grow too",
+    "The frame grows, the letter size does not change",
+    "The text turns into curves"
+   ],
+   "a": 1
+  },
+  "result": "Artistic Text scales like a graphic object — the font size increases. In Paragraph Text only the frame grows, and the text reflows inside it.",
+  "why": "Artistic Text is “graphic text” meant for short inscriptions, headings and logos: it stretches like a shape and works with Fit Text to Path and Envelope. Paragraph Text is long text inside a frame (container): for columns and line breaks. A logo’s lettering must always be Artistic Text.",
+  "more": "Select the Paragraph Text and run <span class=\"menu\">Text → Convert to Artistic Text<\/span> (<kbd>Ctrl<\/kbd>+<kbd>F8<\/kbd>), then check the difference again."
+ },
+ {
+  "t": "Font Playground: one word — six fonts",
+  "time": "4 min",
+  "task": "Open <ol><li><span class=\"menu\">Window → Dockers → Font Playground<\/span>.<\/li><li>In the sample text field type <b>GULSHAN<\/b> and <b>Gulshan oʻgʻil<\/b>.<\/li><li>Add 5–6 fonts (2 serif, 2 grotesque, 2 script) to the list and move the size slider to its smallest position.<\/li><\/ol>",
+  "observe": "In which fonts did the “oʻ” and “gʻ” characters display correctly? Which one lost legibility at small size?",
+  "predict": {
+   "q": "Which type of font usually becomes unreadable first at a small size?",
+   "o": [
+    "A thin script font",
+    "A bold grotesque",
+    "A plain serif"
+   ],
+   "a": 0
+  },
+  "result": "Thin script fonts blur together at small size; in some fonts the “ʻ” sign is missing or is replaced by another character.",
+  "why": "In script fonts the letters are connected, the strokes are thin and their thickness varies a lot — when scaled down, the thin parts vanish. Given that a logo can shrink to 16 mm, you need to balance elegance with legibility. For the Uzbek Latin alphabet it is mandatory to check that the font has the U+02BB (ʻ) character — otherwise a square or another character appears in the name.",
+  "more": "Drag the 2 fonts you chose from Font Playground onto the page and compare them next to the symbol."
+ },
+ {
+  "t": "Tracking: letter spacing in capital-letter text",
+  "time": "3 min",
+  "task": "<ol><li>Select the GULSHAN text and open <b>Text Properties<\/b> (<kbd>Ctrl<\/kbd>+<kbd>T<\/kbd>).<\/li><li>Change the Character Spacing (tracking) value in turn to <b>0 → 100 → 300 → −50<\/b>.<\/li><li>Copy each state and place the copies one below another.<\/li><\/ol>",
+  "observe": "At which value does the text look the most orderly and “airy”? What happens at −50?",
+  "predict": {
+   "q": "What tracking usually suits logo text in capital letters?",
+   "o": [
+    "Negative (−50) — keep the letters tight",
+    "Slightly positive (+50…+150)",
+    "Very large (+300 and above)"
+   ],
+   "a": 1
+  },
+  "result": "At +50…+150 the text has an even rhythm and is easy to read; at +300 the letters “scatter” and the word loses its wholeness; at −50 the letters touch each other.",
+  "why": "The standard spacing of fonts is designed for lowercase text. In a word made only of capitals the letters are angular and “heavy”, so they need a bit more air. Tracking adds the same spacing to the whole word; adjusting individual pairs (UL, SH) is done with kerning — the next trial.",
+  "more": "Also try +100 on the lowercase “gulshan” text and explain why it looks excessive there."
+ },
+ {
+  "t": "Text with the Shape Tool: moving a letter and kerning",
+  "time": "4 min",
+  "task": "<ol><li>Select the GULSHAN text with the <b>Shape Tool<\/b> (<kbd>F10<\/kbd>) — a small square node appears under each letter.<\/li><li>Click the “U” node, rotate it 15° in the Property Bar and move it up slightly.<\/li><li>Now place the cursor between “U” and “L” with the Text Tool and press <kbd>Ctrl<\/kbd>+<kbd>Shift<\/kbd>+<kbd>←<\/kbd> several times.<\/li><\/ol>",
+  "observe": "After a letter is rotated, can the text still be edited with the Text Tool? Which pair did the kerning change?",
+  "predict": {
+   "q": "What state does the text stay in after you rotate a letter with the Shape Tool?",
+   "o": [
+    "The text turns into curves",
+    "The text stays editable — even if you change a letter, the rotation is kept",
+    "All letters rotate the same way"
+   ],
+   "a": 1
+  },
+  "result": "Only the “U” rotates and moves, and the text is still text — the font and letters can be changed. Kerning only shortens the gap between “U” and “L”.",
+  "why": "In CorelDRAW the Shape Tool lets you give each character its own attributes (offset, rotation, color, font), but the object stays text. This is a safe way to experiment before lettering: everything can be undone until Convert to Curves. Kerning adjusts the optical gap between two specific letters, while tracking affects the whole word.",
+  "more": "With the Shape Tool, drag the small arrow at the right of the text (the text marker) to change the spacing between all the letters at once."
+ },
+ {
+  "t": "Fit Text to Path: placing text along a circle",
+  "time": "4 min",
+  "task": "<ol><li>With the Ellipse tool (<kbd>F7<\/kbd>) draw a 60 mm circle <kbd>holding Ctrl<\/kbd>.<\/li><li>Select the GULSHAN text, choose <span class=\"menu\">Text → Fit Text to Path<\/span> and move the cursor to the <b>top<\/b> of the circle and click.<\/li><li>In the Property Bar change the <b>Distance from path<\/b> value from 0 to 3 mm and try the <b>Mirror Text<\/b> (horizontal/vertical) buttons.<\/li><\/ol>",
+  "observe": "On which side of the circle and in which direction did the text go? Where did the letters move when you pressed Mirror?",
+  "predict": {
+   "q": "What must you do to make the text readable on the lower part of the circle?",
+   "o": [
+    "Rotating the circle by 180° is enough",
+    "Press Ctrl+Q on the text",
+    "Place it on the lower part and move it to the inside with Mirror Text"
+   ],
+   "a": 2
+  },
+  "result": "The text spreads around the outside of the circle clockwise. On the lower part it looks upside down; Mirror Text moves it to the inside of the circle and makes it read from left to right.",
+  "why": "Fit Text to Path spreads the text’s baseline along the path and follows the path direction. A circular path runs clockwise, so on the lower arc the letters go “head down”. Rotating the circle only moves the start point and does not solve the problem. The text stays linked to the path: if you change the circle, the text follows it.",
+  "more": "To detach the text from the path, run <span class=\"menu\">Object → Break Text Apart<\/span> (<kbd>Ctrl<\/kbd>+<kbd>K<\/kbd>) and delete the circle."
+ },
+ {
+  "t": "Symbol-to-text proportion: 1:1, 2:1, 4:1",
+  "time": "3 min",
+  "task": "<ol><li>Place the flower symbol and the GULSHAN text horizontally; make the text’s capital-letter height 10 mm.<\/li><li>Set the symbol height in turn to <b>10 mm<\/b>, <b>20 mm<\/b>, <b>40 mm<\/b> (Property Bar, with the lock turned on).<\/li><li>In each case align them on the vertical center with <kbd>Ctrl<\/kbd>+<kbd>Shift<\/kbd>+<kbd>A<\/kbd> and place all three side by side.<\/li><\/ol>",
+  "observe": "In which version do the symbol and text look like one whole logo? In which one does one element “crush” the other?",
+  "predict": {
+   "q": "Which proportion usually looks the most balanced?",
+   "o": [
+    "2:1 (the symbol is twice as tall as the text)",
+    "1:1",
+    "4:1"
+   ],
+   "a": 0
+  },
+  "result": "1:1 da belgi zaif va yozuvga «yopishgan» koʻrinadi, 4:1 da yozuv mayda izohga aylanadi; 2:1 atrofida (1,5–2,5) ikki element muvozanatda.",
+  "why": "The symbol is the memorable part of the logo and should catch the eye first; the text makes the name readable. When the symbol is 1.5–2.5 times larger than the text, the hierarchy is clear but the text is still legible at small size. At 4:1, if the logo is shrunk to 16 mm the text drops to 4 mm and cannot be read.",
+  "more": "Make the gap between the symbol and text equal to the width of one “G”, then halve it and compare."
+ },
+ {
+  "t": "Deliberate mistake: Convert to Curves without a copy",
+  "time": "4 min",
+  "task": "<ol><li>Work on a <b>copy<\/b> of the GULSHAN text (<kbd>Ctrl<\/kbd>+<kbd>D<\/kbd>) — in this trial we imitate a student who “didn’t save a copy”.<\/li><li>Apply <span class=\"menu\">Object → Convert to Curves<\/span> (<kbd>Ctrl<\/kbd>+<kbd>Q<\/kbd>) to the copy.<\/li><li>Now imagine the client asks you to write “GULSHANA” instead of “GULSHAN”: try to add a letter with the Text Tool and to change the font in the Property Bar.<\/li><\/ol>",
+  "observe": "What object type does the Status Bar show? Can you add a letter or change the font?",
+  "predict": {
+   "q": "Can a new letter be added to text that has been turned into curves?",
+   "o": [
+    "Yes, simply with the Text Tool",
+    "Only with the Shape Tool",
+    "No — it is no longer text; you have to retype the letter and convert it to curves again"
+   ],
+   "a": 2
+  },
+  "result": "The Status Bar says “Curve”; where you click with the Text Tool a new separate text object is created, and the font list is inactive.",
+  "why": "Convert to Curves turns the letters into ordinary node-based shapes following the font outlines — the program no longer knows them as letters. This is needed for lettering and for the print shop (the font cannot be swapped), but it cannot be undone. That is why saving the original text version and writing the curves copy to a separate file (<code>…_curves.cdr<\/code>) is a mandatory rule.",
+  "more": "In the Objects docker, move the original text to a hidden “Text_original” layer and lock the layer."
+ },
+ {
+  "t": "Lettering: a leaf inside the “G” — Weld and Trim",
+  "time": "5 min",
+  "task": "<ol><li>Separate the text that was turned into curves into letters with <span class=\"menu\">Object → Break Curve Apart<\/span> (<kbd>Ctrl<\/kbd>+<kbd>K<\/kbd>).<\/li><li>Place a small leaf shape on top of the “G”. Select the leaf first, then the “G” holding <kbd>Shift<\/kbd>, and press <b>Weld<\/b>.<\/li><li>Undo, and press <b>Trim<\/b> in the same order.<\/li><\/ol>",
+  "observe": "How did the outline of the “G” change in the Weld and Trim results? After Break Apart, was the hole inside letters like “A” and “O” preserved?",
+  "predict": {
+   "q": "What happens if the leaf (source) is used to Trim the “G” (target)?",
+   "o": [
+    "The leaf is added to the “G” and becomes one shape",
+    "A leaf-shaped gap is cut out of the “G”, and the leaf stays separate",
+    "The leaf disappears"
+   ],
+   "a": 1
+  },
+  "result": "Weld — the leaf merges with the “G” and becomes part of the letter. Trim — a leaf-shaped “negative” (gap) appears in the “G”, while the leaf remains on top as a separate object.",
+  "why": "Weld is “adding”, Trim is “subtracting”. Both are used in lettering: Weld so the leaf becomes an extension of the letter, Trim to “carve” a white leaf inside the letter (negative space). The negative-space method keeps the logo working in monochrome too — the leaf needs no separate color. Note: Break Curve Apart also separates letters with holes (the inside of “O”, “A”) — they must be combined again with Combine (<kbd>Ctrl<\/kbd>+<kbd>L<\/kbd>).",
+  "more": "After Trim, delete the leaf object and check the “G” at 16 mm height — is the carved leaf still visible?"
+ },
+ {
+  "t": "Deliberate mistake: starting without black, and the monochrome test",
+  "time": "4 min",
+  "task": "<ol><li>Copy the color version of the logo: flower — rose red (C0 M85 Y60 K0), leaf — green (C75 M10 Y80 K0), text — dark green (C80 M40 Y70 K40).<\/li><li>Select the copy and apply <span class=\"menu\">Effects → Adjust → Desaturate<\/span> (turn the color logo into “gray”).<\/li><li>Then make all elements of another copy <b>black only<\/b> (C0 M0 Y0 K100) and compare all three versions.<\/li><\/ol>",
+  "observe": "In the gray version, can the red flower and the dark green text be told apart? In the black-only version, are the borders of the flower and leaf visible?",
+  "predict": {
+   "q": "What usually happens when a color logo is converted to black only?",
+   "o": [
+    "Nothing is lost — the shapes read the same",
+    "Parts separated only by color but touching each other merge into one blob",
+    "The logo becomes invisible"
+   ],
+   "a": 1
+  },
+  "result": "In the gray version the red and dark green tones come out very close; in the black-only version the flower and leaf merge into one black blob where they touch.",
+  "why": "In a color logo the elements are often distinguished only by <b>color difference<\/b>; in stamps, engraving, fax or one-color print this difference disappears. That is why a logo is finished in black first: if there is a clear gap (a white line) between the shapes, the logo works in any conditions even after color is added. Desaturate shows how close the colors’ brightness (tones) is — colors with similar tones give low contrast.",
+  "more": "In the black version add a 0.5–1 mm gap between the flower and the leaf (with Contour Inside or Trim) and compare the result again."
+ },
+ {
+  "t": "Small size and inversion test",
+  "time": "4 min",
+  "task": "<ol><li>Shrink a copy of the logo to <b>16 mm<\/b> height (Property Bar, with the lock turned on) and look at it by choosing <b>100 %<\/b> from the Zoom Levels list on the Standard bar.<\/li><li>Place another copy on a dark green (C80 M40 Y70 K40) rectangle and change all its colors to white/light (inversion).<\/li><li><span class=\"menu\">Export with File → Export<\/span> (<kbd>Ctrl<\/kbd>+<kbd>E<\/kbd>) → PNG, height <b>32 px<\/b>, <b>Transparent background<\/b>, and open the file.<\/li><\/ol>",
+  "observe": "At 16 mm and 32 px, which details vanish first? Is the text legible in the inversion?",
+  "predict": {
+   "q": "In the 32 px PNG, how does the small leaf inside the “G” look?",
+   "o": [
+    "Sharp and clear",
+    "Sharp, but the color changes",
+    "It becomes a blurry spot a few pixels wide, or is not visible at all"
+   ],
+   "a": 2
+  },
+  "result": "At 32 px a tiny detail (a leaf, thin lines) shrinks to a few pixels and becomes a blurry spot; even in a 16 mm print thin elements are barely visible. In the inversion, thin text on a dark background “gets eaten away”.",
+  "why": "When converting to raster, each pixel gets one color: in a logo 32 px tall the leaf is made of 2–3 pixels and its edges are smoothed (anti-aliasing) and blur. That is why a simplified version (symbol only, without details) is prepared for small sizes. In inversion a light element looks optically thinner on a dark background — sometimes the white text needs to be made slightly bolder.",
+  "more": "Place the logo inside a circle (a social network avatar), export it at 110 px, and check whether any parts are cut off at the corners."
+ }
+]
+  </script></div>
+</section>
+
+<!-- ====== Individual ====== -->
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Mustaqil ish">
+  <h2>Individual assignment variants</h2>
+  <p>Each student <b>completes independently</b> the sample task from the lesson on the variant topic matching their number in the class register (from variant 11 the list repeats from the start). The requirements are the same as in the sample task: sketches, vector symbol, font choice, lettering, black-and-white and color versions, horizontal/vertical/symbol/inverted versions, tests.</p>
+  <div class="table-wrap"><div class="cap">Table 9.2. Individual assignment variants</div><table>
+    <thead><tr><th>Variant</th><th>Topic</th><th>Variant</th><th>Topic</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Flower shop</td><td>6</td><td>Beauty salon</td></tr>
+      <tr><td>2</td><td>Café</td><td>7</td><td>IT company</td></tr>
+      <tr><td>3</td><td>Sports club</td><td>8</td><td>Sweet shop</td></tr>
+      <tr><td>4</td><td>Bookstore</td><td>9</td><td>Furniture workshop</td></tr>
+      <tr><td>5</td><td>Car dealership</td><td>10</td><td>Children’s center</td></tr>
+    </tbody></table></div>
+  <div class="w-variant" data-title="Find your variant"><script type="application/json">
+  ["Flower shop","Kafe","Sports club","Bookstore","Avtosalon","Beauty salon","IT company","Sweet shop","Furniture workshop","Children’s center"]
+  </script></div>
+  <div class="callout tip"><span class="ct">A direction for the idea</span><p>For your variant, first write 3 key adjectives (for example, sports club: “strong, dynamic, team-oriented”), then use the “Mini-brief” demo from Lecture 12 to determine the logo type and the font character. An emblem (Fit Text to Path) may suit a sports club and a café, an abstract symbol or monogram an IT company, and a mascot a children’s center.</p></div>
+</section>
+
+<!-- ====== Baholash ====== -->
+<section class="sec" data-tocuz="Baholash mezonlari" data-sub="Oʻz-oʻzini baholash">
+  <h2>Assessment criteria</h2>
+  <p>Check your work yourself — tick each criterion you have met.</p>
+  <ul class="checklist">
+    <li data-pts="1">There are 10–15 hand sketches; the best one is imported and locked on the “Sketch” layer</li>
+    <li data-pts="2">The symbol is drawn as clean vector: few smooth nodes, symmetrical parts made with Mirror + Weld</li>
+    <li data-pts="1">The font was chosen in Font Playground from at least 5 options, and its license allows commercial use</li>
+    <li data-pts="1">Symbol-to-text proportion (1.5–2.5×), spacing and alignment are correct; kerning is adjusted by hand</li>
+    <li data-pts="1">Lettering: 1–2 letters have a distinct look, and the text is legible</li>
+    <li data-pts="1">Black version first; 2–3 colors saved to the palette with CMYK and HEX</li>
+    <li data-pts="1">Horizontal, vertical, symbol-only and inverted versions are on separate pages</li>
+    <li data-pts="1">Tests: monochrome, small size (16 mm / 32 px), different backgrounds, business card / shop sign / avatar</li>
+    <li data-pts="1">CDR, PDF and transparent PNG are submitted; the copy with text converted to curves is separate</li>
+  </ul>
+</section>
+
+<!-- ====== Nazorat savollari ====== -->
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Review questions</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>What stages does the logo creation process consist of?</summary><p>Brief and research → keywords and associations → hand sketches (at least 20–30) → vectorizing the best 3 ideas → color and font options → testing (small size, monochrome) → presentation. In the practical task this is: sketch → vector shape → font choice → harmonizing symbol and text → lettering → color → versions.</p></details>
+    <details class="qa"><summary>How are Artistic Text and Paragraph Text created in CorelDRAW, and how do they differ?</summary><p>Both are created with the Text Tool (F8): <b>clicking once</b> on the page makes Artistic Text, <b>dragging a frame</b> makes Paragraph Text. Artistic Text works like a graphic object: if enlarged, the letters grow too, and effects (Envelope, Fit Text to Path, etc.) apply — for logo lettering and headings. Paragraph Text is paragraph text inside a frame: if the frame changes, the lines are redistributed — for long text.</p></details>
+    <details class="qa"><summary>How does the Fit Text to Path command work?</summary><p>First a path (a circle, an arc, a curve) is drawn. The text is selected, the <span class="menu">Text → Fit Text to Path</span> command is given, and the path is pointed at with the cursor — the text lays itself along the path. Then in the Property Bar you adjust the text’s position relative to the path, its distance, offset (Offset) and direction (Mirror). The text stays editable. It is used for round emblems, stamps, labels and arc-shaped inscriptions around a symbol.</p></details>
+    <details class="qa"><summary>Why is a logo developed in black first?</summary><p>Because a logo’s strength should lie in its shape and composition. Color can hide a weak shape; a logo that looks good in black also works in stamps, fax, newspapers, engraving, one-color print and inversion (versatility). Once the black version is approved, 2–3 colors that fit the brand’s character are added and saved with CMYK/HEX.</p></details>
+    <details class="qa"><summary>What tests does a finished logo go through?</summary><p>Monochrome (black only) look; inversion (on a dark background); small size (down to 16 mm and 32 px); different backgrounds (white, dark, photo); application examples — business card, shop sign, social network avatar (inside a circle). After that the work is submitted as CDR, PDF and PNG with a transparent background; the copy with text converted to curves is saved separately.</p></details>
+  </div>
+</section>
+
+<!-- ====== O'zini tekshirish ====== -->
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>Self-check</h2>
+  <div class="w-quiz" data-title="Self-check (8 questions)"><script type="application/json">
+  [{"q":"A logo type made of a graphic symbol and lettering?","o":["Combination logo","Maskot","Monogramma","Wordmark"],"a":0,"e":"Combination logo = symbol + text. GULSHAN is exactly this."},
+   {"q":"What kind of text is created if you drag a frame on the page with the Text Tool?","o":["Paragraph Text","Artistic Text","Curve","Text on Path"],"a":0,"e":"Click — Artistic, drag — Paragraph Text."},
+   {"q":"A quick way to draw a symmetrical flower symbol?","o":["Draw one half, mirror it with Mirror and join with Weld","Draw the two halves separately by eye","Turn the text into curves","Bend it with Envelope"],"a":0,"e":"Mirror gives exact symmetry, Weld makes the two halves one outline."},
+   {"q":"In a combination logo, how many times taller is the symbol usually than the text?","o":["1.5–2.5 times","Equal","5–6 times","0.5 times"],"a":0,"e":"In the sample task the usual proportion is 1.5–2.5."},
+   {"q":"The command that turns letters into a shape editable through nodes?","o":["Object → Convert to Curves (Ctrl+Q)","Text → Fit Text to Path","Text Properties (Ctrl+T)","Font Manager"],"a":0,"e":"After Convert to Curves a letter becomes an ordinary vector shape."},
+   {"q":"If a logo’s font is turned into curves, the license requirements…","o":["are not canceled — commercial permission is still needed","are canceled automatically","apply only in PNG","are needed only for printing"],"a":0,"e":"Stressed separately in the book: Ctrl+Q does not cancel license requirements. Google Fonts (OFL) is a safe source."},
+   {"q":"To what size is a logo shrunk when testing it?","o":["Down to 16 mm and 32 px height","Down to 1 mm","Faqat A4 oʻlchamida","Only at 1080 px"],"a":0,"e":"If the details merge — the logo is too complex and must be simplified."},
+   {"q":"In which formats is the work submitted?","o":["CDR, PDF and PNG with a transparent background","JPEG only","DOCX only","GIF va BMP"],"a":0,"e":"The copy with text converted to curves is also saved separately."}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>Your result in the lesson</h2>
+  <p style="color:var(--text-2);margin:0">Results are saved in this browser. Read all the sections and complete the exercises.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 Print / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><a class="prev" href="08_CorelDRAW_dasturida_vektor_obyektlar_va_shakllar_bilan_ishla.html"><small>← Previous lesson</small><b>Practical 8. Working with vector objects and shapes in CorelDRAW</b></a><a class="next" href="10_CorelDRAW_dasturida_banner_va_reklama_maketi.html"><small>Next lesson →</small><b>Practical 10. Banner and advertising layout in CorelDRAW</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M., based on the textbook “Computer Graphics” · Andijan State University · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' sections'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Test your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'A good result. Review the questions you got wrong.':p>=56?'Satisfactory. Read the topic once more.':'Reread the topic and take the test again.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' correct answers ('+data.length+' total)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Try again</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'False')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Retry'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pair');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click an item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('First choose from the left column'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Sequence','Put in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Drag the items or use the ↑ ↓ buttons to put them in the correct order, then press “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Excellent.':'<b>'+got+' / '+data.length+'</b> items are in the right place. Rearrange the ones marked in red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Sequence'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Open all'), b=el('button','btn sm','Close all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>List of all shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which key?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>In a row: <b>'+streak+'</b></span><span>Record: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Click the dots to learn');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Choose a dot</b><p>Click the numbered dots on the picture — the function of each element appears here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' learned'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual assignment','Find your variant');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the class register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g. 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your number is '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — after the list repeats, that is variant '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' points'):(n+' / '+items.length+' completed'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' pts</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Resume';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time is up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall score in the exercises</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all results and marks in this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Trial tasks</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Do each trial in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Open all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Done: <b>'+d+' / '+data.length+'</b>'+(p?' · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Trial predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Close all':'Open all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Trial '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — do it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is that? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Learning is more effective if you predict first. Do you still want to open the explanation?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实践课 12. 在 Adobe InDesign 中使用网格系统与页面排版 — 计算机图形学</title>
+<meta name="description" content="我们不靠“目测”，而是用计算器来建网格：算出 A4 杂志页面的每一毫米，并在 6 栏模块网格上拼出一个“丝绸之路”主题的旅行杂志跨页。">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kg26:theme')||'dark')}catch(e){}</script>
+<style>/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+</style>
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script></head>
+<body data-prog="id">
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "实践", "num": 12, "prog": "id", "title": "在 Adobe InDesign 中使用网格系统与页面排版", "lead": "我们不靠“目测”，而是用计算器来建网格：算出 A4 杂志页面的每一毫米，并在 6 栏模块网格上拼出一个“丝绸之路”主题的旅行杂志跨页。", "duration": "2 个学时（80 分钟）", "goals": ["你能算出 A4 页面的文本区域、栏宽和模块高度", "你能用 Layout → Create Guides 建立模块网格和基线网格", "你能把图片、标题和文字放到整数个模块上", "你会有目的地使用 Span Columns、Text Wrap 和 Fill Frame Proportionally", "你能把跨页当作一个整体构图来评价，并以 INDD (Package) 和 PDF 格式提交"], "plan": ["计算网格参数", "按网格排布元素的规则", "示例任务：6 栏模块网格上的杂志跨页", "评价版面"], "equipment": "个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 套件中的程序（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或手绘板，以及课上提供的图片和字体文件。", "file": "12_Adobe_InDesignda_grid_tizimi_va_sahifa_maketi.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">Id</span><span>计算机图形学</span></a>\n  <span class="crumb">/ 实践课 / 实践课 12</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="更换主题颜色" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">学习进度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">实践课 · Adobe InDesign</span>
+  <h1>在 Adobe InDesign 中使用网格系统与页面排版</h1>
+  <p class="lead">我们不靠“目测”，而是用计算器来建网格：算出 A4 杂志页面的每一毫米，并在 6 栏模块网格上拼出一个“丝绸之路”主题的旅行杂志跨页。</p>
+  <div class="meta">
+    <span class="chip">📘 <b>实践课 12</b></span>\n    <span class="chip">⏱ <b>2 个学时（80 分钟）</b></span>\n    <span class="chip">🛠 <b>Adobe InDesign</b></span>\n    <span class="chip">🎓 60610100 – 信息系统与技术</span>
+  </div>
+  <div class="num">12</div>
+</header>
+<section class="sec" data-tocuz="Maqsad va reja" data-no="★"><h2>本课目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课，你将……</h4><ul class="clean"><li>能算出 A4 页面的文本区域、栏宽和模块高度</li><li>能用 Layout → Create Guides 建立模块网格和基线网格</li><li>能把图片、标题和文字放到整数个模块上</li><li>有目的地使用 Span Columns、Text Wrap 和 Fill Frame Proportionally</li><li>能把跨页当作一个整体构图来评价，并以 INDD (Package) 和 PDF 格式提交</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>计算网格参数</li><li>按网格排布元素的规则</li><li>示例任务：6 栏模块网格上的杂志跨页</li><li>评价版面</li></ol></div></div><div class="callout note"><span class="ct">所需设备和软件</span><p>个人电脑（Windows 10/11 或 macOS）、Adobe Creative Cloud 套件中的程序（Photoshop、Illustrator、InDesign）或 CorelDRAW Graphics Suite、鼠标或手绘板，以及课上提供的图片和字体文件。</p></div></section>
+<style>
+  @media (max-width:640px){.sec .menu{white-space:normal;overflow-wrap:anywhere}}
+  .a12-f{display:grid;gap:8px}
+  .a12-f .fr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:.86rem;color:var(--text-2)}
+  .a12-f .fr b{font:700 .95rem var(--f-mono);color:var(--text);white-space:nowrap}
+  .a12-f .fr code{font:500 .78rem var(--f-mono);color:var(--muted)}
+  .a12-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+</style>
+
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>关键术语</h2>
+  <p class="lead-p">教材中的 4 个术语，加上任务中要用到的另外 4 个概念。点击卡片查看。</p>
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  [
+   {"t":"跨页 (spread)","d":"书打开时并排可见的左右两页。"},
+   {"t":"模块","d":"网格中栏与行相交形成的方格。"},
+   {"t":"Span Columns","d":"让一个段落跨越多个栏宽排版的参数（在 Paragraph 面板中）。"},
+   {"t":"Text Wrap","d":"文字绕着图片或形状排列。<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>W</kbd>"},
+   {"t":"基线网格 (Baseline Grid)","d":"把所有栏中的文字行对齐到同一条线上的水平线。本课中间距为 12 pt（≈ 4.23 mm）。"},
+   {"t":"Fill Frame Proportionally","d":"在保持比例的前提下调整图片，使其完全填满框架。<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>C</kbd>"},
+   {"t":"导语 (lead)","d":"标题之后一段简短、字号稍大的引入文字——把读者“吸引”进文章。"},
+   {"t":"Effective PPI","d":"图片在页面上按实际尺寸呈现的分辨率（在 Links 面板中）。印刷应约为 300。"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Setka hisob-kitobi" data-sub="12.1-mavzu">
+  <h2>计算网格参数</h2>
+  <p class="lead-p">第 15 讲介绍了模块网格的组成和类型。实际工作中，网格是<b>计算出来的</b>——就像高明的木匠做桌子之前先画好尺寸。</p>
+  <p>例如，A4 杂志页面的计算如下：</p>
+  <div class="table-wrap"><div class="cap">表 12.1. A4 杂志页面的网格计算</div>
+    <table><thead><tr><th>参数</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>页面尺寸</td><td>210×297 mm</td><td>Facing Pages</td></tr>
+      <tr><td>页边距</td><td>Top 20, Bottom 25, Inside 20, Outside 15 mm</td><td>下边距更大，用于页脚</td></tr>
+      <tr><td>文本区域宽度</td><td>210 – 20 – 15 = <b>175 mm</b></td><td></td></tr>
+      <tr><td>栏</td><td>6 栏，Gutter 5 mm</td><td>栏宽：(175 – 5×5) / 6 = <b>25 mm</b></td></tr>
+      <tr><td>文本区域高度</td><td>297 – 20 – 25 = <b>252 mm</b></td><td></td></tr>
+      <tr><td>基线网格</td><td>12 pt（≈ 4.23 mm）</td><td>252 mm ≈ 59–60 行</td></tr>
+      <tr><td>行</td><td>4 行，间距 12 pt</td><td>每个模块高度约等于 14 行</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">W</div><h4>文本区域宽度</h4><p><b>页面宽度 − Inside − Outside</b>。内边距为装订留得更大（20），外边距为 15。</p></div>
+    <div class="feature"><div class="ic">c</div><h4>栏宽</h4><p><b>(文本宽度 − (n−1)×gutter) / n</b>。6 栏有 5 个间距——这一点常被忘记！</p></div>
+    <div class="feature"><div class="ic">h</div><h4>模块高度</h4><p><b>(文本高度 − (r−1)×间距) / r</b> = (252 − 3×4.23) / 4 ≈ 59.8 mm ≈ 14 行。</p></div>
+  </div>
+  <div class="callout note"><span class="ct">提示</span><p>1 点 (pt) = 1/72 英寸 = 0.3528 mm。所以 12 pt = 12 × 0.3528 ≈ <b>4.23 mm</b>。如果行与行之间的间距也取 12 pt（一个基线行），模块就能与基线网格对齐。</p></div>
+
+  <div class="widget" id="a12-calc">
+    <div class="w-head"><span class="w-badge">计算器</span><span class="w-title">网格计算——实时</span></div>
+    <p class="w-desc">修改数值：公式和页面示意图会立即重新计算。“表 12.1”按钮可恢复教材中的数值。如果栏太窄（≤ 20 mm）或模块不是整数行，会出现警告。</p>
+    <div class="row" style="margin-bottom:12px"><div class="seg" id="a12-fmt"><button class="on" data-w="210" data-h="297">A4</button><button data-w="148" data-h="210">A5</button><button data-w="230" data-h="300">杂志 230×300</button></div><button class="btn sm" type="button" id="a12-reset">表 12.1</button></div>
+    <div class="demo">
+      <div class="stage" style="padding:14px"><svg id="a12-calc-svg" viewBox="-30 -24 290 360" style="width:100%;max-width:330px;height:auto"></svg></div>
+      <div class="controls">
+        <div class="a12-two">
+          <div class="ctrl"><label>Top <output id="a12-o-t">20</output></label><input id="a12-t" type="range" min="5" max="40" value="20"></div>
+          <div class="ctrl"><label>Bottom <output id="a12-o-b">25</output></label><input id="a12-b" type="range" min="5" max="40" value="25"></div>
+          <div class="ctrl"><label>Inside <output id="a12-o-i">20</output></label><input id="a12-i" type="range" min="5" max="40" value="20"></div>
+          <div class="ctrl"><label>Outside <output id="a12-o-x">15</output></label><input id="a12-x" type="range" min="5" max="40" value="15"></div>
+          <div class="ctrl"><label>栏数 <output id="a12-o-c">6</output></label><input id="a12-c" type="range" min="1" max="12" value="6"></div>
+          <div class="ctrl"><label>Gutter, mm <output id="a12-o-g">5</output></label><input id="a12-g" type="range" min="2" max="10" value="5"></div>
+          <div class="ctrl"><label>行数 <output id="a12-o-r">4</output></label><input id="a12-r" type="range" min="1" max="8" value="4"></div>
+          <div class="ctrl"><label>基线, pt <output id="a12-o-l">12</output></label><input id="a12-l" type="range" min="9" max="18" value="12"></div>
+        </div>
+        <div class="a12-f" id="a12-calc-out"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var K=['t','b','i','x','c','g','r','l'], D={t:20,b:25,i:20,x:15,c:6,g:5,r:4,l:12}, P={}, W=210, H=297;
+    var NS='http://www.w3.org/2000/svg';
+    function f(n){return (Math.round(n*100)/100).toString().replace('.',',');}
+    function mk(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+    function calc(){
+      K.forEach(function(k){P[k]=+$('a12-'+k).value;$('a12-o-'+k).textContent=P[k];});
+      var tw=W-P.i-P.x, th=H-P.t-P.b, bl=P.l*0.3528, cw=(tw-(P.c-1)*P.g)/P.c, rh=(th-(P.r-1)*bl)/P.r, lines=th/bl, ml=rh/bl;
+      var o='';
+      o+='<div class="fr"><span>文本区域宽度<br><code>'+W+' − '+P.i+' − '+P.x+'</code></span><b>'+f(tw)+' mm</b></div>';
+      o+='<div class="fr"><span>栏宽<br><code>('+f(tw)+' − '+(P.c-1)+'×'+P.g+') / '+P.c+'</code></span><b style="color:'+(cw<=20?'var(--bad)':'var(--text)')+'">'+f(cw)+' mm</b></div>';
+      o+='<div class="fr"><span>文本区域高度<br><code>'+H+' − '+P.t+' − '+P.b+'</code></span><b>'+f(th)+' mm</b></div>';
+      o+='<div class="fr"><span>基线间距<br><code>'+P.l+' pt × 0.3528</code></span><b>'+f(bl)+' mm</b></div>';
+      o+='<div class="fr"><span>行数（基线）<br><code>'+f(th)+' / '+f(bl)+'</code></span><b>≈ '+f(Math.round(lines*10)/10)+'</b></div>';
+      o+='<div class="fr"><span>模块高度<br><code>('+f(th)+' − '+(P.r-1)+'×'+f(bl)+') / '+P.r+'</code></span><b>'+f(rh)+' mm ≈ '+f(Math.round(ml*10)/10)+' 行</b></div>';
+      var warn=[]; if(cw<=20) warn.push('栏太窄：每行不超过 3–4 个词，会出现很多连字符。'); if(P.i<P.x) warn.push('内边距小于外边距——文字会靠近装订线。'); if(Math.abs(ml-Math.round(ml))>0.25) warn.push('模块不是整数行（'+f(Math.round(ml*10)/10)+'）：图片和文字的下边缘会在基线网格上“跳动”。试着稍微调整边距。');
+      o+= warn.length? '<div class="callout warn" style="margin:4px 0 0"><span class="ct">注意</span><p>'+warn.join('<br>')+'</p></div>' : '<div class="callout tip" style="margin:4px 0 0"><span class="ct">好网格</span><p>栏宽足够，模块大致等于整数行。</p></div>';
+      $('a12-calc-out').innerHTML=o;
+      var s=$('a12-calc-svg'); s.innerHTML=''; var sc=230/Math.max(W,H*0.78);
+      s.setAttribute('viewBox','-30 -24 '+(W*sc+60)+' '+(H*sc+50));
+      var g=mk('g',{transform:'scale('+sc+')'}); s.appendChild(g);
+      g.appendChild(mk('rect',{x:0,y:0,width:W,height:H,fill:'#fff',stroke:'#C9CEDB','stroke-width':1/sc}));
+      g.appendChild(mk('rect',{x:-3,y:0,width:3,height:H,fill:'#9AA1B5'}));
+      for(var y=P.t+bl;y<=H-P.b+.01;y+=bl) g.appendChild(mk('line',{x1:P.i,x2:W-P.x,y1:y,y2:y,stroke:'#5EB8FF','stroke-width':.25,opacity:.7}));
+      for(var c=0;c<P.c;c++) for(var r=0;r<P.r;r++) g.appendChild(mk('rect',{x:P.i+c*(cw+P.g),y:P.t+r*(rh+bl),width:Math.max(cw,.3),height:Math.max(rh,.3),fill:'#FF3D7F','fill-opacity':.14,stroke:'#FF3D7F','stroke-width':.35}));
+      g.appendChild(mk('rect',{x:P.i,y:P.t,width:tw,height:th,fill:'none',stroke:'#B566FF','stroke-width':.6,'stroke-dasharray':'2 1.5'}));
+      var fs=10/sc*0.9;
+      g.appendChild(mk('text',{x:W/2,y:-6/sc*1.2,'text-anchor':'middle','font-size':fs,'class':'svg-muted'},W+' mm'));
+      g.appendChild(mk('text',{x:P.i+tw/2,y:P.t-2,'text-anchor':'middle','font-size':fs*.8,fill:'#B566FF'},f(tw)));
+      g.appendChild(mk('text',{x:-6,y:H/2,'text-anchor':'middle','font-size':fs*.8,'class':'svg-muted',transform:'rotate(-90 -6 '+(H/2)+')'},'装订线 · Inside '+P.i));
+      g.appendChild(mk('text',{x:W/2,y:H+14/sc,'text-anchor':'middle','font-size':fs*.85,'class':'svg-muted'},'右页 (recto)'));
+    }
+    K.forEach(function(k){ $('a12-'+k).addEventListener('input',calc); });
+    $('a12-reset').onclick=function(){ K.forEach(function(k){$('a12-'+k).value=D[k];}); W=210;H=297; [].forEach.call(document.querySelectorAll('#a12-fmt button'),function(x,i){x.classList.toggle('on',i===0);}); calc(); };
+    [].forEach.call(document.querySelectorAll('#a12-fmt button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('#a12-fmt button'),function(x){x.classList.remove('on');}); b.classList.add('on'); W=+b.getAttribute('data-w'); H=+b.getAttribute('data-h'); calc(); }; });
+    calc();
+  })();
+  </script>
+
+  <h3>为什么恰好是 6 栏？</h3>
+  <p>6 栏网格非常灵活：文字可以排成<b>2 栏</b>（每栏占 3 个网格栏）、<b>3 栏</b>（每栏占 2 个），或混合排列。因此它在杂志和宣传册中用得最多。6 能被 1、2、3 和 6 整除——同一张网格里有四种不同的“节奏”。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 260" role="img" aria-label="6 栏网格的三种划分方式">
+      <g font-size="15">
+        <g transform="translate(30,20)">
+          <rect width="220" height="190" rx="6" fill="#fff"/>
+          <g fill="#FF3D7F" opacity=".14"><rect x="14" y="14" width="27" height="162"/><rect x="47" y="14" width="27" height="162"/><rect x="80" y="14" width="27" height="162"/><rect x="113" y="14" width="27" height="162"/><rect x="146" y="14" width="27" height="162"/><rect x="179" y="14" width="27" height="162"/></g>
+          <rect x="14" y="14" width="93" height="162" fill="#7FB3FF" opacity=".75"/><rect x="113" y="14" width="93" height="162" fill="#7FB3FF" opacity=".75"/>
+          <text x="110" y="238" text-anchor="middle" class="svg-text" font-weight="700">2 栏 = 3 + 3</text>
+        </g>
+        <g transform="translate(290,20)">
+          <rect width="220" height="190" rx="6" fill="#fff"/>
+          <g fill="#FF3D7F" opacity=".14"><rect x="14" y="14" width="27" height="162"/><rect x="47" y="14" width="27" height="162"/><rect x="80" y="14" width="27" height="162"/><rect x="113" y="14" width="27" height="162"/><rect x="146" y="14" width="27" height="162"/><rect x="179" y="14" width="27" height="162"/></g>
+          <rect x="14" y="14" width="60" height="162" fill="#FFB547" opacity=".85"/><rect x="80" y="14" width="60" height="162" fill="#FFB547" opacity=".85"/><rect x="146" y="14" width="60" height="162" fill="#FFB547" opacity=".85"/>
+          <text x="110" y="238" text-anchor="middle" class="svg-text" font-weight="700">3 栏 = 2 + 2 + 2</text>
+        </g>
+        <g transform="translate(550,20)">
+          <rect width="220" height="190" rx="6" fill="#fff"/>
+          <g fill="#FF3D7F" opacity=".14"><rect x="14" y="14" width="27" height="162"/><rect x="47" y="14" width="27" height="162"/><rect x="80" y="14" width="27" height="162"/><rect x="113" y="14" width="27" height="162"/><rect x="146" y="14" width="27" height="162"/><rect x="179" y="14" width="27" height="162"/></g>
+          <rect x="14" y="14" width="126" height="162" fill="#3DD68C" opacity=".75"/><rect x="146" y="14" width="60" height="162" fill="#B566FF" opacity=".7"/>
+          <text x="110" y="238" text-anchor="middle" class="svg-text" font-weight="700">混合 = 4 + 2</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>补充示意图。</b> 同一张 6 栏网格上的三种文字排法</figcaption>
+  </figure>
+</section>
+
+<section class="sec" data-tocuz="Joylashtirish qoidalari" data-sub="12.2-mavzu">
+  <h2>按网格排布元素的规则</h2>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>边缘“贴合”网格</h4><p>每个框架（文字或图片）的边缘都“贴合”栏和行的边界：<span class="menu">View → Grids &amp; Guides → Snap to Guides</span>。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>整数个模块</h4><p>图片占据整数个模块：<b>2×1、4×2、6×1</b> 等等。不存在“2.5 个模块”。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Span Columns</h4><p>标题可以跨越多栏——为此使用 <b>Paragraph</b> 面板中的 <b>Span Columns</b>（不必拆分框架）。</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Text Wrap = gutter</h4><p>图片压在文字上时，打开 <b>Text Wrap</b>（<span class="menu">Window → Text Wrap</span>，<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>W</kbd>），并把偏移量设为等于 <b>gutter 的值</b>（本课为 5 mm）。</p></div>
+    <div class="feature"><div class="ic">5</div><h4>空模块也是元素</h4><p>空模块是构图中完整的元素：它们让页面有<b>“呼吸感”</b>。把每个格子都填满是最常见的错误。</p></div>
+    <div class="feature"><div class="ic">6</div><h4>跨页是一个整体构图</h4><p>跨页的两页要当作一个整体构图来看：图片可以<b>越过装订线</b>占据两页（但人脸或文字不能落在折缝上）。</p></div>
+  </div>
+
+  <div class="widget" id="a12-wrap">
+    <div class="w-head"><span class="w-badge">互动</span><span class="w-title">Span Columns 与 Text Wrap 实验室</span></div>
+    <p class="w-desc">一个 3 栏文本框。用 <b>Span Columns</b> 把标题拉伸到所有栏，给图片应用 <b>Text Wrap</b>，并修改 Offset。用滑块移动图片，观察文字行如何避开它。</p>
+    <div class="demo">
+      <div class="stage" style="padding:12px"><svg id="a12-wrap-svg" viewBox="0 0 360 300" style="width:100%;height:auto"></svg></div>
+      <div class="controls">
+        <div class="ctrl"><label>标题：Paragraph → Span Columns</label><div class="seg" id="a12-span"><button class="on" data-v="0">Single Column</button><button data-v="1">Span All</button></div></div>
+        <div class="ctrl"><label>Text Wrap</label><div class="seg" id="a12-tw"><button class="on" data-v="0">No Text Wrap</button><button data-v="1">Bounding Box</button><button data-v="2">Jump Object</button></div></div>
+        <div class="ctrl"><label>Offset, mm <output id="a12-off-o">5</output></label><input id="a12-off" type="range" min="0" max="12" value="5"></div>
+        <div class="ctrl"><label>图片水平位置 <output id="a12-ix-o"></output></label><input id="a12-ix" type="range" min="0" max="2" step="1" value="1"></div>
+        <p id="a12-wrap-msg" style="margin:0;font-size:.88rem;color:var(--text-2)"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var NS='http://www.w3.org/2000/svg', S=$('a12-wrap-svg'), span=0, tw=0;
+    var FX=20,FY=20,FW=320,FH=260,G=12,C=3,CW=(FW-(C-1)*G)/C,LH=9;
+    function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+    function draw(){
+      var off=+$('a12-off').value*1.6, pos=+$('a12-ix').value; $('a12-off-o').textContent=$('a12-off').value; $('a12-ix-o').textContent=['左','居中','oʻng'][pos];
+      S.innerHTML='';
+      S.appendChild(mk('rect',{x:0,y:0,width:360,height:300,fill:'#fff',rx:4}));
+      S.appendChild(mk('rect',{x:FX,y:FY,width:FW,height:FH,fill:'none',stroke:'#5EA8FF','stroke-width':1,'stroke-dasharray':'3 2'}));
+      for(var c=1;c<C;c++){var gx=FX+c*CW+(c-1)*G; S.appendChild(mk('rect',{x:gx,y:FY,width:G,height:FH,fill:'#FF3D7F',opacity:.07}));}
+      // sarlavha
+      var startY=FY, headCols=[];
+      var HT='丝绸之路：追随商队的足迹';
+      if(span){ var t=mk('text',{x:FX,y:FY+22,'font-size':18,'font-weight':800,fill:'#1D2030','font-family':'Bahnschrift,Segoe UI,sans-serif'}); t.textContent=HT; S.appendChild(t); startY=FY+38; }
+      else { ['丝绸之路：','KARVONLAR','IZIDAN'].forEach(function(w,i){ var t=mk('text',{x:FX,y:FY+18+i*20,'font-size':17,'font-weight':800,fill:'#1D2030','font-family':'Bahnschrift,Segoe UI,sans-serif'}); t.textContent=w; S.appendChild(t); }); }
+      // rasm
+      var IW=150,IH=96, ix=[FX, FX+(FW-IW)/2, FX+FW-IW][pos], iy=FY+110;
+      var wr={x0:ix-off,x1:ix+IW+off,y0:iy-off,y1:iy+IH+off};
+      var cut=0;
+      for(var c2=0;c2<C;c2++){
+        var cx=FX+c2*(CW+G), y0=(c2===0&&!span)?FY+70:startY+4;
+        for(var y=y0+LH;y<=FY+FH;y+=LH){
+          var segs=[[cx,cx+CW]];
+          if(tw===1 && y+2>wr.y0 && y-6<wr.y1){ segs=[]; if(wr.x0-cx>14) segs.push([cx,Math.min(cx+CW,wr.x0)]); if(cx+CW-wr.x1>14) segs.push([Math.max(cx,wr.x1),cx+CW]); if(!segs.length) cut++; }
+          if(tw===2 && y+2>wr.y0 && y-6<wr.y1 && cx<wr.x1 && cx+CW>wr.x0){ segs=[]; cut++; }
+          segs.forEach(function(s){ if(s[1]-s[0]>2) S.appendChild(mk('rect',{x:s[0],y:y-3.4,width:(s[1]-s[0])*((y*7+c2*13)%11===0?.6:1),height:3.4,rx:1,fill:'#AEB4C3'})); });
+        }
+      }
+      if(tw){ S.appendChild(mk('rect',{x:wr.x0,y:wr.y0,width:wr.x1-wr.x0,height:wr.y1-wr.y0,fill:'none',stroke:'#3DA9FC','stroke-width':.8,'stroke-dasharray':'2 2'})); }
+      var gr=mk('g',{}); S.appendChild(gr);
+      gr.appendChild(mk('rect',{x:ix,y:iy,width:IW,height:IH,fill:'#E9A85C'}));
+      gr.appendChild(mk('path',{d:'M'+ix+' '+(iy+IH)+' l35 -40 l25 22 l30 -46 l60 64 z',fill:'#B5652B'}));
+      gr.appendChild(mk('circle',{cx:ix+IW-30,cy:iy+24,r:12,fill:'#FFE2A6'}));
+      var m='';
+      if(!tw) m='<b>No Text Wrap：</b>文字跑到了图片<b>下面</b>——文字行被遮住，无法阅读。';
+      if(tw===1) m='<b>Bounding Box：</b>文字绕着图片边框排列；蓝色虚线是 Offset 的边界。教材建议：Offset = gutter（5 mm）。';
+      if(tw===2) m='<b>Jump Object：</b>文字不会留在图片的左右两侧，而是从它上方“跳过”，在下方继续排列。';
+      if(!span) m+=' 标题只在第 1 栏——很窄，被分成 3 行。试试 <b>Span All</b>。'; else m+=' 标题横跨整个框架宽度——层次清晰。';
+      $('a12-wrap-msg').innerHTML=m;
+    }
+    function seg(id,cb){ [].forEach.call(document.querySelectorAll('#'+id+' button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('#'+id+' button'),function(x){x.classList.remove('on');}); b.classList.add('on'); cb(+b.getAttribute('data-v')); draw(); }; }); }
+    seg('a12-span',function(v){span=v;}); seg('a12-tw',function(v){tw=v;});
+    $('a12-off').oninput=draw; $('a12-ix').oninput=draw; draw();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="快速检查"><script type="application/json">
+  [{"s":"在 A4（210 mm）页面上，Inside 为 20、Outside 为 15 mm 时，文本区域宽度为 175 mm。","a":true,"e":"210 − 20 − 15 = 175 mm。"},
+   {"s":"6 栏、gutter 5 mm 时，栏宽为 175 / 6 ≈ 29.2 mm。","a":false,"e":"必须减去 gutter：(175 − 5×5) / 6 = 25 mm。"},
+   {"s":"图片可以占 2.5 个模块——只要好看就行。","a":false,"e":"图片占据整数个模块：2×1、4×2、6×1……"},
+   {"s":"Text Wrap 的间距设为等于 gutter 的值。","a":true,"e":"这样图片与文字之间的距离就和栏间距相同——节奏得以保持。"},
+   {"s":"空模块让页面有“呼吸感”，算作构图的一个元素。","a":true,"e":"没有填满的格子也是设计的一部分。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="12.3-mavzu">
+  <h2>示例任务：6 栏模块网格上的杂志跨页</h2>
+  <p class="lead-p">为旅行杂志制作一个以<b>“丝绸之路”</b>为主题的跨页（图 12.1）。先看看做好的成果——注意每个区块占据了哪些模块。</p>
+  <figure class="fig">
+<svg viewBox="0 0 794 594" role="img" aria-label="基于模块网格的杂志跨页">
+<defs><linearGradient id="a12-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C27A"/><stop offset="1" stop-color="#E07B3C"/></linearGradient><linearGradient id="a12-sky2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BA4D9"/><stop offset="1" stop-color="#2E5E8C"/></linearGradient><filter id="a12-sh"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity=".25"/></filter></defs>
+<rect x="40.0" y="30" width="357.0" height="504.9" fill="#FFFFFF" filter="url(#a12-sh)"/>
+<rect x="65.5" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="65.5" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="65.5" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="65.5" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="116.5" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="116.5" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="116.5" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="116.5" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="167.5" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="167.5" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="167.5" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="167.5" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="218.5" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="218.5" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="218.5" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="218.5" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="269.5" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="269.5" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="269.5" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="269.5" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="320.5" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="320.5" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="320.5" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="320.5" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="397.0" y="30" width="357.0" height="504.9" fill="#FFFFFF" filter="url(#a12-sh)"/>
+<rect x="431.0" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="431.0" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="431.0" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="431.0" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="482.0" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="482.0" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="482.0" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="482.0" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="533.0" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="533.0" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="533.0" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="533.0" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="584.0" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="584.0" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="584.0" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="584.0" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="635.0" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="635.0" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="635.0" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="635.0" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="686.0" y="64.0" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="686.0" y="172.9" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="686.0" y="281.7" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="686.0" y="390.6" width="42.5" height="101.7" fill="#FF3D7F" fill-opacity=".07" stroke="#FF3D7F" stroke-opacity=".35" stroke-width=".6"/>
+<rect x="65.5" y="64.0" width="195.5" height="210.5" fill="url(#a12-sky)"/>
+<circle cx="202.3" cy="127.2" r="23.2" fill="#FFF1C9"/>
+<path d="M65.5 274.5 Q124.2 179.8 173.0 228.2 T261.0 194.5 V274.5Z" fill="#B85A2A"/>
+<path d="M108.5 232.4 q6 -14 12 -6 q4 -10 10 -2 l4 -6 l3 2 l-4 8 v10 h-2 v-8 h-14 v8 h-2 z" fill="#4A2412"/>
+<path d="M134.5 232.4 q6 -14 12 -6 q4 -10 10 -2 l4 -6 l3 2 l-4 8 v10 h-2 v-8 h-14 v8 h-2 z" fill="#4A2412"/>
+<path d="M160.5 232.4 q6 -14 12 -6 q4 -10 10 -2 l4 -6 l3 2 l-4 8 v10 h-2 v-8 h-14 v8 h-2 z" fill="#4A2412"/>
+<path d="M186.5 232.4 q6 -14 12 -6 q4 -10 10 -2 l4 -6 l3 2 l-4 8 v10 h-2 v-8 h-14 v8 h-2 z" fill="#4A2412"/>
+<text x="269.5" y="86.0" font-size="21" font-weight="800" fill="#1D2030" font-family="Bahnschrift,Segoe UI,sans-serif">丝绸</text>
+<text x="269.5" y="108.0" font-size="21" font-weight="800" fill="#1D2030" font-family="Bahnschrift,Segoe UI,sans-serif">之路</text>
+<rect x="269.5" y="118.0" width="30" height="3" fill="#FF3D7F"/>
+<rect x="269.5" y="134.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="145.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="156.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="167.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="178.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="189.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="200.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="211.0" width="93.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="222.0" width="65.5" height="5" rx="1" fill="#5E6478"/>
+<rect x="269.5" y="222.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="230.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="238.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="246.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="254.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="262.9" width="56.1" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="283.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="290.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="298.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="305.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="312.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="319.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="326.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="334.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="341.3" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="348.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="355.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="362.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="370.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="377.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="384.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="391.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="398.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="406.1" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="413.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="420.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="427.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="434.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="442.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="449.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="456.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="463.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="470.9" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="478.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="65.5" y="485.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="283.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="290.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="298.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="305.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="312.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="319.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="326.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="334.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="341.3" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="348.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="355.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="362.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="370.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="377.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="384.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="391.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="398.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="406.1" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="413.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="420.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="427.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="434.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="442.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="449.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="456.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="463.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="470.9" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="478.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="167.5" y="485.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="283.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="290.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="298.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="305.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="312.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="319.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="326.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="334.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="341.3" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="348.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="355.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="362.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="370.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="377.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="384.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="391.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="398.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="406.1" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="413.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="420.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="427.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="434.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="442.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="449.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="456.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="463.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="470.9" width="51.4" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="478.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="269.5" y="485.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="431.0" y="64.0" width="297.5" height="101.7" fill="#FF3D7F"/>
+<text x="443.0" y="104.0" font-size="44" font-weight="800" fill="#fff" opacity=".55" font-family="Georgia,serif">“</text>
+<text x="471.0" y="106.0" font-size="15" font-weight="700" fill="#fff" font-family="Segoe UI,sans-serif">道路是一本书，每座城市都是</text>
+<text x="471.0" y="126.0" font-size="15" font-weight="700" fill="#fff" font-family="Segoe UI,sans-serif">它崭新的一页。</text>
+<text x="471.0" y="148.0" font-size="11" fill="#fff" opacity=".85" font-family="Segoe UI,sans-serif">Inset Spacing 5 mm</text>
+<rect x="422.5" y="172.9" width="110.5" height="219.0" fill="none" stroke="#3DA9FC" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="431.0" y="172.9" width="93.5" height="210.5" fill="url(#a12-sky2)"/>
+<path d="M449.7 383.4 V267.6 q28.1 -52.6 56.1 0 V383.4Z" fill="#1F7FB5"/>
+<path d="M449.7 267.6 q28.1 -63.2 56.1 0" fill="#36C3D6"/>
+<rect x="473.1" y="299.2" width="9.3" height="84.2" fill="#123A57"/>
+<rect x="533.0" y="174.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="182.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="189.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="196.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="203.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="210.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="218.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="225.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="232.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="239.7" width="46.8" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="246.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="254.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="261.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="268.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="275.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="282.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="290.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="297.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="304.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="311.7" width="46.8" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="318.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="326.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="333.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="340.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="347.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="354.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="362.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="369.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="533.0" y="376.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="174.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="182.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="189.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="196.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="203.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="210.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="218.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="225.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="232.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="239.7" width="46.8" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="246.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="254.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="261.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="268.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="275.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="282.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="290.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="297.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="304.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="311.7" width="46.8" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="318.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="326.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="333.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="340.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="347.7" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="354.9" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="362.1" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="369.3" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="635.0" y="376.5" width="93.5" height="3" rx="1" fill="#B9BFCC"/>
+<rect x="431.0" y="390.6" width="297.5" height="101.7" fill="url(#a12-sky)"/>
+<path d="M431.0 492.2 L466.7 441.4 L496.4 461.7 L544.0 421.1 L594.6 466.8 L639.2 436.3 L683.9 459.7 L728.5 431.2 V492.2Z" fill="#7A3B1C"/>
+<line x1="397.0" y1="30" x2="397.0" y2="534.9" stroke="#9AA1B5"/>
+<text x="65.5" y="520.9" font-size="11" fill="#5E6478" font-family="Segoe UI,sans-serif" font-weight="700">2 · 旅行</text>
+<text x="728.5" y="520.9" font-size="11" fill="#5E6478" text-anchor="end" font-family="Segoe UI,sans-serif" font-weight="700">丝绸之路 · 3</text>
+<text x="218.5" y="568.9" text-anchor="middle" font-size="15" class="svg-text" font-weight="700">第 2 页：图片 4×2 · 标题 2×2 · 文字 3 栏</text>
+<text x="575.5" y="568.9" text-anchor="middle" font-size="15" class="svg-text" font-weight="700">第 3 页：引文 6×1 · 图片 2×2 · 全景 6×1</text>
+</svg>    <figcaption><b>图 12.1.</b> 基于模块网格的杂志跨页</figcaption>
+  </figure>
+  <div class="timer" data-min="40" data-label="Namunaviy topshiriq uchun"></div>
+
+  <ol class="steps">
+    <li><div class="st-card"><div class="st-title">新建文档</div>
+      <p><span class="menu">File → New → Document</span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>），Intent：<b>Print</b>，A4（210×297 mm），<b>Pages: 3</b>，☑ <b>Facing Pages</b>，<b>Start Page #: 2</b>——这样第 2–3 页就成为跨页（偶数页始终在左边）。</p>
+      <p>输入表 12.1 中的参数：<b>Columns: 6</b>，<b>Column Gutter: 5 mm</b>；取消 Margins 的链接——<b>Top 20, Bottom 25, Inside 20, Outside 15 mm</b>；Bleed: 3 mm。<b>Create</b>。</p>
+      <p><i>结果：</i>Pages 面板中可以看到单页第 1 页和第 2–3 页跨页；页面上有粉色的边距框和紫色的栏线。</p></div></li>
+    <li><div class="st-card"><div class="st-title">在 Parent 页面上建立模块网格</div>
+      <p>在 Pages 面板（<kbd>F12</kbd>）中双击 <b>A-Parent</b>（让网格应用到所有页面）。<span class="menu">Layout → Create Guides</span>：<b>Rows — Number: 4, Gutter: 4.23 mm</b>；Columns — <b>Number: 0</b>（栏已经存在）；<b>Fit Guides to: Margins</b>；☑ Preview。OK。</p>
+      <p>基线网格：<span class="menu">Edit → Preferences → Grids</span> → Baseline Grid: Start 20 mm, Relative To: <b>Top Margin</b>, Increment Every: <b>12 pt</b>。显示：<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>’</kbd>。</p>
+      <p><i>为什么是 4.23 mm？</i>这是 12 pt——一个基线行。行间距等于基线间距时，模块边界就会与文字行对齐。</p></div></li>
+    <li><div class="st-card"><div class="st-title">左页上 4×2 模块的图片</div>
+      <p>回到第 2 页。用 <b>Rectangle Frame Tool</b>（<kbd>F</kbd>）从第 1 栏的左上角画到第 4 栏、第 2 行的右下角（确认 <span class="menu">View → Grids &amp; Guides → Snap to Guides</span> 已开启——光标会“吸附”到线上）。</p>
+      <p>选中框架后，执行 <span class="menu">File → Place</span>（<kbd>Ctrl</kbd>+<kbd>D</kbd>）——选择商队照片。然后 <span class="menu">Object → Fitting → Fill Frame Proportionally</span>（<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>C</kbd>）：图片不变形地填满框架，多余部分被裁掉。用 Direct Selection（<kbd>A</kbd>）在框架内移动图片来调整构图。</p>
+      <p><i>框架尺寸：</i>宽 4×25 + 3×5 = <b>115 mm</b>，高 2×59.8 + 4.23 ≈ <b>123.8 mm</b>。</p></div></li>
+    <li><div class="st-card"><div class="st-title">标题、导语和 3 栏文字</div>
+      <p>在图片旁边的<b>第 5–6 栏</b>（2 栏，第 1–2 行）画一个文本框（<kbd>T</kbd>）：标题“丝绸之路”（例如 36/38 pt，Bold）和导语（12/16 pt）。如果标题需要跨多栏——Paragraph → <b>Span Columns</b>。</p>
+      <p>在底部的<b>两行</b>（第 3–4 行，6 栏宽）画一个大文本框，然后 <span class="menu">Object → Text Frame Options</span>（<kbd>Ctrl</kbd>+<kbd>B</kbd>）→ <b>Columns: 3</b>, Gutter: 5 mm。用 Place 导入文字（示例可用 <span class="menu">Type → Fill with Placeholder Text</span>）。在正文段落中打开 <b>Align to Baseline Grid</b>。</p></div></li>
+    <li><div class="st-card"><div class="st-title">右页上 6×1 的引文块</div>
+      <p>在第 3 页的最上面一行画一个占满全部 6 栏（6×1 模块）的矩形文本框。从 Swatches 中给它一个彩色背景（例如品牌粉色），文字设为白色。</p>
+      <p><span class="menu">Object → Text Frame Options</span> → <b>Inset Spacing: 5 mm</b>（四边）——文字不会贴着框架边缘。Vertical Justification: Center。</p></div></li>
+    <li><div class="st-card"><div class="st-title">竖版图片 + Text Wrap 与全景图</div>
+      <p>在右页放一张 <b>2×2 模块</b>的竖版图片（第 1–2 栏，第 2–3 行）。<span class="menu">Window → Text Wrap</span>（<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>W</kbd>）→ <b>Wrap around bounding box</b>，Offset = <b>5 mm</b>（gutter 的值）。在旁边的第 3–6 栏放一个文本框——文字会绕着图片排列。</p>
+      <p>在最下面一行（第 4 行）放一张 <b>6×1 模块的全景图</b>，并用 Fill Frame Proportionally 调整。</p></div></li>
+    <li><div class="st-card"><div class="st-title">用 Preview 模式检查</div>
+      <p><span class="menu">View → Screen Mode → Preview</span>（<kbd>W</kbd>）——参考线和框架边界会隐藏，跨页看起来就和印刷效果一样。检查所有元素是否都对齐了网格线，并评价留白是否平衡。需要时按 <kbd>W</kbd> 回到 Normal 模式。</p></div></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Fill Frame Proportionally 与其他 Fitting 命令">
+      <defs><clipPath id="a12-cp1"><rect x="40" y="60" width="160" height="120"/></clipPath><clipPath id="a12-cp2"><rect x="230" y="60" width="160" height="120"/></clipPath><clipPath id="a12-cp3"><rect x="420" y="60" width="160" height="120"/></clipPath><clipPath id="a12-cp4"><rect x="610" y="60" width="160" height="120"/></clipPath>
+      <linearGradient id="a12-ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C27A"/><stop offset="1" stop-color="#C8642C"/></linearGradient></defs>
+      <g font-size="15">
+        <rect x="40" y="60" width="180" height="150" fill="url(#a12-ph)" opacity=".28"/><g clip-path="url(#a12-cp1)"><rect x="40" y="60" width="180" height="150" fill="url(#a12-ph)"/><circle cx="110" cy="100" r="18" fill="#FFF1C9"/></g>
+        <rect x="40" y="60" width="160" height="120" fill="none" stroke="#3DA9FC" stroke-width="2"/>
+        <text x="120" y="215" text-anchor="middle" class="svg-text" font-weight="700" font-size="14">Place：原始尺寸</text><text x="120" y="236" text-anchor="middle" class="svg-muted" font-size="12">超出框架</text>
+
+        <rect x="230" y="60" width="160" height="120" class="svg-surface"/>
+        <rect x="230" y="73" width="160" height="94" fill="url(#a12-ph)"/><circle cx="268" cy="92" r="9" fill="#FFF1C9"/>
+        <rect x="230" y="60" width="160" height="120" fill="none" stroke="#3DA9FC" stroke-width="2"/>
+        <text x="310" y="215" text-anchor="middle" class="svg-text" font-weight="700" font-size="13">Fit Content Proportionally</text><text x="310" y="236" text-anchor="middle" class="svg-muted" font-size="12">放得下，留有空白</text>
+
+        <g clip-path="url(#a12-cp3)"><rect x="410" y="60" width="180" height="120" fill="url(#a12-ph)"/><circle cx="452" cy="84" r="11" fill="#FFF1C9"/></g>
+        <rect x="420" y="60" width="160" height="120" fill="none" stroke="#FF3D7F" stroke-width="3"/>
+        <text x="500" y="215" text-anchor="middle" class="svg-text" font-weight="700" font-size="13">Fill Frame Proportionally</text><text x="500" y="236" text-anchor="middle" style="fill:var(--accent)" font-size="12">框架填满，比例 ✓</text>
+
+        <rect x="610" y="60" width="160" height="120" fill="url(#a12-ph)"/><circle cx="650" cy="100" r="10" fill="#FFF1C9" transform="scale(1.4 .9) translate(-190 10)"/>
+        <rect x="610" y="60" width="160" height="120" fill="none" stroke="#3DA9FC" stroke-width="2"/>
+        <text x="690" y="215" text-anchor="middle" class="svg-text" font-weight="700" font-size="13">Fit Content to Frame</text><text x="690" y="236" text-anchor="middle" style="fill:var(--bad)" font-size="12">比例被破坏 ✗</text>
+        <text x="400" y="34" text-anchor="middle" class="svg-muted" font-size="14">Object → Fitting 命令（蓝色/粉色边框为框架）</text>
+      </g>
+    </svg>
+    <figcaption><b>补充示意图。</b> Object → Fitting 各命令的区别：为什么偏偏用 Fill Frame Proportionally</figcaption>
+  </figure>
+
+  <div class="callout tip"><span class="ct">实用建议</span><p>为了让图片框架看起来一致，请在 <b>Object Styles</b> 面板中创建“图片”样式（包含 Text Wrap、Fitting 和描边参数）。这样新图片点一下就能得到相同的格式。</p></div>
+
+  <div class="widget" id="a12-lay">
+    <div class="w-head"><span class="w-badge">练习</span><span class="w-title">按网格拼出跨页</span></div>
+    <p class="w-desc">下面的 6 个区块就是任务中的元素。选择一个区块，然后在跨页上点击它的<b>左上角格子</b>：区块会以自身尺寸（例如 4×2）“吸附”到那里。所有区块都放到教材中的位置后，跨页会出现绿色边框确认。</p>
+    <div id="a12-lay-pal" class="row" style="margin-bottom:12px"></div>
+    <div class="stage" style="padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--bg-2)"><svg id="a12-lay-svg" viewBox="-8 -8 436 313" style="width:100%;height:auto;display:block"></svg></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm" type="button" id="a12-lay-chk">✓ 检查</button><button class="btn sm" type="button" id="a12-lay-sol">显示答案</button><button class="btn sm" type="button" id="a12-lay-rs">↺ 清除</button><span id="a12-lay-msg" style="font-size:.9rem;color:var(--text-2)"></span></div>
+  </div>
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id);}
+    var NS='http://www.w3.org/2000/svg', S=$('a12-lay-svg');
+    var W=210,H=297,T=20,B=25,I=20,O=15,G=5,cw=25,rh=(252-3*4.23)/4;
+    var items=[
+      {id:'img',n:'图片 4×2',w:4,h:2,p:0,c:0,r:0,col:'#E9A85C'},
+      {id:'head',n:'标题+导语 2×2',w:2,h:2,p:0,c:4,r:0,col:'#2B2F3D'},
+      {id:'txt',n:'文字 3 栏 6×2',w:6,h:2,p:0,c:0,r:2,col:'#B9BFCC'},
+      {id:'quote',n:'引文 6×1',w:6,h:1,p:1,c:0,r:0,col:'#FF3D7F'},
+      {id:'v',n:'竖版图片 2×2',w:2,h:2,p:1,c:0,r:1,col:'#3D7FC9'},
+      {id:'pano',n:'全景 6×1',w:6,h:1,p:1,c:0,r:3,col:'#C8642C'}
+    ], placed={}, sel=0, ok=null;
+    function cell(p,c,r){ var ox=p*W+(p===0?O:I); return {x:ox+c*(cw+G), y:T+r*(rh+4.23)}; }
+    function mk(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;return e;}
+    function pal(){ var P=$('a12-lay-pal'); P.innerHTML=''; items.forEach(function(it,i){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.innerHTML='<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+it.col+'"></span>'+it.n+(placed[it.id]?' ✓':''); if(i===sel){b.style.borderColor='var(--accent)';b.style.background='rgba(var(--accent-rgb),.15)';} b.onclick=function(){sel=i;pal();}; P.appendChild(b); }); }
+    function draw(){
+      S.innerHTML='';
+      for(var p=0;p<2;p++){ S.appendChild(mk('rect',{x:p*W,y:0,width:W,height:H,fill:'#fff'}));
+        for(var c=0;c<6;c++) for(var r=0;r<4;r++){ var q=cell(p,c,r), e=mk('rect',{x:q.x,y:q.y,width:cw,height:rh,fill:'#FF3D7F','fill-opacity':.1,stroke:'#FF3D7F','stroke-opacity':.4,'stroke-width':.5,style:'cursor:pointer'}); (function(p,c,r){e.onclick=function(){put(p,c,r);};})(p,c,r); S.appendChild(e); } }
+      items.forEach(function(it){ var pl=placed[it.id]; if(!pl) return; var a=cell(pl.p,pl.c,pl.r), w=it.w*cw+(it.w-1)*G, h=it.h*rh+(it.h-1)*4.23;
+        var g=mk('g',{style:'cursor:pointer'}); g.appendChild(mk('rect',{x:a.x,y:a.y,width:w,height:h,fill:it.col,opacity:.92,stroke:(ok&&ok[it.id]===false)?'#FF3B30':'none','stroke-width':2}));
+        g.appendChild(mk('text',{x:a.x+4,y:a.y+12,'font-size':8,'font-weight':700,fill:it.id==='txt'?'#333':'#fff','font-family':'Segoe UI,sans-serif'},it.n.split(' ')[0]+' '+it.w+'×'+it.h));
+        g.onclick=function(){ delete placed[it.id]; ok=null; draw(); pal(); }; S.appendChild(g); });
+      S.appendChild(mk('line',{x1:W,x2:W,y1:0,y2:H,stroke:'#9AA1B5','stroke-width':.8}));
+      if(ok&&ok.all) S.appendChild(mk('rect',{x:-4,y:-4,width:2*W+8,height:H+8,fill:'none',stroke:'#3DDC97','stroke-width':4,rx:4}));
+    }
+    function put(p,c,r){ var it=items[sel]; if(c+it.w>6||r+it.h>4){ $('a12-lay-msg').textContent='«'+it.n+'» 放不进这里：'+it.w+'×'+it.h+' 个模块。'; return; }
+      for(var k in placed){ var o=placed[k], oi=items.filter(function(x){return x.id===k;})[0]; if(k!==it.id && o.p===p && c<o.c+oi.w && c+it.w>o.c && r<o.r+oi.h && r+it.h>o.r){ $('a12-lay-msg').textContent='这个位置被“'+oi.n+'”占用了。点击它即可移除。'; return; } }
+      placed[it.id]={p:p,c:c,r:r}; ok=null; $('a12-lay-msg').textContent=''; for(var i=0;i<items.length;i++){ if(!placed[items[i].id]){sel=i;break;} } draw(); pal(); }
+    $('a12-lay-chk').onclick=function(){ ok={all:true}; var n=0; items.forEach(function(it){ var pl=placed[it.id]; var g=pl&&pl.p===it.p&&pl.c===it.c&&pl.r===it.r; ok[it.id]=!!g; if(g)n++; else ok.all=false; });
+      $('a12-lay-msg').innerHTML=ok.all?'<b style="color:var(--ok)">太棒了！跨页已经像图 12.1 那样拼好了。</b>':n+' / 6 个区块正确。把红框的区块与图 12.1 和步骤对照一下。'; draw(); };
+    $('a12-lay-sol').onclick=function(){ items.forEach(function(it){placed[it.id]={p:it.p,c:it.c,r:it.r};}); ok=null; $('a12-lay-msg').textContent='已显示答案。现在清除后，试着自己拼一遍。'; draw(); pal(); };
+    $('a12-lay-rs').onclick=function(){ placed={}; ok=null; sel=0; $('a12-lay-msg').textContent=''; draw(); pal(); };
+    draw(); pal();
+  })();
+  </script>
+
+  <div class="w-kbd" data-title="任务中的快捷键"><script type="application/json">
+  [{"k":"Ctrl+N","d":"新建文档"},
+   {"k":"F12","d":"Pages 面板"},
+   {"k":"F","d":"Rectangle Frame Tool"},
+   {"k":"T","d":"Type Tool — 文本框"},
+   {"k":"Ctrl+D","d":"Place — 置入文件"},
+   {"k":"Alt+Shift+Ctrl+C","d":"Fill Frame Proportionally"},
+   {"k":"Alt+Ctrl+W","d":"Text Wrap 面板"},
+   {"k":"Ctrl+B","d":"Text Frame Options"},
+   {"k":"Alt+Ctrl+’","d":"显示基线网格"},
+   {"k":"W","d":"Preview / Normal 屏幕模式"}]
+  </script></div>
+
+  <h3>常见错误</h3>
+  <div class="dodont">
+    <div class="do"><h4>正确</h4><ul>
+      <li>在 <b>A-Parent</b> 上建网格——所有页面都一致。</li>
+      <li>开启 Snap to Guides 再画框架——边缘准确落在线上。</li>
+      <li>对图片使用 <b>Fill Frame Proportionally</b>——比例得以保持。</li>
+      <li>Text Wrap Offset = gutter（5 mm）。</li>
+      <li>至少留 1–2 个模块空着——“呼吸感”。</li>
+    </ul></div>
+    <div class="dont"><h4>错误</h4><ul>
+      <li>计算栏宽时不减去 gutter：175/6 = 29.2 mm ✗。</li>
+      <li>保持 Start Page # = 1 → 第 1 页单独在右边，跨页不是 2–3，页面全都错位。</li>
+      <li>拉着角把图片拉伸（<i>Fit Content to Frame</i>）——人会变“胖”或变“瘦”。</li>
+      <li>图片压在文字上却没有 Text Wrap——文字行消失在图片下面。</li>
+      <li>把人脸或标题放在装订折缝上——折叠时会被“吞掉”。</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">常见错误</span><p><b>错误：</b>在文档页面上执行 Create Guides，之后发现第 3 页没有网格。<b>原因：</b>参考线只加到了当前跨页。<b>纠正：</b>打开 A-Parent 并在那里重新执行 Create Guides；用 <span class="menu">View → Grids &amp; Guides → Delete All Guides on Spread</span> 删除文档页面上多余的线。</p></div>
+</section>
+
+<section class="sec" data-tocuz="Maketni baholash" data-sub="12.4-mavzu">
+  <h2>评价版面</h2>
+  <p>版面按以下标准评价：所有元素对齐网格；层次清晰（<b>标题 → 图片 → 导语 → 正文</b>）；跨页有视觉平衡；文字位于基线网格上；图像质量足够（Links 面板中 <b>Effective PPI 约为 300</b>）。作品以 <b>INDD（含 Package）</b>和 <b>PDF</b> 格式提交。请对照下面的清单检查自己的作品：</p>
+  <ul class="checklist">
+    <li data-pts="2">文档设置正确：A4、Facing Pages、Start Page #: 2、边距 20/25/20/15 mm、6 栏、gutter 5 mm</li>
+    <li data-pts="2">模块网格（4 行，4.23 mm）和基线网格（12 pt）建在 A-Parent 上</li>
+    <li data-pts="2">所有元素对齐网格，占据整数个模块（4×2、2×2、6×1）</li>
+    <li data-pts="1">层次清晰：标题 → 图片 → 导语 → 正文；文字位于基线网格上</li>
+    <li data-pts="1">Text Wrap（Offset 5 mm）、Inset Spacing（5 mm）和 Fill Frame Proportionally 应用正确</li>
+    <li data-pts="1">跨页有视觉平衡，空模块用得恰当；Effective PPI ≈ 300</li>
+    <li data-pts="1">以 INDD (Package) 和 PDF 格式提交，文件命名正确</li>
+  </ul>
+
+  <h3>保存与提交文件</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>检查 Links</h4><p><span class="menu">Window → Links</span>：所有图片状态为 OK，<b>Effective PPI</b> ≈ 300（在 Link Info 部分）。如果偏低，请置入更大的原始文件。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Package</h4><p><span class="menu">File → Package</span> → 文件夹：<code>A12_Familiya_IpakYoli</code>。里面会有 INDD、Links、Document fonts、IDML 和 PDF。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>PDF</h4><p><span class="menu">File → Export → Adobe PDF (Print)</span>，<b>Spreads</b> ☑（跨页放在同一张纸上），High Quality Print 或 PDF/X-4。文件：<code>A12_Familiya.pdf</code>。</p></div>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+  <h2>实验</h2>
+  <p class="lead-p">请在示例任务中 <code>A12</code> 文档的副本上做实验（A4、Facing Pages、6 栏、Gutter 5 mm、Baseline Grid 12 pt）。每个实验先预测，再检查并阅读说明。实验 4、9 和 10 是故意犯的错误。</p>
+  <div class="w-trials" data-title="关于模块网格和跨页的 10 个实验"><script type="application/json">
+[
+ {"t": "在 InDesign 中检查栏宽", "time": "3 分钟", "task": "<ol><li><span class=\"menu\">Layout → Margins and Columns</span>：Top 20, Bottom 25, Inside 20, Outside 15 mm；Columns 6, Gutter 5 mm。</li><li><span class=\"menu\">开启 &amp;View → Grids </span> Guides → Snap to Guides<b> 后，用 </b>Rectangle Frame Tool<kbd>（</kbd>F</li><li>）画一个一栏宽的框架。</li></ol>读取 Control 面板中的 W 值。然后把 Gutter 改为 4 mm，再测一次。", "observe": "Gutter 为 5 mm 和 4 mm 时，一栏的宽度（W）分别是多少？", "predict": {"q": "Gutter 从 5 mm 减到 4 mm，栏宽会变成多少？", "o": ["25 mm——不变", "≈ 25.83 mm", "26 mm"], "a": 1}, "result": "Gutter 5 mm 时 W = 25 mm；4 mm 时 W ≈ 25.83 mm——所有栏同时变宽。", "why": "InDesign 会自己计算栏宽：<b>(文本区域 − (栏数 − 1) × gutter) / 栏数</b>。175 mm − 5 × 4 mm = 155 mm，155 / 6 ≈ 25.83 mm。栏数为 6，所以有 5 个间距；每个间距省下的 1 mm 被六栏平分。因此改变 gutter 会改变整个网格的几何结构——要在项目开始时就定好。", "more": "把 Inside 设为 25 mm，Outside 设为 10 mm：文本区域宽度不变，但它在页面上会移到哪里？"},
+ {"t": "Start Page #: 1 和 2——跨页是怎样形成的？", "time": "3 分钟", "task": "<ol><li><span class=\"menu\">File → Document Setup</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>）：Pages 3，☑ Facing Pages，<b>Start Page #: 1</b>。</li><li>在 Pages 面板（<kbd>F12</kbd>）中看看页面是怎么排的。</li><li>把 Start Page # 改为 <b>2</b>，再看一次。</li></ol>", "observe": "Pages 面板中哪些页面并排（跨页），哪一页是单独的？", "predict": {"q": "Start Page #: 1 时，第 1 页在哪里？", "o": ["单独在右侧——跨页从第 2–3 页开始", "在左侧，与第 2 页组成跨页", "在中间，没有跨页"], "a": 0}, "result": "Start 1：第 1 页是单独的右页（像封面），2–3 是跨页。Start 2：第 2–3 页是第一个跨页，第 4 页是单独的左页。", "why": "在书和杂志里，<b>奇数页始终在右边，偶数页在左边</b>——因为第 1 页是封面之后的第一张右页。Facing Pages 遵循这条规则。任务中选择 Start Page #: 2 就是这个原因：文档正好从跨页开始，第 2 页在左，第 3 页在右。", "more": "注意 Inside 和 Outside 边距在左右页上像镜子一样互换——装订的一侧始终是 Inside。"},
+ {"t": "Create Guides：Fit Guides to Margins 和 Page", "time": "4 分钟", "task": "<ol><li>打开 A-Parent 页面（在 Pages 面板中双击）。</li><li><span class=\"menu\">Layout → Create Guides</span>：Rows — Number 4, Gutter 4.23 mm；Columns — Number 0；☑ Preview。</li><li><b>依次把 </b>Fit Guides to<b> 设为 </b>Page<b> 和 </b>Margins</li></ol>。", "observe": "哪个选项下第一行和最后一行正好落在边距线上？", "predict": {"q": "如果选择 Fit Guides to: Page，行是怎么划分的？", "o": ["只划分文本区域（252 mm）", "划分整个页面高度（297 mm）——行与边距对不上", "完全不画参考线"], "a": 1}, "result": "Page：297 mm 的整个高度被 4 等分——最上和最下一行“跑进”边距里，伸到边缘之外。Margins：252 mm 的文本区域被 4 等分，行的边界正好从边距开始。", "why": "模块网格必须建在<b>文本区域</b>内——栏也正是在这个区域里。选择 Margins 时，每个模块高度为 (252 − 3 × 4.23) / 4 ≈ 59.8 mm，与栏一起构成规整的方格。行间距 4.23 mm = 12 pt 是基线网格的间距，所以模块边界也与网格线对齐。", "more": "注意 Parent 上的参考线在普通页面上无法被选中——它们为所有页面共用。"},
+ {"t": "故意犯错：不开 Snap to Guides 画框架", "time": "4 分钟", "task": "<ol><li><span class=\"menu\">取消勾选 &amp;View → Grids </span> Guides<b> → </b>Snap to Guides<kbd>（</kbd>Shift<kbd>+</kbd>Ctrl<kbd>+</kbd>;</li><li>）。</li><li>凭目测在第 1–4 栏、第 1–2 行画一个图片框架。</li></ol>查看 Control 面板中的 X、Y、W、H 数值；然后开启 Snap，重画框架并比较。把屏幕放大到 400 % 观察边角。", "observe": "不开 Snap 画的框架，W 和 H 是“整齐”的数字（115 mm）吗？边角贴着参考线吗？", "predict": {"q": "不开 Snap 画的框架在 100 % 缩放下看起来怎样？", "o": ["准确落在参考线上——没有区别", "屏幕上几乎一样，但数字上有 0.3–1 mm 的误差", "框架根本画不出来"], "a": 1}, "result": "不开 Snap 的框架尺寸会是“随机”的，如 114.6 × 124.3 mm；放大到 400 % 能看到边缘偏离参考线。开启 Snap 则正好是 115 × 123.9 mm。", "why": "4 栏宽 = 4 × 25 + 3 × 5 = 115 mm；2 行高 ≈ 2 × 59.8 + 4.23 ≈ 123.9 mm。光标离参考线几个像素时，Snap 会把它“吸”到线上。目测画出的 0.5 mm 误差在屏幕上看不出来，但印刷时会表现为与相邻元素的线条不齐、图片与文字之间的间距不一——模块网格的意义就全没了。", "more": "选中不开 Snap 画的框架，在 Control 面板的 W 中输入 115——也可以用输入数字来纠正。"},
+ {"t": "Fill Frame Proportionally 与 Fit Content Proportionally", "time": "4 分钟", "task": "<ol><li>用 <span class=\"menu\">File → Place</span>（<kbd>Ctrl</kbd>+<kbd>D</kbd>）把一张横向（3:2）照片置入 4×2 模块的框架。</li><li><span class=\"menu\">应用 </span>Object → Fitting → Fill Frame Proportionally<kbd>（</kbd>Alt<kbd>+</kbd>Shift<kbd>+</kbd>Ctrl<kbd>+</kbd>C</li><li><kbd>）。</kbd>用 Ctrl<kbd>+</kbd>Z 撤销，再应用 <span class=\"menu\">Fit Content Proportionally</span>（<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>）。</li></ol>", "observe": "哪个命令之后框架里会留空白，哪个命令会裁掉图片的一部分？", "predict": {"q": "用 Fill Frame Proportionally 把 3:2 的照片放进近似正方形的框架会怎样？", "o": ["图片被拉伸，完全填满框架", "图片完整可见，上下留有空白", "框架被填满，图片的左右部分被裁掉"], "a": 2}, "result": "Fill Frame Proportionally：框架被填满没有空隙，图片保持比例，多余的左右部分被隐藏。Fit Content Proportionally：整张图片可见，框架内上下留有空白。", "why": "两个命令都保持比例（不拉伸）。Fill 会放大图片，直到盖住框架的<b>两个</b>方向，所以多余部分被裁掉；Fit 会缩小图片，直到它<b>完整放进</b>框架。在模块网格中，图片必须完全填满模块边界，所以任务中用 Fill；被裁掉的部分可以用 Direct Selection（<kbd>A</kbd>）在框架内移动图片来选择。", "more": "选中框架，在 Frame Fitting Options 中打开 <b>Auto-Fit</b>，然后改变框架大小——图片会自动重新适应。"},
+ {"t": "Effective PPI：放大图片会怎样？", "time": "4 分钟", "task": "<ol><li>选中图片并打开 <b>Links</b> 面板（<span class=\"menu\">Window → Links</span>，<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>），在 Link Info 中记下 <b>Actual PPI</b> 和 <b>Effective PPI</b>。</li><li>把图片移到 6×1 全景框架中，或用 <b>Direct Selection</b>（<kbd>A</kbd>）把图片本身放大到 200 %。</li><li>再读一次 Effective PPI 的值。</li></ol>", "observe": "图片线性尺寸增大一倍后，Effective PPI 怎么变？Actual PPI 呢？", "predict": {"q": "Actual PPI 为 300 的图片放大到 200 %，Effective PPI 是多少？", "o": ["600", "150", "300——不变"], "a": 1}, "result": "Actual PPI 不变（300），Effective PPI 降到 150——不足以用于杂志印刷。", "why": "Actual PPI 是文件内部的分辨率，Effective PPI 是图片在版面中按实际尺寸得到的分辨率：<b>Effective = Actual / 缩放比例</b>。像素数量不变，只是被“摊”到更大的面积上。杂志印刷需要 Effective PPI ≈ 300（主题 12.4）；与其把小图拉到大模块上，不如去找更大的原始文件。", "more": "把图片缩小到 50 %：Effective PPI 变成 600——这会提高质量，还是只会增大文件体积？"},
+ {"t": "Span Columns：把标题拉伸到多栏上", "time": "4 分钟", "task": "<ol><li>在 6 栏的文本区域里画一个 3 栏文本框（<kbd>Ctrl</kbd>+<kbd>B</kbd> → Columns 3），并填入占位文字。</li><li>在第一段写标题，把光标放进去。</li><li>Paragraph 面板菜单 → <b>Span Columns</b> → Paragraph Layout：<b>Span Columns</b>，Span：<b>All</b>；☑ Preview。然后试试 Span: 2。</li></ol>", "observe": "标题占了多宽，下面的文字从哪里开始？", "predict": {"q": "Span Columns: All 时，标题之后的文字怎么排？", "o": ["在标题下方重新分成 3 栏继续排", "变成横跨整个宽度的一条宽行", "跑到下一个框架"], "a": 0}, "result": "标题拉伸到整个框架宽度；下面的文字又按 3 栏排列。Span: 2 时标题只占前 2 栏。", "why": "Span Columns 是段落属性：在同一个框架内，让某些段落占据多个栏宽。这样标题和正文就留在<b>同一个框架、同一个文本流中</b>——文字变短或变长时，标题会跟着移动。而单独的标题框架在文字改变时需要手动调整。也可以把它写进 Paragraph Style。", "more": "在这个窗口中选择 <b>Split Column</b>，把一个长列表在一栏内分成 2 个小栏。"},
+ {"t": "Text Wrap：Offset 与图层顺序", "time": "5 分钟", "task": "<ol><li>把一张 2×2 模块的图片放在第 3–6 栏的文本框上。</li><li><span class=\"menu\">Window → Text Wrap</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd>）→ <b>Wrap around bounding box</b>，Offset 先设 0，再设 <b>5 mm</b>。</li><li>用 <span class=\"menu\">Object → Arrange → Send to Back</span>（<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>[</kbd>）把图片放到文本框下面。</li></ol>", "observe": "Offset 为 0 时文字离图片有多近？图片放到文字下面后，绕排还保留吗？", "predict": {"q": "如果图片放到文本框下面（默认设置），Text Wrap 会怎样？", "o": ["停止工作", "图片跑到文字上面", "继续工作——文字仍然绕着图片排列"], "a": 2}, "result": "Offset 为 0 时文字“贴”着图片边缘；5 mm 时出现与 gutter 相等的干净间距。图片在下面时，文字也照样绕开它。", "why": "Offset 是从图片边界到文字的距离；让它等于 <b>gutter（5 mm）</b>，网格中所有间距就一致了。InDesign 默认情况下 Text Wrap 与图层顺序无关（Preferences → Composition → <b>Text Wrap Only Affects Text Beneath</b> 为关闭）。如果某个框架不该绕排，就在该文本框的 Text Frame Options 中勾选 <b>Ignore Text Wrap</b>。", "more": "把绕排类型改为 <b>Jump Object</b>——文字不再从图片旁边流过，只在图片上方和下方排列。"},
+ {"t": "故意犯错：相邻栏没有 Baseline Grid", "time": "5 分钟", "task": "<ol><li><span class=\"menu\">View → Grids &amp; Guides → Show Baseline Grid</span>（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#39;</kbd>）——打开 12 pt 网格。</li><li>在并排两栏的文本框里，给左栏加一个小标题，并设置 Space Before <b>3 mm</b>。在文字样式中设置 Align to Grid: <b>None</b>。</li><li>把两栏的文字行与网格比较，然后在样式中打开 <b>Align to Grid: All Lines</b>。</li></ol>", "observe": "小标题之后的文字行与右栏的行在同一条线上吗？开启网格之后呢？", "predict": {"q": "没有 Align to Grid 时，设置 3 mm 的 Space Before 后两栏的文字行是什么样？", "o": ["仍在同一条线上", "左栏的行向下移动，与右栏形成“阶梯”", "右栏也会自动下移 3 mm"], "a": 1}, "result": "没有网格时，左栏之后所有的行都下移 ≈ 3 mm，落在右栏的行与行之间。打开 Align to Grid 后，每一行都“跳”到 12 pt 的网格线上，两栏又在同一条线上了。", "why": "3 mm ≈ 8.5 pt——不是 12 pt 间距的整数倍，所以行会偏离网格。在跨页上这一点尤其明显：纸张较薄时，背面页的文字行也会透出来。Align to Grid 会强制把行对齐到网格；最正确的做法是让间距也成为 12 pt（4.23 mm）的整数倍——所以模块行之间的间距也取 4.23 mm。", "more": "在 Text Frame Options → Baseline Options 中可以给框架单独设置（Custom）网格——在引文块里试试。"},
+ {"t": "故意犯错：移动图片文件并且不用 Package 提交", "time": "5 分钟", "task": "<ol><li>保存文档。在 Explorer 中重命名某一张已置入的图片（或把它移到别的文件夹）。</li><li>回到 InDesign：<b>Links</b> 面板和 Preflight（状态栏）里会出现什么？</li><li>在 Links 面板中用 <b>Relink</b> 重新链接文件，然后执行 <span class=\"menu\">File → Package</span> 并打开生成的文件夹。</li></ol>", "observe": "断开的链接如何标记？Package 文件夹里有什么？", "predict": {"q": "如果导出图片链接已断开的 PDF，会怎样？", "o": ["图片以低质量的屏幕副本（preview）输出", "图片以完整质量输出——它保存在 INDD 里", "图片的位置留下一个空白的白色矩形"], "a": 0}, "result": "Links 面板中出现红色“?”（Missing），Preflight 为红色。导出时 InDesign 只会使用文档中的低分辨率 preview——印刷时图片会出现像素颗粒。Package 文件夹中有 INDD、<b>Links</b>（所有图片）、<b>Document fonts</b>、IDML 和 PDF。", "why": "InDesign 不是把图片<b>放进文档，而是链接它们</b>：INDD 只保存文件路径和一个小的 preview。如果文件被移动，或只把 INDD 发到另一台电脑，链接就会断开。Package 把所有需要的文件收集到一个文件夹并更新路径——所以作品要以“INDD（含 Package）”提交。", "more": "在 Links 面板中选中图片，执行 <b>Edit Original</b>（<kbd>Alt</kbd> + 双击），在 Photoshop 中修改并保存——InDesign 中会出现“Modified”标记。"}
+]
+  </script></div>
+</section>
+
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+  <h2>个人任务选项</h2>
+  <p>学生按照自己在班级名册中的序号对应的选题，独立完成课上的示例任务（从第 11 号起列表重新循环）。网格参数（A4、6 栏、4 行）和区块内容（4×2 图片、标题+导语、3 栏文字、6×1 引文、2×2 图片 + Text Wrap、6×1 全景）保持不变——只更换主题、文字和图片。</p>
+  <div class="w-variant" data-title="表 12.2. 个人任务选项"><script type="application/json">
+  ["丝绸之路","费尔干纳盆地","民族美食","现代建筑","Hunarmandlar","Togʻ turizmi","Startaplar","音乐遗产","体育明星","电影世界"]
+  </script></div>
+  <div class="callout tip"><span class="ct">实用建议</span><p>主题所需的照片可以自己拍，也可以从开放授权的来源中挑选。例如“手工艺人”可以用里什坦陶器或马尔吉兰的艾德莱斯绸织工，“费尔干纳盆地”可以用安集延、纳曼干、费尔干纳的风光——这样跨页才“有生气”。</p></div>
+</section>
+
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+  <h2>思考题</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>A4 页面的文本区域和栏宽是怎样计算的？</summary><p>文本区域宽度 = 页面宽度 − Inside − Outside：210 − 20 − 15 = <b>175 mm</b>。高度 = 297 − Top − Bottom = 297 − 20 − 25 = <b>252 mm</b>。栏宽 = (文本宽度 − (栏数 − 1) × gutter) / 栏数 = (175 − 5×5) / 6 = <b>25 mm</b>。基线网格为 12 pt ≈ 4.23 mm 时，252 mm ≈ 59–60 行；分成 4 行（间距 12 pt）时，每个模块约等于 14 行。</p></details>
+    <details class="qa"><summary>为什么 6 栏网格在杂志中被广泛使用？</summary><p>它非常灵活：6 能被 1、2、3 和 6 整除，所以文字可以排成 2 栏（每栏 3 个网格栏）、3 栏（每栏 2 个）或混合（4+2）。同一张网格上，不同页面虽然看起来各不相同，但都服从同一个体系——出版物因此保持一致。</p></details>
+    <details class="qa"><summary>Span Columns 和 Text Wrap 参数有什么作用？</summary><p><b>Span Columns</b>（Paragraph 面板）——让段落（通常是标题）跨越多栏文本框中的几个栏宽；不必拆分框架。<b>Text Wrap</b>（<span class="menu">Window → Text Wrap</span>，<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>W</kbd>）——让文字绕着图片或形状排列（Bounding Box、Object Shape、Jump Object……）；间距（Offset）设为等于 gutter 的值，即 5 mm。</p></details>
+    <details class="qa"><summary>Fill Frame Proportionally 命令有什么作用？</summary><p><span class="menu">Object → Fitting → Fill Frame Proportionally</span>（<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>C</kbd>）在保持比例的前提下放大或缩小图片，使其无空隙地完全填满框架；超出框架的部分被隐藏（裁掉）。因此图片能准确贴合模块边界，也不会被拉伸变形。</p></details>
+    <details class="qa"><summary>什么是跨页？设计时要注意什么？</summary><p>跨页 (spread) 是书打开时并排可见的左右两页。设计时要把两页当作<b>一个整体构图</b>：图片可以越过折缝占据两页；重要的是视觉平衡、清晰的层次（标题 → 图片 → 导语 → 正文）、所有元素对齐网格、文字位于基线网格上，以及通过空模块留出“呼吸感”。在 InDesign 中，跨页通过 Facing Pages 和 Start Page #（偶数）来创建。</p></details>
+  </div>
+</section>
+
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+  <h2>自测</h2>
+  <div class="w-quiz" data-title="自测（8 题）"><script type="application/json">
+  [{"q":"A4 页面上 Inside 为 20 mm，Outside 为 15 mm。文本区域宽度是多少？","o":["175 mm","210 mm","190 mm","180 mm"],"a":0,"e":"210 − 20 − 15 = 175 mm。"},
+   {"q":"文本宽度 175 mm，6 栏，gutter 5 mm。栏宽是多少？","o":["25 mm","29.2 mm","30 mm","20 mm"],"a":0,"e":"(175 − 5×5) / 6 = 25 mm——要减去 5 个 gutter。"},
+   {"q":"为什么做跨页要把 Start Page # 设为 2？","o":["让第 2–3 页并排成为跨页","为了隐藏封面","为了让页码变成罗马数字","为了添加出血"],"a":0,"e":"偶数页在左边，所以 2 和 3 组成一个跨页。"},
+   {"q":"用哪个命令创建模块网格中的行？","o":["Layout → Create Guides","Layout → Margins and Columns","Object → Text Frame Options","View → Screen Mode"],"a":0,"e":"Create Guides: Rows 4, Gutter 4.23 mm, Fit Guides to: Margins。"},
+   {"q":"用哪些快捷键打开 Text Wrap 面板？","o":["<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>W</kbd>","<kbd>Ctrl</kbd>+<kbd>B</kbd>","<kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>’</kbd>","<kbd>F12</kbd>"],"a":0,"e":"Window → Text Wrap = Alt+Ctrl+W。"},
+   {"q":"在多栏框架中让标题跨越多个栏宽的参数是什么？","o":["Span Columns","Text Wrap","Inset Spacing","Baseline Shift"],"a":0,"e":"Paragraph 面板中的 Span Columns。"},
+   {"q":"文本框内文字与框架边缘之间的距离在哪里设置？","o":["Text Frame Options → Inset Spacing","Text Wrap → Offset","Paragraph → Indent","Swatches → Tint"],"a":0,"e":"任务中引文块的 Inset Spacing 为 5 mm。"},
+   {"q":"印刷时，Links 面板中的 Effective PPI 应在多少左右？","o":["300","72","96","1200"],"a":0,"e":"300 ppi——足以满足印刷质量。"}]
+  </script></div>
+</section>
+<section class="final" id="natija">
+  <h2>你在本课的成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在这个浏览器中。请阅读所有章节并完成练习。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的个人笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="printBtn" type="button">🖨 打印 / PDF</button><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="11_Adobe_InDesignda_tipografiya_va_matn_bloklari_bilan_ishlash.html"><small>← 上一课</small><b>实践课 11. 在 Adobe InDesign 中处理排版和文本块</b></a><a class="next" href="13_Adobe_InDesignda_kop_sahifali_broshyura_yaratish.html"><small>下一课 →</small><b>实践课 13. 在 Adobe InDesign 中制作多页宣传册</b></a></nav>
+<footer class="foot">Djuraboyev M.K., Hakimov B.M. 依据《计算机图形学》教材 · 安集延国立大学 · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="回到顶部">↑</button>
+<script>/* ===== Kompyuter grafikasi — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kg26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kg26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kg26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kg26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'章节'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 章节'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">问题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>错误。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一题'); var nextBtn=el('button','btn sm primary','下一题 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'下一题 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'太棒了！你已经很好地掌握了本主题。':p>=71?'成绩不错。请回头看看答错的题。':p>=56?'基本合格。请再读一遍本主题。':'请重新阅读本主题，再做一次测验。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 道题正确（'+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩：'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'对 / 错','这个说法对吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">对</button><button class="btn sm" type="button" data-v="0">错</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'对':'错')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'对/错'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 重来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'配对','找出配对项');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点左列中的一项，再点右列中与之对应的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太好了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','按正确顺序排列');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或用 ↑ ↓ 按钮把它们排成正确顺序，然后点“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项在正确位置。请重新安排标红的项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击——查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>所有快捷键列表</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">哪个快捷键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确：<b>'+right+'</b> / '+total+'</span><span>连续答对：<b>'+streak+'</b></span><span>纪录：<b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面示意图','点击圆点来学习');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图片上带编号的圆点——每个元素的作用会显示在这里。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','找到你的选题');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在班级名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的选题——序号 '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' （列表循环重复）对应第 '+(k+1)+' 个选题。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读章节</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').forEach(function(w){ var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'试一试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在软件里完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>说明</b>并写下你自己的结论。所有标记都保存在这个浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确：<b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'实验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>实验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手做</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——说明</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和说明</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先预测会学得更有效。还是要打开说明吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+</script>
+</body>
+</html>

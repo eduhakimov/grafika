@@ -385,7 +385,7 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-r
 .final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .final .stat b{display:block;font:750 1.7rem var(--f-display)}
 .final .stat span{font-size:.84rem;color:var(--muted)}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere;gap:14px;margin-top:26px}
 .pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
 .pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
 .pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}

@@ -2,7 +2,7 @@
 
 Kompyuter grafikasi – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/grafika/
+**Ochish:** https://eduhakimov.uz/grafika/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 

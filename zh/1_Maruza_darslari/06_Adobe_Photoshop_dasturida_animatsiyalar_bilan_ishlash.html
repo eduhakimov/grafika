@@ -439,6 +439,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+.sec-head>div{min-width:0;flex:1}.sec-head h2,.sec-head .sec-sub{overflow-wrap:anywhere}@media(max-width:640px){.st-title{flex-wrap:wrap}}
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script><!--eh-seo-->
 <link rel="canonical" href="https://eduhakimov.github.io/grafika/zh/1_Maruza_darslari/06_Adobe_Photoshop_dasturida_animatsiyalar_bilan_ishlash.html">
@@ -507,7 +508,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 #m06-12 .card{padding:16px}
 </style>
 
-<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">动画是存在于时间中的图形。先来认识它的基本“度量单位”：点击卡片，背面就是定义。</p>
   <div class="w-flip" data-title="动画词汇表"><script type="application/json">
@@ -526,7 +527,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Asosiy tushunchalar va tamoyillar" data-sub="6.1-mavzu">
+<section class="sec" data-tocuz="Asosiy tushunchalar va tamoyillar" data-sub="主题 6.1">
   <h2>动画的基本概念与原理</h2>
   <p class="lead-p"><strong>动画</strong>（拉丁语 <em>animare</em>，意为“赋予生命”）是通过快速依次播放略有差异的图像来制造运动错觉。</p>
   <div class="callout def"><span class="ct">定义</span><p><strong>动画</strong>是通过依次播放略有差异的图像（帧）来制造运动错觉。</p></div>
@@ -692,7 +693,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Timeline paneli va rejimlar" data-sub="6.2-mavzu">
+<section class="sec" data-tocuz="Timeline paneli va rejimlar" data-sub="主题 6.2">
   <h2>Timeline 面板及其两种模式</h2>
   <p class="lead-p">在 Photoshop 中，动画通过 <strong>Timeline</strong>（时间轴）面板创建。用 <span class="menu">Window → Timeline</span> 命令打开，它位于工作区的底部。</p>
   <p>面板为空时，中间会显示一个按钮；通过它旁边的列表（▾）可以选择两种模式之一：<b>Create Video Timeline</b> 或 <b>Create Frame Animation</b>。按钮本身会创建上次选择的模式，所以点击前请先看清它的文字。</p>
@@ -742,7 +743,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Kadrli animatsiya" data-sub="6.3-mavzu">
+<section class="sec" data-tocuz="Kadrli animatsiya" data-sub="主题 6.3">
   <h2>制作逐帧动画</h2>
   <p class="lead-p">在帧模式下，每一帧都是一张「快照」，记录图层的状态——<strong>可见性、位置、不透明度和样式</strong>。依次切换各帧就形成了动画（图 6.1）。</p>
 
@@ -909,7 +910,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Video rejim va kalit kadrlar" data-sub="6.4-mavzu">
+<section class="sec" data-tocuz="Video rejim va kalit kadrlar" data-sub="主题 6.4">
   <h2>基于时间的动画：关键帧与效果</h2>
   <p class="lead-p">在视频模式（<b>Create Video Timeline</b>）下，每个图层在时间刻度上显示为一条单独的<strong>彩色条带</strong>。</p>
   <p>条带的长度表示图层在屏幕上显示的时间：拖动条带两端，就能改变图层出现和消失的时间。点击图层名称旁的三角形（▸）会展开可做动画的属性（图 6.2）。与帧模式的区别在于：这里不用设置「每一张画面」，只需标出<b>关键点</b>，其余由程序计算。</p>
@@ -1038,7 +1039,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="GIF va video eksporti" data-sub="6.5-mavzu">
+<section class="sec" data-tocuz="GIF va video eksporti" data-sub="主题 6.5">
   <h2>将完成的动画导出为 GIF 和视频格式</h2>
   <p class="lead-p">要把动画保存为 GIF，请使用 <span class="menu">File → Export → Save for Web (Legacy)</span> 命令（<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>S</kbd>）。</p>
   <p>在打开的窗口中把格式选为 <b>GIF</b>，然后设置以下选项：</p>
@@ -1149,7 +1150,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout tip"><span class="ct">实用建议</span><p>缩小动画横幅体积有三个简单的办法：<b>减少帧数</b>（8–12 帧的动作看起来也很流畅）、<b>让背景保持纯色</b>（渐变和照片需要很多颜色）以及<b>只让需要的部分动起来</b>。广告网络常常有严格的体积限制，所以请提前确认它们的要求。</p></div>
 </section>
 
-<section class="sec" data-tocuz="Tezkor tugmalar" data-sub="Trenajyor">
+<section class="sec" data-tocuz="Tezkor tugmalar" data-sub="练习器">
   <h2>快捷键</h2>
   <div class="w-kbd" data-title="动画快捷键"><script type="application/json">
   [{"k":"Space","d":"在 Timeline 中播放/停止动画"},
@@ -1162,7 +1163,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-match" data-title="术语与含义"><script type="application/json">
   [["fps","每秒显示的帧数"],["关键帧","属性具有确定数值的时间点"],["Tween","在两个关键状态之间自动生成帧"],["Onion skin","上一帧的淡化显示"],["Dither","混合点阵使过渡更平滑"],["Lossy","以画质为代价把体积缩小 20–40%"],["Hold","数值保持不变直到下一个关键帧"],["Cross Fade","从一个图层平滑过渡到另一个图层"]]
@@ -1172,7 +1173,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+<section class="sec" data-tocuz="Yakuniy test" data-sub="检查">
   <h2>结业测试</h2>
   <div class="w-quiz" data-title="期末测试（12 题）"><script type="application/json">
   [{"q":"电影的标准帧率是多少？","o":["24 fps","12 fps","60 fps","15 fps"],"a":0,"e":"电影 24，电视 25 或 30，游戏和界面 60 fps。"},
@@ -1190,7 +1191,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="问答">
   <h2>复习思考题</h2>
   <div class="qa-list">
     <details class="qa"><summary>1. 动画是如何产生的？什么是帧率，哪些数值最常用？</summary><p>动画是通过快速依次播放略有差异的图像产生的。人眼会把图像「记住」一瞬间，所以当每秒显示超过 10–12 帧时，单独的画面就会被看成连续的运动。帧率（fps）是每秒显示的帧数。常用的数值有：12、24（电影）、25 或 30（电视）、60（计算机游戏和现代界面）。</p></details>
@@ -1201,7 +1202,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+<section class="sec" data-tocuz="Xulosa" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
     <div><b>动画 = 帧 + 时间</b>从 10–12 fps 起，眼睛就把运动看成连续的；电影用 24，电视用 25/30，界面用 60 fps。</div>
@@ -1379,7 +1380,7 @@ $$('.w-match').forEach(function(w){
     shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列选择'); return; }
       if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
         $('.w-score',w).textContent=matched+' / '+data.length;
-        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数： '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数： '+errors+'. <button class="btn sm" type="button">↻ 重来</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
       } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
   }
   build();
@@ -1393,7 +1394,7 @@ $$('.w-order').forEach(function(w){
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
   var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
   function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
-    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="向上">↑</button><button type="button" aria-label="向下">↓</button></span>'); li.dataset.i=i; li.draggable=true;
       var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
       li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
       li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
@@ -1459,8 +1460,8 @@ $$('.w-variant').forEach(function(w){
 /* ---- STEPS ---- */
 $$('ol.steps').forEach(function(ol,oi){
   var key='steps'+oi; var st=store.get(key,{});
-  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
-    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','标记完成'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'标记完成'; }
     set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
 });
 
@@ -1486,7 +1487,7 @@ $$('.timer').forEach(function(t){
 
 /* ---- NOTES ---- */
 $$('.notes-box').forEach(function(n,i){
-  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var key='notes'+i; n.innerHTML='<textarea placeholder="写下本课的笔记、问题和想法，它们会保存在此浏览器中。"></textarea><div class="saved"></div>';
   var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
   ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='保存中……'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
 });
@@ -1546,14 +1547,14 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解析</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察和结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
-    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和解析</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察和结论</div><textarea placeholder="你看到了什么？你的预测对吗？为什么？"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和解析</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'标记完成')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
     var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
     function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
     c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先预测再学习，效果更好。还是要打开解析吗？')) return; reveal(); };
-    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'标记完成'; sset(key,st); upd(); };
     if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
       function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
       Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });

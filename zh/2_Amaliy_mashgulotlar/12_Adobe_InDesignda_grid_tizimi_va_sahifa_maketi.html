@@ -439,6 +439,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+.sec-head>div{min-width:0;flex:1}.sec-head h2,.sec-head .sec-sub{overflow-wrap:anywhere}@media(max-width:640px){.st-title{flex-wrap:wrap}}
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script><!--eh-seo-->
 <link rel="canonical" href="https://eduhakimov.github.io/grafika/zh/2_Amaliy_mashgulotlar/12_Adobe_InDesignda_grid_tizimi_va_sahifa_maketi.html">
@@ -491,7 +492,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   .a12-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 </style>
 
-<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">教材中的 4 个术语，加上任务中要用到的另外 4 个概念。点击卡片查看。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
@@ -508,7 +509,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Setka hisob-kitobi" data-sub="12.1-mavzu">
+<section class="sec" data-tocuz="Setka hisob-kitobi" data-sub="主题 12.1">
   <h2>计算网格参数</h2>
   <p class="lead-p">第 15 讲介绍了模块网格的组成和类型。实际工作中，网格是<b>计算出来的</b>——就像高明的木匠做桌子之前先画好尺寸。</p>
   <p>例如，A4 杂志页面的计算如下：</p>
@@ -623,7 +624,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </figure>
 </section>
 
-<section class="sec" data-tocuz="Joylashtirish qoidalari" data-sub="12.2-mavzu">
+<section class="sec" data-tocuz="Joylashtirish qoidalari" data-sub="主题 12.2">
   <h2>按网格排布元素的规则</h2>
   <div class="grid c2">
     <div class="feature"><div class="ic">1</div><h4>边缘“贴合”网格</h4><p>每个框架（文字或图片）的边缘都“贴合”栏和行的边界：<span class="menu">View → Grids &amp; Guides → Snap to Guides</span>。</p></div>
@@ -705,7 +706,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="12.3-mavzu">
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="主题 12.3">
   <h2>示例任务：6 栏模块网格上的杂志跨页</h2>
   <p class="lead-p">为旅行杂志制作一个以<b>“丝绸之路”</b>为主题的跨页（图 12.1）。先看看做好的成果——注意每个区块占据了哪些模块。</p>
   <figure class="fig">
@@ -1085,7 +1086,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout bad"><span class="ct">常见错误</span><p><b>错误：</b>在文档页面上执行 Create Guides，之后发现第 3 页没有网格。<b>原因：</b>参考线只加到了当前跨页。<b>纠正：</b>打开 A-Parent 并在那里重新执行 Create Guides；用 <span class="menu">View → Grids &amp; Guides → Delete All Guides on Spread</span> 删除文档页面上多余的线。</p></div>
 </section>
 
-<section class="sec" data-tocuz="Maketni baholash" data-sub="12.4-mavzu">
+<section class="sec" data-tocuz="Maketni baholash" data-sub="主题 12.4">
   <h2>评价版面</h2>
   <p>版面按以下标准评价：所有元素对齐网格；层次清晰（<b>标题 → 图片 → 导语 → 正文</b>）；跨页有视觉平衡；文字位于基线网格上；图像质量足够（Links 面板中 <b>Effective PPI 约为 300</b>）。作品以 <b>INDD（含 Package）</b>和 <b>PDF</b> 格式提交。请对照下面的清单检查自己的作品：</p>
   <ul class="checklist">
@@ -1106,7 +1107,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="动手试试并解释">
   <h2>实验</h2>
   <p class="lead-p">请在示例任务中 <code>A12</code> 文档的副本上做实验（A4、Facing Pages、6 栏、Gutter 5 mm、Baseline Grid 12 pt）。每个实验先预测，再检查并阅读说明。实验 4、9 和 10 是故意犯的错误。</p>
   <div class="w-trials" data-title="关于模块网格和跨页的 10 个实验"><script type="application/json">
@@ -1125,7 +1126,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="任务选项">
   <h2>个人任务选项</h2>
   <p>学生按照自己在班级名册中的序号对应的选题，独立完成课上的示例任务（从第 11 号起列表重新循环）。网格参数（A4、6 栏、4 行）和区块内容（4×2 图片、标题+导语、3 栏文字、6×1 引文、2×2 图片 + Text Wrap、6×1 全景）保持不变——只更换主题、文字和图片。</p>
   <div class="w-variant" data-title="表 12.2. 个人任务选项"><script type="application/json">
@@ -1134,7 +1135,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout tip"><span class="ct">实用建议</span><p>主题所需的照片可以自己拍，也可以从开放授权的来源中挑选。例如“手工艺人”可以用里什坦陶器或马尔吉兰的艾德莱斯绸织工，“费尔干纳盆地”可以用安集延、纳曼干、费尔干纳的风光——这样跨页才“有生气”。</p></div>
 </section>
 
-<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="问答">
   <h2>思考题</h2>
   <div class="qa-list">
     <details class="qa"><summary>A4 页面的文本区域和栏宽是怎样计算的？</summary><p>文本区域宽度 = 页面宽度 − Inside − Outside：210 − 20 − 15 = <b>175 mm</b>。高度 = 297 − Top − Bottom = 297 − 20 − 25 = <b>252 mm</b>。栏宽 = (文本宽度 − (栏数 − 1) × gutter) / 栏数 = (175 − 5×5) / 6 = <b>25 mm</b>。基线网格为 12 pt ≈ 4.23 mm 时，252 mm ≈ 59–60 行；分成 4 行（间距 12 pt）时，每个模块约等于 14 行。</p></details>
@@ -1145,7 +1146,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="测验">
   <h2>自测</h2>
   <div class="w-quiz" data-title="自测（8 题）"><script type="application/json">
   [{"q":"A4 页面上 Inside 为 20 mm，Outside 为 15 mm。文本区域宽度是多少？","o":["175 mm","210 mm","190 mm","180 mm"],"a":0,"e":"210 − 20 − 15 = 175 mm。"},
@@ -1323,7 +1324,7 @@ $$('.w-match').forEach(function(w){
     shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列选择'); return; }
       if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
         $('.w-score',w).textContent=matched+' / '+data.length;
-        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太好了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太好了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ 重来</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
       } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
   }
   build();
@@ -1337,7 +1338,7 @@ $$('.w-order').forEach(function(w){
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
   var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
   function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
-    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="向上">↑</button><button type="button" aria-label="向下">↓</button></span>'); li.dataset.i=i; li.draggable=true;
       var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
       li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
       li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
@@ -1403,8 +1404,8 @@ $$('.w-variant').forEach(function(w){
 /* ---- STEPS ---- */
 $$('ol.steps').forEach(function(ol,oi){
   var key='steps'+oi; var st=store.get(key,{});
-  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
-    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','标记完成'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'标记完成'; }
     set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
 });
 
@@ -1430,7 +1431,7 @@ $$('.timer').forEach(function(t){
 
 /* ---- NOTES ---- */
 $$('.notes-box').forEach(function(n,i){
-  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var key='notes'+i; n.innerHTML='<textarea placeholder="写下本课的笔记、问题和想法，它们会保存在此浏览器中。"></textarea><div class="saved"></div>';
   var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
   ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
 });
@@ -1490,14 +1491,14 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——说明</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
-    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和说明</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="你看到了什么？你的预测对吗？为什么？"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和说明</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'标记完成')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
     var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
     function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
     c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先预测会学得更有效。还是要打开说明吗？')) return; reveal(); };
-    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'标记完成'; sset(key,st); upd(); };
     if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
       function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
       Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });

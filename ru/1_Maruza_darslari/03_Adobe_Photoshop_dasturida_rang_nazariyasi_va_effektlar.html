@@ -439,6 +439,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+.sec-head>div{min-width:0;flex:1}.sec-head h2,.sec-head .sec-sub{overflow-wrap:anywhere}@media(max-width:640px){.st-title{flex-wrap:wrap}}
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script><!--eh-seo-->
 <link rel="canonical" href="https://eduhakimov.github.io/grafika/ru/1_Maruza_darslari/03_Adobe_Photoshop_dasturida_rang_nazariyasi_va_effektlar.html">
@@ -497,7 +498,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .m03-kv b{color:var(--text)}
 </style>
 
-<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Словарь">
   <h2>Ключевые термины</h2>
   <p class="lead-p">Чтобы говорить о цвете точно, дизайнеры пользуются общим «языком». Нажмите на карточку — на обороте появится определение. Сначала просмотрите всё, а в конце занятия вернитесь и проверьте себя.</p>
   <div class="w-flip" data-title="Словарь теории цвета"><script type="application/json">
@@ -518,7 +519,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Rang nazariyasi asoslari" data-sub="3.1-mavzu">
+<section class="sec" data-tocuz="Rang nazariyasi asoslari" data-sub="Тема 3.1">
   <h2>Основные понятия теории цвета</h2>
   <div class="callout def"><span class="ct">Определение</span><p><strong>Цвет</strong> — это ощущение, возникающее, когда свет воспринимается глазом и мозгом.</p></div>
   <p>Значит, цвет находится не «внутри» предмета: он рождается там, где встречаются свет, поверхность предмета и наша зрительная система. В тёмной комнате даже красное яблоко не выглядит красным — на него не падает свет, который мог бы отразиться.</p>
@@ -767,7 +768,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="RGB va CMYK" data-sub="3.2-mavzu">
+<section class="sec" data-tocuz="RGB va CMYK" data-sub="Тема 3.2">
   <h2>Цветовые модели RGB и CMYK</h2>
   <p>В компьютерной графике цвета выражаются <strong>числами</strong>. Способ записи цветов числами называется <strong>цветовой моделью</strong>. Для дизайнера важнее всего модели <strong>RGB</strong> и <strong>CMYK</strong> (рис. 3.2). Их отличие легко запомнить по одному простому вопросу: <em>цвет рождается из света или из краски?</em></p>
 
@@ -921,7 +922,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Uygʻunlik va kontrast" data-sub="3.3-mavzu">
+<section class="sec" data-tocuz="Uygʻunlik va kontrast" data-sub="Тема 3.3">
   <h2>Гармония цвета и контраст</h2>
   <div class="callout def"><span class="ct">Определение</span><p><strong>Гармония цвета</strong> — уравновешенное, приятное сочетание цветов. Гармоничная палитра подбирается не случайно, а на основе <b>геометрических отношений</b> на цветовом круге (рис. 3.3).</p></div>
   <figure class="fig">
@@ -1227,7 +1228,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Tuzatish qatlamlari" data-sub="3.4-mavzu">
+<section class="sec" data-tocuz="Tuzatish qatlamlari" data-sub="Тема 3.4">
   <h2>Формирование цветового баланса и корректирующие слои</h2>
   <p>Фотографии часто бывают неправильно освещены или их цвет <b>смещён</b> в одну сторону: снимок при жёлтой лампе получается <b>желтоватым</b>, снятый в тени — <b>голубоватым</b>. Камера не всегда правильно определяет, что такое «белый».</p>
   <div class="callout def"><span class="ct">Определение</span><p>Исправление цветов изображения и их согласование с общим настроением композиции называется <strong>формированием цветового баланса</strong>.</p></div>
@@ -1345,7 +1346,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
     var ctl=document.getElementById('m03-adj-ctl');
     function ui(){ctl.innerHTML='<div style="font-size:.82rem;color:var(--text-2)">Layers (верхний слой применяется последним):</div>';
       L.slice().reverse().forEach(function(l){var i=L.indexOf(l);var d=document.createElement('div');d.className='al'+(l.on?' on':'');
-        var h='<div class="al-h"><button type="button" title="Koʻrinish">'+(l.on?'👁':'—')+'</button><span style="flex:1"><i class="m03-hc"></i> '+l.n+'</span></div><div class="al-b">';
+        var h='<div class="al-h"><button type="button" title="Вид">'+(l.on?'👁':'—')+'</button><span style="flex:1"><i class="m03-hc"></i> '+l.n+'</span></div><div class="al-b">';
         l.p.forEach(function(p,j){h+='<div class="ctrl"><label>'+p[0]+' <output>'+l.v[j]+'</output></label><input type="range" min="'+p[1]+'" max="'+p[2]+'" value="'+l.v[j]+'"></div>';});
         if(l.c)h+='<div class="row" style="gap:10px;align-items:center;font-size:.85rem">Тёмный <input type="color" value="'+l.c[0]+'"> → Светлый <input type="color" value="'+l.c[1]+'"></div>';
         d.innerHTML=h+'</div>';
@@ -1388,7 +1389,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout note"><span class="ct">Примечание</span><p>Команды <kbd>Ctrl</kbd>+<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>M</kbd>, <kbd>Ctrl</kbd>+<kbd>U</kbd>, <kbd>Ctrl</kbd>+<kbd>B</kbd> открывают <b>прямую</b> (разрушающую) коррекцию из меню <span class="menu">Image → Adjustments</span> — она меняет пиксели. В профессиональной работе выбирайте <b>корректирующий слой</b> с тем же названием (через значок <i class="m03-hc"></i>).</p></div>
 </section>
 
-<section class="sec" data-tocuz="Blending modes va filtrlar" data-sub="3.5-mavzu">
+<section class="sec" data-tocuz="Blending modes va filtrlar" data-sub="Тема 3.5">
   <h2>Фильтры, режимы наложения и графические эффекты</h2>
   <p><strong>Режимы наложения (Blending Modes)</strong> определяют, как пиксели слоя «смешиваются» с пикселями слоя под ним. Режим выбирается в раскрывающемся списке панели <b>Layers</b> (по умолчанию там стоит <b>Normal</b>). В Photoshop <strong>27 режимов</strong>, по результату они делятся на <strong>шесть групп</strong> — в списке группы разделены горизонтальными линиями.</p>
 
@@ -1533,7 +1534,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <p class="lead-p">Теперь свяжите всё, что вы узнали: сопоставьте термин с его задачей и восстановите порядок подготовки к печати.</p>
   <div class="w-match" data-title="Режим и коррекция — задача"><script type="application/json">
@@ -1547,7 +1548,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <p class="lead-p">12 вопросов. После каждого ответа прочитайте пояснение — даже если вы ошиблись, важно понять почему.</p>
   <div class="w-quiz" data-title="Итоговый тест: теория цвета и эффекты"><script type="application/json">
@@ -1566,7 +1567,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <p>Сначала скажите ответ вслух или запишите в тетрадь, затем нажмите на вопрос и сравните с образцовым ответом.</p>
   <div class="qa-list">
@@ -1583,7 +1584,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Mustaqil ish" data-sub="Topshiriq">
+<section class="sec" data-tocuz="Mustaqil ish" data-sub="Задание">
   <h2>Задания для самостоятельной работы</h2>
   <p>В разделе учебника «Задания для самостоятельного выполнения» работы по этой теме (тема 4 самостоятельного обучения: <b>«Разработка профессиональной цветовой палитры на основе теории цвета и моделей RGB/CMYK»</b>, 6 часов):</p>
   <ol class="num-list">
@@ -1594,7 +1595,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout tip"><span class="ct">С чего начать?</span><p>В демонстрации «Цветовой круг и схемы гармонии» выше выберите палитру и запишите значения HEX — это хороший черновик для задания 38. Когда работа будет готова, добавьте её в портфолио: самостоятельные работы используются и в итоговом проекте.</p></div>
 </section>
 
-<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+<section class="sec" data-tocuz="Xulosa" data-sub="Итог">
   <h2>Итоги</h2>
   <div class="takeaways">
     <div><b>Цвет — ощущение света</b>Глаз видит свет 380–780 нм; каждый цвет описывается HSB — тоном, насыщенностью, яркостью.</div>
@@ -1772,7 +1773,7 @@ $$('.w-match').forEach(function(w){
     shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
       if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
         $('.w-score',w).textContent=matched+' / '+data.length;
-        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Отлично!</b> Всё сопоставлено. Число ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Сопоставление'); }
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Отлично!</b> Всё сопоставлено. Число ошибок: '+errors+'. <button class="btn sm" type="button">↻ Заново</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Сопоставление'); }
       } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
   }
   build();
@@ -1786,7 +1787,7 @@ $$('.w-order').forEach(function(w){
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
   var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
   function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
-    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Наверх">↑</button><button type="button" aria-label="Вниз">↓</button></span>'); li.dataset.i=i; li.draggable=true;
       var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
       li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
       li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
@@ -1852,8 +1853,8 @@ $$('.w-variant').forEach(function(w){
 /* ---- STEPS ---- */
 $$('ol.steps').forEach(function(ol,oi){
   var key='steps'+oi; var st=store.get(key,{});
-  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
-    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Bajardim'; }
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Отметить'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Отметить'; }
     set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
 });
 
@@ -1879,7 +1880,7 @@ $$('.timer').forEach(function(t){
 
 /* ---- NOTES ---- */
 $$('.notes-box').forEach(function(n,i){
-  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Запишите для себя заметки, вопросы и идеи по этому занятию — они сохранятся в этом браузере."></textarea><div class="saved"></div>';
   var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
   ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
 });
@@ -1939,14 +1940,14 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Понаблюдайте</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала предскажите</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — объяснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробовать ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
-    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и объяснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Bajardim')+'</button></div></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Моё наблюдение и вывод</div><textarea placeholder="Что вы увидели? Сбылся ли ваш прогноз? Почему?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и объяснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Отметить')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
     var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
     function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
     c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Если сначала сделать предсказание, учиться эффективнее. Всё равно открыть объяснение?')) return; reveal(); };
-    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Bajardim'; sset(key,st); upd(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Отметить'; sset(key,st); upd(); };
     if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
       function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
       Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });

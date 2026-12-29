@@ -439,6 +439,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+.sec-head>div{min-width:0;flex:1}.sec-head h2,.sec-head .sec-sub{overflow-wrap:anywhere}@media(max-width:640px){.st-title{flex-wrap:wrap}}
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script><!--eh-seo-->
 <link rel="canonical" href="https://eduhakimov.github.io/grafika/en/2_Amaliy_mashgulotlar/03_Rang_nazariyasi_asosida_murakkab_kompozitsiya_yaratish.html">
@@ -498,7 +499,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .a03-chips>div span{display:block;padding:4px 2px}
 </style>
 
-<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Glossary">
   <h2>Key terms</h2>
   <p class="lead-p">Review the terms before you start — click a card.</p>
   <div class="w-flip" data-title="Terms for this class"><script type="application/json">
@@ -515,7 +516,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Palitra tuzish" data-sub="3.1-mavzu">
+<section class="sec" data-tocuz="Palitra tuzish" data-sub="Topic 3.1">
   <h2>Ways to build a color palette</h2>
   <p>Lecture 3 covered the color wheel and color harmony schemes. In practice a palette usually has <strong>3–5 colors</strong> and is distributed by the <strong>60–30–10 rule</strong>:</p>
   <figure class="fig">
@@ -547,7 +548,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout tip"><span class="ct">Practical tip</span><p>If you upload a picture to the <b>Extract Theme</b> section in Adobe Color, it extracts a 5-color palette automatically; you can change the mood with the <i>Colorful, Bright, Muted, Deep, Dark</i> modes. Save the finished palette to your Creative Cloud library and call it up in Photoshop through <span class="menu">Window → Libraries</span> or <span class="menu">Window → Swatches</span>.</p></div>
 </section>
 
-<section class="sec" data-tocuz="Adjustment Layers va Blending Modes" data-sub="3.2-mavzu">
+<section class="sec" data-tocuz="Adjustment Layers va Blending Modes" data-sub="Topic 3.2">
   <h2>Adjustment Layers and Blending Modes</h2>
   <p><strong>Adjustment Layers</strong> do not change the original image: they are added as separate layers, can be tuned or deleted at any time, or applied to just one part with a <b>mask</b>. Add them with the <b>half-filled circle</b> button (<i class="a03-hc"></i>) at the bottom of the Layers panel or through <span class="menu">Layer → New Adjustment Layer</span>.</p>
   <div class="grid c3">
@@ -611,7 +612,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="3.3-mavzu">
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="Topic 3.3">
   <h2>Sample task: a composition with three moods from one image</h2>
   <p>From one <b>landscape or city photo</b> you create three versions, each with a different mood: <b>“warm evening”</b>, <b>“cold morning”</b> and <b>“retro poster”</b>. The order of the adjustment layers and the result are shown in Figure 3.1.</p>
 
@@ -740,7 +741,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
       cv.dispatchEvent(new CustomEvent('a03render'));
     }
     function ui(){var ly=document.getElementById('a03-mood-ly'),par=document.getElementById('a03-mood-par');ly.innerHTML='<div style="font-size:.8rem;color:var(--text-2)">Layers (top to bottom):</div>';par.innerHTML='';
-      V[cur].L.slice().reverse().forEach(function(l){var d=document.createElement('div');d.className='ly'+(l.on?'':' off');d.innerHTML='<button type="button" title="Koʻrinish">'+(l.on?'👁':'—')+'</button><span><i class="a03-hc"></i> '+l.n+'</span><span class="bm">'+l.bm+'</span>';d.querySelector('button').onclick=function(){l.on=!l.on;ui();render();};ly.appendChild(d);});
+      V[cur].L.slice().reverse().forEach(function(l){var d=document.createElement('div');d.className='ly'+(l.on?'':' off');d.innerHTML='<button type="button" title="View">'+(l.on?'👁':'—')+'</button><span><i class="a03-hc"></i> '+l.n+'</span><span class="bm">'+l.bm+'</span>';d.querySelector('button').onclick=function(){l.on=!l.on;ui();render();};ly.appendChild(d);});
       var d0=document.createElement('div');d0.className='ly';d0.innerHTML='<button type="button" disabled>👁</button><span>Photo (original, unchanged)</span><span class="bm">🔒</span>';ly.appendChild(d0);
       V[cur].L.forEach(function(l){Object.keys(l.p).forEach(function(k){var p=l.p[k];if(Array.isArray(p)){var c=document.createElement('div');c.className='ctrl';c.innerHTML='<label>'+l.n.split(' (')[0]+': '+p[3]+' <output>'+l.v[k]+'</output></label><input type="range" min="'+p[0]+'" max="'+p[1]+'" value="'+l.v[k]+'">';var inp=c.querySelector('input');inp.oninput=function(){l.v[k]=+inp.value;c.querySelector('output').textContent=inp.value;render();};par.appendChild(c);}});
         if(l.v.c1){var c=document.createElement('div');c.className='row';c.style.cssText='gap:10px;align-items:center;font-size:.86rem;flex-wrap:wrap';c.innerHTML='Gradient Map: dark <input type="color" value="'+l.v.c1+'"> → light <input type="color" value="'+l.v.c2+'">';var ins=c.querySelectorAll('input');ins[0].oninput=function(){l.v.c1=this.value;render();};ins[1].oninput=function(){l.v.c2=this.value;render();};par.appendChild(c);}});}
@@ -868,7 +869,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="Try it and explain">
   <h2>Experiments</h2>
   <p class="lead-p">These experiments “open up” each adjustment layer and blending mode in the sample task one by one. Work on a copy of a single photo: first predict the result, then change one parameter and observe, and read the explanation. Two experiments deliberately make a mistake to show the consequences of destructive editing and of an adjustment without a Clipping Mask.</p>
   <div class="w-trials" data-title="10 experiments on color and adjustment layers"><script type="application/json">
@@ -1057,7 +1058,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Xatolar" data-sub="Ogohlantirish">
+<section class="sec" data-tocuz="Xatolar" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>Mistake:</b> the color was corrected through <span class="menu">Image → Adjustments</span>. <b>Cause:</b> this is a destructive method — the pixels change and cannot be tuned afterwards. <b>Fix:</b> add an Adjustment Layer only through the <i class="a03-hc"></i> button; the grading includes the criterion “all adjustments are on editable layers”.</p></div>
   <div class="callout bad"><span class="ct">Mistake → cause → fix</span><p><b>Mistake:</b> you warmed one photo on the A4 sheet and everything turned yellow. <b>Cause:</b> an adjustment layer affects <b>all</b> the layers beneath it. <b>Fix:</b> create a Clipping Mask with <kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>G</kbd>.</p></div>
@@ -1068,7 +1069,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variants">
   <h2>Individual task variants</h2>
   <p>Each student does the class's sample task independently on the variant topic that matches their number in the register (<b>from variant 11 the list repeats from the beginning</b>). Choose or take a photo that fits the topic and make three moods from it.</p>
   <div class="w-variant" data-title="Table 3.2. Individual task variants"><script type="application/json">
@@ -1076,7 +1077,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Baholash" data-sub="3.4-mavzu">
+<section class="sec" data-tocuz="Baholash" data-sub="Topic 3.4">
   <h2>Evaluating the result</h2>
   <p>The result is graded by these criteria: in every version the <b>mood is clearly felt</b>; the palettes <b>follow the 60–30–10 rule</b>; the <b>tonal range</b> of the image (the lightest and darkest points) is preserved; all adjustments are made on <b>editable layers</b>. Submit the work in <b>PSD and JPEG</b> formats. Check your work against the list below:</p>
   <ul class="checklist">
@@ -1089,7 +1090,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </ul>
 </section>
 
-<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Fayllar">
+<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Files">
   <h2>Saving and submitting the file</h2>
   <div class="table-wrap"><div class="cap">Files to submit</div>
   <table><thead><tr><th>File</th><th>Format</th><th>Naming example</th></tr></thead><tbody>
@@ -1101,7 +1102,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout note"><span class="ct">Note</span><p>A JPEG is for viewing on screen, so it is RGB/sRGB. If the work is printed later, a separate CMYK copy is made from the PSD (following the Proof Colors and Gamut Warning procedure from Lecture 3).</p></div>
 </section>
 
-<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Q&amp;A">
   <h2>Review questions</h2>
   <div class="qa-list">
     <details class="qa"><summary>1. Explain the essence of the 60–30–10 rule.</summary><p>This is a rule for distributing the colors of a palette by area: roughly <b>60%</b> — the main (background) color, <b>30%</b> — the secondary color, <b>10%</b> — the accent color. This way one color dominates, a second enriches it, and the small amount of accent color pulls the eye to the most important spot (the sun, a button, a heading). If the colors are distributed equally, the composition looks messy.</p></details>
@@ -1290,7 +1291,7 @@ $$('.w-match').forEach(function(w){
     shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Choose from the left column first'); return; }
       if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
         $('.w-score',w).textContent=matched+' / '+data.length;
-        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes:'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes:'+errors+'. <button class="btn sm" type="button">↻ Again</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
       } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
   }
   build();
@@ -1304,7 +1305,7 @@ $$('.w-order').forEach(function(w){
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
   var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
   function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
-    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Up">↑</button><button type="button" aria-label="Down">↓</button></span>'); li.dataset.i=i; li.draggable=true;
       var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
       li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
       li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
@@ -1370,8 +1371,8 @@ $$('.w-variant').forEach(function(w){
 /* ---- STEPS ---- */
 $$('ol.steps').forEach(function(ol,oi){
   var key='steps'+oi; var st=store.get(key,{});
-  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
-    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Bajardim'; }
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Mark as done'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Mark as done'; }
     set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
 });
 
@@ -1397,7 +1398,7 @@ $$('.timer').forEach(function(t){
 
 /* ---- NOTES ---- */
 $$('.notes-box').forEach(function(n,i){
-  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Write your notes, questions and ideas from this lesson — they are saved in this browser."></textarea><div class="saved"></div>';
   var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
   ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
 });
@@ -1457,14 +1458,14 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is it so? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
-    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Bajardim')+'</button></div></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="What did you see? Was your prediction right? Why?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Mark as done')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
     var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
     function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
     c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Predicting first makes learning more effective. Open the explanation anyway?')) return; reveal(); };
-    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Bajardim'; sset(key,st); upd(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Mark as done'; sset(key,st); upd(); };
     if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
       function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
       Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });

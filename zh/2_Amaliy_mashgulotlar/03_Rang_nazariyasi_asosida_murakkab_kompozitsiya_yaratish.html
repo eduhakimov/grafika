@@ -439,6 +439,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+.sec-head>div{min-width:0;flex:1}.sec-head h2,.sec-head .sec-sub{overflow-wrap:anywhere}@media(max-width:640px){.st-title{flex-wrap:wrap}}
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script><!--eh-seo-->
 <link rel="canonical" href="https://eduhakimov.github.io/grafika/zh/2_Amaliy_mashgulotlar/03_Rang_nazariyasi_asosida_murakkab_kompozitsiya_yaratish.html">
@@ -498,7 +499,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .a03-chips>div span{display:block;padding:4px 2px}
 </style>
 
-<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="术语表">
   <h2>核心术语</h2>
   <p class="lead-p">开始之前先复习一下术语——点击卡片。</p>
   <div class="w-flip" data-title="本课术语"><script type="application/json">
@@ -515,7 +516,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Palitra tuzish" data-sub="3.1-mavzu">
+<section class="sec" data-tocuz="Palitra tuzish" data-sub="主题 3.1">
   <h2>搭配调色板的方法</h2>
   <p>讲座 3 学习了色轮和配色方案。实际中，调色板通常由 <strong>3–5 种颜色</strong> 组成，并按 <strong>60–30–10 法则</strong> 分配：</p>
   <figure class="fig">
@@ -547,7 +548,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout tip"><span class="ct">实用建议</span><p>把图片上传到 Adobe Color 的 <b>Extract Theme</b> 部分，它会自动提取 5 色调色板；可以用 <i>Colorful, Bright, Muted, Deep, Dark</i> 模式改变情绪。把做好的调色板存入 Creative Cloud 库，然后在 Photoshop 中通过 <span class="menu">Window → Libraries</span> 或 <span class="menu">Window → Swatches</span> 调用。</p></div>
 </section>
 
-<section class="sec" data-tocuz="Adjustment Layers va Blending Modes" data-sub="3.2-mavzu">
+<section class="sec" data-tocuz="Adjustment Layers va Blending Modes" data-sub="主题 3.2">
   <h2>Adjustment Layers 与 Blending Modes</h2>
   <p><strong>Adjustment Layers（调整图层）</strong> 不会改变原图：它们作为单独的图层添加，可以随时调节、删除，或用 <b>蒙版</b> 只作用于某一部分。点击 Layers 面板底部的 <b>半填充圆形</b> 按钮（<i class="a03-hc"></i>），或通过 <span class="menu">Layer → New Adjustment Layer</span> 来添加。</p>
   <div class="grid c3">
@@ -611,7 +612,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="3.3-mavzu">
+<section class="sec" data-tocuz="Namunaviy topshiriq" data-sub="主题 3.3">
   <h2>示例任务：用一张图像做出三种情绪的构图</h2>
   <p>用一张 <b>风景或城市照片</b> 做出三种不同情绪的版本：<b>「温暖的傍晚」</b>、<b>「清冷的早晨」</b> 和 <b>「复古海报」</b>。调整图层的顺序和效果见图 3.1。</p>
 
@@ -740,7 +741,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
       cv.dispatchEvent(new CustomEvent('a03render'));
     }
     function ui(){var ly=document.getElementById('a03-mood-ly'),par=document.getElementById('a03-mood-par');ly.innerHTML='<div style="font-size:.8rem;color:var(--text-2)">Layers（从上到下）：</div>';par.innerHTML='';
-      V[cur].L.slice().reverse().forEach(function(l){var d=document.createElement('div');d.className='ly'+(l.on?'':' off');d.innerHTML='<button type="button" title="Koʻrinish">'+(l.on?'👁':'—')+'</button><span><i class="a03-hc"></i> '+l.n+'</span><span class="bm">'+l.bm+'</span>';d.querySelector('button').onclick=function(){l.on=!l.on;ui();render();};ly.appendChild(d);});
+      V[cur].L.slice().reverse().forEach(function(l){var d=document.createElement('div');d.className='ly'+(l.on?'':' off');d.innerHTML='<button type="button" title="视图">'+(l.on?'👁':'—')+'</button><span><i class="a03-hc"></i> '+l.n+'</span><span class="bm">'+l.bm+'</span>';d.querySelector('button').onclick=function(){l.on=!l.on;ui();render();};ly.appendChild(d);});
       var d0=document.createElement('div');d0.className='ly';d0.innerHTML='<button type="button" disabled>👁</button><span>照片（原图，保持不变）</span><span class="bm">🔒</span>';ly.appendChild(d0);
       V[cur].L.forEach(function(l){Object.keys(l.p).forEach(function(k){var p=l.p[k];if(Array.isArray(p)){var c=document.createElement('div');c.className='ctrl';c.innerHTML='<label>'+l.n.split(' (')[0]+': '+p[3]+' <output>'+l.v[k]+'</output></label><input type="range" min="'+p[0]+'" max="'+p[1]+'" value="'+l.v[k]+'">';var inp=c.querySelector('input');inp.oninput=function(){l.v[k]=+inp.value;c.querySelector('output').textContent=inp.value;render();};par.appendChild(c);}});
         if(l.v.c1){var c=document.createElement('div');c.className='row';c.style.cssText='gap:10px;align-items:center;font-size:.86rem;flex-wrap:wrap';c.innerHTML='Gradient Map：暗 <input type="color" value="'+l.v.c1+'"> → 亮 <input type="color" value="'+l.v.c2+'">';var ins=c.querySelectorAll('input');ins[0].oninput=function(){l.v.c1=this.value;render();};ins[1].oninput=function(){l.v.c2=this.value;render();};par.appendChild(c);}});}
@@ -868,7 +869,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Sinov ishlari" data-sub="Sinab koʻring va izohlang">
+<section class="sec" data-tocuz="Sinov ishlari" data-sub="动手试试并解释">
   <h2>实验</h2>
   <p class="lead-p">这些实验会把示例任务中的每个调整图层和混合模式逐一「拆开」给你看。在同一张照片的副本上操作：先预测结果，再改变一个参数并观察，然后阅读解释。其中两个实验故意犯错，用来展示破坏性编辑以及不用 Clipping Mask 做调整的后果。</p>
   <div class="w-trials" data-title="关于色彩和调整图层的 10 个实验"><script type="application/json">
@@ -1057,7 +1058,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Xatolar" data-sub="Ogohlantirish">
+<section class="sec" data-tocuz="Xatolar" data-sub="注意">
   <h2>常见错误</h2>
   <div class="callout bad"><span class="ct">错误 → 原因 → 解决办法</span><p><b>错误：</b>用 <span class="menu">Image → Adjustments</span> 调色。<b>原因：</b>这是破坏性方法——像素被改变，之后无法再调节。<b>解决办法：</b>只通过 <i class="a03-hc"></i> 按钮添加 Adjustment Layer；评分中有「所有调整都在可编辑图层上」这一项标准。</p></div>
   <div class="callout bad"><span class="ct">错误 → 原因 → 解决办法</span><p><b>错误：</b>你给 A4 页面上的一张照片调暖，结果整个画面都发黄了。<b>原因：</b>调整图层会影响其下 <b>所有</b> 图层。<b>解决办法：</b>用 <kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>G</kbd> 创建 Clipping Mask。</p></div>
@@ -1068,7 +1069,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Individual topshiriq" data-sub="Variantlar">
+<section class="sec" data-tocuz="Individual topshiriq" data-sub="任务选项">
   <h2>个人作业题目</h2>
   <p>学生根据自己在点名册上的序号对应的题目，独立完成课上的示例任务（<b>从第 11 号起，题目列表从头重新循环</b>）。自己选择或拍摄一张符合主题的照片，并用它做出三种情绪。</p>
   <div class="w-variant" data-title="表 3.2 个人作业题目"><script type="application/json">
@@ -1076,7 +1077,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Baholash" data-sub="3.4-mavzu">
+<section class="sec" data-tocuz="Baholash" data-sub="主题 3.4">
   <h2>成果评分</h2>
   <p>成果按以下标准评分：每个版本都 <b>能清楚感受到情绪</b>；调色板 <b>符合 60–30–10 法则</b>；图像的 <b>色调范围</b>（最亮和最暗的点）得以保留；所有调整都在 <b>可编辑图层</b> 上完成。请以 <b>PSD 和 JPEG</b> 格式提交作品。用下面的清单检查自己的作品：</p>
   <ul class="checklist">
@@ -1089,7 +1090,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </ul>
 </section>
 
-<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="Fayllar">
+<section class="sec" data-tocuz="Saqlash va topshirish" data-sub="文件">
   <h2>保存与提交文件</h2>
   <div class="table-wrap"><div class="cap">需提交的文件</div>
   <table><thead><tr><th>文件</th><th>格式</th><th>命名示例</th></tr></thead><tbody>
@@ -1101,7 +1102,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout note"><span class="ct">提示</span><p>JPEG 用于在屏幕上查看，所以是 RGB/sRGB。如果作品之后要印刷，就从 PSD 另做一份 CMYK 副本（按讲座 3 中 Proof Colors 和 Gamut Warning 的流程）。</p></div>
 </section>
 
-<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="问答">
   <h2>思考题</h2>
   <div class="qa-list">
     <details class="qa"><summary>1. 解释 60–30–10 法则的要点。</summary><p>这是按面积分配调色板颜色的法则：大约 <b>60 %</b> 是主色（背景色），<b>30 %</b> 是辅助色，<b>10 %</b> 是强调色。这样一种颜色占主导，第二种丰富它，而少量的强调色把视线引向最重要的位置（太阳、按钮、标题）。如果颜色平均分配，构图就会显得杂乱。</p></details>
@@ -1112,7 +1113,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="Test">
+<section class="sec" data-tocuz="Oʻzini tekshirish" data-sub="测验">
   <h2>自测</h2>
   <div class="w-quiz" data-title="自测：8 道题"><script type="application/json">
   [{"q":"在「温暖的傍晚」版本中，Gradient Map 使用什么模式和 Opacity？","o":["Soft Light，40 %","Multiply，100 %","Screen，80 %","Normal，40 %"],"a":0,"e":"Soft Light 调色柔和，40 % 让效果更细腻。"},
@@ -1290,7 +1291,7 @@ $$('.w-match').forEach(function(w){
     shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列选择'); return; }
       if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
         $('.w-score',w).textContent=matched+' / '+data.length;
-        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b>全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b>全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ 重来</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'配对'); }
       } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
   }
   build();
@@ -1304,7 +1305,7 @@ $$('.w-order').forEach(function(w){
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
   var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
   function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
-    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="向上">↑</button><button type="button" aria-label="向下">↓</button></span>'); li.dataset.i=i; li.draggable=true;
       var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
       li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
       li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
@@ -1370,8 +1371,8 @@ $$('.w-variant').forEach(function(w){
 /* ---- STEPS ---- */
 $$('ol.steps').forEach(function(ol,oi){
   var key='steps'+oi; var st=store.get(key,{});
-  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
-    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'Bajardim'; }
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','标记完成'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'标记完成'; }
     set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
 });
 
@@ -1397,7 +1398,7 @@ $$('.timer').forEach(function(t){
 
 /* ---- NOTES ---- */
 $$('.notes-box').forEach(function(n,i){
-  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var key='notes'+i; n.innerHTML='<textarea placeholder="写下本课的笔记、问题和想法，它们会保存在此浏览器中。"></textarea><div class="saved"></div>';
   var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
   ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
 });
@@ -1457,14 +1458,14 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解释</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
-    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'Bajardim')+'</button></div></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ 我的观察与结论</div><textarea placeholder="你看到了什么？你的预测对吗？为什么？"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 显示结果和解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'标记完成')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
     var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
     function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
     c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习会更有效。还是要打开解释吗？')) return; reveal(); };
-    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'Bajardim'; sset(key,st); upd(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'标记完成'; sset(key,st); upd(); };
     if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
       function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
       Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });

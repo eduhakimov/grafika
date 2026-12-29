@@ -439,6 +439,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+.sec-head>div{min-width:0;flex:1}.sec-head h2,.sec-head .sec-sub{overflow-wrap:anywhere}@media(max-width:640px){.st-title{flex-wrap:wrap}}
 </style>
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan"><script src="../../sayt.js" data-ks-ulangan></script><!--eh-seo-->
 <link rel="canonical" href="https://eduhakimov.github.io/grafika/en/1_Maruza_darslari/03_Adobe_Photoshop_dasturida_rang_nazariyasi_va_effektlar.html">
@@ -497,7 +498,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .m03-kv b{color:var(--text)}
 </style>
 
-<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Lugʻat">
+<section class="sec" data-tocuz="Tayanch iboralar" data-sub="Glossary">
   <h2>Key terms</h2>
   <p class="lead-p">To talk about color precisely, designers use a shared “language”. Click a card to see its definition on the back. Look through everything once first, then come back at the end of the lesson and test yourself.</p>
   <div class="w-flip" data-title="Color theory glossary"><script type="application/json">
@@ -518,7 +519,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Rang nazariyasi asoslari" data-sub="3.1-mavzu">
+<section class="sec" data-tocuz="Rang nazariyasi asoslari" data-sub="Topic 3.1">
   <h2>Basic concepts of color theory</h2>
   <div class="callout def"><span class="ct">Definition</span><p><strong>Color</strong> is a sensation produced when light is perceived by the eye and the brain.</p></div>
   <p>So color is not “inside” an object — it is born where light, the object’s surface and our visual system meet. In a dark room even a red apple does not look red, because no light falls on it and bounces back.</p>
@@ -767,7 +768,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="RGB va CMYK" data-sub="3.2-mavzu">
+<section class="sec" data-tocuz="RGB va CMYK" data-sub="Topic 3.2">
   <h2>RGB and CMYK color models</h2>
   <p>In computer graphics, colors are expressed with <strong>numbers</strong>. The way of writing colors as numbers is called a <strong>color model</strong>. The most important ones for a designer are the <strong>RGB</strong> and <strong>CMYK</strong> models (Fig. 3.2). You can remember the difference with one simple question: <em>is the color born from light or from paint?</em></p>
 
@@ -921,7 +922,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Uygʻunlik va kontrast" data-sub="3.3-mavzu">
+<section class="sec" data-tocuz="Uygʻunlik va kontrast" data-sub="Topic 3.3">
   <h2>Color harmony and contrast</h2>
   <div class="callout def"><span class="ct">Definition</span><p><strong>Color harmony</strong> is a balanced, pleasing combination of colors. A harmonious palette is chosen not by chance but on the basis of the <b>geometric relationships</b> on the color wheel (Fig. 3.3).</p></div>
   <figure class="fig">
@@ -1227,7 +1228,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Tuzatish qatlamlari" data-sub="3.4-mavzu">
+<section class="sec" data-tocuz="Tuzatish qatlamlari" data-sub="Topic 3.4">
   <h2>Shaping color balance and adjustment layers</h2>
   <p>Photos are often badly lit or have a color that has <b>drifted</b> to one side: a picture taken under a yellow lamp comes out <b>yellowish</b>, one taken in shade comes out <b>bluish</b>. A camera does not always find what “white” is correctly.</p>
   <div class="callout def"><span class="ct">Definition</span><p>Correcting the colors of an image and matching them to the overall mood of the composition is called <strong>shaping color balance</strong>.</p></div>
@@ -1345,7 +1346,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
     var ctl=document.getElementById('m03-adj-ctl');
     function ui(){ctl.innerHTML='<div style="font-size:.82rem;color:var(--text-2)">Layers (the top layer is applied last):</div>';
       L.slice().reverse().forEach(function(l){var i=L.indexOf(l);var d=document.createElement('div');d.className='al'+(l.on?' on':'');
-        var h='<div class="al-h"><button type="button" title="Koʻrinish">'+(l.on?'👁':'—')+'</button><span style="flex:1"><i class="m03-hc"></i> '+l.n+'</span></div><div class="al-b">';
+        var h='<div class="al-h"><button type="button" title="View">'+(l.on?'👁':'—')+'</button><span style="flex:1"><i class="m03-hc"></i> '+l.n+'</span></div><div class="al-b">';
         l.p.forEach(function(p,j){h+='<div class="ctrl"><label>'+p[0]+' <output>'+l.v[j]+'</output></label><input type="range" min="'+p[1]+'" max="'+p[2]+'" value="'+l.v[j]+'"></div>';});
         if(l.c)h+='<div class="row" style="gap:10px;align-items:center;font-size:.85rem">Dark <input type="color" value="'+l.c[0]+'"> → Light <input type="color" value="'+l.c[1]+'"></div>';
         d.innerHTML=h+'</div>';
@@ -1388,7 +1389,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout note"><span class="ct">Note</span><p>The <kbd>Ctrl</kbd>+<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>M</kbd>, <kbd>Ctrl</kbd>+<kbd>U</kbd>, <kbd>Ctrl</kbd>+<kbd>B</kbd> commands open <b>direct</b> (destructive) adjustments from the <span class="menu">Image → Adjustments</span> menu — they change the pixels. In professional work choose the <b>adjustment layer</b> of the same name (through the <i class="m03-hc"></i> icon).</p></div>
 </section>
 
-<section class="sec" data-tocuz="Blending modes va filtrlar" data-sub="3.5-mavzu">
+<section class="sec" data-tocuz="Blending modes va filtrlar" data-sub="Topic 3.5">
   <h2>Filters, blending modes and graphic effects</h2>
   <p><strong>Blending Modes (Blending Modes)</strong> decide how a layer’s pixels “blend” with the pixels of the layer below. The mode is chosen from the dropdown list in the <b>Layers</b> panel (by default it says <b>Normal</b>). Photoshop has <strong>27 modes</strong>, and by their result they are divided into <strong>six groups</strong> — in the list the groups are separated by horizontal lines.</p>
 
@@ -1533,7 +1534,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Mustahkamlash" data-sub="Mashqlar">
+<section class="sec" data-tocuz="Mustahkamlash" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <p class="lead-p">Now tie together what you have learned: match each term with its job and restore the order of preparing for print.</p>
   <div class="w-match" data-title="Mode and adjustment — its job"><script type="application/json">
@@ -1547,7 +1548,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Yakuniy test" data-sub="Nazorat">
+<section class="sec" data-tocuz="Yakuniy test" data-sub="Review">
   <h2>Final test</h2>
   <p class="lead-p">12 questions. After each answer, read the explanation — even if you get it wrong, it matters to understand why.</p>
   <div class="w-quiz" data-title="Final test: color theory and effects"><script type="application/json">
@@ -1566,7 +1567,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </script></div>
 </section>
 
-<section class="sec" data-tocuz="Nazorat savollari" data-sub="Savol-javob">
+<section class="sec" data-tocuz="Nazorat savollari" data-sub="Q&amp;A">
   <h2>Review questions</h2>
   <p>First say the answer out loud or write it in a notebook, then click the question and compare with the model answer.</p>
   <div class="qa-list">
@@ -1583,7 +1584,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   </div>
 </section>
 
-<section class="sec" data-tocuz="Mustaqil ish" data-sub="Topshiriq">
+<section class="sec" data-tocuz="Mustaqil ish" data-sub="Task">
   <h2>Tasks for independent work</h2>
   <p>In the textbook’s “Tasks for independent completion” section, the work related to this topic (topic 4 of independent study: <b>“Developing a professional color palette based on color theory and the RGB/CMYK models”</b>, 6 hours):</p>
   <ol class="num-list">
@@ -1594,7 +1595,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
   <div class="callout tip"><span class="ct">How to start?</span><p>In the “Color wheel and harmony schemes” demo above, pick a palette and write down the HEX values — this is a good draft for Task 38. When the work is finished, add it to your portfolio: the independent works are also used in the final project.</p></div>
 </section>
 
-<section class="sec" data-tocuz="Xulosa" data-sub="Yakun">
+<section class="sec" data-tocuz="Xulosa" data-sub="Summary">
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Color is a sensation of light</b>The eye sees light of 380–780 nm; every color is described by HSB — hue, saturation, brightness.</div>
@@ -1772,7 +1773,7 @@ $$('.w-match').forEach(function(w){
     shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('First choose from the left column'); return; }
       if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
         $('.w-score',w).textContent=matched+' / '+data.length;
-        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Number of mistakes: '+errors+'. <button class="btn sm" type="button">↻ Again</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
       } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
   }
   build();
@@ -1786,7 +1787,7 @@ $$('.w-order').forEach(function(w){
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
   var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
   function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
-    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Up">↑</button><button type="button" aria-label="Down">↓</button></span>'); li.dataset.i=i; li.draggable=true;
       var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
       li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
       li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
@@ -1852,8 +1853,8 @@ $$('.w-variant').forEach(function(w){
 /* ---- STEPS ---- */
 $$('ol.steps').forEach(function(ol,oi){
   var key='steps'+oi; var st=store.get(key,{});
-  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
-    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Bajardim'; }
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Mark as done'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Mark as done'; }
     set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
 });
 
@@ -1879,7 +1880,7 @@ $$('.timer').forEach(function(t){
 
 /* ---- NOTES ---- */
 $$('.notes-box').forEach(function(n,i){
-  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Write your notes, questions and ideas from this lesson — they are saved in this browser."></textarea><div class="saved"></div>';
   var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
   ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
 });
@@ -1939,14 +1940,14 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is it so? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
-    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Bajardim')+'</button></div></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ My observation and conclusion</div><textarea placeholder="What did you see? Was your prediction right? Why?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show the result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Mark as done')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
     var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
     function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
     c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('You learn more effectively if you predict first. Open the explanation anyway?')) return; reveal(); };
-    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Bajardim'; sset(key,st); upd(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Mark as done'; sset(key,st); upd(); };
     if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
       function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
       Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
